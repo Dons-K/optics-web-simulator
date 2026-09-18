@@ -23,10 +23,6 @@
     border-right:1px solid var(--line)}
   .tabbar button.on{background:var(--panel); color:var(--acc);
     box-shadow:inset 0 -2px 0 var(--acc)}
-  .tabbar .home{margin-left:auto; display:flex; align-items:center;
-    padding:0 18px; font-size:12px; font-weight:600; text-decoration:none;
-    color:var(--dim); border-left:1px solid var(--line)}
-  .tabbar .home:hover{color:var(--acc)}
   .app{display:grid; grid-template-columns:var(--sidew,400px) 1fr; gap:0;
        height:calc(100vh - var(--tabh)); margin-top:var(--tabh);
        overflow:hidden}
@@ -76,12 +72,14 @@
   /* ---------- main ---------- */
   main{padding:18px 20px 30px; display:flex; flex-direction:column; gap:12px;
        height:calc(100vh - var(--tabh)); overflow-y:auto; overflow-x:hidden}
-  #r0wrap, #dcwrap, #swrap, #ratiowrap{
+  #gwrap, #kkw1, #kkw2, #kkw3,
+  #ellwrap, #ellZwrap, #ellBwrap, #r0wrap, #dcwrap, #swrap, #ratiowrap{
     display:grid; grid-template-columns:repeat(var(--cols,2),1fr); gap:12px}
   @media (max-width:900px){
-    #r0wrap, #dcwrap, #swrap, #ratiowrap{grid-template-columns:1fr} }
+    #gwrap, #kkw1, #kkw2, #kkw3,
+    #ellwrap, #ellZwrap, #ellBwrap, #r0wrap, #dcwrap, #swrap, #ratiowrap{grid-template-columns:1fr} }
   main{--cols:2; --plotmax:100%}
-  #ratiowrap, #r0wrap, #swrap, #dcwrap, .readout{
+  #ratiowrap, #r0wrap, #swrap, #dcwrap, #ellwrap, #ellZwrap, #ellBwrap, .readout{
     max-width:var(--plotmax); width:100%}
   .ordrow{display:flex; align-items:center; gap:6px; margin-bottom:4px;
           background:var(--panel); border:1px solid var(--line);
@@ -112,45 +110,50 @@
   .readout .g{color:var(--dim)}
   .readout .warn{color:#ff7a6e}
   .readout .ok{color:#7fd68a}
+  /* 설정 마법사 */
+  .btn{background:var(--panel); color:var(--ink); border:1px solid var(--line);
+       border-radius:5px; padding:5px 10px; cursor:pointer; font-size:12px}
+  .btn:hover{border-color:var(--acc)}
+  .btn.pri{background:var(--acc); color:#fff; border-color:var(--acc)}
+  .wzstep{display:flex; gap:8px; align-items:center; padding:6px 8px; border-radius:5px;
+          cursor:pointer; font-size:12px; color:var(--dim)}
+  .wzstep:hover{background:var(--panel)}
+  .wzstep.cur{background:var(--panel2); color:var(--ink); font-weight:600}
+  .wzstep .num{display:inline-flex; align-items:center; justify-content:center;
+               width:19px; height:19px; border-radius:50%; border:1px solid var(--line);
+               font-size:10.5px; flex:0 0 auto}
+  .wzstep.done .num{background:var(--acc); color:#fff; border-color:var(--acc)}
+  .wzstep.gate .num{border-color:#ff7a6e}
+  .wzcard{background:var(--paper); border-radius:8px; padding:20px 22px;
+          box-shadow:0 2px 12px rgba(0,0,0,.35); max-width:860px}
+  .wzcard h3{margin:0 0 4px; font-size:17px}
+  .wzcard .q{color:var(--dim); font-size:12.5px; margin-bottom:14px; line-height:1.65}
+  .wzopt{display:block; padding:9px 12px; margin:5px 0; border:1px solid var(--line);
+         border-radius:6px; cursor:pointer; font-size:13px; background:var(--panel)}
+  .wzopt:hover{border-color:var(--acc)}
+  .wzopt.sel{border-color:var(--acc); background:var(--panel2)}
+  .wzopt small{display:block; color:var(--dim); font-size:11.5px; margin-top:3px; line-height:1.55}
+  .wzmsg{border-left:3px solid var(--line); padding:7px 11px; margin:9px 0;
+         font-size:12px; line-height:1.65; background:var(--panel)}
+  .wzmsg.stop{border-color:#ff7a6e} .wzmsg.warn{border-color:#f0a33a}
+  .wzmsg.ok{border-color:#7fd68a}
   .chip{display:inline-block; margin-top:6px;
         font-size:calc(var(--rofs,15px) - 1px); color:var(--dim)}
   .chip b{color:var(--ink); font-weight:600}
-
-  /* ---------- tab C: derivation document ---------- */
-  .doc{background:var(--panel2); border:1px solid var(--line); border-radius:8px;
-       padding:22px 26px 30px;
-       font:16px/1.8 system-ui, -apple-system, "Segoe UI", sans-serif;
-       color:var(--ink)}
-  .doc h2{color:var(--acc); font-size:19px; font-weight:600; margin:30px 0 12px}
-  .doc h2:first-child{margin-top:0}
-  .doc p{margin:0 0 12px}
-  .doc .g{color:var(--dim)}
-  .doc .warn{color:#ff7a6e}
-  .doc .katex{font-size:1.1em}
-  .doc .katex-display{margin:16px 0}
 </style>
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-<script>
-  document.addEventListener("DOMContentLoaded", function(){
-    renderMathInElement(document.getElementById("pageC"), {
-      delimiters: [
-        {left: "\\[", right: "\\]", display: true},
-        {left: "\\(", right: "\\)", display: false}
-      ],
-      throwOnError: false
-    });
-  });
-</script>
 </head>
 <body>
-<div class="tabbar">
-  <button id="tabA" class="on">자기광학 시뮬레이터</button>
-  <button id="tabB">반사율 병합 &amp; 절대반사율</button>
-  <button id="tabC">식 풀이 · 검증</button>
-  <a class="home" href="index.html">← 홈으로</a>
+<div class="tabbar" style="display:flex;align-items:center">
+  <button id="tabE">Setup Wizard</button>
+  <button id="tabA" class="on">Magneto-Optics</button>
+  <button id="tabB">Reflectivity Merge</button>
+  <button id="tabD">KK Transform</button>
+  <button id="tabG">Gating</button>
+  <button id="tabC">Formulas &amp; Constants</button>
+  <span style="flex:1"></span>
+  <span class="toggle" style="margin:4px 10px 0 0">
+    <button id="langKo" class="on">한국어</button><button id="langEn">EN</button>
+  </span>
 </div>
 
 <div id="sidegrip" title="드래그해서 폭 조절"></div>
@@ -189,6 +192,25 @@
       또 위 기제들은 모두 <b>양자극한(최저 LL만 점유)</b>에서의 결과입니다 —
       LaSb는 13 T에서 l_B·k_F ≈ 17로 다수 LL이 점유된 반고전 영역이라
       그대로 적용하기 어렵습니다.</div>
+    <div class="row"><label>ωp²(B) 지수 q</label>
+      <div class="toggle">
+        <button id="wq2" class="on">B²</button>
+        <button id="wq1">B</button>
+        <button id="wqh">√B</button>
+      </div></div>
+    <div class="note" style="margin:-2px 0 8px">ωp<sub>j</sub>²(B) = ωp<sub>j</sub>²[1 + a<sub>j</sub>·(B/17.5)<sup>q</sup>],
+      a<sub>j</sub>는 17.5 T에서의 <b>상대 Drude weight 변화</b>. 캐리어 카드의 a_ωp로 설정.
+      시간반전 대칭상 B의 짝수차만 허용되므로 해석적 최저차는 <b>q = 2</b>이고,
+      |B|·√|B|는 비해석적(짝수) 대안입니다.<br>
+      Levy <i>et al.</i>, PRB <b>101</b>, 125102 (2020)은 TaAs에서 screened plasma edge
+      근방 ΔR/R₀를 edge 분열이 아니라 Drude weight 증가 Δ(ωp²)로 해석했습니다 —
+      <span class="warn">지수·부호·크기는 원문 재확인 필요</span>.<br>
+      <b>진단</b>: ωc와 달리 두 원편광에 동일 작용 → edge의 <b>강체 이동</b>.
+      따라서 비율 신호는 R₀의 로그기울기 dlnR₀/dlnω에 비례하고,
+      그 크기는 edge 최소점으로 갈수록 <b>단조 증가</b>합니다
+      (ωc는 최소점보다 150–200 cm⁻¹ 낮은 곳에 국소 극값을 만듦).
+      ε∞(B)와는 δ = ½Δωp²/ωp² − ½Δε∞/ε∞ 조합으로만 들어와 <b>축퇴</b>입니다 —
+      둘을 가르는 것은 far-IR 레벨과 σ_DC뿐입니다.</div>
     <div class="row"><label>dε∞/dB² [T⁻²]</label>
       <input type="range" id="aEpsS" min="-0.02" max="0.02" step="0.00002" value="0">
       <input type="number" id="aEps" value="0" step="0.0005" style="flex:0 0 72px"></div>
@@ -203,7 +225,7 @@
         <button id="sdcOther" class="on">반대쪽 보상</button>
         <button id="sdcProp">비례 스케일</button>
       </div></div>
-    <div class="note" style="margin:-2px 0 8px">Σωp_j²/(60γ_j) = 목표를 강제.
+    <div class="note" style="margin:-2px 0 8px">Σωp_j²/(59.9585·γ_j) = 목표를 강제.
       「반대쪽 보상」은 편집한 γ를 유지하고 나머지 γ를 풀어 맞춤(해가 없으면 비례로 대체),
       「비례 스케일」은 두 γ를 같은 배수로 조정. ωp·목표 변경 시엔 항상 비례.</div>
     <div class="row"><label>Resolution FWHM</label>
@@ -230,6 +252,104 @@
   </div>
 
   <div class="sec">
+    <h2>Ellipsometry (Ψ, Δ)</h2>
+    <div class="row"><label>입사각 [°]</label>
+      <input type="text" id="ellAOI" value="65, 70, 75"></div>
+    <div class="row"><label>ω 범위 [cm⁻¹]</label>
+      <input type="number" id="ellWmin" value="0" step="100" style="flex:1">
+      <input type="number" id="ellWmax" value="8000" step="500" style="flex:1"></div>
+    <div class="row"><label>저주파 줌 max</label>
+      <input type="number" id="ellZmax" value="100" step="10" min="5" style="flex:0 0 90px">
+      <span style="font-size:11px;color:var(--dim)">cm<sup>&#8722;1</sup> &#8212; Ψ/Δ 줌 패널</span></div>
+    <div class="note" style="margin:-2px 0 8px">Ψ, Δ 줌 패널은 <b>0 &#8211; 이 값</b>을 자체 격자
+      1200점으로 다시 계산한다. 사이클로트론 주파수가 이 대역에 있고
+      (ω<sub>c</sub> = 0.933729&#183;B/m*), ω &#8594; 0 에서 Ψ &#8594; 45&#176;,
+      Δ &#8594; 180&#176; 로 가는 금속 극한도 여기서 확인된다.
+      표시 방식(절대/차분/ρ 비/변화율)은 메인 패널과 같은 설정을 따른다.</div>
+    <div class="row"><label>Δ 규약</label>
+      <div class="toggle">
+        <button id="ecM" class="on">e<sup>-i&#969;t</sup></button>
+        <button id="ecP">e<sup>+i&#969;t</sup> (WVASE)</button>
+      </div></div>
+    <div class="row"><label>자기장 반영</label>
+      <input type="checkbox" id="ellBon" style="accent-color:var(--acc)">
+      <span style="font-size:11px;color:var(--dim)">일반화 타원계 (r<sub>ps</sub>, r<sub>sp</sub>)</span></div>
+    <div class="row"><label>표시 방식</label>
+      <div class="toggle">
+        <button id="emA" class="on">절대</button>
+        <button id="emD">차분 B&#8722;0</button>
+        <button id="emR">&#936;&#183;&#916; 비</button>
+        <button id="emP">&#961; 비 (권장)</button>
+        <button id="emT">변화율 /B<sup>n</sup></button>
+      </div></div>
+    <div class="row"><label>변화율 지수 n</label>
+      <input type="number" id="ellRateN" value="2" step="0.5" min="0.5" style="flex:0 0 80px">
+      <span style="font-size:11px;color:var(--dim)">&#916;&#936;/B<sup>n</sup>, &#916;(&#916;)/B<sup>n</sup></span></div>
+    <div class="note" style="margin:-2px 0 8px"><b>변화율</b>은 자기광학 신호를 B<sup>n</sup> 으로
+      나눠 <b>B 무관한 스펙트럼</b>으로 만든다. 시간반전 대칭상 &#961;<sub>pp</sub> 는 B 의 짝함수라
+      약한장 최저차가 <b>n = 2</b> 이고, 이 모델에서 &#916;&#936;/B&#178; 는 2&#8211;17.5 T 에서
+      2 % 이내로 일정하다(35 T 에서 7 %).
+      「다중 필드 겹치기」를 켜면 리스트의 필드가 한 패널에 겹쳐 그려지므로
+      <b>곡선이 포개지는지</b>로 B<sup>n</sup> 스케일링을 직접 검사할 수 있다
+      (반사율 ratio 에서 하던 것과 같은 진단).</div>
+    <div class="row"><label>B 스윕 &#969; [cm<sup>&#8722;1</sup>]</label>
+      <input type="text" id="ellBw" value="3069, 3164, 3300"></div>
+    <div class="row"><label>B 스윕 max [T]</label>
+      <input type="number" id="ellBmax" value="35" step="5" min="1" style="flex:0 0 80px"></div>
+    <div class="note" style="margin:-2px 0 8px">&#916;&#936;, &#916;(&#916;) 를 <b>B 의 함수</b>로 그린다
+      (입사각은 리스트 첫 값). 점선은 1 T 에서 뽑은 <b>순수 B&#178; 외삽</b>이라,
+      실선이 점선에서 벌어지는 지점이 곧 B&#178; 근사가 깨지는 자기장이다.
+      readout 에 B<sub>max</sub> 에서의 편차 %가 표시된다.</div>
+    <div class="note" style="margin:-2px 0 8px">자기광학 신호는 10<sup>&#8722;2</sup>&#8211;10<sup>&#8722;1</sup> deg
+      수준이라 <b>절대</b> 위에서는 B=0 곡선과 겹쳐 보이지 않는다. <b>차분</b>이 기본 진단용이다.<br>
+      <b>&#936;&#183;&#916; 비</b>는 &#936;(B)/&#936;(0), &#916;(B)/&#916;(0) 을 그대로 그린다.
+      반사율 ratio 패널과 눈으로 나란히 놓기엔 편하지만
+      <span class="warn">둘 다 잘 정의된 양이 아니다</span>:
+      &#936; = arctan|&#961;| 는 곱셈적 양이 아니라 나눗셈에 의미가 없고,
+      &#916; = arg&#961; 는 <b>원점이 임의</b>라 규약에 따라 값이 완전히 달라진다
+      (e<sup>-i&#969;t</sup> 에서 &#8722;0.22 % 인 것이 WVASE 규약에서 +2.3 % 가 되는 식).
+      &#936;(0) &lt; 0.2&#176; 또는 &#916;(0) 이 0/360 분기점 1&#176; 이내인 구간은 끊어 그린다.<br>
+      <b>&#961; 비</b>가 올바른 대응물이다. &#961; = r<sub>pp</sub>/r<sub>ss</sub> = tan&#936;&#183;e<sup>i&#916;</sup> 는
+      복소 <b>진폭비</b>라 나눗셈이 자연스럽다:
+      &#961;(B)/&#961;(0) 의 <b>크기</b>가 &#936; 패널에, <b>편각</b>이 &#916; 패널에 간다.
+      <br>&#160;&#160;|&#961;(B)/&#961;(0)| = tan&#936;(B)/tan&#936;(0)
+      = &#8730;{ [R<sub>p</sub>(B)/R<sub>p</sub>(0)] / [R<sub>s</sub>(B)/R<sub>s</sub>(0)] }
+      &#160;(R<sub>p</sub> &#8801; |r<sub>pp</sub>|&#178;, R<sub>s</sub> &#8801; |r<sub>ss</sub>|&#178;)
+      <br>&#160;&#160;arg[&#961;(B)/&#961;(0)] = &#916;(B) &#8722; &#916;(0)
+      <br>즉 &#936; 쪽은 <b>p 편광과 s 편광의 자기반사율 비를 다시 나눈 것</b>이라
+      R(B)/R(0) 과 정확히 같은 성격의 양이고, &#916; 쪽은 규약 무관한 차분이 된다.
+      (수치 검증: 두 항등식 모두 기계정밀도로 성립)</div>
+    <div class="row"><label>실측 &#949; 오버레이</label>
+      <input type="checkbox" id="ellDatOn" style="accent-color:var(--acc)">
+      <span style="font-size:11px;color:var(--dim)">RAW_ELL_E &#8594; &#936;,&#916;</span></div>
+    <div class="wc-out" id="ellOut"></div>
+    <div class="note" style="margin:6px 0 0">
+      <b>기하</b>: 시료면 = xy, 법선 = z, 입사면 = xz, <b>B &#8741; z</b>(극 Kerr/Faraday 배치),
+      주변 매질 = 진공(n=1), 반무한 벌크(표면층·이방성 없음).<br>
+      <b>부호 규약</b>: r<sub>p</sub>, r<sub>s</sub>는 Fresnel(Nebraska) 규약 &#8212;
+      수직입사에서 r<sub>p</sub> = &#8722;r<sub>s</sub>이므로 &#916; &#8594; 180&#176;.
+      &#961;<sub>pp</sub> = r<sub>pp</sub>/r<sub>ss</sub> = tan&#936;&#183;e<sup>i&#916;</sup>.<br>
+      <b>시간 규약</b>: 이 페이지는 전 구간 e<sup>-i&#969;t</sup> (N = n + ik, &#949;&#8322; &gt; 0).
+      WVASE/CompleteEASE는 e<sup>+i&#969;t</sup>(N = n &#8722; ik)이므로
+      <b>&#916;<sub>WVASE</sub> = 360&#176; &#8722; &#916;</b>, &#936;는 동일합니다. 토글로 전환하세요.<br>
+      <b>B &#8800; 0</b>이면 &#949;는 자이로트로픽
+      (&#949;<sub>xy</sub> = &#8722;&#949;<sub>yx</sub> &#8800; 0, &#949;<sub>zz</sub> &#8800; &#949;<sub>xx</sub>)이라
+      p&#8596;s 변환이 생겨 단일 &#961;로 기술되지 않습니다. 이때 &#936;,&#916;는 &#961;<sub>pp</sub> 기준이고,
+      교차항 크기는 위 readout에 표시됩니다.<br>
+      <b>검증</b>(node 수치 실행): 수직입사에서 |r<sub>pp</sub>|&#178;+|r<sub>sp</sub>|&#178;가
+      비편광 R = &#189;(R&#8330;+R&#8331;)와 1&#215;10<sup>&#8722;15</sup> 이내 일치(1&#8211;35 T),
+      상반성 r<sub>ps</sub> = +r<sub>sp</sub>가 2&#215;10<sup>&#8722;12</sup> 이내 성립,
+      &#961;<sub>pp</sub>의 자기장 보정은 B&#178;에 4자리까지 비례,
+      약한장에서 자이로 정확해가 Fresnel로 (&#949;<sub>xy</sub>/&#949;<sub>xx</sub>)&#178;로 수렴.
+      (r<sub>ps</sub> = &#8722;r<sub>sp</sub>가 아니라 +인 것은 반사 p축이 뒤집히는
+      Fresnel 규약 때문입니다. 같은 이유로 수직입사에서
+      r<sub>pp</sub> = &#8722;(r&#8330;+r&#8331;)/2, r<sub>ss</sub> = +(r&#8330;+r&#8331;)/2.)<br>
+      <span class="warn">「실측 &#949; 오버레이」는 raw &#936;,&#916;가 아닙니다</span> &#8212;
+      RAW_ELL_E(역산된 &#949;)를 같은 2상 모델로 되돌린 값이라, 원래 측정 입사각이
+      다르면 어긋납니다. 원본 .dat의 &#936;,&#916;가 있으면 그걸 쓰는 게 맞습니다.</div>
+  </div>
+
+  <div class="sec">
     <h2>관계식</h2>
     <details style="font-size:11px;color:var(--dim);line-height:1.75">
       <summary style="cursor:pointer;color:var(--acc);font-size:11px">
@@ -238,10 +358,10 @@
       <b style="color:var(--ink)">입력 3개</b>: m*/mₑ, ωp [cm⁻¹], γ [cm⁻¹] &nbsp;(+ 부호 e/h)<br><br>
 
       <b style="color:var(--ink)">산란시간</b><br>
-      τ = 1/(2πcγ) → τ[fs] = 5308.84 / γ[cm⁻¹]<br><br>
+      τ = 1/(2πcγ) → τ[fs] = 5308.8375 / γ[cm⁻¹]<br><br>
 
       <b style="color:var(--ink)">이동도</b> (μ = eτ/m*)<br>
-      μ [cm²/Vs] = 9336 / (γ[cm⁻¹] · m*/mₑ)<br>
+      μ [cm²/Vs] = 9337.29 / (γ[cm⁻¹] · m*/mₑ)<br>
       → γ와 m*의 <i>곱</i>만 결정. ωp와 무관.<br><br>
 
       <b style="color:var(--ink)">캐리어 밀도</b> (ωp² = 4πne²/m*, Gaussian)<br>
@@ -249,11 +369,11 @@
       (상수 = πc²mₑ/e²)<br><br>
 
       <b style="color:var(--ink)">DC 전도도</b> — 위 둘의 항등식<br>
-      n e μ = ωp²/(60γ) = σ_DC [(Ω·cm)⁻¹]<br>
+      n e μ = ωp²/(59.9585·γ) = σ_DC [(Ω·cm)⁻¹]<br>
       → σ_DC에는 <i>m*가 소거</i>됨. 그래서 σ_DC 제약은 γ만, 보상 제약은 m*만 건드려도 서로 간섭하지 않음.<br><br>
 
       <b style="color:var(--ink)">사이클로트론 주파수</b> (ωc = qB/m*c)<br>
-      ωc [cm⁻¹] = ±0.93373 · B[T] / (m*/mₑ) &nbsp;(전자 −, 정공 +)<br>
+      ωc [cm⁻¹] = ±0.933729 · B[T] / (m*/mₑ) &nbsp;(전자 −, 정공 +)<br>
       ωc/γ = μB &nbsp;(μ in cm²/Vs, B in T, ×10⁻⁴) — 두 표기는 같은 양<br><br>
 
       <b style="color:var(--ink)">따라서</b><br>
@@ -356,7 +476,7 @@
     <div id="c300"></div>
     <div class="wc-out" id="out300"></div>
     <div class="note">Σωp²(300K) = ωp,1D² (저온과 동일 총 SW, f-sum rule) 및
-      Σωp²/(60γ) = σ_DC(300K)를 동시 강제. 저온 세트와는 독립 —
+      Σωp²/(59.9585·γ) = σ_DC(300K)를 동시 강제. 저온 세트와는 독립 —
       플라즈마 edge가 온도에 따라 이동하므로 총 SW도 따로 둡니다.
       RRR≈160: ρ(300K)=54.3 μΩ·cm → 1.84×10⁴, ρ_res=0.339 → 2.95×10⁶.
       Lorentz(interband)는 두 온도 공유.</div>
@@ -460,13 +580,25 @@
       <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
         <input type="checkbox" id="pnM" checked style="accent-color:var(--acc)"> R(0) Mid-IR</label>
       <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
-        <input type="checkbox" id="pnSF" checked style="accent-color:var(--acc)"> σ₁± Far-IR</label>
+        <input type="checkbox" id="pnSF" style="accent-color:var(--acc)"> σ₁± Far-IR</label>
       <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
-        <input type="checkbox" id="pnSM" checked style="accent-color:var(--acc)"> σ₁± Mid-IR</label>
+        <input type="checkbox" id="pnSM" style="accent-color:var(--acc)"> σ₁± Mid-IR</label>
       <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
         <input type="checkbox" id="pnRxx" checked style="accent-color:var(--acc)"> ρxx</label>
       <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
         <input type="checkbox" id="pnRxy" checked style="accent-color:var(--acc)"> ρxy</label>
+      <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
+        <input type="checkbox" id="pnPsi" checked style="accent-color:var(--acc)"> Ψ</label>
+      <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
+        <input type="checkbox" id="pnDel" checked style="accent-color:var(--acc)"> Δ</label>
+      <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
+        <input type="checkbox" id="pnPsiZ" checked style="accent-color:var(--acc)"> Ψ 줌</label>
+      <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
+        <input type="checkbox" id="pnDelZ" checked style="accent-color:var(--acc)"> Δ 줌</label>
+      <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
+        <input type="checkbox" id="pnPsiB" style="accent-color:var(--acc)"> ΔΨ vs B</label>
+      <label style="flex:0 0 auto;font-size:11px;color:var(--dim)">
+        <input type="checkbox" id="pnDelB" style="accent-color:var(--acc)"> Δ(Δ) vs B</label>
     </div>
     <div class="note">끈 패널은 계산도 건너뛰므로 슬라이더 반응이 빨라집니다.</div>
     <div class="row"><label>모델 곡선</label>
@@ -580,7 +712,16 @@
         <span class="presets"><button type="button" onclick="document.getElementById('loadFile').click()">JSON 불러오기</button></span>
         <input type="file" id="loadFile" accept=".json" style="display:none">
       </label>
+      <button id="resetBtn">저장 상태 초기화</button>
     </div>
+    <div class="row" style="margin-top:6px"><label>자동 저장</label>
+      <input type="checkbox" id="autoSave" checked style="accent-color:var(--acc)">
+      <span style="font-size:11px;color:var(--dim)" id="autoSaveMsg">브라우저에 보관 (새로고침해도 유지)</span></div>
+    <div class="note" style="margin:6px 0 0">저장 대상: 모든 탭의 입력값·체크박스·토글,
+      캐리어 배열, 비교 Drude, 그리고 <b>설정 마법사의 답</b>.
+      데이터 자체(붙여넣은 반사율은 예외)와 업로드 파일은 저장되지 않는다.<br>
+      자동 저장은 <code>localStorage</code> 를 쓰므로 같은 브라우저·같은 파일 경로에서만 복원된다.
+      다른 PC 로 옮기거나 남에게 줄 때는 <b>JSON 저장</b>을 쓸 것.</div>
   </div>
 </aside>
 
@@ -597,6 +738,18 @@
   <div id="swrap">
     <div class="r0panel" id="wrapSF"><canvas id="cvSF"></canvas></div>
     <div class="r0panel" id="wrapSM"><canvas id="cvSM"></canvas></div>
+  </div>
+  <div id="ellwrap">
+    <div class="r0panel" id="wrapPsi"><canvas id="cvPsi"></canvas></div>
+    <div class="r0panel" id="wrapDel"><canvas id="cvDel"></canvas></div>
+  </div>
+  <div id="ellZwrap">
+    <div class="r0panel" id="wrapPsiZ"><canvas id="cvPsiZ"></canvas></div>
+    <div class="r0panel" id="wrapDelZ"><canvas id="cvDelZ"></canvas></div>
+  </div>
+  <div id="ellBwrap">
+    <div class="r0panel" id="wrapPsiB"><canvas id="cvPsiB"></canvas></div>
+    <div class="r0panel" id="wrapDelB"><canvas id="cvDelB"></canvas></div>
   </div>
   <div id="dcwrap">
     <div class="r0panel" id="wrapRxx"><canvas id="cvRxx"></canvas></div>
@@ -716,110 +869,446 @@
 </main>
 </div>
 
-<div class="app" id="pageC" style="display:none;grid-template-columns:1fr">
-<main style="max-width:1400px;margin:0 auto">
-  <div class="doc">
 
-  <h2>1. 규약과 단위</h2>
-  <p>시간 의존성 \(e^{-i\omega t}\), Gaussian(cgs), 주파수는 파수 \(\omega\) [cm⁻¹].<br>
-  기하: Faraday, \(\mathbf{B}\parallel\hat{z}\parallel\mathbf{k}\), 시료 표면 \(\perp\hat{z}\).
-  수직입사 · 반무한 벌크.<br>
-  \(\sigma\)의 단위는 (Ω·cm)⁻¹, \(\rho\)는 μΩ·cm.</p>
+<!-- ═════════════ TAB G : 게이팅 실험 계산 ═════════════ -->
+<div class="app" id="pageG" style="display:none">
+<aside>
+  <h1 id="gH1">게이팅 실험 계산</h1>
+  <div class="sub" id="gSub">전계효과로 유도되는 면전하 → 차폐 깊이 → 3D 농도 변화 →
+    ω<sub>p</sub>·σ<sub>DC</sub> 변화. 그래핀 같은 2D 계가 아니라
+    <b>벌크·박막 일반 물질</b>을 가정한다.</div>
 
-  <h2>2. 단일 캐리어의 운동방정식 → 전도도 텐서</h2>
-  <p>\[ m^{*}\frac{d\mathbf{v}}{dt}
-      = q\left(\mathbf{E}+\frac{\mathbf{v}\times\mathbf{B}}{c}\right)-m^{*}\gamma\mathbf{v} \]</p>
-  <p>\(\mathbf{v}\propto e^{-i\omega t}\)를 대입하면</p>
-  <p>\[ (-i\omega+\gamma)\,\mathbf{v}
-      = \frac{q}{m^{*}}\mathbf{E}+\frac{q}{m^{*}c}\,(\mathbf{v}\times B\hat{z}) \]</p>
-  <p>x, y 성분을 풀면 \(\bigl(\omega_c\equiv qB/m^{*}c\), 부호 포함; 전자는 \(\omega_c<0\bigr)\):</p>
-  <p>\[ \sigma_{xx}=\frac{\omega_p^{2}}{4\pi}\,
-        \frac{\gamma-i\omega}{(\gamma-i\omega)^{2}+\omega_c^{2}},\qquad
-      \sigma_{xy}=\frac{\omega_p^{2}}{4\pi}\,
-        \frac{\omega_c}{(\gamma-i\omega)^{2}+\omega_c^{2}} \]</p>
-  <p>\(\sigma_{yy}=\sigma_{xx}\), \(\sigma_{yx}=-\sigma_{xy}\),
-  \(\sigma_{zz}\)는 \(B\)와 무관합니다.</p>
-  <p class="g">\(\omega\to0\)에서
-  \[ \sigma_{xx}\to\frac{\sigma_0}{1+(\omega_c/\gamma)^{2}},\qquad
-     \sigma_{xy}\to\frac{\sigma_0\,(\omega_c/\gamma)}{1+(\omega_c/\gamma)^{2}},\qquad
-     \sigma_0=\frac{\omega_p^{2}}{4\pi\gamma} \]
-  \(\omega_c/\gamma=\mu B\)이므로 표준 반고전 식과 동일합니다.</p>
-
-  <h2>3. 다중 Drude: 텐서 단순 합</h2>
-  <p>각 캐리어는 독립적으로 전류를 나르므로 <b>전도도가 더해집니다</b>(저항이 아니라):</p>
-  <p>\[ \sigma_{xx}^{\text{tot}}=\sum_j\sigma_{xx,j},\qquad
-      \sigma_{xy}^{\text{tot}}=\sum_j\sigma_{xy,j} \]</p>
-  <p>각 \(j\)는 자기 자신의 \((\omega_{p,j},\gamma_j,\omega_{c,j})\)를 가지며
-  \(\omega_{c,j}\)의 부호가 캐리어 종류를 담습니다.
-  Lorentz 오실레이터도 같은 방식으로 \(\varepsilon\)에 더해집니다.</p>
-  <p><span class="warn">주의</span>: \(\rho\)는 더하면 안 됩니다.
-  텐서를 합한 <i>뒤에</i> 역행렬을 취합니다.</p>
-
-  <h2>4. 원편광 기저 — 왜 대각화가 되는가</h2>
-  <p>\(E_{\pm}=E_x\pm iE_y\)로 두면 \(z\)축 둘레의 회전대칭성에 의해
-  2×2 반대칭 텐서가 <b>대각화</b>됩니다:</p>
-  <p>\[ \sigma_{\pm}=\sigma_{xx}\mp i\,\sigma_{xy}
-      \quad\Longrightarrow\quad
-      \varepsilon_{\pm}=\varepsilon_{xx}\mp i\,\varepsilon_{xy} \]</p>
-  <p>단일 캐리어에 대입하면 분모가 인수분해되어</p>
-  <p>\[ \varepsilon_{\pm}(\omega)=\varepsilon_{\infty}
-      -\sum_j\frac{\omega_{p,j}^{2}}
-      {\omega\left(\omega\mp\omega_{c,j}+i\gamma_j\right)} \]</p>
-  <p>이 형태를 코드가 직접 사용합니다.
-  <span class="g">다중 캐리어에서도 각 \(j\)의 ± 조합이 그대로 더해지므로
-  텐서 합과 완전히 동치입니다 — 아래 검증표 참조.</span></p>
-
-  <h2>5. 반사율</h2>
-  <p>각 원편광 모드는 독립적으로 전파합니다:</p>
-  <p>\[ N_{\pm}=\sqrt{\varepsilon_{\pm}}\ \ (\text{분지: }\operatorname{Im}N\ge0),
-      \qquad r_{\pm}=\frac{1-N_{\pm}}{1+N_{\pm}} \]</p>
-  <p><b>비편광</b> 입사에 대해서는</p>
-  <p>\[ R=\tfrac{1}{2}\left(|r_{+}|^{2}+|r_{-}|^{2}\right) \]</p>
-  <p><span class="warn">중요</span>: 이 평균에서 \(\sigma_{xy}\)의 1차항이 정확히 소거됩니다.
-  따라서 <b>비편광 반사율로는 \(\sigma_{xy}\)를 얻을 수 없고</b>,
-  접근 가능한 것은 \(|\omega_{c,j}|\)와 \(\omega_{p,j}\)의 조합뿐입니다.
-  edge 분열</p>
-  <p>\[ \delta=\tfrac{1}{2}\Bigl|\sum_j f_j\,\omega_{c,j}\Bigr|,
-      \qquad f_j=\frac{\omega_{p,j}^{2}}{\sum_k\omega_{p,k}^{2}} \]</p>
-  <p>은 ratio에 2차로 나타납니다:</p>
-  <p>\[ \frac{R(B)}{R(0)}-1\ \approx\ \frac{\delta^{2}}{2}\cdot\frac{R_0''}{R_0} \]</p>
-
-  <h2>6. DC 자기수송 — 같은 텐서의 \(\omega\to0\) 극한</h2>
-  <p>\[ \sigma_{xx}=\sum_j\frac{\sigma_j}{1+\beta_j^{2}},\qquad
-      \sigma_{xy}=\sum_j\frac{\sigma_j\beta_j}{1+\beta_j^{2}},\qquad
-      \beta_j=s_j\mu_j B \]</p>
-  <p>\(s=-1\)이 전자, \(s=+1\)이 정공입니다. 2×2 역행렬을 취하면</p>
-  <p>\[ \rho_{xx}=\frac{\sigma_{xx}}{\sigma_{xx}^{2}+\sigma_{xy}^{2}},\qquad
-      \rho_{xy}=\frac{\sigma_{xy}}{\sigma_{xx}^{2}+\sigma_{xy}^{2}} \]</p>
-  <p>Onsager 관계에 따라 \(\rho_{xx}\)는 \(B\)의 우함수, \(\rho_{xy}\)는 기함수이며,
-  코드에서 수치적으로 정확히 성립합니다.</p>
-
-  <h2>7. 파라미터 변환</h2>
-  <p>\[ \tau=\frac{1}{2\pi c\gamma}\ \Longrightarrow\ \tau\,[\text{fs}]=\frac{5308.84}{\gamma},
-      \qquad
-      \mu=\frac{e\tau}{m^{*}}\ \Longrightarrow\
-      \mu\,[\text{cm}^{2}/\text{Vs}]=\frac{9336}{\gamma\,(m^{*}/m_e)} \]</p>
-  <p>\[ n=1.11486\times10^{13}\,\frac{m^{*}}{m_e}\,\omega_p^{2}\ [\text{cm}^{-3}]
-      \qquad\left(\text{계수}=\pi c^{2}m_e/e^{2}\right) \]</p>
-  <p>\[ \omega_c=\pm\,0.93373\,\frac{B\,[\text{T}]}{m^{*}/m_e}\ [\text{cm}^{-1}],
-      \qquad \frac{\omega_c}{\gamma}=\mu B,
-      \qquad n e \mu=\frac{\omega_p^{2}}{60\gamma}=\sigma_{\text{DC}} \]</p>
-
-  <h2>8. 자기장 의존 \(\varepsilon_{\infty}\), \(\gamma\)</h2>
-  <p>시간반전 대칭에 의해 스칼라량은 \(B\)의 <b>짝수차</b>만 허용됩니다:</p>
-  <p>\[ \varepsilon_{\infty}(B)=\varepsilon_{\infty}+a\,B^{2},\qquad
-      \gamma_j(B)=\gamma_j\left(1+b_j\,B^{2}\right) \]</p>
-  <p>이들은 <b>두 원편광에 동일하게</b> 작용하므로 edge를 분열시키지 않고
-  이동·뭉갬만 만듭니다 (\(\omega_c\)와 구별되는 서명).
-  \(\gamma(B)\)는 <b>DC 수송에도 반영</b>됩니다:</p>
-  <p>\[ \mu_j(B)=\frac{9336}{\gamma_j(B)\,m_j^{*}} \]</p>
-  <p class="g">해석 주의: 고전 Drude에서 자기저항은 이미 \(\omega_c\)가 담당하므로,
-  \(b_\gamma\)는 그 너머의 효과(Landau 준위, 비균질성)로만 해석해야 이중계산이 아닙니다.</p>
-
-  <h2>9. 수치 검증 (독립 계산과 대조)</h2>
-  <div id="verifyBox" class="readout g">계산 중…</div>
-
+  <div class="sec">
+    <h2 id="gS1">게이트</h2>
+    <div class="row"><label id="gL0">방식</label>
+      <div class="toggle">
+        <button id="gtDi" class="on">유전체</button>
+        <button id="gtED">EDL / 이온성액체</button>
+      </div></div>
+    <div class="row"><label id="gL1">ε<sub>r</sub> (게이트 절연체)</label>
+      <input type="number" id="gEr" value="3.9" step="0.1"></div>
+    <div class="row"><label id="gL2">두께 d</label>
+      <input type="number" id="gD" value="300" step="10">
+      <span style="font-size:11px;color:var(--dim)">nm</span></div>
+    <div class="row"><label id="gL3">면적 용량 C</label>
+      <input type="number" id="gC" value="5" step="0.5">
+      <span style="font-size:11px;color:var(--dim)">μF/cm² (EDL 모드)</span></div>
+    <div class="row"><label id="gL4">게이트 전압 ΔV</label>
+      <input type="range" id="gVs" min="-200" max="200" step="0.5" value="100">
+      <input type="number" id="gV" value="100" step="1" style="flex:0 0 86px"></div>
   </div>
+
+  <div class="sec">
+    <h2 id="gS2">시료</h2>
+    <div class="row"><label id="gL5">배경 농도 n<sub>3D</sub></label>
+      <input type="number" id="gN3" value="4.5e20" step="1e19"></div>
+    <div class="row"><label id="gL6">E<sub>F</sub></label>
+      <input type="number" id="gEf" value="0.2" step="0.02">
+      <span style="font-size:11px;color:var(--dim)">eV</span></div>
+    <div class="row"><label id="gL7">ε<sub>r</sub> (시료, 차폐용)</label>
+      <input type="number" id="gErM" value="10" step="1"></div>
+    <div class="row"><label id="gL8">유효질량 m*</label>
+      <input type="number" id="gM" value="0.2" step="0.01"></div>
+    <div class="row"><label id="gL9">산란률 γ</label>
+      <input type="number" id="gG" value="100" step="10">
+      <span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="row"><label id="gL10">차폐 깊이</label>
+      <div class="toggle">
+        <button id="gdTF" class="on">Thomas&#8211;Fermi</button>
+        <button id="gdFix">직접 입력</button>
+      </div></div>
+    <div class="row"><label id="gL11">깊이 (직접)</label>
+      <input type="number" id="gDep" value="1" step="0.1">
+      <span style="font-size:11px;color:var(--dim)">nm</span></div>
+    <div class="row"><label id="gL13">자기무모순 λ</label>
+      <input type="checkbox" id="gSC" checked style="accent-color:var(--acc)"></div>
+    <div class="note" id="gNote2">축퇴 포물선 밴드에서 E<sub>F</sub> ∝ n<sup>2/3</sup> 이므로
+      g(E<sub>F</sub>) ∝ n<sup>1/3</sup>, 따라서 <b>λ<sub>TF</sub> ∝ n<sup>−1/6</sup></b> 이다.
+      게이팅으로 n 이 크게 바뀌면 λ 도 줄어들고, 줄어든 λ 가 다시 Δn 을 키운다.
+      이 되먹임을 고정점 반복으로 풀어 수렴시킨다.
+      Δn/n 이 수 % 수준이면 차이가 없지만(3.95 → 3.97 %),
+      EDL 급에서는 <span class="warn">514 → 732 %</span> 로 크게 달라진다.<br>
+      그래도 Δn/n 이 100 % 를 넘으면 포물선 밴드·선형 차폐 가정 자체가 깨지므로
+      1차 추정치로만 볼 것.</div>
+  </div>
+
+  <div class="sec">
+    <h2 id="gS3">광학 프로브</h2>
+    <div class="row"><label id="gL12">비교 주파수</label>
+      <input type="number" id="gW" value="1000" step="100">
+      <span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="note" id="gNote">차폐 깊이 λ 와 광학 침투 깊이 δ 를 비교한다.
+      벌크 시료에서는 게이팅이 표면 λ 두께만 바꾸는데 빛은 δ 만큼 들어가므로,
+      실제로 측정되는 변화는 <b>λ/δ 만큼 희석</b>된다.
+      이 비가 10<sup>−3</sup> 수준이면 벌크 반사율로는 사실상 보이지 않는다 &#8212;
+      박막으로 만들거나(두께 ≲ λ) 표면 민감한 측정이 필요하다.</div>
+  </div>
+
+  <div class="sec">
+    <h2 id="gS4">적용</h2>
+    <div class="row">
+      <button id="gApply" class="btn">게이팅 후 값을 Magneto-Optics 탭 캐리어 1에 넣기</button></div>
+  </div>
+</aside>
+
+<main>
+  <div class="readout" id="gOut"></div>
+  <div id="gwrap">
+    <div class="r0panel"><canvas id="cvG1"></canvas></div>
+    <div class="r0panel"><canvas id="cvG2"></canvas></div>
+  </div>
+</main>
+</div>
+<div class="app" id="pageC" style="display:none;grid-template-columns:1fr">
+<main style="max-width:1100px">
+  <div class="readout" style="line-height:2.0">
+  <h2 style="color:var(--acc);font-size:15px;margin-bottom:10px">
+    0. 물리상수와 파생 환산상수</h2>
+  기준: <b>2019 SI 재정의</b> (e, h, c, k<sub>B</sub> 는 정의상 정확값).
+  아래 「코드값」이 이 시뮬레이터가 실제로 쓰는 숫자다.<br><br>
+
+  <table style="font-size:13px">
+  <tr><th style="text-align:left">기본상수</th><th>값 (2019 SI)</th><th>비고</th></tr>
+  <tr><td style="text-align:left">e</td><td>1.602 176 634 × 10⁻¹⁹ C</td><td class="g">정확값</td></tr>
+  <tr><td style="text-align:left">h</td><td>6.626 070 15 × 10⁻³⁴ J·s</td><td class="g">정확값</td></tr>
+  <tr><td style="text-align:left">c</td><td>299 792 458 m·s⁻¹</td><td class="g">정확값</td></tr>
+  <tr><td style="text-align:left">k<sub>B</sub></td><td>1.380 649 × 10⁻²³ J·K⁻¹</td><td class="g">정확값</td></tr>
+  <tr><td style="text-align:left">m<sub>e</sub></td><td>9.109 383 7015 × 10⁻³¹ kg</td><td class="g">u<sub>r</sub> = 3.0 × 10⁻¹⁰</td></tr>
+  <tr><td style="text-align:left">ε₀</td><td>8.854 187 8128 × 10⁻¹² F·m⁻¹</td><td class="g">u<sub>r</sub> = 1.5 × 10⁻¹⁰</td></tr>
+  </table><br>
+
+  <table style="font-size:13px">
+  <tr><th style="text-align:left">파생 환산상수</th><th>정확값</th><th>코드값</th><th>차이</th></tr>
+  <tr><td style="text-align:left">ω<sub>c</sub> = K·B/m*&nbsp; [cm⁻¹, B in T]<br>
+      <span class="g">K = e/(2πc·m<sub>e</sub>)/100</span></td>
+      <td>0.933 729</td><td class="ok">동일 (계산값)</td><td class="ok">0</td></tr>
+  <tr><td style="text-align:left">ω<sub>p</sub>² = n/(A·m*)&nbsp; [n in cm⁻³]<br>
+      <span class="g">A = ε₀m<sub>e</sub>(2πc)²/(100e²)</span></td>
+      <td>1.114 854 × 10¹³</td><td class="ok">동일 (계산값)</td><td class="ok">0</td></tr>
+  <tr><td style="text-align:left">μ = G/(γ·m*)&nbsp; [cm²/Vs, γ in cm⁻¹]<br>
+      <span class="g">G = e·10⁴/(2πc<sub>cm</sub>m<sub>e</sub>)</span></td>
+      <td>9337.290</td><td class="ok">동일 (계산값)</td><td class="ok">0</td></tr>
+  <tr><td style="text-align:left">σ₁ = ω·ε₂/D&nbsp; [(Ω·cm)⁻¹]<br>
+      <span class="g">D = 2/(c<sub>cm</sub>/[1 (Ω·cm)⁻¹ in s⁻¹])</span></td>
+      <td>59.958 492</td><td class="ok">동일 (계산값)</td><td class="ok">0</td></tr>
+  <tr><td style="text-align:left">1 eV</td><td>8065.5439 cm⁻¹</td><td class="ok">동일 (계산값)</td><td class="ok">0</td></tr>
+  <tr><td style="text-align:left">γ[cm⁻¹] = TAU2G/τ[fs]<br>
+      <span class="g">TAU2G = 10¹⁵/(2πc<sub>cm</sub>)</span></td>
+      <td>5308.8375</td><td class="ok">동일 (계산값)</td><td class="ok">0</td></tr>
+  </table><br>
+
+  <b>네 상수는 독립이 아니다.</b> 정의를 대입하면 정확히
+  &nbsp;<b>A·e·G = 2πε₀c</b>&nbsp; 이고, 따라서
+  &nbsp;<b>D = 1/(2πε₀c) = Z₀/2π = 59.958 492</b>&nbsp;
+  (Z₀ = 376.730 313 Ω, 진공 임피던스). 즉 σ₁ = 2π&#969;&#949;₂/Z₀ 로도 쓸 수 있다.<br><br>
+  <span class="warn">v55 까지는 이 항등식이 깨져 있었다.</span>
+  A = 1.11486×10¹³, G = 9336 이면 1/(A·e·G) = 59.9665 인데 D 는 60 으로 박혀 있어서,
+  같은 σ<sub>DC</sub> 를 <b>n·e·μ 로 구할 때와 ω<sub>p</sub>²/(Dγ) 로 구할 때 5.6×10⁻⁴ 어긋났다</b>
+  (LaSb 좁은 Drude: ρ = 1.481 23 vs 1.482 05 μΩ·cm).<br><br>
+  <b>지금은 네 상수를 모두 기본상수에서 계산한다</b> — 코드에 반올림된 숫자를 박지 않으므로
+  항등식이 기계정밀도로 성립하고, 탭 사이 불일치가 원리적으로 생기지 않는다.<br><br>
+
+  <span class="g">σ₁ 의 환산 인자 59.9585 가 어디서 오는지, 그리고 KK200.FOR 의 4.775 가
+  무엇인지는 바로 아래 0-b 절에서 유도한다.</span><br><br>
+
+  <b>단위 환산 빠른표</b><br>
+  &nbsp;&nbsp;1 cm⁻¹ = 0.123 984 meV = 0.029 979 THz = 1.438 78 K<br>
+  &nbsp;&nbsp;1 THz = 33.356 41 cm⁻¹, &nbsp; 1 K = 0.695 035 cm⁻¹<br>
+  &nbsp;&nbsp;ε₀ = 8.854 187 8128 × 10⁻¹⁴ F·cm⁻¹ &nbsp;<span class="g">(게이팅 계산용)</span><br>
+  &nbsp;&nbsp;1 (Ω·cm)⁻¹ = 8.987 551 787 × 10¹¹ s⁻¹ &nbsp;<span class="g">(Gaussian σ 환산)</span>
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    0-b. 이론식 → 실험식: 환산 인자는 전부 Z₀ 다</h2>
+
+  교과서 식은 Gaussian(또는 SI) 자연단위로 쓰여 있고, 우리가 재는 것은
+  ω [cm⁻¹], σ [(Ω·cm)⁻¹], B [T] 다. 그 사이를 잇는 <b>규칙은 셋뿐</b>이다.<br><br>
+
+  &nbsp;&nbsp;<b>(i)</b> 각진동수 ↔ 파수: &nbsp; ω[rad/s] = 2π c<sub>cm</sub> · ν̃[cm⁻¹]<br>
+  &nbsp;&nbsp;<b>(ii)</b> 전도도: &nbsp; Gaussian 의 σ 는 <b>단위가 s⁻¹</b>(진동수!)이다.
+  &nbsp; 1 (Ω·cm)⁻¹ = c<sub>cm</sub>²×10⁻⁹ = 8.987 551 787×10¹¹ s⁻¹<br>
+  &nbsp;&nbsp;<b>(iii)</b> 자기장: &nbsp; 1 T = 10⁴ G<br><br>
+
+  <b>σ₁ 을 예로 끝까지 따라가 보면</b> — Gaussian 이론식은
+  ε = 1 + 4πiσ/ω &nbsp;⇒&nbsp; σ₁ = ωε₂/4π. 여기에 (i), (ii) 를 넣으면<br>
+  &nbsp;&nbsp;σ₁[(Ω·cm)⁻¹]
+  = (2πc<sub>cm</sub>ν̃)ε₂/(4π) ÷ (c<sub>cm</sub>²×10⁻⁹)
+  = <b>ν̃ ε₂ / (2c<sub>cm</sub>×10⁻⁹)</b> = ν̃ε₂/59.958 492<br><br>
+
+  같은 것을 SI 로 하면 σ₁ = ε₀ωε₂ 이고 ε₀ = 1/(Z₀c) 이므로<br>
+  &nbsp;&nbsp;<b>σ₁[(Ω·cm)⁻¹] = 2π ν̃[cm⁻¹] ε₂ / Z₀</b>,
+  &nbsp; Z₀ = 376.730 314 Ω<br><br>
+
+  두 결과가 같다는 것이 &nbsp;2c<sub>cm</sub>×10⁻⁹ = Z₀/2π&nbsp; 이고, 이게
+  <b>환산 인자의 정체가 진공 임피던스라는 뜻</b>이다.
+  σ 를 "저항의 역수"로 재는 순간 Z₀ 가 들어올 수밖에 없다 —
+  Gaussian 에서는 σ 가 s⁻¹ 이라 Ω 이 없었는데, 실험 단위로 옮기면서
+  Ω 이 생기고 그 환산율이 Z₀ 인 것이다.<br><br>
+
+  <h3 style="font-size:13.5px;margin:14px 0 6px">그래서 4.775 는 무엇인가</h3>
+  KK200.FOR 계열 코드에 나오는 σ₁ = ωε₂/(4π·4.775) 의 그 숫자는
+  물리상수가 아니라 <b>빛의 속도를 10⁹ cm/s 단위로 쓴 뒤 2π 로 나눈 값</b>이다:<br>
+  &nbsp;&nbsp;4.775 자리의 정확값 = D/4π = c<sub>cm</sub>×10⁻⁹/(2π)
+  = <b>4.771 345</b> &nbsp;(= Z₀/8π²)<br>
+  &nbsp;&nbsp;4π × 4.775 = 60.004 42 &nbsp; vs &nbsp; 4π × 4.771 345 = 59.958 492<br><br>
+  4.775 를 쓰려면 c = 3.000 22×10¹⁰ cm/s 여야 한다. 즉 <span class="g">단순한 반올림</span>이고,
+  결과를 7×10⁻⁴ 만큼 밀어 놓는다. 이 시뮬레이터는 4.775 를 쓰지 않고
+  c 에서 직접 계산하므로 그 차이가 자동으로 메워진다.<br><br>
+
+  <h3 style="font-size:13.5px;margin:14px 0 6px">나머지 상수도 같은 방식으로 나온다</h3>
+  <table style="font-size:13px">
+  <tr><th style="text-align:left">이론식 (Gaussian)</th><th style="text-align:left">실험식</th><th>환산 인자의 출처</th></tr>
+  <tr><td style="text-align:left">σ₁ = ωε₂/4π &nbsp;[s⁻¹]</td>
+      <td style="text-align:left">σ₁ = ν̃ε₂/59.9585</td>
+      <td>(i)+(ii) → Z₀/2π</td></tr>
+  <tr><td style="text-align:left">ω<sub>p</sub>² = 4πne²/m</td>
+      <td style="text-align:left">n = 1.114 854×10¹³ · m* · ν̃<sub>p</sub>²</td>
+      <td>(i) 두 번 → (2πc)²</td></tr>
+  <tr><td style="text-align:left">ω<sub>c</sub> = eB/(m c)</td>
+      <td style="text-align:left">ν̃<sub>c</sub> = 0.933 729 · B[T]/m*</td>
+      <td>(i)+(iii) → 10⁴/(2πc²)</td></tr>
+  <tr><td style="text-align:left">γ = 1/τ &nbsp;[rad/s]</td>
+      <td style="text-align:left">τ[fs] = 5308.8375/γ[cm⁻¹]</td>
+      <td>(i) → 10¹⁵/(2πc<sub>cm</sub>)</td></tr>
+  <tr><td style="text-align:left">μ = eτ/m*</td>
+      <td style="text-align:left">μ = 9337.2896/(γ·m*)</td>
+      <td>(i) → e·10⁴/(2πc<sub>cm</sub>m<sub>e</sub>)</td></tr>
+  </table><br>
+
+  Gaussian(esu) 로 가든 SI 로 가든 같은 숫자가 나온다는 것도 확인했다 —
+  예컨대 ω<sub>p</sub> 환산상수를
+  π m<sub>e</sub>c²/e²<sub>esu</sub> 로 계산하면 1.114 854 2×10¹³,
+  ε₀m<sub>e</sub>(2πc)²/(100e²) 로 계산하면 1.114 854 2×10¹³ 로
+  5×10⁻¹⁰ 이내 일치한다. <span class="g">경로가 달라도 결과가 같아야 정상이고,
+  다르면 어딘가에서 4.775 같은 반올림이 섞인 것이다.</span>
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    1. 규약과 단위</h2>
+  시간 의존성 <b>e<sup>−iωt</sup></b>, Gaussian(cgs), 주파수는 파수 ω [cm⁻¹].<br>
+  기하: Faraday, <b>B ∥ ẑ ∥ k</b>, 시료 표면 ⊥ ẑ. 수직입사·반무한 벌크.<br>
+  σ의 단위는 (Ω·cm)⁻¹, ρ는 μΩ·cm.
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    2. 단일 캐리어의 운동방정식 → 전도도 텐서</h2>
+  m*(dv/dt) = q(E + v×B/c) − m*γv, &nbsp; v ∝ e<sup>−iωt</sup> 대입:<br>
+  &nbsp;&nbsp;(−iω + γ)v = (q/m*)E + (q/m*c)(v×Bẑ)<br><br>
+  x,y 성분을 풀면 (ω<sub>c</sub> ≡ qB/m*c, 부호 포함; 전자 ω<sub>c</sub>&lt;0):<br>
+  &nbsp;&nbsp;<b>σ<sub>xx</sub> = (ω<sub>p</sub>²/4π)·(γ − iω) / [(γ − iω)² + ω<sub>c</sub>²]</b><br>
+  &nbsp;&nbsp;<b>σ<sub>xy</sub> = (ω<sub>p</sub>²/4π)·ω<sub>c</sub> / [(γ − iω)² + ω<sub>c</sub>²]</b><br>
+  &nbsp;&nbsp;σ<sub>yy</sub> = σ<sub>xx</sub>, &nbsp; σ<sub>yx</sub> = −σ<sub>xy</sub>, &nbsp; σ<sub>zz</sub>는 B와 무관.<br><br>
+  <span class="g">ω→0에서 σ<sub>xx</sub> → σ₀/(1+(ω<sub>c</sub>/γ)²), σ<sub>xy</sub> → σ₀(ω<sub>c</sub>/γ)/(1+(ω<sub>c</sub>/γ)²),
+  σ₀ = ω<sub>p</sub>²/4πγ. ω<sub>c</sub>/γ = μB이므로 표준 반고전 식과 동일.</span>
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    3. 다중 Drude: 텐서 단순 합</h2>
+  각 캐리어는 독립적으로 전류를 나르므로 <b>전도도가 더해집니다</b>(저항이 아니라):<br>
+  &nbsp;&nbsp;σ<sub>xx</sub><sup>tot</sup> = Σ<sub>j</sub> σ<sub>xx,j</sub>, &nbsp;
+  σ<sub>xy</sub><sup>tot</sup> = Σ<sub>j</sub> σ<sub>xy,j</sub><br>
+  각 j는 자기 자신의 (ω<sub>p,j</sub>, γ<sub>j</sub>, ω<sub>c,j</sub>)를 가지며 ω<sub>c,j</sub>의
+  부호가 캐리어 종류를 담습니다. Lorentz 오실레이터도 같은 방식으로 ε에 더해집니다.<br><br>
+  <span class="warn">주의</span>: ρ는 더하면 안 됩니다. 텐서를 합한 <i>뒤에</i> 역행렬을 취합니다.
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    4. 원편광 기저 — 왜 대각화가 되는가</h2>
+  E<sub>±</sub> = E<sub>x</sub> ± iE<sub>y</sub> 로 두면 회전대칭성(z축 둘레)에 의해
+  2×2 반대칭 텐서가 <b>대각화</b>됩니다:<br>
+  &nbsp;&nbsp;<b>σ<sub>±</sub> = σ<sub>xx</sub> ∓ i σ<sub>xy</sub></b> &nbsp;→&nbsp;
+  <b>ε<sub>±</sub> = ε<sub>xx</sub> ∓ i ε<sub>xy</sub></b><br><br>
+  단일 캐리어에 대입하면 분모가 인수분해되어<br>
+  &nbsp;&nbsp;<b>ε<sub>±</sub>(ω) = ε<sub>∞</sub> − Σ<sub>j</sub> ω<sub>p,j</sub>² /
+  [ω(ω ∓ ω<sub>c,j</sub> + iγ<sub>j</sub>)]</b><br>
+  이 형태를 코드가 직접 사용합니다. <span class="g">다중 캐리어에서도 각 j의 ±조합이
+  그대로 더해지므로 텐서 합과 완전히 동치입니다 — 아래 검증표 참조.</span>
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    5. 반사율</h2>
+  각 원편광 모드는 독립적으로 전파: N<sub>±</sub> = √ε<sub>±</sub> (분지: Im N ≥ 0),
+  r<sub>±</sub> = (1−N<sub>±</sub>)/(1+N<sub>±</sub>).<br>
+  <b>비편광</b> 입사 → R = ½(|r<sub>+</sub>|² + |r<sub>−</sub>|²).<br><br>
+  <span class="warn">중요</span>: 이 평균에서 σ<sub>xy</sub>의 1차항이 정확히 소거됩니다.
+  따라서 <b>비편광 반사율로는 σ<sub>xy</sub>를 얻을 수 없고</b>, 접근 가능한 것은
+  |ω<sub>c,j</sub>|와 ω<sub>p,j</sub> 조합뿐입니다. edge 분열
+  δ = ½|Σ<sub>j</sub> f<sub>j</sub>ω<sub>c,j</sub>| (f<sub>j</sub> = ω<sub>p,j</sub>²/Σω<sub>p</sub>²)이
+  ratio에 2차로 나타납니다: R(B)/R(0) − 1 ≈ (δ²/2)·R₀″/R₀.
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    6. DC 자기수송 — 같은 텐서의 ω→0 극한</h2>
+  σ<sub>xx</sub> = Σ<sub>j</sub> σ<sub>j</sub>/(1+β<sub>j</sub>²), &nbsp;
+  σ<sub>xy</sub> = Σ<sub>j</sub> σ<sub>j</sub>β<sub>j</sub>/(1+β<sub>j</sub>²), &nbsp;
+  β<sub>j</sub> = s<sub>j</sub>μ<sub>j</sub>B (s = −1 전자, +1 정공)<br><br>
+  2×2 역행렬:<br>
+  &nbsp;&nbsp;<b>ρ<sub>xx</sub> = σ<sub>xx</sub>/(σ<sub>xx</sub>²+σ<sub>xy</sub>²)</b>, &nbsp;
+  <b>ρ<sub>xy</sub> = σ<sub>xy</sub>/(σ<sub>xx</sub>²+σ<sub>xy</sub>²)</b><br><br>
+  Onsager: ρ<sub>xx</sub>는 B의 우함수, ρ<sub>xy</sub>는 기함수 — 코드에서 수치적으로 정확히 성립.
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    7. 파라미터 변환</h2>
+  τ = 1/(2πcγ) → τ[fs] = 5308.8375/γ &nbsp;·&nbsp;
+  μ = eτ/m* → μ[cm²/Vs] = 9337.29/(γ·m*/m<sub>e</sub>)<br>
+  n = 1.11486×10¹³·(m*/m<sub>e</sub>)·ω<sub>p</sub>² [cm⁻³] &nbsp;(= πc²m<sub>e</sub>/e² 계수)<br>
+  ω<sub>c</sub> = ±0.933729·B[T]/(m*/m<sub>e</sub>) [cm⁻¹] &nbsp;·&nbsp;
+  ω<sub>c</sub>/γ = μB &nbsp;·&nbsp; n e μ = ω<sub>p</sub>²/(59.9585·γ) = σ<sub>DC</sub>
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    8. 자기장 의존 ε<sub>∞</sub>, γ</h2>
+  시간반전 대칭에 의해 스칼라량은 B의 <b>짝수차</b>만 허용:<br>
+  &nbsp;&nbsp;ε<sub>∞</sub>(B) = ε<sub>∞</sub> + a·B², &nbsp;
+  γ<sub>j</sub>(B) = γ<sub>j</sub>(1 + b<sub>j</sub>·B²)<br>
+  이들은 <b>두 원편광에 동일하게</b> 작용하므로 edge를 분열시키지 않고 이동·뭉갬만 만듭니다
+  (ω<sub>c</sub>와 구별되는 서명).<br>
+  γ(B)는 <b>DC 수송에도 반영</b>됩니다: μ<sub>j</sub>(B) = 9337.29/(γ<sub>j</sub>(B)·m<sub>j</sub>*).<br>
+  <span class="g">해석 주의: 고전 Drude에서 자기저항은 이미 ω<sub>c</sub>가 담당하므로,
+  b<sub>γ</sub>는 그 너머의 효과(Landau 준위, 비균질성)로만 해석해야 이중계산이 아닙니다.</span>
+
+  <h2 style="color:var(--acc);font-size:15px;margin:18px 0 10px">
+    9. 수치 검증 (독립 계산과 대조)</h2>
+  <div id="verifyBox" class="g">계산 중…</div>
+  </div>
+</main>
+</div>
+
+<!-- ═════════════ TAB D : KK 변환 ═════════════ -->
+
+<!-- ═════════════ TAB E : 설정 마법사 ═════════════ -->
+<div class="app" id="pageE" style="display:none">
+<aside>
+  <h1>설정 마법사</h1>
+  <div class="sub">시료·데이터·측정 조건을 순서대로 확인하고, 맞는 탭과 파라미터를 제안한다.
+    ★ 표시는 <b>게이트</b> &#8212; 잘못 답하면 결과가 조용히 틀어지는 항목이다.</div>
+  <div id="wzNav" style="margin-top:6px"></div>
+  <div class="sec" style="margin-top:10px">
+    <h2>지금까지의 답</h2>
+    <div class="wc-out" id="wzSum"></div>
+  </div>
+</aside>
+<main>
+  <div id="wzBody"></div>
+</main>
+</div>
+<div class="app" id="pageD" style="display:none">
+<aside>
+  <h1>KK 변환 &#8212; R(&#969;) &#8594; &#963;&#8321;, &#963;&#8322;</h1>
+  <div class="sub">H. S. Choi 의 KK200.FOR / KK_sjm.m 과 <b>같은 식·같은 이산화</b>.
+    규약: r = &#8722;&#8730;R&#183;e<sup>i&#952;</sup>, N = n + ik (e<sup>&#8722;i&#969;t</sup>),
+    &#963;&#8321; = 2&#960;&#969;&#949;&#8322;/Z&#8320; = &#969;&#949;&#8322;/59.9585 [(&#937;&#183;cm)<sup>&#8722;1</sup>].</div>
+
+  <div class="sec">
+    <h2>데이터</h2>
+    <div class="row"><label>소스</label>
+      <div class="toggle">
+        <button id="kkS50" class="on">R_abs 50 K</button>
+        <button id="kkS300">300 K</button>
+        <button id="kkSmg">탭 B 병합</button>
+        <button id="kkSpa">붙여넣기</button>
+      </div></div>
+    <div class="row"><label>파일</label>
+      <input type="file" id="kkFile" accept=".dat,.txt,.csv"></div>
+    <textarea id="kkPaste" rows="4" placeholder="ω[cm⁻¹]  R   (공백/탭/쉼표 구분, # 주석 허용)"
+      style="width:100%;font:11px ui-monospace,monospace;background:var(--panel);
+             color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:5px"></textarea>
+    <div class="row"><label>간솎음 1/k</label>
+      <input type="number" id="kkDec" value="1" step="1" min="1" style="flex:0 0 80px">
+      <span style="font-size:11px;color:var(--dim)">&#920;&#8322; 는 O(N&#178;) &#8212; 느리면 키울 것</span></div>
+    <div class="note" style="margin:-2px 0 0"><span class="warn">간솎음은 날카로운 구조에서 정확도를 떨어뜨린다</span>
+      &#8212; 3899점 원본에서 &#952;(edge) = 0.939 rad 인데 1/3 로 솎으면 0.857 로 6 % 어긋난다.
+      탐색할 때만 쓰고 최종값은 1 로 되돌릴 것.</div>
+    <div class="wc-out" id="kkInfo"></div>
+  </div>
+
+  <div class="sec">
+    <h2>레벨 조정</h2>
+    <div class="row"><label>배율 c</label>
+      <input type="range" id="kkScaleS" min="0.85" max="1.15" step="0.0005" value="1">
+      <input type="number" id="kkScale" value="1" step="0.001" style="flex:0 0 86px"></div>
+    <div class="row"><label>오프셋 d</label>
+      <input type="range" id="kkOffS" min="-0.03" max="0.03" step="0.0002" value="0">
+      <input type="number" id="kkOff" value="0" step="0.001" style="flex:0 0 86px"></div>
+    <div class="note" style="margin:6px 0 0">R &#8594; c&#183;R + d, 0 &lt; R &lt; 1 로 클램프.<br>
+      <b>&#952; 는 전역 배율 c 에 완전히 불변</b>이다 &#8212; &#920;&#8321;,&#920;&#8322;,&#920;&#8323; 모두
+      ln[R(&#969;&#8242;)/R(&#969;)] 형태의 <b>비</b>로만 들어가므로 상수배가 정확히 상쇄된다
+      (수치 확인: |&#916;&#952;| &lt; 5&#215;10<sup>&#8722;16</sup>).
+      그런데도 &#963;&#8321; 은 크게 변한다 &#8212; |r| 의 크기가 바뀌기 때문이다.
+      금속처럼 R&#8776;1 이면 분모 1+R&#8722;2&#8730;R&#183;cos&#952; &#8776; (1&#8722;&#8730;R)&#178; 라
+      <span class="warn">R 을 2 % 낮추면 &#963;&#8321; 이 30&#8211;95 % 움직인다</span>.
+      절대반사율 보정 오차가 어디로 전파되는지 여기서 직접 볼 수 있다.<br>
+      오프셋 d 는 비가 아니므로 &#952; 도 바꾼다.</div>
+  </div>
+
+  <div class="sec">
+    <h2>저주파 외삽 (&#969; &lt; &#969;&#8321;)</h2>
+    <div class="row"><label>방식</label>
+      <div class="toggle">
+        <button id="kkLC" class="on">상수 R&#8321;</button>
+        <button id="kkLH">Hagen&#8211;Rubens</button>
+        <button id="kkLD">탭 A Drude</button>
+      </div></div>
+    <div class="note" style="margin:6px 0 0"><b>상수</b>: KK_sjm.m 의 기본 &#8212;
+      &#920;&#8321; = ln[R&#8321;/R(&#969;)]&#183;ln[(&#969;&#8321;+&#969;)/(&#969;&#8722;&#969;&#8321;)]/2&#960; (해석식).<br>
+      <b>Hagen&#8211;Rubens</b>: R = 1 &#8722; A&#8730;&#969;, A = (1&#8722;R&#8321;)/&#8730;&#969;&#8321; &#8212; 금속에 맞는 형태.<br>
+      <b>탭 A Drude</b>: 현재 캐리어 파라미터로 만든 R(&#969;) 을 &#969;&#8321; 아래에 이어붙인다
+      (RefFIT 에서 Drude 외삽을 쓰는 것과 같은 방식). 저주파 데이터가 잡음이 많을 때 권장.
+      두 수치 방식은 log 격자 600점 사다리꼴로 적분한다.</div>
+  </div>
+
+  <div class="sec">
+    <h2>고주파 외삽 (&#969; &gt; &#969;<sub>ef</sub>)</h2>
+    <div class="row"><label>지수 s</label>
+      <input type="range" id="kkSexS" min="0" max="4" step="0.05" value="0">
+      <input type="number" id="kkSex" value="0" step="0.1" style="flex:0 0 86px"></div>
+    <div class="row"><label>&#969;<sub>G</sub> [cm⁻¹]</label>
+      <input type="number" id="kkWG" value="76643" step="1000"></div>
+    <div class="row">
+      <button id="kkEstS" class="btn">데이터에서 s 추정</button></div>
+    <div class="wc-out" id="kkSest"></div>
+    <div class="note" style="margin:6px 0 0">R = R<sub>ef</sub>(&#969;<sub>ef</sub>/&#969;)<sup>s</sup>
+      for &#969;<sub>ef</sub>&lt;&#969;&lt;&#969;<sub>G</sub>, 그 위는 자유전자 &#969;<sup>&#8722;4</sup>.
+      &#920;&#8323; 는 KK_sjm.m 의 해석 급수를 쓰되 <b>항을 수렴할 때까지</b> 더한다
+      (원본은 8항/4항에서 잘라서 &#969;&#8594;&#969;<sub>ef</sub> 근처에서 수렴이 모자란다).<br>
+      <span class="warn">데이터 상단 근처의 &#963; 는 s, &#969;<sub>G</sub> 에 민감</span>하다 &#8212;
+      두 값을 흔들어 보고 결과가 얼마나 움직이는지 반드시 확인할 것.
+      데이터 범위를 타원계 대역까지 넓혀 붙이는 편이 근본적인 해결책이다.</div>
+  </div>
+
+  <div class="sec">
+    <h2>표시</h2>
+    <div class="row"><label>x 범위</label>
+      <input type="number" id="kkX0" value="0" step="100" style="flex:1">
+      <input type="number" id="kkX1" value="8000" step="500" style="flex:1"></div>
+    <div class="row"><label>&#963;&#8321; 로그축</label>
+      <input type="checkbox" id="kkLog" checked style="accent-color:var(--acc)"></div>
+    <div class="row"><label>자체검증</label>
+      <input type="checkbox" id="kkVer" style="accent-color:var(--acc)">
+      <span style="font-size:11px;color:var(--dim)">탭 A 모델 왕복</span></div>
+    <div class="row">
+      <button id="kkRun" class="btn">계산</button>
+      <button id="kkCsv" class="btn">CSV 내보내기</button></div>
+    <div class="note" style="margin:6px 0 0"><b>자체검증</b>: 현재 <b>탭 A 모델</b>로 R(&#969;) 을
+      <b>지금 데이터와 같은 &#969; 격자</b>에 만들어 KK 를 돌린 뒤, 복원된 &#963;&#8321; 을
+      모델의 정확값과 비교한다. 알고리즘은 광대역 해석 모델에서
+      &#963;&#8321; 오차 0.000 % 로 검증돼 있으므로,
+      <b>여기서 남는 오차는 전부 유한 구간 + 외삽의 체계오차</b>다.<br>
+      &#8594; 이 오차 곡선이 평평해지도록 s 와 &#969;<sub>G</sub> 를 맞추는 것이
+      외삽 파라미터를 데이터로부터 고르는 정당한 절차다.
+      f-합 비 &#8747;&#963;&#8321;dω(KK) / &#8747;&#963;&#8321;dω(모델) 가 1 에 가까울수록 좋다.<br>
+      <span class="warn">데이터 상단은 &#920;&#8323; 의 ln[(&#969;<sub>ef</sub>&#8722;&#969;)/(&#969;<sub>ef</sub>+&#969;)]
+      발산 때문에 구조적으로 못 쓴다</span> &#8212; 실측 격자에서 마지막 ~100 cm⁻¹ 는
+      오차가 1000 % 를 넘는다. readout 의 신뢰 구간을 보고 잘라 쓸 것.</div>
+  </div>
+</aside>
+
+<main>
+  <div id="kkw1">
+    <div class="r0panel"><canvas id="cvKR"></canvas></div>
+    <div class="r0panel"><canvas id="cvKT"></canvas></div>
+  </div>
+  <div id="kkw2">
+    <div class="r0panel"><canvas id="cvKS1"></canvas></div>
+    <div class="r0panel"><canvas id="cvKS2"></canvas></div>
+  </div>
+  <div id="kkw3">
+    <div class="r0panel"><canvas id="cvKE1"></canvas></div>
+    <div class="r0panel"><canvas id="cvKE2"></canvas></div>
+  </div>
+  <div class="readout" id="kkOut"></div>
 </main>
 </div>
 
@@ -841,8 +1330,24 @@ const EMBED_R = [
 const EXTRA_R = EMBED_R.map(e=>({...e}));
 const EXTRA_COLORS = ["#d92b2b","#12a150","#8a3ffc","#f89540","#0aa5c4","#c9a227"];
 // raw ρxx, ρxy [μΩ·cm] vs B [T] — 사용자 실측 (magnetoresistance_data.xlsx)
-const K = 0.93373;                 // cm^-1 / T / m_e
-const WMIN = 2, WMAX = 6000, NW = 12001;   // computation grid (display와 무관)
+// ══ 물리상수: 2019 SI 재정의 (e, h, c 는 정의상 정확값) ══
+// 파생 환산상수는 전부 여기서 계산한다. 예전에는 반올림된 숫자를 따로 박아 두었는데,
+// K·A·G·D 는 독립이 아니라  A·e·G = 2π ε₀ c  로 묶여 있어서
+// 하나만 어긋나도 "n·e·μ = ωp²/(D·γ)" 항등식이 깨진다 (실제로 5.6×10⁻⁴ 깨져 있었다).
+const SI_E    = 1.602176634e-19;      // C      (정확)
+const SI_H    = 6.62607015e-34;       // J·s    (정확)
+const SI_C    = 299792458;            // m/s    (정확)
+const SI_ME   = 9.1093837015e-31;     // kg
+const SI_EPS0 = 8.8541878128e-12;     // F/m
+const SI_CCM  = SI_C*100;             // cm/s
+const K      = SI_E/(2*Math.PI*SI_C*SI_ME)/100;                        // 0.9337290
+const NCONST = SI_EPS0*SI_ME*Math.pow(2*Math.PI*SI_C,2)/(100*SI_E*SI_E); // 1.1148537e13
+const MUC    = SI_E*1e4/(2*Math.PI*SI_CCM*SI_ME);                      // 9337.2896
+const SIGC   = 1/(2*Math.PI*SI_EPS0*SI_C);                             // 59.958492 = Z₀/2π
+// 계산 격자. ω = 0 은 Drude 극점(ε ~ −ωp²/ω²)이라 정확히 0에서는 계산할 수 없다.
+// 그래서 0.05 cm⁻¹ 에서 시작하고, 표시 축만 0 부터로 맞춘다 (눈으로는 구분 불가).
+// 간격 0.25 cm⁻¹ — 저주파 CR 구조(이 모델에서 FWHM ≈ 26 cm⁻¹)에 충분하다.
+const WMIN = 0.05, WMAX = 6000, NW = 24001;   // computation grid (display와 무관)
 
 // ---------- carrier state ----------
 const carriersAll = [
@@ -886,6 +1391,11 @@ function buildCarrierUI(){
                value="${Math.log10(c.g)}">
         <input type="number" data-i="${i}" data-k="g" value="${c.g}" step="0.01"
                style="flex:0 0 76px"></div>
+      <div class="row"><label>a_ωp (17.5T 상대)</label>
+        <input type="range" data-i="${i}" data-k="wB" min="-0.05" max="0.05" step="0.00005"
+               value="${c.wB||0}">
+        <input type="number" data-i="${i}" data-k="wB" value="${c.wB||0}" step="0.0002"
+               style="flex:0 0 76px"></div>
       <div class="row"><label>b_γ (17.5T 상대)</label>
         <input type="range" data-i="${i}" data-k="gB" min="-0.9" max="0.9" step="0.002"
                value="${c.gB||0}">
@@ -912,6 +1422,7 @@ function buildCarrierUI(){
       const v = parseFloat(inp.value);
       if(!isFinite(v)) return;
       if(k === "gB"){ c.gB = v; }                    // γ의 B² 계수 (부호 허용)
+      else if(k === "wB"){ c.wB = v; }               // ωp²의 B 계수 (부호 허용)
       else if(k === "glog"){ c.g = 10**v; }          // log slider → γ
       else {
         if(v < 0) return;
@@ -997,6 +1508,7 @@ function refreshCarrierInputs(){
         return;
       }
       if(k === "gB"){ o.value = c.gB||0; return; }
+      if(k === "wB"){ o.value = c.wB||0; return; }
       if(k === "m" || k === "wp" || k === "g"){
         const val = k === "wp" ? c[k].toFixed(1)
                   : k === "g"  ? (c[k] < 10 ? c[k].toFixed(4) : c[k].toFixed(2))
@@ -1018,7 +1530,7 @@ function enforceSDC(idx){
   if(!$("sdcLock") || !$("sdcLock").checked) return;
   const tgt = parseFloat($("sdcTarget").value);
   if(!isFinite(tgt) || tgt<=0 || carriers.length<2) return;
-  const S = c => c.wp*c.wp/(60*c.g);
+  const S = c => c.wp*c.wp/(SIGC*c.g);
   const prop = $("sdcProp").classList.contains("on");
   if(idx===null || prop){
     const free = carriers.filter(c=>!c.lockG);
@@ -1057,14 +1569,14 @@ function enforceSDC300(idx){
   if(!$("sdc300lock") || !$("sdc300lock").checked) return;
   const tgt=parseFloat($("sdcTarget300").value);
   if(!isFinite(tgt)||tgt<=0) return;
-  const S=c=>c.wp*c.wp/(60*c.g);
+  const S=c=>c.wp*c.wp/(SIGC*c.g);
   if(idx===null){
     const cur=carriers300.reduce((s,c)=>s+S(c),0);
     if(cur>0){ const k=cur/tgt; carriers300.forEach(c=>{ c.g*=k; }); }
     return;
   }
   const o=1-idx, rest=tgt-S(carriers300[idx]);
-  if(rest>0) carriers300[o].g = carriers300[o].wp**2/(60*rest);
+  if(rest>0) carriers300[o].g = carriers300[o].wp**2/(SIGC*rest);
   else { const cur=carriers300.reduce((s,c)=>s+S(c),0);
          if(cur>0){ const k=cur/tgt; carriers300.forEach(c=>{ c.g*=k; }); } }
 }
@@ -1161,6 +1673,15 @@ function epsEff(epsinf, B){ return epsinf + AEPS*B*B; }
 //   p = 1  : LL 축퇴도 선형
 //   p = −1 : 하전 불순물 산란 하 LL 폭 (Dirac계 예측)
 let GEXP = 1;      // 기본값: 문헌에서 실제 보고된 선형 (Li et al. 2006)
+// ωp_j²(B) = ωp_j²·[1 + a_j·(B/17.5)^q]  — Levy et al. 식 Drude weight 변화
+//   시간반전 대칭: 스칼라량은 B의 짝수차만 → q = 2가 해석적 최저차.
+//   q = 1, ½ 는 |B| 의 비해석적(그러나 짝수) 확장으로 허용.
+let WEXP = 2;
+function wp2Eff(c, B){
+  const a = c.wB || 0;
+  if(a === 0 || !B) return c.wp*c.wp;
+  return Math.max(0, c.wp*c.wp * (1 + a*Math.pow(Math.abs(B)/17.5, WEXP)));
+}
 function gEff(c, B){
   const b = c.gB || 0;
   if(b === 0 || B === 0) return c.g;
@@ -1177,7 +1698,8 @@ function computeEpsPM(om, B, epsinf, list, lors){
     for(const c of list){
       const wc = B===0 ? 0 : wc_signed(c,B), g = gEff(c,B);
       const dr = om*(om - s*wc), di = om*g, d2 = dr*dr + di*di;
-      er -= c.wp*c.wp*dr/d2; ei += c.wp*c.wp*di/d2;
+      const W2 = wp2Eff(c,B);
+      er -= W2*dr/d2; ei += W2*di/d2;
     }
     for(const L of (lors||[])){
       const wl = (B===0?0:(L.wc||0)*B/17.5);
@@ -1234,6 +1756,163 @@ function tlEpsB(om, T, B, s){
   return tlEps(om, T.A, w0, T.C, wg);
 }
 
+
+// ================= Ellipsometry: Psi / Delta =================
+// 좌표계: 시료면 = xy, 법선 = z (매질 내부 +z), 입사면 = xz, B ∥ z.
+// 시간 규약 e^(−iωt) ⇒ 평면파 e^(i(K·r−ωt)), N = n + ik (Im N ≥ 0),
+//   매질로 감쇠하려면 Im q ≥ 0 (q = n_z).
+// Gaussian 단위, 비자성(μ=1) ⇒ H = n × E,  n = cK/ω.
+// 유전율 텐서 (B ∥ z):  ε = [[e1, e2, 0], [−e2, e1, 0], [0, 0, e3]]
+//   이 페이지의 ε± 규약은 ε± = εxx ∓ i εxy  (탭 C에서 텐서와 교차검증됨)
+//   ⇒ e1 = (ε₊+ε₋)/2,  e2 = i(ε₊−ε₋)/2
+// ---- 복소수 최소 유틸 (z = {re, im}) ----
+const zA=(a,b)=>({re:a.re+b.re, im:a.im+b.im});
+const zS=(a,b)=>({re:a.re-b.re, im:a.im-b.im});
+const zM=(a,b)=>({re:a.re*b.re-a.im*b.im, im:a.re*b.im+a.im*b.re});
+const zK=(a,k)=>({re:a.re*k, im:a.im*k});
+const zN=a=>({re:-a.re, im:-a.im});
+const zAbs=a=>Math.hypot(a.re,a.im);
+function zD(a,b){ const d=b.re*b.re+b.im*b.im;
+  return {re:(a.re*b.re+a.im*b.im)/d, im:(a.im*b.re-a.re*b.im)/d}; }
+function zSqrt(a){                      // 분기: Im ≥ 0
+  const r=Math.hypot(a.re,a.im);
+  let p=Math.sqrt(Math.max(0,(r+a.re)/2)), q=Math.sqrt(Math.max(0,(r-a.re)/2));
+  if(a.im<0) q=-q;
+  if(q<0){ p=-p; q=-q; }                // Im ≥ 0 분기로 고정
+  return {re:p, im:q};
+}
+
+// ε± (s = ±1) — computeR의 내부식과 완전히 동일(TLS·magneto-Lorentz 포함).
+// s = 0 을 넣으면 ωc 항이 모두 빠져 ε_zz 가 된다(σzz는 B∥z에서 자기장 무관).
+function epsAt(om, B, epsinf, list, lors, s){
+  let er = epsEff(epsinf, B), ei = 0;
+  for(const c of list){
+    const wc = (B===0 || s===0) ? 0 : wc_signed(c,B);
+    const gj = gEff(c,B), W2 = wp2Eff(c,B);
+    const dr = om*(om - s*wc), di = om*gj, d2 = dr*dr + di*di;
+    er -= W2*dr/d2; ei += W2*di/d2;
+  }
+  for(const T of TLS){ const t = tlEpsB(om, T, B, s); er += t.e1; ei += t.e2; }
+  for(const L of (lors||[])){
+    const wl = (B===0 || s===0) ? 0 : (L.wc||0)*B/17.5;
+    const a = L.w0*L.w0 - om*om + s*om*wl, b = om*L.g, D = a*a + b*b;
+    er += L.wp*L.wp*a/D; ei += L.wp*L.wp*b/D;
+  }
+  return {re:er, im:ei};
+}
+function epsTensor(om, B, epsinf, list, lors){
+  const ep = epsAt(om,B,epsinf,list,lors,+1);
+  const em = epsAt(om,B,epsinf,list,lors,-1);
+  const e1 = zK(zA(ep,em), 0.5);
+  const d  = zS(ep, em);                       // ε₊ − ε₋ = −2i εxy
+  const e2 = {re:-d.im/2, im:d.re/2};          // εxy = i(ε₊−ε₋)/2
+  const e3 = epsAt(om,B,epsinf,list,lors,0);
+  return {e1, e2, e3};
+}
+
+// 등방 2상(진공/반무한 벌크) Fresnel — B = 0 경로. 규약 점검용으로도 씀.
+//   r_s = (q0 − q)/(q0 + q),  r_p = (ε q0 − q)/(ε q0 + q),  q = √(ε − sin²θ)
+function fresnelIso(e, sinth){
+  const q0 = {re:Math.sqrt(Math.max(0,1-sinth*sinth)), im:0};
+  const q  = zSqrt(zS(e, {re:sinth*sinth, im:0}));
+  const rs = zD(zS(q0,q), zA(q0,q));
+  const eq0 = zM(e,q0);
+  const rp = zD(zS(eq0,q), zA(eq0,q));
+  return {rpp:rp, rss:rs, rps:{re:0,im:0}, rsp:{re:0,im:0}};
+}
+
+// 자이로트로픽 반무한 매질의 정확해 (근사 없음).
+// 분산관계: n = (s, 0, q), u ≡ q² 에 대해
+//   (e1 − k u)(e1 − s² − u) + e2² = 0,   k ≡ e3/(e3 − s²)
+// ⇒ k u² − [e1 + k(e1 − s²)] u + [e1(e1 − s²) + e2²] = 0
+// 수직입사(s=0)에서 두 근은 정확히 ε∓ 이 된다(검증됨).
+function jonesGyro(e1, e2, e3, sinth){
+  const s2 = {re:sinth*sinth, im:0};
+  const k  = zD(e3, zS(e3, s2));
+  const e1s= zS(e1, s2);
+  const Aq = k;
+  const Bq = zN(zA(e1, zM(k, e1s)));
+  const Cq = zA(zM(e1, e1s), zM(e2,e2));
+  const disc = zSqrt(zS(zM(Bq,Bq), zK(zM(Aq,Cq), 4)));
+  const den  = zK(Aq, 2);
+  const us = [ zD(zS(zN(Bq), disc), den), zD(zA(zN(Bq), disc), den) ];
+  const md = [];
+  for(const u of us){
+    const q  = zSqrt(u);                       // Im q ≥ 0 (매질로 감쇠)
+    const Bj = zS(e1s, u);                     // e1 − s² − u
+    const Aj = zS(e1, zM(k,u));                // e1 − k u
+    // (Ex, Ey) ∝ (Bj, e2)  또는  (e2, −Aj) — 둘 다 Aj·Bj + e2² = 0 에서 나옴.
+    // 수치적으로 큰 쪽을 골라야 e2 → 0 에서 s-모드가 0 벡터가 되지 않는다.
+    let Ex, Ey;
+    if(zAbs(Bj) >= zAbs(e2)){ Ex = Bj; Ey = e2; }
+    else                    { Ex = e2; Ey = zN(Aj); }
+    const nrm = Math.max(zAbs(Ex), zAbs(Ey));
+    Ex = zK(Ex, 1/nrm); Ey = zK(Ey, 1/nrm);
+    const Ez = zN(zD(zK(zM(q,Ex), sinth), zS(e3,s2)));   // −q s Ex/(e3−s²)
+    const Hx = zN(zM(q,Ey));
+    const Hy = zS(zM(q,Ex), zK(Ez, sinth));
+    md.push({Ex,Ey,Hx,Hy});
+  }
+  // 경계조건 (z=0): Ex, Ey, Hx, Hy 연속. 미지수 x = [r_p, r_s, t1, t2]
+  //   입사 p: E=( cosθ,0,−sinθ), H=(0, 1,0)
+  //   반사 p: E=(−cosθ,0,−sinθ)·r_p, H=(0, r_p,0)   ← 수직입사에서 r_p=−r_s 규약
+  //   입사 s: E=(0,1,0),            H=(−cosθ,0,sinθ)
+  //   반사 s: E=(0,1,0)·r_s,        H=( cosθ,0,sinθ)·r_s
+  const c0 = Math.sqrt(Math.max(0,1-sinth*sinth));
+  function solve(ap, as){
+    const Z={re:0,im:0}, O={re:1,im:0};
+    const M=[
+      [{re:-c0,im:0}, Z,             zN(md[0].Ex), zN(md[1].Ex)],
+      [Z,             O,             zN(md[0].Ey), zN(md[1].Ey)],
+      [Z,             {re:c0,im:0},  zN(md[0].Hx), zN(md[1].Hx)],
+      [O,             Z,             zN(md[0].Hy), zN(md[1].Hy)]
+    ];
+    const b=[{re:-c0*ap,im:0}, {re:-as,im:0}, {re:c0*as,im:0}, {re:-ap,im:0}];
+    // 부분 피벗 가우스 소거
+    for(let i=0;i<4;i++){
+      let p=i; for(let r=i+1;r<4;r++) if(zAbs(M[r][i])>zAbs(M[p][i])) p=r;
+      if(p!==i){ const t=M[i]; M[i]=M[p]; M[p]=t; const tb=b[i]; b[i]=b[p]; b[p]=tb; }
+      if(zAbs(M[i][i])<1e-300) return null;
+      for(let r=i+1;r<4;r++){
+        const f=zD(M[r][i], M[i][i]);
+        for(let c=i;c<4;c++) M[r][c]=zS(M[r][c], zM(f,M[i][c]));
+        b[r]=zS(b[r], zM(f,b[i]));
+      }
+    }
+    const x=[null,null,null,null];
+    for(let i=3;i>=0;i--){
+      let s=b[i];
+      for(let c=i+1;c<4;c++) s=zS(s, zM(M[i][c], x[c]));
+      x[i]=zD(s, M[i][i]);
+    }
+    return x;
+  }
+  const xp = solve(1,0), xs = solve(0,1);
+  if(!xp || !xs) return null;
+  return {rpp:xp[0], rsp:xp[1], rps:xs[0], rss:xs[1]};
+}
+
+// ρpp = r_pp/r_ss = tanΨ·e^(iΔ).  DCONV = +1: e^(−iωt) (이 페이지 기본)
+//                                 DCONV = −1: e^(+iωt) (WVASE 표시용, Δ → 360−Δ)
+let DCONV = +1;
+function psiDelta(rpp, rss){
+  const rho = zD(rpp, rss);
+  const psi = Math.atan2(zAbs(rpp), zAbs(rss)) * 180/Math.PI;
+  let del = Math.atan2(DCONV*rho.im, rho.re) * 180/Math.PI;
+  if(del < 0) del += 360;
+  return {psi, del};
+}
+function jonesAt(om, B, epsinf, list, lors, sinth){
+  const T = epsTensor(om, B, epsinf, list, lors);
+  // e2 가 실질적으로 0이면 등방 축퇴(두 근이 겹침) → Fresnel 경로
+  // |εxy|/|εxx| → 0 이면 두 고유모드가 축퇴해 4×4가 특이해진다(등방 극한).
+  // ρpp 에 대한 자기광학 보정은 O((εxy/εxx)²) 이므로, 1e-6 아래에서는
+  // 보정이 1e-12 수준 — Fresnel로 되돌리는 편이 수치적으로 안전하다.
+  if(zAbs(T.e2) < 1e-6*Math.max(1e-30, zAbs(T.e1))) return fresnelIso(T.e1, sinth);
+  const J = jonesGyro(T.e1, T.e2, T.e3, sinth);
+  return J || fresnelIso(T.e1, sinth);
+}
+
 function computeR(w, B, epsinf, list, lors){
   const R = new Float64Array(w.length);
   lors = lors || [];
@@ -1245,11 +1924,11 @@ function computeR(w, B, epsinf, list, lors){
       for(const c of list){
         const wc = B===0 ? 0 : wc_signed(c,B);
         // ε -= wp² / [ω(ω − s·ωc + iγ)]
-        const gj = gEff(c, B);
+        const gj = gEff(c, B), W2 = wp2Eff(c, B);
         const dr = om*(om - s*wc), di = om*gj;
         const d2 = dr*dr + di*di;
-        er -= c.wp*c.wp * dr / d2;
-        ei += c.wp*c.wp * di / d2;
+        er -= W2 * dr / d2;
+        ei += W2 * di / d2;
       }
       for(const T of TLS){ const t = tlEpsB(om, T, B, s);
                            er += t.e1; ei += t.e2; }
@@ -1391,13 +2070,16 @@ function draw(cvEl, w, curves, exp, mask, ax, ylabel, yref){
 }
 
 // ---------- carrier-derived quantities & two-band DC tensor ----------
-// n [cm⁻³] = 1.11486e13·m*·ωp²(cm⁻²);  μ [cm²/Vs] = 9336/(γ·m*)
-// identity: n·e·μ = ωp²/(60γ)  → ρxx(0) matches ρ_DC exactly
-const nOf  = c => 1.11486e13 * c.m * c.wp*c.wp;
-const muOf  = c => 9336 / (c.g * c.m);
+// n [cm⁻³] = NCONST·m*·ωp²(cm⁻²);  μ [cm²/Vs] = MUC/(γ·m*)
+// 항등식: n·e·μ = ωp²/(SIGC·γ). NCONST·e·MUC = 2πε₀c = 1/SIGC 이므로 정확히 성립.
+const nOf  = c => NCONST * c.m * c.wp*c.wp;
+const muOf  = c => MUC / (c.g * c.m);
 // γ(B) = γ(1+b_γB²) 를 반영한 이동도 — DC 수송에도 같은 γ를 써야 광학과 일관됨
-const muOfB = (c,B) => 9336 / (gEff(c,B) * c.m);
-const listAt = B => carriers.map(c=>({n:nOf(c), mu:muOfB(c,B),
+const muOfB = (c,B) => MUC / (gEff(c,B) * c.m);
+// ωp²(B) 를 넣으면 n(B) = NCONST·m*·ωp²(B) 도 따라 움직인다.
+// 광학과 수송에 같은 Drude weight를 쓰지 않으면 f-합 규칙이 깨진다.
+const nOfB  = (c,B) => NCONST * c.m * wp2Eff(c,B);
+const listAt = B => carriers.map(c=>({n:nOfB(c,B), mu:muOfB(c,B),
                                       sign:(c.type==="e"?-1:+1)}));
 function twoBandRho(list, B){         // list: [{n,mu,sign}], returns Ω·cm
   let sxx=0, sxy=0;
@@ -1409,7 +2091,7 @@ function twoBandRho(list, B){         // list: [{n,mu,sign}], returns Ω·cm
   return {rxx: sxx/den, rxy: sxy/den};
 }
 
-// ---------- σ₁±(ω) [(Ω·cm)⁻¹]: σ₁ = ω·ε₂/60 ----------
+// ---------- σ₁±(ω) [(Ω·cm)⁻¹]: σ₁ = ω·ε₂/SIGC ----------
 function computeSigma1(wArr, B, s, epsinf, list, lors){
   lors = lors || [];
   epsinf = epsEff(epsinf, B);
@@ -1418,9 +2100,9 @@ function computeSigma1(wArr, B, s, epsinf, list, lors){
     const om = wArr[i]; let ei = 0;
     for(const c of list){
       const wc = B===0 ? 0 : wc_signed(c,B);
-      const gj = gEff(c, B);
+      const gj = gEff(c, B), W2 = wp2Eff(c, B);
       const dr = om*(om - s*wc), di = om*gj;
-      ei += c.wp*c.wp * di / (dr*dr + di*di);
+      ei += W2 * di / (dr*dr + di*di);
     }
     for(const L of lors){
       const wl = (B===0 ? 0 : (L.wc||0)*B/17.5);
@@ -1433,7 +2115,7 @@ function computeSigma1(wArr, B, s, epsinf, list, lors){
   return out;
 }
 
-function drawSigmaPanel(cv2, wArr, series, x0, x1, title, yov=null){
+function drawSigmaPanel(cv2, wArr, series, x0, x1, title, yov=null, xlab, ylab){
   const wrap = cv2.parentElement;
   const cssw = Math.max(240, wrap.clientWidth - 12);
   const r = window.devicePixelRatio || 1;
@@ -1441,7 +2123,8 @@ function drawSigmaPanel(cv2, wArr, series, x0, x1, title, yov=null){
   cv2.width = Math.round(cssw*r); cv2.height = Math.round(cssw*ASPECT*r);
   const g = cv2.getContext("2d");
   const F = Math.max(9.5, 12*cssw/900) * r;
-  const M = {l:4.6*F, r:0.9*F, t:2.0*F, b:3.0*F};
+  const [XL, YL] = axLab(cv2, xlab, ylab);
+  const M = {l:4.6*F + (YL?1.7*F:0), r:0.9*F, t:2.0*F, b:3.0*F + (XL?1.3*F:0)};
   const W = cv2.width, H = cv2.height, pw = W-M.l-M.r, ph = H-M.t-M.b;
   let vmax = 0, vmin = Infinity;
   for(const s of series) for(let i=0;i<wArr.length;i++){
@@ -1475,6 +2158,7 @@ function drawSigmaPanel(cv2, wArr, series, x0, x1, title, yov=null){
     g.beginPath(); let pen=false;
     for(let i=0;i<wArr.length;i++){
       if(wArr[i]<x0||wArr[i]>x1){pen=false;continue}
+      if(!isFinite(s.y[i])){pen=false;continue}      // NaN 구간은 선을 끊는다
       const x=X(wArr[i]), y=Y(s.y[i]);
       pen ? g.lineTo(x,y) : g.moveTo(x,y); pen=true;
     } g.stroke();
@@ -1490,14 +2174,49 @@ function drawSigmaPanel(cv2, wArr, series, x0, x1, title, yov=null){
     g.beginPath(); g.moveTo(lx,ly-0.3*F); g.lineTo(lx+1.6*F,ly-0.3*F); g.stroke();
     g.setLineDash([]); g.fillStyle="#333"; g.fillText(s.label, lx+2.0*F, ly);
   });
+  drawAxisTitles(g, F, M, W, H, pw, ph, XL, YL);
 }
 
 // ---------- R(0) panels (Far-IR / Mid-IR), auto-sized ----------
 const axOv = id => { const el=$(id); if(!el) return null;
   const v=el.value.trim(); return v==="" ? null : (isFinite(+v) ? +v : null); };
 
+// 캔버스 id → [x축 제목, y축 제목]. 호출부에서 xlab/ylab 를 주면 그쪽이 이긴다.
+const WNX = "Wavenumber (cm⁻¹)";
+const AXLAB = {
+  cv:[WNX,"R(B) / R(0)"],            cvD:[WNX,"ΔR = R(B) − R(0)"],
+  cvF:[WNX,"Reflectivity R"],        cvM:[WNX,"Reflectivity R"],
+  cvSF:[WNX,"σ₁± ((Ω·cm)⁻¹)"],       cvSM:[WNX,"σ₁± ((Ω·cm)⁻¹)"],
+  cvRxx:["Magnetic field B (T)","ρxx (μΩ·cm)"],
+  cvRxy:["Magnetic field B (T)","ρxy (μΩ·cm)"],
+  cvPsi:[WNX,"Ψ (deg)"],             cvDel:[WNX,"Δ (deg)"],
+  cvPsiZ:[WNX,"Ψ (deg)"],            cvDelZ:[WNX,"Δ (deg)"],
+  cvPsiB:["Magnetic field B (T)","ΔΨ (deg)"],
+  cvDelB:["Magnetic field B (T)","Δ(Δ) (deg)"],
+  cvSeg:[WNX,"R (segments)"],        cvAu:[WNX,"R_Au"],
+  cvAbs:[WNX,"Absolute R"],
+  cvKR:[WNX,"R (level-adjusted)"],   cvKT:[WNX,"θ (rad)"],
+  cvKS1:[WNX,"σ₁ ((Ω·cm)⁻¹)"],       cvKS2:[WNX,"σ₂ ((Ω·cm)⁻¹)"],
+  cvKE1:[WNX,"ε₁"],                  cvKE2:[WNX,"ε₂"],
+  cvG1:["Gate voltage ΔV (V)","Δn₃D (cm⁻³)"],
+  cvG2:["Gate voltage ΔV (V)","ωp (cm⁻¹)"]
+};
+function axLab(cv2, xlab, ylab){
+  const d = AXLAB[cv2.id] || [WNX,""];
+  return [xlab !== undefined && xlab !== null ? xlab : d[0],
+          ylab !== undefined && ylab !== null ? ylab : d[1]];
+}
+// 축 제목: y 는 왼쪽에 세로로, x 는 아래 가운데.
+function drawAxisTitles(g, F, M, W, H, pw, ph, xlab, ylab){
+  g.fillStyle = "#333"; g.textAlign = "center";
+  g.font = `${F}px system-ui`;
+  if(xlab) g.fillText(xlab, M.l + pw/2, H - 0.5*F);
+  if(ylab){ g.save(); g.translate(1.15*F, M.t + ph/2); g.rotate(-Math.PI/2);
+            g.fillText(ylab, 0, 0); g.restore(); }
+}
+
 function drawR0Panel(cv2, wArr, series, x0, x1, title, ycap=1.02, yfloor=0,
-                     vline=null, xstep=null, yov=null){
+                     vline=null, xstep=null, yov=null, xlab, ylab){
   const wrap = cv2.parentElement;
   const cssw = Math.max(240, wrap.clientWidth - 12);
   const r = window.devicePixelRatio || 1;
@@ -1527,7 +2246,9 @@ function drawR0Panel(cv2, wArr, series, x0, x1, title, ycap=1.02, yfloor=0,
   const ydp = Math.min(6, Math.max(1, 2-Math.floor(Math.log10(Math.max(y1-y0,1e-9)))));
   let lw = 0;
   for(const t of ticks(y0,y1,5)) lw = Math.max(lw, g.measureText(t.toFixed(ydp)).width);
-  const M = {l:Math.max(4.4*F, lw+1.1*F), r:0.9*F, t:2.0*F, b:3.2*F};
+  const [XL, YL] = axLab(cv2, xlab, ylab);
+  const M = {l:Math.max(4.4*F, lw+1.1*F) + (YL?1.7*F:0), r:0.9*F, t:2.0*F,
+             b:3.2*F + (XL?1.3*F:0)};
   const W = cv2.width, H = cv2.height, pw = W-M.l-M.r, ph = H-M.t-M.b;
   const X = v => M.l + (v-x0)/(x1-x0)*pw, Y = v => M.t + (y1-v)/(y1-y0)*ph;
   g.clearRect(0,0,W,H);
@@ -1568,6 +2289,7 @@ function drawR0Panel(cv2, wArr, series, x0, x1, title, ycap=1.02, yfloor=0,
     g.beginPath(); let pen=false;
     for(let i=0;i<wArr.length;i++){
       if(wArr[i]<x0||wArr[i]>x1){pen=false;continue}
+      if(!isFinite(s.y[i])){pen=false;continue}      // NaN 구간은 선을 끊는다
       const x=X(wArr[i]), y=Y(s.y[i]);
       pen ? g.lineTo(x,y) : g.moveTo(x,y); pen=true;
     } g.stroke();
@@ -1587,6 +2309,7 @@ function drawR0Panel(cv2, wArr, series, x0, x1, title, ycap=1.02, yfloor=0,
     else { g.beginPath(); g.moveTo(lx,ly-0.3*F); g.lineTo(lx+1.6*F,ly-0.3*F); g.stroke(); }
     g.setLineDash([]); g.fillStyle="#333"; g.fillText(s.label, lx+2.0*F, ly);
   });
+  drawAxisTitles(g, F, M, W, H, pw, ph, XL, YL);
 }
 
 // ---------- experiment overlay ----------
@@ -1737,7 +2460,7 @@ function update(){
   }
   if($("ellOn").checked) ovl.push({pts:RAW_ELL_R, color:"#8a3ffc", label:"ellipso→R", radius:1.3});
   if($("pnF").checked && (r0series.length+ovl.length)>0)
-    drawR0Panel($("cvF"), w, r0series.concat(ovl), 2, farMax, "R(0) — Far-IR",
+    drawR0Panel($("cvF"), w, r0series.concat(ovl), 0, farMax, "R(0) — Far-IR",
                 1.02, 0, null, null, [axOv("axFy0"), axOv("axFy1")]);
   if($("pnM").checked){
     // panel-only coarse grid so the model can be shown beyond the fine grid
@@ -1771,9 +2494,238 @@ function update(){
                 1.02, 0, null, null, [axOv("axMy0"), axOv("axMy1")]);
   }
 
+  // ---------- Ellipsometry panels ----------
+  if($("pnPsi").checked || $("pnDel").checked ||
+     ($("pnPsiZ") && ($("pnPsiZ").checked || $("pnDelZ").checked)) ||
+     ($("pnPsiB") && ($("pnPsiB").checked || $("pnDelB").checked))){
+    const aoi = ($("ellAOI").value.split(/[,\s]+/).map(parseFloat)
+                 .filter(v=>isFinite(v) && v>0 && v<90)).slice(0,4);
+    const wa0 = Math.max(0, num("ellWmin"));          // 표시 축 시작 (0 허용)
+    const wa = Math.max(0.05, wa0);                    // 계산 시작 (ω=0 은 Drude 극점)
+    const wb = Math.max(wa+50, num("ellWmax"));
+    const NE = 1400, we = new Float64Array(NE);
+    for(let i=0;i<NE;i++) we[i] = wa + (wb-wa)*i/(NE-1);
+    const useB = $("ellBon").checked && Bmain > 0;
+    const COL = ["#1f4fd8","#d92b2b","#12a150","#8a3ffc","#f89540","#0aa5c4"];
+    const mode = useB ? ELLMODE : "abs";
+    const RAD = Math.PI/180;
+    const pdAt = (w,B,st)=>{ const J = jonesAt(w,B,epsinf,carriers,lors,st);
+                             return {pd:psiDelta(J.rpp,J.rss), J}; };
+    const wrap180 = d => (d>180 ? d-360 : (d<-180 ? d+360 : d));
+
+    const sPsi = [], sDel = [], sPsiD = [], sDelD = [];
+    let xmaxRps = 0, wRps = 0, xmaxRsp = 0;
+    let cutP = 0, cutD = 0;
+    let rPlo = Infinity, rPhi = -Infinity, rDlo = Infinity, rDhi = -Infinity;
+    const PSI_FLOOR = 0.2, DEL_EDGE = 1.0;
+
+    // 「변화율」 모드에서 다중 필드 겹치기가 켜져 있으면 B^n 스케일 붕괴 검사를 한다.
+    const nExp = Math.max(0.1, num("ellRateN") || 2);
+    const multiF = (mode === "rate" && $("multiOn").checked)
+      ? $("fields").value.split(/[,\s]+/).map(parseFloat)
+                   .filter(v=>isFinite(v) && v>0).concat([Bmain]).slice(0,6)
+      : [Bmain];
+    const aoiUse = (multiF.length > 1) ? aoi.slice(0,1) : aoi;
+
+    // 시리즈 생성기 — 같은 로직을 메인 격자와 줌 격자에 두 번 쓴다.
+    //   diag=true 인 호출에서만 교차편광·범위 진단을 누적한다(중복 방지).
+    function buildEllSeries(grid, diag){
+      const NG = grid.length, A = [], D = [];
+      aoiUse.forEach((th,ia)=>{
+        const st = Math.sin(th*RAD);
+        const yP0 = new Float64Array(NG), yD0 = new Float64Array(NG);
+        for(let i=0;i<NG;i++){ const r = pdAt(grid[i],0,st).pd;
+                               yP0[i] = r.psi; yD0[i] = r.del; }
+        if(mode === "abs"){
+          A.push({y:yP0, color:COL[ia%6], label:`${th}° (B=0)`});
+          D.push({y:yD0, color:COL[ia%6], label:`${th}° (B=0)`});
+        }
+        multiF.forEach((Bf,ib)=>{
+          if(!useB) return;
+          const yPB = new Float64Array(NG), yDB = new Float64Array(NG);
+          for(let i=0;i<NG;i++){
+            const r = pdAt(grid[i],Bf,st);
+            yPB[i] = r.pd.psi; yDB[i] = r.pd.del;
+            if(diag && ia===0 && Bf===Bmain){
+              const a = zAbs(r.J.rps)/Math.max(1e-300, zAbs(r.J.rpp));
+              const b = zAbs(r.J.rsp)/Math.max(1e-300, zAbs(r.J.rss));
+              if(a > xmaxRps){ xmaxRps = a; wRps = grid[i]; }
+              if(b > xmaxRsp) xmaxRsp = b;
+            }
+          }
+          const col = (multiF.length>1) ? COL[ib%6] : COL[ia%6];
+          const tag = (multiF.length>1) ? `${Bf} T` : `${th}°`;
+          if(mode === "abs"){
+            A.push({y:yPB, color:col, dash:true, label:`${th}° (${Bf} T)`});
+            D.push({y:yDB, color:col, dash:true, label:`${th}° (${Bf} T)`});
+            return;
+          }
+          const a1 = new Float64Array(NG), a2 = new Float64Array(NG);
+          for(let i=0;i<NG;i++){
+            const dP = yPB[i] - yP0[i], dD = wrap180(yDB[i] - yD0[i]);
+            if(mode === "diff"){ a1[i] = dP; a2[i] = dD; }
+            else if(mode === "rate"){
+              const f = Math.pow(Bf, nExp);
+              a1[i] = dP/f; a2[i] = dD/f;
+            }
+            else if(mode === "ratio"){
+              if(Math.abs(yP0[i]) < PSI_FLOOR){ a1[i] = NaN; if(diag) cutP++; }
+              else a1[i] = yPB[i]/yP0[i];
+              const near = (yD0[i] < DEL_EDGE) || (yD0[i] > 360-DEL_EDGE);
+              if(near){ a2[i] = NaN; if(diag) cutD++; } else a2[i] = yDB[i]/yD0[i];
+            }
+            else if(mode === "rho"){
+              const t0 = Math.tan(yP0[i]*RAD);
+              if(Math.abs(t0) < 1e-4){ a1[i] = NaN; if(diag) cutP++; }
+              else a1[i] = Math.tan(yPB[i]*RAD)/t0;
+              a2[i] = dD;
+            }
+            if(diag){
+              if(isFinite(a1[i])){ if(a1[i]<rPlo) rPlo=a1[i]; if(a1[i]>rPhi) rPhi=a1[i]; }
+              if(isFinite(a2[i])){ if(a2[i]<rDlo) rDlo=a2[i]; if(a2[i]>rDhi) rDhi=a2[i]; }
+            }
+          }
+          const lab = mode === "diff"  ? `${tag}  ΔΨ`
+                    : mode === "rate"  ? `${tag}  ΔΨ/B^${nExp}`
+                    : mode === "ratio" ? `${tag}  Ψ비`
+                    :                    `${tag}  |ρ비|`;
+          const lab2 = mode === "diff"  ? `${tag}  Δ(Δ)`
+                     : mode === "rate"  ? `${tag}  Δ(Δ)/B^${nExp}`
+                     : mode === "ratio" ? `${tag}  Δ비`
+                     :                    `${tag}  argρ비`;
+          A.push({y:a1, color:col, label:lab});
+          D.push({y:a2, color:col, label:lab2});
+        });
+      });
+      return {A, D};
+    }
+    let sMain = {A:[], D:[]};
+    if($("pnPsi").checked || $("pnDel").checked) sMain = buildEllSeries(we, true);
+    const ovP = [], ovD = [];
+    if($("ellDatOn").checked && mode === "abs"){
+      aoiUse.forEach((th,ia)=>{
+        const st = Math.sin(th*RAD);
+        const pp = [], dd = [];
+        for(const [ww,e1,e2] of RAW_ELL_E){
+          if(ww < wa || ww > wb) continue;
+          const J = fresnelIso({re:e1, im:e2}, st);
+          const r = psiDelta(J.rpp, J.rss);
+          pp.push([ww, r.psi]); dd.push([ww, r.del]);
+        }
+        if(pp.length){
+          ovP.push({pts:pp, color:COL[ia%6], radius:1.3, label:`실측ε→Ψ ${th}°`});
+          ovD.push({pts:dd, color:COL[ia%6], radius:1.3, label:`실측ε→Δ ${th}°`});
+        }
+      });
+    }
+    const dm = (mode !== "abs");
+    const pSer = dm ? sMain.A : sMain.A.concat(ovP);
+    const dSer = dm ? sMain.D : sMain.D.concat(ovD);
+    const tP = mode === "diff"  ? `ΔΨ = Ψ(${Bmain} T) − Ψ(0)  [deg]`
+             : mode === "rate"  ? `ΔΨ / B^${nExp}   [deg·T^−${nExp}]`
+             : mode === "ratio" ? `Ψ(${Bmain} T) / Ψ(0)   (잘 정의된 양이 아님)`
+             : mode === "rho"   ? `|ρ(${Bmain} T)/ρ(0)| = tanΨ(B)/tanΨ(0)`
+             : "Ψ (deg)";
+    const tD = mode === "diff"  ? `Δ(Δ) = Δ(${Bmain} T) − Δ(0)  [deg]`
+             : mode === "rate"  ? `Δ(Δ) / B^${nExp}   [deg·T^−${nExp}]`
+             : mode === "ratio" ? `Δ(${Bmain} T) / Δ(0)   (규약 의존 — 주의)`
+             : mode === "rho"   ? `arg[ρ(${Bmain} T)/ρ(0)] = Δ(B) − Δ(0)  [deg]`
+             : "Δ (deg)";
+    const ylabP = mode === "diff"  ? "ΔΨ (deg)"
+                : mode === "rate"  ? `ΔΨ / B^${nExp} (deg·T^−${nExp})`
+                : mode === "ratio" ? "Ψ(B) / Ψ(0)"
+                : mode === "rho"   ? "|ρ(B)/ρ(0)|"
+                :                    "Ψ (deg)";
+    const ylabD = mode === "diff"  ? "Δ(Δ) (deg)"
+                : mode === "rate"  ? `Δ(Δ) / B^${nExp} (deg·T^−${nExp})`
+                : mode === "ratio" ? "Δ(B) / Δ(0)"
+                : mode === "rho"   ? "arg[ρ(B)/ρ(0)] (deg)"
+                :                    "Δ (deg)";
+    if($("pnPsi").checked && pSer.length)
+      drawR0Panel($("cvPsi"), we, pSer, wa0, wb, tP,
+                  1e9, -1e9, null, null, [null, null], WNX, ylabP);
+    if($("pnDel").checked && dSer.length)
+      drawR0Panel($("cvDel"), we, dSer, wa0, wb,
+                  tD + " — " + (DCONV>0 ? "e^(−iωt)" : "e^(+iωt), WVASE"),
+                  1e9, -1e9, null, null, [null, null], WNX, ylabD);
+
+    // ---------- 저주파 줌 패널 (기본 0–100 cm⁻¹) ----------
+    if($("pnPsiZ") && ($("pnPsiZ").checked || $("pnDelZ").checked)){
+      const zmax = Math.max(5, num("ellZmax"));
+      const NZ = 1200, wz = new Float64Array(NZ);
+      for(let i=0;i<NZ;i++) wz[i] = 0.05 + (zmax-0.05)*i/(NZ-1);
+      const sZ = buildEllSeries(wz, false);
+      if($("pnPsiZ").checked && sZ.A.length)
+        drawR0Panel($("cvPsiZ"), wz, sZ.A, 0, zmax, tP + "  — 줌",
+                    1e9, -1e9, null, null, [null, null], WNX, ylabP);
+      if($("pnDelZ").checked && sZ.D.length)
+        drawR0Panel($("cvDelZ"), wz, sZ.D, 0, zmax, tD + "  — 줌",
+                    1e9, -1e9, null, null, [null, null], WNX, ylabD);
+    }
+
+    // ---------- B 스윕 패널: 고정 ω 에서 Ψ, Δ 의 자기장 의존 ----------
+    let bnote = "";
+    if($("pnPsiB") && ($("pnPsiB").checked || $("pnDelB").checked)){
+      const wl = $("ellBw").value.split(/[,\s]+/).map(parseFloat)
+                  .filter(v=>isFinite(v) && v>0).slice(0,6);
+      const Bmax = Math.max(1, num("ellBmax")), NB = 201;
+      const Bg = new Float64Array(NB);
+      for(let i=0;i<NB;i++) Bg[i] = Bmax*i/(NB-1);
+      const st = Math.sin((aoi[0]||65)*RAD);
+      const sPB = [], sDB = [];
+      wl.forEach((ww,iw)=>{
+        const p0 = pdAt(ww,0,st).pd;
+        const yP = new Float64Array(NB), yD = new Float64Array(NB);
+        for(let i=0;i<NB;i++){
+          const r = pdAt(ww,Bg[i],st).pd;
+          yP[i] = r.psi - p0.psi; yD[i] = wrap180(r.del - p0.del);
+        }
+        sPB.push({y:yP, color:COL[iw%6], label:`${ww} cm⁻¹`});
+        sDB.push({y:yD, color:COL[iw%6], label:`${ww} cm⁻¹`});
+        // 약한장(1 T)에서 뽑은 순수 B² 외삽 — 어디서 B² 가 깨지는지 보기 위함
+        const rr = pdAt(ww,1,st).pd;
+        const cP = (rr.psi - p0.psi), cD = wrap180(rr.del - p0.del);
+        const qP = new Float64Array(NB), qD = new Float64Array(NB);
+        for(let i=0;i<NB;i++){ qP[i] = cP*Bg[i]*Bg[i]; qD[i] = cD*Bg[i]*Bg[i]; }
+        sPB.push({y:qP, color:COL[iw%6], dash:true, label:`${ww} B² 외삽`});
+        sDB.push({y:qD, color:COL[iw%6], dash:true, label:`${ww} B² 외삽`});
+        const i17 = NB-1;
+        if(Math.abs(qP[i17]) > 1e-12)
+          bnote += `${ww}: B²편차 ${(100*(yP[i17]/qP[i17]-1)).toFixed(1)}% @${Bmax}T  `;
+      });
+      if($("pnPsiB").checked && sPB.length)
+        drawR0Panel($("cvPsiB"), Bg, sPB, 0, Bmax,
+                    `ΔΨ vs B  (θ = ${aoi[0]||65}°)  [deg]`,
+                    1e9, -1e9, null, null, [null, null]);
+      if($("pnDelB").checked && sDB.length)
+        drawR0Panel($("cvDelB"), Bg, sDB, 0, Bmax,
+                    `Δ(Δ) vs B  (θ = ${aoi[0]||65}°)  [deg]`,
+                    1e9, -1e9, null, null, [null, null]);
+    }
+
+    let txt = useB
+      ? `일반화 타원계 (B = ${Bmain} T, θ = ${aoi[0]}°)\n`
+        + `max |r_ps/r_pp| = ${xmaxRps.toExponential(3)} @ ${wRps.toFixed(0)} cm⁻¹   `
+        + `max |r_sp/r_ss| = ${xmaxRsp.toExponential(3)}`
+      : `B = 0 (등방 2상 Fresnel).「자기장 반영」을 켜면 p↔s 변환항이 계산됩니다.`;
+    if(mode === "rate")
+      txt += `\nΔΨ/B^${nExp} 범위 ${rPlo.toExponential(3)} ~ ${rPhi.toExponential(3)}   `
+           + `Δ(Δ)/B^${nExp} 범위 ${rDlo.toExponential(3)} ~ ${rDhi.toExponential(3)}`
+           + (multiF.length>1 ? `   (필드 ${multiF.length}개 겹침 — 곡선이 포개지면 B^${nExp} 성립)` : "");
+    else if(mode === "ratio" || mode === "rho"){
+      const f = v => isFinite(v) ? v.toFixed(6) : "—";
+      txt += mode === "rho"
+        ? `\n|ρ 비| 범위 ${f(rPlo)} ~ ${f(rPhi)}   arg ρ 비 범위 ${f(rDlo)} ~ ${f(rDhi)} deg`
+        : `\nΨ 비 범위 ${f(rPlo)} ~ ${f(rPhi)}   Δ 비 범위 ${f(rDlo)} ~ ${f(rDhi)}`;
+      if(cutP || cutD) txt += `\n가드로 끊은 점: Ψ ${cutP}, Δ ${cutD}`;
+    }
+    if(bnote) txt += `\n${bnote}`;
+    if($("ellOut")) $("ellOut").textContent = txt;
+  }
+
   // ---------- readouts ----------
   if($("out300")){
-    const S=c=>c.wp*c.wp/(60*c.g);
+    const S=c=>c.wp*c.wp/(SIGC*c.g);
     const s3=carriers300.reduce((a,c)=>a+S(c),0);
     const t3=parseFloat($("sdcTarget300").value);
     const sw3=carriers300.reduce((a,c)=>a+c.wp*c.wp,0);
@@ -1788,12 +2740,24 @@ function update(){
   carriers.forEach((c,i)=>{
     $("wcout"+i).textContent =
       `ωc(${Bmain} T) = ${sgn(wc_signed(c,Bmain))} cm⁻¹   ωc/γ = ${Bmain>0?(Math.abs(wc_signed(c,Bmain))/c.g).toFixed(2):"0"}\n`+
-      `n = ${nOf(c).toExponential(2)} cm⁻³   μ = ${muOf(c).toExponential(2)} cm²/Vs`;
+      `n = ${nOf(c).toExponential(2)} cm⁻³   μ = ${muOf(c).toExponential(2)} cm²/Vs`+
+      ((c.wB||0)&&Bmain>0
+        ? `\nΔωp²/ωp²(${Bmain} T) = ${(100*(wp2Eff(c,Bmain)/(c.wp*c.wp)-1)).toFixed(3)} %`
+        : "");
   });
   const swT0 = carriers.reduce((s,c)=>s+c.wp*c.wp,0);
+  const wstar0 = Math.sqrt(swT0/Math.max(1e-9,epsinf));
   const wavgMain = carriers.reduce((s,c)=>s+(c.wp*c.wp/swT0)*wc_signed(c,Bmain),0);
+  const swB = carriers.reduce((s,c)=>s+wp2Eff(c,Bmain),0);
+  const dSW = swT0>0 ? swB/swT0 - 1 : 0;
+  const dEps = epsinf>0 ? AEPS*Bmain*Bmain/epsinf : 0;
+  // 강체 edge 이동: ω* = sqrt(Σωp²/ε_scr) ⇒ δ ≡ Δω*/ω* = ½(Δωp²/ωp² − Δε∞/ε∞)
+  const dShift = 0.5*(dSW - dEps);
   $("wcMain").textContent = Bmain>0
     ? `⟨ωc⟩(${Bmain} T) = ${sgn(wavgMain)} cm⁻¹   δ = ${(Math.abs(wavgMain)/2).toFixed(2)} cm⁻¹`
+      + ((dSW||dEps) ? `\nΔΣωp²/Σωp² = ${(100*dSW).toFixed(3)} %   `
+                     + `Δω*/ω* = ${(100*dShift).toFixed(4)} %   `
+                     + `Δω* = ${(dShift*wstar0).toFixed(2)} cm⁻¹` : "")
     : "B = 0 (ratio 곡선 없음)";
   const swT = carriers.reduce((s,c)=>s+c.wp*c.wp,0);
   const wstar = Math.sqrt(swT/epsinf);
@@ -1803,7 +2767,7 @@ function update(){
   const nmin = Math.min(nE, nH);
   const imb = nmin>0 ? Math.abs(nE-nH)/nmin : Infinity;
   // absolute densities [cm⁻³] and conductivity-weighted mobilities per type
-  const NE = 1.11486e13*nE, NH = 1.11486e13*nH;
+  const NE = NCONST*nE, NH = NCONST*nH;
   const muAvg = t => {           // σ-weighted ⟨μ⟩ = Σσ_j / Σ(n_j e)
     const sel = carriers.filter(c=>c.type===t);
     const num = sel.reduce((s,c)=>s + nOf(c)*muOf(c), 0);
@@ -1813,8 +2777,8 @@ function update(){
   const muE = muAvg("e"), muH = muAvg("h");
   const nRatio = NH>0 ? NE/NH : Infinity;
   const muRatio = muH>0 ? muE/muH : Infinity;
-  const sdc2D = carriers.reduce((s,c)=>s+c.wp*c.wp/(60*c.g),0);
-  const sdc1D = cmp.wp*cmp.wp/(60*cmp.g);
+  const sdc2D = carriers.reduce((s,c)=>s+c.wp*c.wp/(SIGC*c.g),0);
+  const sdc1D = cmp.wp*cmp.wp/(SIGC*cmp.g);
   const sdcT = parseFloat($("sdcTarget").value);
   const rho = 1e6/sdc2D;
   // ε₂ at the R(0) minimum (B=0; ε₂⁺=ε₂⁻)
@@ -1848,7 +2812,8 @@ function update(){
   for(const c of curves){
     const wavg = c.model==="1D"
       ? wc_signed(cmp, c.B)
-      : carriers.reduce((s,cc)=>s + (cc.wp*cc.wp/swT)*wc_signed(cc,c.B), 0);
+      : (()=>{ const sw=carriers.reduce((a,cc)=>a+wp2Eff(cc,c.B),0);
+               return carriers.reduce((s,cc)=>s+(wp2Eff(cc,c.B)/sw)*wc_signed(cc,c.B),0); })();
     // dip in 2500–2990
     let dmin=1e9, wd=0;
     for(let i=0;i<NW;i++) if(w[i]>2500&&w[i]<2990&&c.y[i]<dmin){dmin=c.y[i];wd=w[i];}
@@ -1883,7 +2848,7 @@ function update(){
     {y:computeSigma1(wArr, Bmain, +1, epsinf, carriers, lors), color:"#1c4587", label:"σ₁⁺ ("+Bmain+" T)"},
     {y:computeSigma1(wArr, Bmain, -1, epsinf, carriers, lors), color:"#b3261e", dash:true, label:"σ₁⁻ ("+Bmain+" T)"}];
   if($("pnSF").checked)
-    drawSigmaPanel($("cvSF"), w, sigSeries(w), 2, farMax,
+    drawSigmaPanel($("cvSF"), w, sigSeries(w), 0, farMax,
                    "σ₁±(ω) [(Ω·cm)⁻¹] — Far-IR, CR (log)",
                    [axOv("axSFy0"), axOv("axSFy1")]);
   if($("pnSM").checked){
@@ -1916,7 +2881,7 @@ function update(){
     sxy.push({pts:RAW_TRANSPORT.xy, color:"#1f4fd8", label:"raw ρxy"});
   }
   if($("cmpOn").checked){
-    const l1 = [{n:1.11486e13*cmp.m*cmp.wp*cmp.wp, mu:9336/(cmp.g*cmp.m),
+    const l1 = [{n:NCONST*cmp.m*cmp.wp*cmp.wp, mu:MUC/(cmp.g*cmp.m),
                  sign:(cmp.type==="e"?-1:+1)}];
     const rxx1 = new Float64Array(NB), rxy1 = new Float64Array(NB);
     for(let i=0;i<NB;i++){ const t = twoBandRho(l1, Bg[i]);
@@ -1957,6 +2922,32 @@ $("gp1").onclick  = ()=>setGExp(1,"gp1");
 $("gp23").onclick = ()=>setGExp(2/3,"gp23");
 $("gph").onclick  = ()=>setGExp(0.5,"gph");
 $("gpm").onclick  = ()=>setGExp(-1,"gpm");
+function setWExp(q, id){
+  WEXP = q;
+  for(const t of ["wq2","wq1","wqh"]) $(t).classList.toggle("on", t===id);
+  schedule();
+}
+$("wq2").onclick = ()=>setWExp(2,"wq2");
+$("wq1").onclick = ()=>setWExp(1,"wq1");
+$("wqh").onclick = ()=>setWExp(0.5,"wqh");
+function setDConv(v, id){
+  DCONV = v;
+  for(const t of ["ecM","ecP"]) $(t).classList.toggle("on", t===id);
+  schedule();
+}
+let ELLMODE = "abs";
+function setEllMode(m, id){
+  ELLMODE = m;
+  for(const t of ["emA","emD","emR","emP","emT"]) $(t).classList.toggle("on", t===id);
+  schedule();
+}
+$("emA").onclick = ()=>setEllMode("abs","emA");
+$("emD").onclick = ()=>setEllMode("diff","emD");
+$("emR").onclick = ()=>setEllMode("ratio","emR");
+$("emP").onclick = ()=>setEllMode("rho","emP");
+$("emT").onclick = ()=>setEllMode("rate","emT");
+$("ecM").onclick = ()=>setDConv(+1,"ecM");
+$("ecP").onclick = ()=>setDConv(-1,"ecP");
 $("aEpsS").oninput = e=>setAEps(+e.target.value, "slider");
 $("aEps").oninput  = e=>setAEps(+e.target.value, "num");
 $("epsinfS").oninput = e=>setEpsInf(+e.target.value, "slider");
@@ -2015,7 +3006,9 @@ $("sdcProp").onclick = ()=>{ $("sdcProp").classList.add("on");
   $("sdcOther").classList.remove("on"); enforceSDC(null);
   refreshCarrierInputs(); schedule(); };
 $("rawOn").oninput = schedule;
-["mdlOn","partsOn","ellOn","farMax","midMax","axFy0","axFy1","axMy0","axMy1","axSFy0","axSFy1",
+["pnPsi","pnDel","pnPsiZ","pnDelZ","pnPsiB","pnDelB","ellAOI","ellWmin","ellWmax",
+ "ellBon","ellDatOn","ellRateN","ellZmax","ellBw","ellBmax",
+ "mdlOn","partsOn","ellOn","farMax","midMax","axFy0","axFy1","axMy0","axMy1","axSFy0","axSFy1",
  "axSMy0","axSMy1","axRx0","axRx1","axXXy0","axXXy1","axXYy0","axXYy1"]
   .forEach(id=>$(id).oninput = schedule);
 
@@ -2080,13 +3073,19 @@ function updateExtraStats(){
 const PANELS = [["pnRatio","wrapRatio"],["pnDiff","wrapDiff"],
                 ["pnF","wrapF"],["pnM","wrapM"],
                 ["pnSF","wrapSF"],["pnSM","wrapSM"],
-                ["pnRxx","wrapRxx"],["pnRxy","wrapRxy"]];
+                ["pnRxx","wrapRxx"],["pnRxy","wrapRxy"],
+                ["pnPsi","wrapPsi"],["pnDel","wrapDel"],
+                ["pnPsiZ","wrapPsiZ"],["pnDelZ","wrapDelZ"],
+                ["pnPsiB","wrapPsiB"],["pnDelB","wrapDelB"]];
 // graph groups, reorderable via ▲▼
 let GROUPS = [
   {id:"ratiowrap", label:"ratio / difference",  boxes:["pnRatio","pnDiff"]},
   {id:"r0wrap",    label:"R(0) Far / Mid",      boxes:["pnF","pnM"]},
   {id:"swrap",     label:"σ₁± Far / Mid",       boxes:["pnSF","pnSM"]},
   {id:"dcwrap",    label:"ρxx / ρxy",           boxes:["pnRxx","pnRxy"]},
+  {id:"ellwrap",   label:"Ψ / Δ (타원계)",       boxes:["pnPsi","pnDel"]},
+  {id:"ellZwrap",  label:"Ψ / Δ 저주파 줌",      boxes:["pnPsiZ","pnDelZ"]},
+  {id:"ellBwrap",  label:"Ψ / Δ vs B",          boxes:["pnPsiB","pnDelB"]},
 ];
 function buildOrderUI(){
   const host = $("orderList"); host.innerHTML = "";
@@ -2173,17 +3172,84 @@ $("pwidth").oninput  = e=>setPWidth(+e.target.value, "slider");
 $("pwidthN").oninput = e=>setPWidth(+e.target.value, "num");
 
 // ---- session save/load ----
+// id 가 붙은 모든 input/textarea/select 와 토글 버튼의 on 상태를 통째로 담는다.
+// 개별 id 를 나열하지 않으므로 새 컨트롤을 추가해도 자동으로 따라온다.
+const SAVE_KEY = "lasb_sim_state_v1";
+function collectUI(){
+  const vals = {}, tg = {};
+  document.querySelectorAll("input[id], textarea[id], select[id]").forEach(e=>{
+    if(e.type === "file") return;
+    if(e.id === "kkPaste" && e.value.length > 200000) return;   // 너무 큰 붙여넣기는 제외
+    vals[e.id] = (e.type === "checkbox") ? e.checked : e.value;
+  });
+  document.querySelectorAll(".toggle button[id]").forEach(e=>
+    tg[e.id] = e.classList.contains("on"));
+  return {vals, tg};
+}
 function collectState(){
-  const ids = ["epsinf","sdcTarget","fwhm","Bnum","fields","xmin","xmax","ymin","ymax","mask"];
-  const st = {inputs:{}, carriers:JSON.parse(JSON.stringify(carriers)),
-              cmp:JSON.parse(JSON.stringify(cmp)),
-              cmpOn:$("cmpOn").checked, cmpSWlock:$("cmpSWlock").checked,
-              multiOn:$("multiOn").checked, lorentz:[]};
-  for(const id of ids) st.inputs[id] = $(id).value;
-  for(const k of [0,1,2,3]) st.lorentz.push({on:$("L"+k+"on").checked,
-    w0:$("L"+k+"w0").value, wp:$("L"+k+"wp").value,
-    g:$("L"+k+"g").value, wc:$("L"+k+"wc").value});
-  return st;
+  const ui = collectUI();
+  return {v:2, ui,
+          carriers: JSON.parse(JSON.stringify(carriers)),
+          cmp: JSON.parse(JSON.stringify(cmp)),
+          wz: JSON.parse(JSON.stringify(typeof WZ !== "undefined" ? WZ : {}))};
+}
+function applyState(st){
+  if(!st) return;
+  // v1(구버전) 호환: inputs / lorentz 배열 형식
+  if(st.inputs){
+    for(const [id,v] of Object.entries(st.inputs)) if($(id)) $(id).value = v;
+    (st.lorentz||[]).forEach((L,k)=>{ if($("L"+k+"on")){
+      $("L"+k+"on").checked = !!L.on; $("L"+k+"w0").value=L.w0;
+      $("L"+k+"wp").value=L.wp; $("L"+k+"g").value=L.g; $("L"+k+"wc").value=L.wc; }});
+    if($("cmpOn")) $("cmpOn").checked = !!st.cmpOn;
+    if($("cmpSWlock")) $("cmpSWlock").checked = !!st.cmpSWlock;
+    if($("multiOn")) $("multiOn").checked = !!st.multiOn;
+  }
+  if(st.ui){
+    for(const [id,v] of Object.entries(st.ui.vals||{})){
+      const e = $(id); if(!e) continue;
+      if(e.type === "checkbox") e.checked = !!v; else e.value = v;
+    }
+    // 토글은 onclick 을 눌러 전역 변수(GEXP, WEXP, DCONV, ELLMODE …)까지 맞춘다
+    for(const [id,on] of Object.entries(st.ui.tg||{}))
+      if(on && $(id) && $(id).onclick) $(id).onclick();
+  }
+  if(st.carriers){
+    carriers.length = 0;
+    for(const c of st.carriers) carriers.push({...c});
+    if($("ncar")) $("ncar").value = carriers.length;
+  }
+  if(st.cmp) Object.assign(cmp, st.cmp);
+  if(st.wz && typeof WZ !== "undefined") Object.assign(WZ, st.wz);
+  // 슬라이더-숫자 쌍 동기화
+  if($("Bslider")) $("Bslider").value = Math.min(35, parseFloat($("Bnum").value)||17.5);
+  if($("epsinfS")) $("epsinfS").value = Math.min(30, Math.max(1, parseFloat($("epsinf").value)||8.79));
+  if($("cmpMn")){ $("cmpMn").value = cmp.m; $("cmpMs").value = cmp.m;
+    $("cmpWp").value = cmp.wp; $("cmpWps").value = Math.min(20000, cmp.wp);
+    $("cmpG").value = cmp.g; $("cmpGs").value = Math.log10(Math.max(cmp.g,1e-6)); }
+  buildCarrierUI(); schedule();
+  if(typeof wzRender === "function" && $("wzNav")) wzRender();
+}
+// ---- 자동 저장 (localStorage) ----
+let AUTOSAVE_T = null;
+function autoSave(){
+  if(!$("autoSave") || !$("autoSave").checked) return;
+  clearTimeout(AUTOSAVE_T);
+  AUTOSAVE_T = setTimeout(()=>{
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(collectState()));
+         if($("autoSaveMsg")) $("autoSaveMsg").textContent =
+           "저장됨 " + new Date().toLocaleTimeString();
+    }catch(e){ if($("autoSaveMsg")) $("autoSaveMsg").textContent = "저장 실패: "+e.name; }
+  }, 700);
+}
+function restoreSaved(){
+  try{
+    const t = localStorage.getItem(SAVE_KEY);
+    if(!t) return false;
+    applyState(JSON.parse(t));
+    if($("autoSaveMsg")) $("autoSaveMsg").textContent = "이전 세션 복원됨";
+    return true;
+  }catch(e){ return false; }
 }
 $("saveBtn").onclick = ()=>{
   const blob = new Blob([JSON.stringify(collectState(),null,1)],{type:"application/json"});
@@ -2194,25 +3260,16 @@ $("saveBtn").onclick = ()=>{
 $("loadFile").onchange = ev=>{
   const f = ev.target.files[0]; if(!f) return;
   f.text().then(t=>{
-    try{
-      const st = JSON.parse(t);
-      for(const [id,v] of Object.entries(st.inputs||{})) if($(id)) $(id).value = v;
-      if(st.carriers) st.carriers.forEach((c,i)=>{ if(carriers[i]) Object.assign(carriers[i], c); });
-      if(st.cmp) Object.assign(cmp, st.cmp);
-      $("cmpOn").checked = !!st.cmpOn; $("cmpSWlock").checked = !!st.cmpSWlock;
-      $("multiOn").checked = !!st.multiOn;
-      (st.lorentz||[]).forEach((L,k)=>{ if($("L"+k+"on")){
-        $("L"+k+"on").checked = !!L.on; $("L"+k+"w0").value=L.w0;
-        $("L"+k+"wp").value=L.wp; $("L"+k+"g").value=L.g; $("L"+k+"wc").value=L.wc; }});
-      $("Bslider").value = Math.min(35, parseFloat($("Bnum").value)||17.5);
-      $("epsinfS").value = Math.min(30, Math.max(1, parseFloat($("epsinf").value)||8.79));
-      $("cmpMn").value = cmp.m; $("cmpMs").value = cmp.m;
-      $("cmpWp").value = cmp.wp; $("cmpWps").value = Math.min(20000, cmp.wp);
-      $("cmpG").value = cmp.g; $("cmpGs").value = Math.log10(Math.max(cmp.g,1e-6));
-      buildCarrierUI(); schedule();
-    }catch(e){ alert("JSON 파싱 실패: "+e); }
+    try{ applyState(JSON.parse(t)); autoSave(); }
+    catch(e){ alert("JSON 파싱 실패: "+e); }
   });
 };
+$("resetBtn").onclick = ()=>{
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  if($("autoSaveMsg")) $("autoSaveMsg").textContent = "초기화됨 — 새로고침하면 기본값";
+};
+document.addEventListener("input", autoSave, true);
+document.addEventListener("click", e=>{ if(e.target.closest("button")) autoSave(); }, true);
 
 let lastData = null;
 document.getElementById("exportBtn").onclick = ()=>{
@@ -2298,6 +3355,8 @@ buildExtraUI();
 buildOrderUI();
 resizeCanvas();
 syncPanels();
+// 이전 세션 복원 — 모든 UI 가 만들어진 뒤에 적용해야 한다.
+setTimeout(()=>{ restoreSaved(); }, 0);
 
 /* ══════════════ TAB B: segment merge + gold absolute reflectivity ══════════
    Gold Drude: ε(ω) = ε∞ − ωp²/(ω(ω+iγ)),  Gaussian, e^(−iωt), ω in cm⁻¹
@@ -2305,7 +3364,7 @@ syncPanels();
    γ(T) = γ(300K)·ρ(T)/ρ(300K)   (n fixed, γ only — per user's prescription)
    ρ(T): Matula 1979 Table 5 (MATULA_AU = [T(K), ρ_intrinsic, ρ_total] μΩ·cm)
    ─────────────────────────────────────────────────────────────────────── */
-const EV2CM = 8065.54, TAU2G = 5308.84;
+const EV2CM = SI_E/(SI_H*SI_C*100), TAU2G = 1e15/(2*Math.PI*SI_CCM);
 let SEGS = [];                 // {name,T,band,w[],r[],scale,wmin,wmax,on}
 let MERGED = null;             // {w,r,rau,rabs,T}
 
@@ -2679,21 +3738,852 @@ $b("bToMain").onclick=()=>{
   buildExtraUI(); showTab("A"); schedule();
 };
 
+
+// ═════════════ TAB D : Kramers–Kronig 변환 (R → σ) ═════════════
+// KK_sjm.m (H. S. Choi, KK200.FOR 계열) 과 동일한 식·동일한 이산화.
+//   Θ(ω) = Θ1 + Θ2 + Θ3,   r = −√R·e^(iθ)
+//   n = (1−R)/(1+R−2√R cosθ),  k = 2√R sinθ/(1+R−2√R cosθ)
+//   σ1 = ω ε2/(4π·4.775) = ω ε2/60,  σ2 = −ω(ε1−1)/60
+// 검증(node): ε→1 인 Drude+Lorentz 해석 모델을 0.5–2×10⁶ cm⁻¹ 로 넣으면
+//   |Δθ| ≲ 1×10⁻⁷ rad, σ1 상대오차 < 0.001 % 로 원 모델을 복원한다.
+
+// Θ2 — 데이터 구간의 주값 적분. 특이 구간 두 칸은 중점법(원본과 동일).
+function kkTheta2(w, R){
+  const N = w.length, TH = new Float64Array(N);
+  for(let i=2;i<N-2;i++){
+    const wi = w[i], Ri = R[i], pre = wi/Math.PI;
+    let s = 0, t1 = pre*Math.log(R[0]/Ri)/(wi*wi - w[0]*w[0]);
+    for(let j=1;j<=i-1;j++){
+      const t2 = pre*Math.log(R[j]/Ri)/(wi*wi - w[j]*w[j]);
+      s += 0.5*(t1+t2)*(w[j]-w[j-1]); t1 = t2;
+    }
+    s += pre*4*Math.log((R[i-1]+Ri)/(2*Ri))/((wi-w[i-1])*(3*wi+w[i-1]))*(wi-w[i-1]);
+    s += pre*4*Math.log((R[i+1]+Ri)/(2*Ri))/((wi-w[i+1])*(3*wi+w[i+1]))*(w[i+1]-wi);
+    t1 = pre*Math.log(R[i+1]/Ri)/(wi*wi - w[i+1]*w[i+1]);
+    for(let k=i+1;k<=N-2;k++){
+      const t2 = pre*Math.log(R[k+1]/Ri)/(wi*wi - w[k+1]*w[k+1]);
+      s += 0.5*(t1+t2)*(w[k+1]-w[k]); t1 = t2;
+    }
+    TH[i] = s;
+  }
+  return TH;
+}
+// Θ1 — 저주파 외삽. mode: "const"(해석식) | "hr" | "drude"(탭 A 모델, 수치적분)
+function kkTheta1(w, R, i, mode, Rlow){
+  const w1 = w[0], R1 = R[0], wi = w[i], Ri = R[i];
+  if(mode === "const")
+    return Math.log(R1/Ri)*Math.log((w1+wi)/(wi-w1))/(2*Math.PI);
+  const A = (1-R1)/Math.sqrt(w1);
+  const f = (mode === "hr")
+    ? x => Math.min(0.999999, Math.max(1e-9, 1 - A*Math.sqrt(x)))
+    : Rlow;
+  const M = 600, la = Math.log(1e-6), lb = Math.log(w1);
+  let s = 0, px = 0, pg = 0, first = true;
+  for(let m=0;m<=M;m++){
+    const x = Math.exp(la + (lb-la)*m/M);
+    const g = wi/Math.PI*Math.log(f(x)/Ri)/(wi*wi - x*x);
+    if(!first) s += 0.5*(pg+g)*(x-px);
+    px = x; pg = g; first = false;
+  }
+  return s;
+}
+// Θ3 — 고주파 외삽. 원본 해석 급수, 단 항은 수렴할 때까지.
+function kkTheta3(w, R, i, s, wG){
+  const N = w.length, wef = w[N-1], Ref = R[N-1], wi = w[i], Ri = R[i];
+  const RG = Ref*Math.pow(wef/wG, s);
+  let t = Math.log(RG/Ri)*Math.log((wef-wi)/(wef+wi))/(2*Math.PI);
+  const A = wi/wef, B = wi/wG;
+  let sa = 0, sb = 0;
+  for(let n=0;n<400;n++){
+    const d = 2*n+1, ta = Math.pow(A,d)/(d*d), tb = Math.pow(B,d)/(d*d);
+    sa += ta; sb += tb;
+    if(ta < 1e-15 && tb < 1e-15) break;
+  }
+  return t + s/Math.PI*sa + (4-s)/Math.PI*sb;
+}
+function kkRun(w, R, opt){
+  const N = w.length, TH2 = kkTheta2(w, R);
+  const o = {w, R, th:new Float64Array(N), n:new Float64Array(N), k:new Float64Array(N),
+             e1:new Float64Array(N), e2:new Float64Array(N),
+             s1:new Float64Array(N), s2:new Float64Array(N)};
+  for(let i=2;i<N-2;i++){
+    const th = kkTheta1(w,R,i,opt.lowMode,opt.Rlow) + TH2[i] + kkTheta3(w,R,i,opt.s,opt.wG);
+    o.th[i] = th;
+    const sr = Math.sqrt(R[i]), den = 1 + R[i] - 2*sr*Math.cos(th);
+    const n = (1-R[i])/den, k = 2*sr*Math.sin(th)/den;
+    o.n[i]=n; o.k[i]=k; o.e1[i]=n*n-k*k; o.e2[i]=2*n*k;
+    o.s1[i]= w[i]*o.e2[i]/SIGC;
+    o.s2[i]=-w[i]*(o.e1[i]-1)/SIGC;
+  }
+  return o;
+}
+
+// ---------- 데이터 관리 ----------
+let KKSRC = "50", KKRAW = null, KKOUT = null;
+function kkParse(txt){
+  const out = [];
+  for(const line of txt.split(/[\r\n]+/)){
+    const t = line.trim();
+    if(!t || /^[#%!\/]/.test(t)) continue;
+    const p = t.split(/[\s,;\t]+/).map(Number);
+    if(p.length >= 2 && isFinite(p[0]) && isFinite(p[1])) out.push([p[0], p[1]]);
+  }
+  return out;
+}
+function kkPickRaw(){
+  if(KKSRC === "50" || KKSRC === "300"){
+    const lab = KKSRC === "50" ? "R_abs 50 K" : "R_abs 300 K";
+    const d = EMBED_R.find(e => e.label === lab);
+    return d ? d.pts.map(p => [p[0], p[1]]) : null;
+  }
+  if(KKSRC === "mg") return (typeof MERGED !== "undefined" && MERGED)
+    ? Array.from(MERGED.w, (ww,i) => [ww, MERGED.rabs[i]]) : null;
+  return kkParse($b("kkPaste").value);
+}
+function kkPrep(){
+  let pts = kkPickRaw();
+  if(!pts || pts.length < 20) return null;
+  pts = pts.filter(p => isFinite(p[0]) && isFinite(p[1]) && p[0] > 0)
+           .sort((a,b) => a[0]-b[0]);
+  // 중복 파수 제거
+  const uq = [];
+  for(const p of pts) if(!uq.length || p[0] > uq[uq.length-1][0] + 1e-9) uq.push(p);
+  const dec = Math.max(1, Math.round(numB("kkDec")));
+  const sel = dec > 1 ? uq.filter((_,i) => i % dec === 0 || i === uq.length-1) : uq;
+  const c = numB("kkScale"), d = numB("kkOff");
+  const w = new Float64Array(sel.length), R = new Float64Array(sel.length);
+  let clamp = 0;
+  for(let i=0;i<sel.length;i++){
+    w[i] = sel[i][0];
+    let v = c*sel[i][1] + d;
+    if(v >= 1){ v = 0.999999; clamp++; }
+    if(v <= 0){ v = 1e-6; clamp++; }
+    R[i] = v;
+  }
+  return {w, R, clamp, nRaw: uq.length};
+}
+// 탭 A Drude 모델을 저주파 외삽으로 쓰기 위한 R(ω)
+function kkDrudeR(){
+  const eps = num("epsinf"), cl = carriers.map(c => ({...c}));
+  const lors = [];
+  for(const k of [0,1,2,3]) if($("L"+k+"on") && $("L"+k+"on").checked)
+    lors.push({w0:num("L"+k+"w0"), wp:num("L"+k+"wp"), g:num("L"+k+"g"), wc:num("L"+k+"wc")||0});
+  const buf = new Float64Array(1);
+  return x => { buf[0] = Math.max(1e-4, x);
+                return Math.min(0.999999, Math.max(1e-9, computeR(buf,0,eps,cl,lors)[0])); };
+}
+
+// 탭 A 모델(B = 0)의 ε — TLS·Lorentz 포함
+function kkModelEps(om){
+  const lors = [];
+  for(const k of [0,1,2,3]) if($("L"+k+"on") && $("L"+k+"on").checked)
+    lors.push({w0:num("L"+k+"w0"), wp:num("L"+k+"wp"), g:num("L"+k+"g"), wc:num("L"+k+"wc")||0});
+  return epsAt(om, 0, num("epsinf"), carriers, lors, 0);
+}
+// 데이터 상단에서 R ∝ ω^(−s) 기울기 회귀
+function kkEstimateS(w, R){
+  const out = [];
+  for(const frac of [0.05, 0.10, 0.20, 0.30]){
+    const wmin = w[w.length-1]*(1-frac);
+    let n=0, sx=0, sy=0, sxx=0, sxy=0;
+    for(let i=0;i<w.length;i++){
+      if(w[i] < wmin || R[i] <= 0) continue;
+      const x = Math.log(w[i]), y = Math.log(R[i]);
+      n++; sx+=x; sy+=y; sxx+=x*x; sxy+=x*y;
+    }
+    if(n < 5) continue;
+    const slope = (n*sxy - sx*sy)/(n*sxx - sx*sx);
+    out.push({frac, wmin, n, s:-slope});
+  }
+  return out;
+}
+let KKTIMER = null;
+function kkSchedule(){ clearTimeout(KKTIMER); KKTIMER = setTimeout(updateD, 120); }
+
+function updateD(){
+  const p = kkPrep();
+  if(!p){ $b("kkInfo").textContent = "데이터 없음 — 소스를 고르거나 붙여넣으세요."; return; }
+  const lowMode = $b("kkLC").classList.contains("on") ? "const"
+                : $b("kkLH").classList.contains("on") ? "hr" : "drude";
+  const opt = {lowMode, s:numB("kkSex"), wG:Math.max(p.w[p.w.length-1]*1.01, numB("kkWG")),
+               Rlow: lowMode === "drude" ? kkDrudeR() : null};
+  const t0 = performance.now();
+  const o = kkRun(p.w, p.R, opt);
+  const ms = performance.now() - t0;
+  KKOUT = o;
+
+  // ---- 자체검증: 같은 격자·같은 외삽으로 탭 A 모델을 왕복시킨다 ----
+  let ver = null;
+  if($b("kkVer").checked){
+    const lors = [];
+    for(const k of [0,1,2,3]) if($("L"+k+"on") && $("L"+k+"on").checked)
+      lors.push({w0:num("L"+k+"w0"), wp:num("L"+k+"wp"), g:num("L"+k+"g"), wc:num("L"+k+"wc")||0});
+    const Rm = computeR(p.w, 0, num("epsinf"), carriers, lors);
+    const om = kkRun(p.w, Rm, opt);
+    const N = p.w.length;
+    const ex = new Float64Array(N), er = new Float64Array(N);
+    let Ik = 0, Ix = 0;
+    for(let i=0;i<N;i++){
+      const e = kkModelEps(p.w[i]);
+      ex[i] = p.w[i]*e.im/SIGC;
+      er[i] = (i<2 || i>=N-2) ? NaN : 100*(om.s1[i]/ex[i] - 1);
+      if(i>2 && i<N-2){
+        Ik += 0.5*(om.s1[i]+om.s1[i-1])*(p.w[i]-p.w[i-1]);
+        Ix += 0.5*(ex[i]+ex[i-1])*(p.w[i]-p.w[i-1]);
+      }
+    }
+    // |오차| < 5 % 인 최대 연속 구간
+    let bi=-1, bj=-1, ci=-1;
+    for(let i=2;i<N-2;i++){
+      const ok = isFinite(er[i]) && Math.abs(er[i]) < 5;
+      if(ok){ if(ci<0) ci=i; if(bi<0 || (i-ci) > (bj-bi)){ bi=ci; bj=i; } }
+      else ci=-1;
+    }
+    ver = {Rm, om, ex, er, fsum:Ik/Ix,
+           lo: bi>=0 ? p.w[bi] : NaN, hi: bj>=0 ? p.w[bj] : NaN};
+  }
+
+  const x0 = numB("kkX0"), x1 = Math.max(x0+10, numB("kkX1"));
+  const lg = $b("kkLog").checked;
+  const sub = (arr) => { const y = new Float64Array(arr.length);
+    for(let i=0;i<arr.length;i++) y[i] = (i<2 || i>=arr.length-2) ? NaN : arr[i];
+    return y; };
+  drawR0Panel($b("cvKR"), o.w, [{y:o.R, color:"#1f4fd8", label:"R (레벨 조정 후)"}],
+              x0, x1, "입력 R(ω)", 1.02, 0, null, null, [null,null]);
+  drawR0Panel($b("cvKT"), o.w, [{y:sub(o.th), color:"#8a3ffc", label:"θ (rad)"}],
+              x0, x1, "KK 위상 θ(ω)  [rad]", 1e9, -1e9, null, null, [null,null]);
+  const S1 = [{y:sub(o.s1), color:"#d92b2b", label:"σ₁"}];
+  const S2 = [{y:sub(o.s2), color:"#12a150", label:"σ₂"}];
+  if(ver){
+    const SV = [{y:sub(ver.ex), color:"#111", dash:true, label:"모델 σ₁ (정확값)"},
+                {y:sub(ver.om.s1), color:"#d92b2b", label:"KK 복원"}];
+    if(lg) drawSigmaPanel($b("cvKS1"), o.w, SV, x0, x1, "자체검증: σ₁ 모델 vs KK 복원 (log)");
+    else   drawR0Panel($b("cvKS1"), o.w, SV, x0, x1, "자체검증: σ₁ 모델 vs KK 복원",
+                       1e9, -1e9, null, null, [null,null]);
+    drawR0Panel($b("cvKS2"), o.w, [{y:ver.er, color:"#8a3ffc", label:"σ₁ 오차 [%]"}],
+                x0, x1, "자체검증: σ₁ 상대오차 [%]  (0 이 목표)",
+                1e9, -1e9, null, null, [null,null], WNX, "σ₁ relative error (%)");
+  }else{
+    if(lg) drawSigmaPanel($b("cvKS1"), o.w, S1, x0, x1, "σ₁(ω)  [(Ω·cm)⁻¹]  (log)");
+    else   drawR0Panel($b("cvKS1"), o.w, S1, x0, x1, "σ₁(ω)  [(Ω·cm)⁻¹]",
+                       1e9, -1e9, null, null, [null,null]);
+    // σ₂ 는 플라즈마 edge 에서 부호가 바뀌므로 로그축을 쓰지 않는다.
+    drawR0Panel($b("cvKS2"), o.w, S2, x0, x1, "σ₂(ω)  [(Ω·cm)⁻¹]  (선형 — edge 에서 부호 반전)",
+                1e9, -1e9, null, null, [null,null]);
+  }
+  drawR0Panel($b("cvKE1"), o.w, [{y:sub(o.e1), color:"#111", label:"ε₁"}],
+              x0, x1, "ε₁(ω)", 1e9, -1e9, null, null, [null,null]);
+  drawR0Panel($b("cvKE2"), o.w, [{y:sub(o.e2), color:"#d92b2b", label:"ε₂"}],
+              x0, x1, "ε₂(ω)", 1e9, -1e9, null, null, [null,null]);
+
+  // R 최소점(플라즈마 edge)에서의 값 — ε₂ ≈ 4√R_min 와 대조용
+  let im = 2, Rm = 1e9;
+  for(let i=2;i<o.w.length-2;i++)
+    if(o.w[i] > 1500 && o.w[i] < 6000 && o.R[i] < Rm){ Rm = o.R[i]; im = i; }
+  $b("kkInfo").textContent =
+    `N = ${p.w.length} (원본 ${p.nRaw}, 1/${Math.max(1,Math.round(numB("kkDec")))})   `
+    + `ω ${p.w[0].toFixed(1)}–${p.w[p.w.length-1].toFixed(0)} cm⁻¹\n`
+    + `R ${Math.min(...p.R).toFixed(5)} ~ ${Math.max(...p.R).toFixed(5)}`
+    + (p.clamp ? `   ⚠ 클램프 ${p.clamp}점 (R이 0–1 밖으로 나감)` : "");
+  $b("kkOut").textContent =
+    `Θ 계산 ${ms.toFixed(0)} ms   저주파 ${lowMode}   s = ${opt.s}   ω_G = ${opt.wG.toFixed(0)}\n`
+    + `edge 최소: ω = ${o.w[im].toFixed(1)} cm⁻¹, R = ${Rm.toFixed(5)}, `
+    + `θ = ${o.th[im].toFixed(4)}, ε₁ = ${o.e1[im].toFixed(3)}, ε₂ = ${o.e2[im].toFixed(3)}, `
+    + `σ₁ = ${o.s1[im].toFixed(1)}\n`
+    + `참고: 최소점에서 n ≈ 1 이면 ε₂ ≈ 4√R_min = ${(4*Math.sqrt(Rm)).toFixed(3)}`
+    + (ver ? `\n── 자체검증 (탭 A 모델 왕복) ──\n`
+        + `f-합 비 ∫σ₁(KK)/∫σ₁(모델) = ${ver.fsum.toFixed(4)}   `
+        + `|오차| < 5 % 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}\n`
+        + `σ₁ 오차: ` + [500,1000,2000,3069,5000].map(wq=>{
+            let i=2,b=1e18;
+            for(let j=2;j<o.w.length-2;j++){const d=Math.abs(o.w[j]-wq); if(d<b){b=d;i=j;}}
+            return `${wq}:${ver.er[i].toFixed(1)}%`; }).join("  ") : "");
+}
+
+// ---------- 배선 ----------
+function kkSetSrc(s, id){
+  KKSRC = s;
+  for(const t of ["kkS50","kkS300","kkSmg","kkSpa"]) $b(t).classList.toggle("on", t===id);
+  kkSchedule();
+}
+$b("kkS50").onclick  = ()=>kkSetSrc("50","kkS50");
+$b("kkS300").onclick = ()=>kkSetSrc("300","kkS300");
+$b("kkSmg").onclick  = ()=>kkSetSrc("mg","kkSmg");
+$b("kkSpa").onclick  = ()=>kkSetSrc("pa","kkSpa");
+$b("kkFile").onchange = e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = ev => { $b("kkPaste").value = ev.target.result; kkSetSrc("pa","kkSpa"); };
+  rd.readAsText(f);
+};
+function kkPair(sid, nid){
+  $b(sid).oninput = e => { $b(nid).value = e.target.value; kkSchedule(); };
+  $b(nid).oninput = e => { const v = +e.target.value;
+    if(isFinite(v)) $b(sid).value = Math.min(+$b(sid).max, Math.max(+$b(sid).min, v));
+    kkSchedule(); };
+}
+kkPair("kkScaleS","kkScale"); kkPair("kkOffS","kkOff"); kkPair("kkSexS","kkSex");
+for(const id of ["kkWG","kkX0","kkX1","kkLog","kkDec","kkPaste"])
+  $b(id).oninput = kkSchedule;
+function kkSetLow(id){
+  for(const t of ["kkLC","kkLH","kkLD"]) $b(t).classList.toggle("on", t===id);
+  kkSchedule();
+}
+$b("kkLC").onclick = ()=>kkSetLow("kkLC");
+$b("kkLH").onclick = ()=>kkSetLow("kkLH");
+$b("kkLD").onclick = ()=>kkSetLow("kkLD");
+$b("kkVer").oninput = kkSchedule;
+$b("kkEstS").onclick = ()=>{
+  const p = kkPrep(); if(!p) return;
+  const r = kkEstimateS(p.w, p.R);
+  $b("kkSest").textContent = "R ∝ ω^(−s) 회귀:\n"
+    + r.map(x=>`상단 ${(x.frac*100).toFixed(0)}% (${x.wmin.toFixed(0)}–${p.w[p.w.length-1].toFixed(0)}, `
+              + `${x.n}점): s = ${x.s.toFixed(3)}`).join("\n")
+    + (r.length ? `\n→ 제안 s = ${r[1] ? r[1].s.toFixed(2) : r[0].s.toFixed(2)} `
+                + `(상단 10% 기준; 창을 넓히면 ${r[2] ? r[2].s.toFixed(2) : "—"} 이므로 ±0.2 정도 불확실)` : "");
+};
+$b("kkRun").onclick = updateD;
+$b("kkCsv").onclick = ()=>{
+  if(!KKOUT) return;
+  let s = "w(cm-1),R,theta(rad),s1,s2,e1,e2,n,k\n";
+  for(let i=2;i<KKOUT.w.length-2;i++)
+    s += [KKOUT.w[i],KKOUT.R[i],KKOUT.th[i],KKOUT.s1[i],KKOUT.s2[i],
+          KKOUT.e1[i],KKOUT.e2[i],KKOUT.n[i],KKOUT.k[i]]
+         .map(v=>(+v).toPrecision(8)).join(",") + "\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([s], {type:"text/csv"}));
+  a.download = "KK_optical_constants.csv"; a.click();
+};
+
+
+// ═════════════ TAB E : 설정 마법사 ═════════════
+// 질문은 전부 시뮬레이터의 구체적 설정에 1:1 대응한다.
+// 자격 기준: "틀리면 결과가 조용히 망가지는가". 경고 문구의 숫자는
+// 이 프로젝트에서 실제로 계산한 값이다(표면층 편향, 레벨 민감도 등).
+const WZ = {step:0, sample:"", aniso:"", surf:"", oxide:0, rough:0,
+            abs:"", ref:"", segs:1, viaB:"", T:"", B:0, geom:"", pol:"",
+            goal:"", ibW:"", ellip:"", sSug:null, sdc:"", ne:"", mue:"", einf:""};
+
+const WZSTEPS = [
+  {t:["시료 형태","Sample geometry"],      gate:true},
+  {t:["결정 대칭","Crystal symmetry"],     gate:true},
+  {t:["표면 상태","Surface condition"],    gate:false},
+  {t:["데이터 종류","Data type"],          gate:true},
+  {t:["측정 조건","Measurement"],          gate:false},
+  {t:["목표","Goal"],                      gate:false},
+  {t:["데이터 위쪽","Above the data"],     gate:false},
+  {t:["알고 있는 값","Known values"],      gate:false},
+  {t:["요약 · 경고","Summary & flags"],    gate:false}
+];
+
+function wzOpt(key, val, label, sub){
+  const sel = WZ[key] === val ? " sel" : "";
+  return `<div class="wzopt${sel}" data-k="${key}" data-v="${val}">${label}`
+       + (sub ? `<small>${sub}</small>` : "") + `</div>`;
+}
+function wzNum(key, label, unit, step){
+  return `<div class="row"><label>${label}</label>`
+       + `<input type="number" data-n="${key}" value="${WZ[key]}" step="${step||1}"`
+       + ` style="flex:0 0 120px"><span style="font-size:11px;color:var(--dim)">${unit||""}</span></div>`;
+}
+// 현재 탭 D 데이터의 자동 요약 (단위·범위·금속성)
+function wzDataAuto(){
+  const p = (typeof kkPrep === "function") ? kkPrep() : null;
+  if(!p) return {ok:false, html:`<div class="wzmsg warn">` + T(
+    "탭 D 에 데이터가 아직 없다. 내장 R_abs 를 쓰거나 파일을 넣으면 여기서 자동 요약한다.",
+    "No data is loaded in the KK Transform tab yet. Load the built-in R_abs or a file and this box will summarise it automatically.")
+    + `</div>`};
+  const w0 = p.w[0], w1 = p.w[p.w.length-1], met = p.R[0] > 0.9;
+  const unit = (w1 > 300 && w1 < 1e6)
+    ? T("cm⁻¹ 로 보임","looks like cm⁻¹") : T("단위 확인 필요","check the units");
+  return {ok:true, metal:met, w0, w1, p,
+    html:`<div class="wzmsg ok"><b>` + T("자동 판정","Auto-detected") + `</b> — `
+      + T("확인만 하면 된다.","just confirm.") + `<br>`
+      + T("점 수","points") + ` ${p.w.length},  ` + T("범위","range")
+      + ` ${w0.toFixed(1)} – ${w1.toFixed(0)} (${unit}), R ${Math.min(...p.R).toFixed(4)} – ${Math.max(...p.R).toFixed(4)}<br>`
+      + (met ? T("금속성 (최저 ω 에서 R > 0.9)","Metallic (R > 0.9 at the lowest ω)")
+             : T("비금속성 (최저 ω 에서 R ≤ 0.9)","Non-metallic (R ≤ 0.9 at the lowest ω)"))
+      + " → " + T("저주파 외삽은 ","low-ω extrapolation should be ")
+      + (met ? T("Hagen–Rubens 또는 Drude 쪽이 맞다.","Hagen–Rubens or Drude.")
+             : T("상수 쪽이 맞다.","constant.")) + `</div>`};
+}
+
+function wzRender(){
+  const s = WZ.step;
+  $b("wzNav").innerHTML = WZSTEPS.map((x,i)=>
+    `<div class="wzstep ${i===s?"cur":""} ${i<s?"done":""} ${x.gate?"gate":""}" data-s="${i}">`
+    + `<span class="num">${x.gate?"★":i+1}</span>${T(x.t[0],x.t[1])}</div>`).join("");
+  $b("wzNav").querySelectorAll(".wzstep").forEach(e=>
+    e.onclick = ()=>{ WZ.step = +e.dataset.s; wzRender(); });
+
+  let h = "";
+  if(s === 0) h = `<h3>` + T("1. 시료가 반무한 벌크인가?",
+                             "1. Is the sample a semi-infinite bulk?") + `</h3>
+    <div class="q">` + T(
+      "2상(공기/반무한 매질) KK 와 이 도구의 반사율 모델은 모두 <b>반무한 벌크</b>를 전제한다. 박막이면 기판에서 되돌아온 빛이 섞이므로 같은 식을 쓸 수 없다.",
+      "Two-phase (air / semi-infinite medium) KK and every reflectivity model here assume a <b>semi-infinite bulk</b>. For a film, light returning from the substrate mixes in and the same equations no longer apply.")
+    + `</div>`
+    + wzOpt("sample","bulk", T("반무한 벌크 단결정 / 두꺼운 다결정","Semi-infinite bulk single crystal / thick polycrystal"),
+            T("빛이 뒷면까지 못 가거나, 가더라도 되돌아오지 않는다","Light never reaches the back face, or does not return from it"))
+    + wzOpt("sample","film", T("기판 위 박막","Thin film on a substrate"),
+            T("★ 2상 KK 불가. 두께와 기판 광학상수가 있어야 한다","★ Two-phase KK not applicable. Thickness and substrate optical constants are required"))
+    + wzOpt("sample","unknown", T("잘 모르겠다","Not sure"),
+            T("흡수계수 α 와 두께 d 로 판단: αd ≫ 1 이면 벌크로 봐도 된다","Judge from α and d: αd ≫ 1 means it may be treated as bulk"));
+
+  else if(s === 1) h = `<h3>` + T("2. 결정이 광학적으로 등방인가?",
+                                  "2. Is the crystal optically isotropic?") + `</h3>
+    <div class="q">` + T(
+      "이 도구의 ε 는 스칼라다(자기장이 켜지면 자이로트로픽 텐서로 확장되지만, 결정 이방성은 여전히 없다). 층상·저대칭 결정을 편광 없이 재면 면내 성분들이 섞인 값이 나온다.",
+      "ε is a scalar here (a magnetic field promotes it to a gyrotropic tensor, but crystal anisotropy is still absent). Measuring a layered or low-symmetry crystal without a polariser mixes the in-plane components.")
+    + `</div>`
+    + wzOpt("aniso","iso", T("등방 — cubic 결정 또는 비정질","Isotropic — cubic crystal or amorphous"),
+            T("그대로 진행하면 된다","Proceed as is"))
+    + wzOpt("aniso","aniso", T("이방성 — 단축/이축 결정","Anisotropic — uniaxial / biaxial crystal"),
+            T("★ 편광자를 쓰고 광축에 맞춰 쟀는지 확인할 것","★ Check that a polariser was used and aligned with an optic axis"))
+    + wzOpt("aniso","poly", T("다결정 / 면 방위 불명","Polycrystal / facet orientation unknown"),
+            T("면내 평균으로 해석해야 한다","Interpret the result as an in-plane average"));
+
+  else if(s === 2) h = `<h3>` + T("3. 표면 상태는?","3. Surface condition?") + `</h3>
+    <div class="q">` + T(
+      "벌크 타원계·KK 모두 표면층에 예민하다. 이 프로젝트에서 계산한 바로는 플라즈마 edge 최소점에서 <b>산화막 2 nm 만으로 ε₂ 가 −7.4 %</b>, 10 nm 면 −40 % 편향된다. edge 바로 위(ε₂ 가 작은 영역)에서는 거칠기 10 nm 가 +125 %.",
+      "Both bulk ellipsometry and KK are sensitive to surface layers. Calculated for this project: at the plasma-edge minimum a <b>2 nm oxide alone biases ε₂ by −7.4 %</b>, and 10 nm by −40 %. Just above the edge, where ε₂ is small, 10 nm of roughness gives +125 %.")
+    + `</div>`
+    + wzOpt("surf","cleaved", T("진공/글로브박스 벽개 직후","Freshly cleaved in vacuum / glovebox"),
+            T("표면층 무시해도 무방","Surface layer can be neglected"))
+    + wzOpt("surf","polished", T("연마 후 대기 노출","Polished, then exposed to air"),
+            T("산화막·손상층 예상 — 아래에 두께를 넣을 것","Oxide and damage layer expected — enter thicknesses below"))
+    + wzOpt("surf","asgrown", T("as-grown / 장기 보관","As-grown / stored for a long time"),
+            T("산화막 유력","An oxide is likely"))
+    + wzNum("oxide", T("예상 산화막","Expected oxide"), "nm", 0.5)
+    + wzNum("rough", T("예상 거칠기","Expected roughness"), "nm (rms)", 0.5);
+
+  else if(s === 3){
+    const a = wzDataAuto();
+    h = `<h3>` + T("4. 데이터가 절대반사율인가? ★","4. Is the data absolute reflectivity? ★") + `</h3>
+      <div class="q">` + T(
+        "R 의 <b>레벨</b>이 σ 를 지배한다. 금속처럼 R ≈ 1 이면 분모 1+R−2√R cosθ ≈ (1−√R)² 라, <b>레벨을 2 % 낮추면 σ₁ 이 30–95 % 움직인다</b>. 참고로 KK 위상 θ 자체는 전역 배율에 정확히 불변이다(|Δθ| &lt; 5×10⁻¹⁶).",
+        "The <b>level</b> of R dominates σ. For a metal with R ≈ 1 the denominator 1+R−2√R cosθ ≈ (1−√R)², so <b>lowering the level by 2 % moves σ₁ by 30–95 %</b>. Note that the KK phase θ itself is exactly invariant under a global rescaling (|Δθ| &lt; 5×10⁻¹⁶).")
+      + `</div>` + a.html
+      + wzOpt("abs","abs", T("절대반사율 (금 참조로 보정 완료)","Absolute reflectivity (gold-referenced)"),
+              T("탭 D 로 바로 갈 수 있다","Ready for the KK Transform tab"))
+      + wzOpt("abs","rel", T("상대반사율만 있음","Relative reflectivity only"),
+              T("★ 탭 B 에서 절대보정을 먼저 해야 한다","★ Do the absolute correction in the Reflectivity Merge tab first"))
+      + wzOpt("abs","unsure", T("모르겠다","Not sure"),
+              T("참조 스캔을 어떻게 잡았는지부터 확인할 것","Start by checking how the reference scan was taken"))
+      + `<div class="q" style="margin-top:12px">` + T("참조 방식","Reference method") + `</div>`
+      + wzOpt("ref","overcoat", T("시료에 금 증착 후 재측정 (overcoating)","Gold overcoating on the sample, re-measured"),
+              T("가장 신뢰도 높음","Most reliable"))
+      + wzOpt("ref","mirror", T("별도 금거울","Separate gold mirror"),
+              T("시료 크기·정렬 오차가 레벨로 들어간다","Sample size and alignment errors enter as a level error"))
+      + wzOpt("ref","none", T("참조 없음 / 불명","No reference / unknown"),
+              T("레벨 슬라이더로 불확실성을 직접 훑을 것","Sweep the level slider to map out the uncertainty"))
+      + wzNum("segs", T("이어 붙인 구간 수","Number of stitched segments"),
+              T("개 (far-IR / mid-IR / 타원계 …)","(far-IR / mid-IR / ellipsometry …)"),1);
+  }
+
+  else if(s === 4) h = `<h3>` + T("5. 측정 조건","5. Measurement conditions") + `</h3>
+    <div class="q">` + T(
+      "자기장 기하가 식을 완전히 바꾼다. 이 도구는 현재 <b>Faraday (B ∥ k)</b> 전용이다.",
+      "The field geometry changes the equations entirely. This tool currently supports <b>Faraday (B ∥ k)</b> only.")
+    + `</div>`
+    + wzNum("T", T("온도","Temperature"), "K", 5)
+    + wzNum("B", T("자기장","Magnetic field"), "T", 0.5)
+    + `<div class="q" style="margin-top:10px">` + T("기하","Geometry") + `</div>`
+    + wzOpt("geom","none", T("자기장 없음","No magnetic field"),"")
+    + wzOpt("geom","faraday", T("Faraday — B ∥ k (∥ 시료 법선)","Faraday — B ∥ k (∥ surface normal)"),
+            T("원편광 고유모드, ωc 1차 효과","Circular eigenmodes; effect is first order in ωc"))
+    + wzOpt("geom","voigt", T("Voigt — B ⊥ k (B 가 시료면 내)","Voigt — B ⊥ k (B in the sample plane)"),
+            T("선형 복굴절, ωc <b>2차</b> 효과. 수직입사 지원은 추가 예정",
+              "Linear birefringence; <b>second</b> order in ωc. Normal-incidence support is planned"))
+    + `<div class="q" style="margin-top:10px">` + T("Voigt 라면 편광자는?","If Voigt, what about the polariser?") + `</div>`
+    + wzOpt("pol","perp", T("B 에 수직 (R⊥)","Perpendicular to B (R⊥)"), T("신호 전부","Full signal"))
+    + wzOpt("pol","par", T("B 에 평행 (R∥)","Parallel to B (R∥)"),
+            T("B 무관 — 기준선으로 유용","Field-independent — useful as a baseline"))
+    + wzOpt("pol","none", T("편광자 없음","No polariser"),
+            T("★ ½(R∥+R⊥) 라 신호가 정확히 절반이 된다","★ ½(R∥+R⊥), so the signal is exactly halved"));
+
+  else if(s === 5) h = `<h3>` + T("6. 무엇을 얻고 싶은가?","6. What do you want to obtain?") + `</h3>
+    <div class="q">` + T("여기서 최종 경로가 정해진다.","This sets the final route.") + `</div>`
+    + wzOpt("goal","sigma", T("반사율에서 σ₁, σ₂ 뽑기","Extract σ₁, σ₂ from reflectivity"),
+            T("→ 탭 D (KK 변환)","→ KK Transform tab"))
+    + wzOpt("goal","fit", T("Drude–Lorentz 모델로 피팅","Fit a Drude–Lorentz model"),
+            T("→ 탭 A, 정량 피팅은 RefFIT","→ Magneto-Optics tab; quantitative fitting in RefFIT"))
+    + wzOpt("goal","mag", T("자기장 효과 보기 (R 비, Ψ/Δ)","Look at field effects (R ratio, Ψ/Δ)"),
+            T("→ 탭 A + Ψ/Δ 패널","→ Magneto-Optics tab + Ψ/Δ panels"))
+    + wzOpt("goal","merge", T("구간 이어 붙이고 절대반사율 만들기","Stitch segments and build absolute reflectivity"),
+            T("→ 탭 B","→ Reflectivity Merge tab"));
+
+  else if(s === 6){
+    h = `<h3>` + T("7. 데이터 위쪽에 무엇이 있나?","7. What lies above the data range?") + `</h3>
+      <div class="q">` + T(
+        "Θ₃ 의 고주파 외삽이 mid-IR σ₁ 까지 끌고 간다. 자체검증으로 확인한 바로는, 이 데이터 범위에서 ω_G 를 76643 에서 10⁷ 로 바꾸는 것만으로 1000 cm⁻¹ 의 σ₁ 오차가 <b>−21 % → −5 %</b> 로 줄었다.",
+        "The high-ω extrapolation in Θ₃ propagates all the way down to the mid-IR σ₁. The built-in self-check showed that, over this data range, changing ω_G from 76643 to 10⁷ alone reduced the σ₁ error at 1000 cm⁻¹ from <b>−21 % to −5 %</b>.")
+      + `</div>`
+      + wzNum("ibW", T("interband 시작 (대략)","Interband onset (approx.)"), "cm⁻¹", 500)
+      + wzOpt("ellip","yes", T("타원계 데이터가 따로 있다","Separate ellipsometry data is available"),
+              T("범위를 넓혀 붙이는 게 근본 해결책","Extending the range is the real fix"))
+      + wzOpt("ellip","no", T("반사율만 있다","Reflectivity only"),
+              T("s, ω_G 를 반드시 흔들어 보고 변동폭을 기록할 것","Vary s and ω_G and record the spread"))
+      + `<div class="row" style="margin-top:10px"><button class="btn" id="wzEstS">`
+      + T("데이터에서 s 추정","Estimate s from the data") + `</button></div>`
+      + `<div class="wzmsg" id="wzSbox">`
+      + T("데이터 상단에서 ln R vs ln ω 회귀를 돌린다.",
+          "Runs a ln R vs ln ω regression over the top of the data.") + `</div>`;
+  }
+
+  else if(s === 7) h = `<h3>` + T("8. 이미 아는 값 (없으면 비워도 된다)",
+                                  "8. Values you already know (leave blank if unknown)") + `</h3>
+    <div class="q">` + T(
+      "저주파 외삽과 자체검증에 쓰인다. 비워 두면 그 검증들이 비활성화될 뿐, 나머지는 그대로 진행된다.",
+      "Used for the low-ω extrapolation and the self-check. Leaving them blank only disables those checks; everything else proceeds.")
+    + `</div>`
+    + wzNum("sdc","σ_DC","(Ω·cm)⁻¹",1e5)
+    + wzNum("ne", T("캐리어 농도 n","Carrier density n"),"cm⁻³",1e19)
+    + wzNum("mue", T("이동도 μ","Mobility μ"),"cm²/Vs",100)
+    + wzNum("einf", T("ε∞ (고주파 배경)","ε∞ (high-frequency background)"),"",0.5);
+
+  else h = wzSummary();
+
+  $b("wzBody").innerHTML = `<div class="wzcard">${h}
+    <div style="margin-top:18px;display:flex;gap:8px">
+      ${s>0 ? `<button class="btn" id="wzPrev">` + T("← 이전","← Back") + `</button>` : ""}
+      ${s<WZSTEPS.length-1 ? `<button class="btn pri" id="wzNext">` + T("다음 →","Next →") + `</button>` : ""}
+    </div></div>`;
+
+  $b("wzBody").querySelectorAll(".wzopt").forEach(e=>
+    e.onclick = ()=>{ WZ[e.dataset.k] = e.dataset.v; wzRender(); });
+  $b("wzBody").querySelectorAll("[data-n]").forEach(e=>
+    e.oninput = ()=>{ WZ[e.dataset.n] = e.value; wzSummaryBox(); });
+  if($b("wzPrev")) $b("wzPrev").onclick = ()=>{ WZ.step--; wzRender(); };
+  if($b("wzNext")) $b("wzNext").onclick = ()=>{ WZ.step++; wzRender(); };
+  if($b("wzEstS")) $b("wzEstS").onclick = ()=>{
+    const p = kkPrep();
+    if(!p){ $b("wzSbox").textContent = T("탭 D 에 데이터가 없다.","No data in the KK Transform tab."); return; }
+    const r = kkEstimateS(p.w, p.R);
+    WZ.sSug = r.length ? r : null;
+    const win = r.map(x=>`${(x.frac*100).toFixed(0)}%→${x.s.toFixed(2)}`).join(", ");
+    const sv = (r[1] ? r[1].s : r[0].s).toFixed(2);
+    $b("wzSbox").innerHTML = T(
+      `<b>제안</b> s = ${sv}<br><b>근거</b> 상단 10 % 회귀. 창을 바꾸면 ${win} 이므로 ±0.2 정도 불확실하다.`,
+      `<b>Suggested</b> s = ${sv}<br><b>Basis</b> regression over the top 10 %. Changing the window gives ${win}, so the value is uncertain by about ±0.2.`);
+  };
+  wzSummaryBox();
+}
+
+function wzWarnings(){
+  const L = [];
+  const P = v => v === "" || v === null || v === undefined;
+  if(WZ.sample === "film") L.push(["stop", T(
+    "박막이다 — 2상 KK(탭 D)와 벌크 Ψ/Δ 를 그대로 쓰면 안 된다. 두께와 기판 광학상수를 넣은 다층 모델이 필요하다.",
+    "This is a thin film — two-phase KK and bulk Ψ/Δ cannot be used as they stand. A multilayer model with the thickness and substrate optical constants is required.")]);
+  if(WZ.sample === "unknown") L.push(["warn", T(
+    "시료 형태가 미정이다. αd ≫ 1 인지부터 확인할 것.",
+    "The sample geometry is undecided. Start by checking whether αd ≫ 1.")]);
+  if(WZ.aniso === "aniso") L.push(["warn", T(
+    "이방성 결정이다 — 이 도구의 ε 는 스칼라다. 편광자를 광축에 맞춰 잰 데이터가 아니면 면내 혼합값이 나온다.",
+    "Anisotropic crystal — ε is a scalar here. Unless the data was taken with a polariser aligned to an optic axis, the result is an in-plane mixture.")]);
+  if(WZ.aniso === "poly") L.push(["warn", T(
+    "다결정/방위 불명 — 얻은 ε 는 면내 평균으로만 해석할 것.",
+    "Polycrystal or unknown orientation — interpret the extracted ε only as an in-plane average.")]);
+  const ox = +WZ.oxide || 0, rg = +WZ.rough || 0;
+  if(ox > 0) L.push(["warn", T(
+    `산화막 ${ox} nm — edge 최소점 ε₂ 가 약 ${(-3.7*ox).toFixed(0)} % 편향된다(2 nm 에서 −7.4 % 기준 선형 외삽). 표면층을 모델에 넣고 같이 피팅할 것.`,
+    `Oxide ${ox} nm — ε₂ at the edge minimum is biased by roughly ${(-3.7*ox).toFixed(0)} % (linear extrapolation from −7.4 % at 2 nm). Include the surface layer in the model and fit it together.`)]);
+  if(rg > 0) L.push(["warn", T(
+    `거칠기 ${rg} nm — |ε| ≈ 1 인 edge 최소점에서는 둔감하지만(10 nm 에 −1 %), edge 바로 위 ε₂ 가 작은 영역에서는 +100 % 를 넘는다.`,
+    `Roughness ${rg} nm — insensitive at the edge minimum where |ε| ≈ 1 (−1 % for 10 nm), but exceeds +100 % just above the edge where ε₂ is small.`)]);
+  if(WZ.abs === "rel") L.push(["stop", T(
+    "상대반사율이다 — 탭 B 에서 절대보정을 먼저 할 것. 레벨 2 % 오차가 σ₁ 을 30–95 % 움직인다.",
+    "Relative reflectivity — do the absolute correction in the Reflectivity Merge tab first. A 2 % level error moves σ₁ by 30–95 %.")]);
+  if(WZ.abs === "unsure") L.push(["warn", T(
+    "절대반사율 여부가 불명이다. 탭 D 의 레벨 슬라이더로 ±2 % 를 훑어 σ₁ 변동폭을 불확실성으로 기록할 것.",
+    "It is unclear whether the data is absolute. Sweep ±2 % with the level slider in the KK tab and record the resulting σ₁ spread as an uncertainty.")]);
+  if(WZ.ref === "mirror") L.push(["warn", T(
+    "별도 금거울 참조 — 시료 크기·정렬 오차가 레벨로 들어간다. 가능하면 금 증착(overcoating) 으로 다시 잴 것.",
+    "Separate gold-mirror reference — sample size and alignment errors enter as a level error. If possible, re-measure with gold overcoating.")]);
+  if(WZ.ref === "none") L.push(["warn", T(
+    "참조 방식 불명 — 레벨 불확실성을 명시적으로 다룰 것.",
+    "Reference method unknown — treat the level uncertainty explicitly.")]);
+  if(+WZ.segs > 1) L.push(["info", T(
+    `${WZ.segs} 개 구간을 이었다 — 이음매 오프셋이 레벨 오차로 남는다. 탭 B 에서 구간별 배율을 확인할 것.`,
+    `${WZ.segs} segments were stitched — offsets at the joins survive as level errors. Check the per-segment scale factors in the Reflectivity Merge tab.`)]);
+  if(WZ.geom === "voigt"){
+    L.push(["warn", T(
+      "Voigt 기하 — 현재 도구는 Faraday(B ∥ k) 전용이다. 수직입사 Voigt 는 ε_V = 2ε₊ε₋/(ε₊+ε₋) 로 추가 예정.",
+      "Voigt geometry — this tool currently supports Faraday (B ∥ k) only. Normal-incidence Voigt via ε_V = 2ε₊ε₋/(ε₊+ε₋) is planned.")]);
+    if(WZ.pol === "none") L.push(["stop", T(
+      "Voigt 인데 편광자가 없다 — ½(R∥+R⊥) 라 신호가 정확히 절반이 된다. 이 데이터를 Faraday 식으로 맞추면 ωc 가 √2 배 틀린다.",
+      "Voigt without a polariser — the measured quantity is ½(R∥+R⊥), so the signal is exactly halved. Fitting such data with Faraday formulas makes ωc wrong by √2.")]);
+  }
+  if(WZ.goal === "sigma"){
+    L.push(["info", T(
+      "KK 결과의 데이터 상단은 구조적으로 못 쓴다 — Θ₃ 의 ln[(ω_ef−ω)/(ω_ef+ω)] 발산 때문에 마지막 ~100 cm⁻¹ 오차가 1000 % 를 넘는다. 탭 D 자체검증의 '|오차| < 5 % 구간'을 잘라 쓸 것.",
+      "The top of the KK output is structurally unusable — the ln[(ω_ef−ω)/(ω_ef+ω)] divergence in Θ₃ drives the error above 1000 % over the last ~100 cm⁻¹. Truncate to the '|error| < 5 %' range reported by the self-check.")]);
+    if(WZ.ellip === "no") L.push(["warn", T(
+      "반사율만 있다 — s 와 ω_G 를 각각 흔들어 σ₁ 변동폭을 체계오차로 보고할 것.",
+      "Reflectivity only — vary s and ω_G separately and report the resulting σ₁ spread as a systematic error.")]);
+  }
+  if(P(WZ.sdc) && P(WZ.ne)) L.push(["info", T(
+    "σ_DC / n·μ 가 없다 — 탭 D 의 저주파 외삽 근거와 f-합 검증이 약해진다.",
+    "No σ_DC or n·μ given — the low-ω extrapolation and the f-sum check in the KK tab are weakened.")]);
+  if(!L.length) L.push(["ok", T("걸리는 항목 없음.","Nothing flagged.")]);
+  return L;
+}
+
+function wzSummary(){
+  const NM = {
+    bulk:["반무한 벌크","semi-infinite bulk"], film:["박막","thin film"], unknown:["미정","undecided"],
+    iso:["등방","isotropic"], aniso:["이방성","anisotropic"], poly:["다결정","polycrystal"],
+    cleaved:["벽개","cleaved"], polished:["연마+대기","polished + air"], asgrown:["as-grown","as-grown"],
+    abs:["절대반사율","absolute R"], rel:["상대반사율","relative R"], unsure:["불명","unknown"],
+    overcoat:["금 증착","gold overcoat"], mirror:["금거울","gold mirror"], none:["없음/불명","none/unknown"],
+    faraday:["Faraday","Faraday"], voigt:["Voigt","Voigt"],
+    sigma:["σ 얻기","extract σ"], fit:["모델 피팅","model fitting"],
+    mag:["자기장 효과","field effects"], merge:["절대반사율 만들기","build absolute R"],
+    perp:["B⊥","B⊥"], par:["B∥","B∥"], yes:["있음","yes"], no:["없음","no"]};
+  const g = k => NM[WZ[k]] ? T(NM[WZ[k]][0], NM[WZ[k]][1]) : (WZ[k] === "" ? "—" : WZ[k]);
+  const W = wzWarnings();
+  const stop = W.some(x => x[0] === "stop");
+  const tab = WZ.goal === "merge" ? "B" : WZ.goal === "sigma" ? "D" : "A";
+  const tabNm = {A:"Magneto-Optics", B:"Reflectivity Merge", D:"KK Transform"}[tab];
+  const body = T(
+    `시료 ${g("sample")} · ${g("aniso")} · ${g("surf")} (산화막 ${WZ.oxide||0} nm, 거칠기 ${WZ.rough||0} nm)<br>
+     데이터 ${g("abs")}, 참조 ${g("ref")}, 구간 ${WZ.segs} 개<br>
+     측정 ${WZ.T||"—"} K, ${WZ.B||0} T, ${g("geom")}${WZ.geom==="voigt"?" / 편광 "+g("pol"):""}<br>
+     목표 ${g("goal")}`,
+    `Sample ${g("sample")} · ${g("aniso")} · ${g("surf")} (oxide ${WZ.oxide||0} nm, roughness ${WZ.rough||0} nm)<br>
+     Data ${g("abs")}, reference ${g("ref")}, ${WZ.segs} segment(s)<br>
+     Measurement ${WZ.T||"—"} K, ${WZ.B||0} T, ${g("geom")}${WZ.geom==="voigt"?" / polariser "+g("pol"):""}<br>
+     Goal ${g("goal")}`);
+  return `<h3>` + T("요약","Summary") + `</h3><div class="q">${body}</div>`
+    + W.map(([lv,tx])=>`<div class="wzmsg ${lv}">${
+        lv==="stop" ? T("<b>중지</b> ","<b>Stop</b> ")
+      : lv==="warn" ? T("<b>주의</b> ","<b>Caution</b> ")
+      : lv==="ok"   ? T("<b>확인</b> ","<b>OK</b> ")
+      :               T("<b>참고</b> ","<b>Note</b> ")}${tx}</div>`).join("")
+    + `<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ${stop?"":"pri"}" id="wzGo">${
+          T(`${stop?"경고를 무시하고 ":""}${tabNm} 탭 열기`,
+            `${stop?"Proceed anyway — ":""}Open ${tabNm}`)}</button>
+        ${WZ.sSug ? `<button class="btn" id="wzApply">${
+          T("제안 s 를 탭 D 에 넣기","Send suggested s to the KK tab")}</button>` : ""}
+      </div>`;
+}
+
+function wzSummaryBox(){
+  if(!$b("wzSum")) return;
+  const W = wzWarnings();
+  const n = {stop:0, warn:0, info:0};
+  for(const [lv] of W) if(n[lv] !== undefined) n[lv]++;
+  $b("wzSum").textContent = T(
+    `시료 ${WZ.sample||"—"} / ${WZ.aniso||"—"}\n데이터 ${WZ.abs||"—"} / 참조 ${WZ.ref||"—"}\n`
+      + `기하 ${WZ.geom||"—"}   목표 ${WZ.goal||"—"}\n`
+      + `중지 ${n.stop}  주의 ${n.warn}  참고 ${n.info}`,
+    `Sample ${WZ.sample||"—"} / ${WZ.aniso||"—"}\nData ${WZ.abs||"—"} / ref ${WZ.ref||"—"}\n`
+      + `Geometry ${WZ.geom||"—"}   Goal ${WZ.goal||"—"}\n`
+      + `Stop ${n.stop}  Caution ${n.warn}  Note ${n.info}`);
+  if($b("wzGo")) $b("wzGo").onclick = ()=>{
+    const tab = WZ.goal === "merge" ? "B" : WZ.goal === "sigma" ? "D" : "A";
+    showTab(tab);
+  };
+  if($b("wzApply")) $b("wzApply").onclick = ()=>{
+    const s = WZ.sSug[1] ? WZ.sSug[1].s : WZ.sSug[0].s;
+    $b("kkSex").value = s.toFixed(2); $b("kkSexS").value = s.toFixed(2);
+    showTab("D");
+  };
+}
+function updateE(){ wzRender(); }
+
+
+// ═════════════ 언어 전환 ═════════════
+// 정적 HTML 은 id → {ko, en} 표로, 동적 문자열은 T(ko,en) 으로 처리한다.
+let LANG = "ko";
+const T = (ko, en) => (LANG === "en" ? en : ko);
+const I18N = {
+  tabE:["Setup Wizard","Setup Wizard"], tabA:["Magneto-Optics","Magneto-Optics"],
+  tabB:["Reflectivity Merge","Reflectivity Merge"], tabD:["KK Transform","KK Transform"],
+  tabG:["Gating","Gating"], tabC:["Formulas &amp; Constants","Formulas &amp; Constants"],
+  gH1:["게이팅 실험 계산","Gating Calculator"],
+  gSub:["전계효과로 유도되는 면전하 → 차폐 깊이 → 3D 농도 변화 → ω<sub>p</sub>·σ<sub>DC</sub> 변화. 그래핀 같은 2D 계가 아니라 <b>벌크·박막 일반 물질</b>을 가정한다.",
+        "Field-induced sheet charge → screening depth → 3D density change → shift in ω<sub>p</sub> and σ<sub>DC</sub>. Assumes a <b>general bulk or thin-film material</b>, not a 2D system such as graphene."],
+  gS1:["게이트","Gate"], gS2:["시료","Sample"], gS3:["광학 프로브","Optical probe"],
+  gS4:["적용","Apply"],
+  gL0:["방식","Type"], gL1:["ε<sub>r</sub> (게이트 절연체)","ε<sub>r</sub> (gate dielectric)"],
+  gL2:["두께 d","Thickness d"], gL3:["면적 용량 C","Areal capacitance C"],
+  gL4:["게이트 전압 ΔV","Gate voltage ΔV"], gL5:["배경 농도 n<sub>3D</sub>","Background n<sub>3D</sub>"],
+  gL6:["E<sub>F</sub>","E<sub>F</sub>"], gL7:["ε<sub>r</sub> (시료, 차폐용)","ε<sub>r</sub> (sample, for screening)"],
+  gL8:["유효질량 m*","Effective mass m*"], gL9:["산란률 γ","Scattering rate γ"],
+  gL10:["차폐 깊이","Screening depth"], gL11:["깊이 (직접)","Depth (manual)"],
+  gL12:["비교 주파수","Probe frequency"],
+  gtDi:["유전체","Dielectric"], gtED:["EDL / 이온성액체","EDL / ionic liquid"],
+  gdTF:["Thomas–Fermi","Thomas–Fermi"], gdFix:["직접 입력","Manual"],
+  gApply:["게이팅 후 값을 Magneto-Optics 탭 캐리어 1에 넣기",
+          "Send gated values to carrier 1 of the Magneto-Optics tab"],
+  gL13:["자기무모순 λ","Self-consistent λ"],
+  gNote2:["축퇴 포물선 밴드에서 E<sub>F</sub> ∝ n<sup>2/3</sup> 이므로 g(E<sub>F</sub>) ∝ n<sup>1/3</sup>, 따라서 <b>λ<sub>TF</sub> ∝ n<sup>−1/6</sup></b> 이다. 게이팅으로 n 이 크게 바뀌면 λ 도 줄어들고, 줄어든 λ 가 다시 Δn 을 키운다. 이 되먹임을 고정점 반복으로 풀어 수렴시킨다. Δn/n 이 수 % 수준이면 차이가 없지만(3.95 → 3.97 %), EDL 급에서는 <span class=\"warn\">514 → 732 %</span> 로 크게 달라진다.<br>그래도 Δn/n 이 100 % 를 넘으면 포물선 밴드·선형 차폐 가정 자체가 깨지므로 1차 추정치로만 볼 것.",
+          "For a degenerate parabolic band E<sub>F</sub> ∝ n<sup>2/3</sup>, hence g(E<sub>F</sub>) ∝ n<sup>1/3</sup> and <b>λ<sub>TF</sub> ∝ n<sup>−1/6</sup></b>. Gating raises n, which shortens λ, which in turn raises Δn — this feedback is solved by fixed-point iteration. The difference is negligible at a few percent (3.95 → 3.97 %) but large for EDL gating (<span class=\"warn\">514 → 732 %</span>).<br>Once Δn/n exceeds ~100 % the parabolic-band and linear-screening assumptions break down; treat the number as a first estimate only."],
+  gNote:["차폐 깊이 λ 와 광학 침투 깊이 δ 를 비교한다. 벌크 시료에서는 게이팅이 표면 λ 두께만 바꾸는데 빛은 δ 만큼 들어가므로, 실제로 측정되는 변화는 <b>λ/δ 만큼 희석</b>된다. 이 비가 10<sup>−3</sup> 수준이면 벌크 반사율로는 사실상 보이지 않는다 — 박막으로 만들거나(두께 ≲ λ) 표면 민감한 측정이 필요하다.",
+         "Compares the screening depth λ with the optical penetration depth δ. In a bulk sample the gate changes only a surface layer of thickness λ while light probes δ, so the measured change is <b>diluted by λ/δ</b>. When this ratio is ~10<sup>−3</sup> the effect is essentially invisible in bulk reflectivity — a film thinner than λ, or a surface-sensitive probe, is required."]
+};
+function applyLang(){
+  for(const [id,[ko,en]] of Object.entries(I18N)){
+    const el = $b(id); if(el) el.innerHTML = LANG === "en" ? en : ko;
+  }
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    if(!el.dataset.ko) el.dataset.ko = el.innerHTML;
+    el.innerHTML = LANG === "en" ? el.dataset.en : el.dataset.ko;
+  });
+  if($b("langKo")) $b("langKo").classList.toggle("on", LANG === "ko");
+  if($b("langEn")) $b("langEn").classList.toggle("on", LANG === "en");
+  if(typeof wzRender === "function" && $b("wzNav")) wzRender();
+  if($b("pageG") && $b("pageG").style.display !== "none") updateG();
+}
+
+// ═════════════ TAB G : 게이팅 계산 ═════════════
+// C_ox = ε₀ε_r/d  (유전체) 또는 C 직접 입력 (EDL)
+// n_2D = C·ΔV/e
+// λ_TF = sqrt(ε₀ε_r / (e² g(E_F))),  g(E_F) = 3n/(2E_F)   [3D 축퇴 전자기체]
+// Δn_3D = n_2D/λ,  ωp² = n/(NCONST·m*),  σ_DC = ωp²/(SIGC·γ)
+// 광학 침투 깊이 δ = 1/(2π ν̃ k)  (진폭 감쇠 길이)
+const G_E = 1.602176634e-19, G_EPS0 = 8.8541878128e-12;
+function gatingCalc(){
+  const edl = $b("gtED").classList.contains("on");
+  const er = numB("gEr"), d = numB("gD"), Cin = numB("gC"), dV = numB("gV");
+  const C = edl ? Cin*1e-6*1e4 : G_EPS0*er/(d*1e-9);        // F/m²
+  const n2 = C*dV/G_E/1e4;                                   // cm⁻²
+  const n3 = numB("gN3"), Ef = numB("gEf"), erM = numB("gErM");
+  const g  = 1.5*(n3*1e6)/(Ef*G_E);                          // states/(J·m³)
+  const lamTF = Math.sqrt(G_EPS0*erM/(G_E*G_E*g))*1e9;       // nm
+  // 자기무모순: λ ∝ n^(−1/6) (축퇴 포물선 밴드). 고정점 반복 + 0.5 감쇠.
+  let lamSC = lamTF, iter = 0;
+  if($b("gSC").checked){
+    for(; iter<200; iter++){
+      const neff = Math.max(1e-30, n3 + n2/(lamSC*1e-7));
+      const ln = lamTF*Math.pow(neff/n3, -1/6);
+      if(Math.abs(ln-lamSC) < 1e-12*lamTF){ lamSC = ln; break; }
+      lamSC = 0.5*lamSC + 0.5*ln;
+    }
+  }
+  const lam = $b("gdFix").classList.contains("on") ? numB("gDep") : lamSC;
+  const dn3 = n2/(lam*1e-7);                                 // cm⁻³
+  const EfNew = Ef*Math.pow(Math.max(1e-30,(n3+dn3))/n3, 2/3);
+  const m = numB("gM"), gam = numB("gG");
+  const wp0 = Math.sqrt(n3/(NCONST*m));
+  const wp1 = Math.sqrt(Math.max(0,(n3+dn3))/(NCONST*m));
+  const s0 = wp0*wp0/(SIGC*gam), s1 = wp1*wp1/(SIGC*gam);
+  // 광학 침투 깊이 (배경 Drude 로만 추정)
+  const w = numB("gW");
+  const einf = num("epsinf");
+  const e1 = einf - wp0*wp0/(w*w+gam*gam), e2 = wp0*wp0*gam/(w*(w*w+gam*gam));
+  const r = Math.hypot(e1,e2);
+  const k = Math.sqrt(Math.max(0,(r-e1)/2));
+  const delta = 1/(2*Math.PI*w*k)*1e7;                       // nm
+  return {C, n2, lamTF, lamSC, lam, dn3, n3, wp0, wp1, s0, s1, delta, k, w,
+          edl, dV, m, gam, EfNew, Ef, iter, sc:$b("gSC").checked};
+}
+function updateG(){
+  const r = gatingCalc();
+  const pct = 100*r.dn3/r.n3;
+  const dil = r.lam/r.delta;
+  $b("gOut").innerHTML = LANG === "en" ? `
+    C = ${(r.C/1e4*1e6).toFixed(4)} μF/cm²   n<sub>2D</sub> = ${r.n2.toExponential(3)} cm⁻²
+    &nbsp;&nbsp;(ΔV = ${r.dV} V${r.edl ? ", EDL" : ""})<br>
+    λ<sub>TF</sub>(bare) = ${r.lamTF.toFixed(3)} nm${r.sc ? `, self-consistent λ = ${r.lamSC.toFixed(3)} nm (${r.iter} it.)` : ""}, used λ = ${r.lam.toFixed(3)} nm
+    → Δn<sub>3D</sub> = ${r.dn3.toExponential(3)} cm⁻³ &nbsp;
+    (<b>Δn/n = ${pct.toFixed(2)} %</b>)<br>
+    ω<sub>p</sub>: ${r.wp0.toFixed(1)} → ${r.wp1.toFixed(1)} cm⁻¹
+    (${(100*(r.wp1/r.wp0-1)).toFixed(2)} %) &nbsp;
+    σ<sub>DC</sub>: ${r.s0.toExponential(3)} → ${r.s1.toExponential(3)} (Ω·cm)⁻¹ &nbsp;
+    E<sub>F</sub>: ${r.Ef.toFixed(3)} → ${r.EfNew.toFixed(3)} eV<br>
+    <span class="${dil<1e-2?"warn":"ok"}">penetration depth δ(${r.w} cm⁻¹) = ${r.delta.toFixed(1)} nm
+    → dilution λ/δ = ${dil.toExponential(2)}</span>
+    → observable Δ(ω<sub>p</sub>²)/ω<sub>p</sub>² ≈ ${(pct*dil).toExponential(2)} %`
+  : `
+    C = ${(r.C/1e4*1e6).toFixed(4)} μF/cm²   n<sub>2D</sub> = ${r.n2.toExponential(3)} cm⁻²
+    &nbsp;&nbsp;(ΔV = ${r.dV} V${r.edl ? ", EDL" : ""})<br>
+    λ<sub>TF</sub>(순수) = ${r.lamTF.toFixed(3)} nm${r.sc ? `, 자기무모순 λ = ${r.lamSC.toFixed(3)} nm (${r.iter}회)` : ""}, 사용한 λ = ${r.lam.toFixed(3)} nm
+    → Δn<sub>3D</sub> = ${r.dn3.toExponential(3)} cm⁻³ &nbsp;
+    (<b>Δn/n = ${pct.toFixed(2)} %</b>)<br>
+    ω<sub>p</sub>: ${r.wp0.toFixed(1)} → ${r.wp1.toFixed(1)} cm⁻¹
+    (${(100*(r.wp1/r.wp0-1)).toFixed(2)} %) &nbsp;
+    σ<sub>DC</sub>: ${r.s0.toExponential(3)} → ${r.s1.toExponential(3)} (Ω·cm)⁻¹ &nbsp;
+    E<sub>F</sub>: ${r.Ef.toFixed(3)} → ${r.EfNew.toFixed(3)} eV<br>
+    <span class="${dil<1e-2?"warn":"ok"}">침투 깊이 δ(${r.w} cm⁻¹) = ${r.delta.toFixed(1)} nm
+    → 희석 λ/δ = ${dil.toExponential(2)}</span>
+    → 실제 관측될 Δ(ω<sub>p</sub>²)/ω<sub>p</sub>² ≈ ${(pct*dil).toExponential(2)} %`;
+
+  // ΔV 스윕 두 패널
+  const NV = 401, V = new Float64Array(NV);
+  const Vmax = Math.max(10, Math.abs(r.dV));
+  for(let i=0;i<NV;i++) V[i] = -Vmax + 2*Vmax*i/(NV-1);
+  const yN = new Float64Array(NV), yW = new Float64Array(NV), yS = new Float64Array(NV);
+  const fixDep = $b("gdFix").classList.contains("on");
+  for(let i=0;i<NV;i++){
+    const n2 = r.C*V[i]/G_E/1e4;
+    let L = fixDep ? numB("gDep") : r.lamTF;
+    if(!fixDep && $b("gSC").checked)
+      for(let t=0;t<200;t++){
+        const ne = Math.max(1e-30, r.n3 + n2/(L*1e-7));
+        const ln = r.lamTF*Math.pow(ne/r.n3, -1/6);
+        if(Math.abs(ln-L) < 1e-12*r.lamTF){ L = ln; break; }
+        L = 0.5*L + 0.5*ln;
+      }
+    const dn = n2/(L*1e-7);
+    const nn = Math.max(0, r.n3 + dn);
+    yN[i] = dn;
+    yW[i] = Math.sqrt(nn/(NCONST*r.m));
+    yS[i] = nn/(r.n3);
+  }
+  drawR0Panel($b("cvG1"), V, [{y:yN, color:"#1f4fd8", label:"Δn₃D [cm⁻³]"}],
+              -Vmax, Vmax, T("유도된 Δn₃D vs ΔV  [cm⁻³]","Induced Δn₃D vs ΔV  [cm⁻³]"),
+              1e9, -1e9, null, null, [null,null]);
+  drawR0Panel($b("cvG2"), V, [{y:yW, color:"#d92b2b", label:"ωp [cm⁻¹]"}],
+              -Vmax, Vmax, T("ω_p vs ΔV  [cm⁻¹]","ω_p vs ΔV  [cm⁻¹]"),
+              1e9, -1e9, null, null, [null,null]);
+}
+
 // ---------- tabs ----------
 function showTab(which){
   $b("pageA").style.display = which==="A" ? "" : "none";
   $b("pageB").style.display = which==="B" ? "" : "none";
   $b("pageC").style.display = which==="C" ? "" : "none";
+  $b("pageD").style.display = which==="D" ? "" : "none";
+  $b("pageE").style.display = which==="E" ? "" : "none";
+  $b("pageG").style.display = which==="G" ? "" : "none";
   $b("tabA").classList.toggle("on", which==="A");
   $b("tabB").classList.toggle("on", which==="B");
   $b("tabC").classList.toggle("on", which==="C");
+  $b("tabD").classList.toggle("on", which==="D");
+  $b("tabE").classList.toggle("on", which==="E");
+  $b("tabG").classList.toggle("on", which==="G");
   if(which==="A"){ resizeCanvas(); schedule(); }
   else if(which==="B") updateB();
+  else if(which==="D") updateD();
+  else if(which==="E") updateE();
+  else if(which==="G") updateG();
   else runVerify();
 }
 $b("tabA").onclick=()=>showTab("A");
 $b("tabB").onclick=()=>showTab("B");
 $b("tabC").onclick=()=>showTab("C");
+$b("tabD").onclick=()=>showTab("D");
+$b("tabE").onclick=()=>showTab("E");
+$b("tabG").onclick=()=>showTab("G");
+$b("langKo").onclick=()=>{ LANG="ko"; applyLang(); };
+$b("langEn").onclick=()=>{ LANG="en"; applyLang(); };
+for(const id of ["gEr","gD","gC","gV","gN3","gEf","gErM","gM","gG","gDep","gW","gSC"])
+  $b(id).oninput = ()=>{ if(id==="gV") $b("gVs").value=$b("gV").value; updateG(); };
+$b("gVs").oninput = ()=>{ $b("gV").value=$b("gVs").value; updateG(); };
+function gSetGate(id){ for(const t of ["gtDi","gtED"]) $b(t).classList.toggle("on",t===id); updateG(); }
+$b("gtDi").onclick=()=>gSetGate("gtDi"); $b("gtED").onclick=()=>gSetGate("gtED");
+function gSetDep(id){ for(const t of ["gdTF","gdFix"]) $b(t).classList.toggle("on",t===id); updateG(); }
+$b("gdTF").onclick=()=>gSetDep("gdTF"); $b("gdFix").onclick=()=>gSetDep("gdFix");
+$b("gApply").onclick=()=>{
+  const r = gatingCalc();
+  if(carriers[0]){ carriers[0].m = r.m; carriers[0].wp = r.wp1; carriers[0].g = r.gam;
+    buildCarrierUI(); schedule(); }
+  showTab("A");
+};
 
 // ---- live cross-check: circular-basis ε± (used by the code) vs an
 // independent construction from the full σ tensor, for the current carriers ----
@@ -2713,7 +4603,7 @@ function runVerify(){
       // d = (γ − iω)² + ωc²
       const dr = g*g - w*w + wc*wc, di = -2*g*w;
       const d2 = dr*dr + di*di;
-      const A = c.wp*c.wp/(4*Math.PI);
+      const A = wp2Eff(c, B)/(4*Math.PI);
       // complex division (a+bi)/(dr+di·i) = ((a·dr+b·di) + (b·dr−a·di)i)/|d|²
       // σxx = A(γ − iω)/d   → a=γ, b=−ω
       Sxx.re += A*(g*dr + (-w)*di)/d2;
