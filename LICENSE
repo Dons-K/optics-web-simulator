@@ -1,0 +1,35 @@
+Web Optical Simulator
+Copyright (c) 2026 Hyun Don Kim
+
+The program code and documentation in this repository are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0).
+
+Full text of the license:
+  https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+In short (this summary does not replace the license):
+
+  - You may use, copy, share and modify the material for non-commercial
+    purposes such as research and teaching.
+  - You must give credit, link to the license, and say if you changed
+    anything. Suggested credit:
+      Hyun Don Kim, Web Optical Simulator,
+      https://github.com/Dons-K/optics-web-simulator
+  - Commercial use is not permitted without written permission from the
+    copyright holder.
+
+Measurement data
+
+  Some files contain measured data of real samples, built in so that the
+  examples work. These data are not covered by the license above. They are
+  shown for demonstration only; please ask the copyright holder before
+  reusing or publishing them.
+
+No warranty
+
+  The material is provided "as is", without warranty of any kind. Results
+  should be checked independently before they are relied on.
+
+For permissions, open an issue at
+https://github.com/Dons-K/optics-web-simulator/issues
