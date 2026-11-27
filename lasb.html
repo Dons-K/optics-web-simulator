@@ -1221,8 +1221,11 @@ document.documentElement.style.setProperty("--z", UIZ);
     <div class="row"><label data-en="Sweep rate dV/dt">스윕 속도 dV/dt</label>
       <input type="number" id="gRate" value="10" step="1">
       <span style="font-size:11px;color:var(--dim)">mV/s</span></div>
-    <div class="row"><label data-en="Channel L, W">채널 길이 L, 폭 W</label>
-      <input type="number" id="gLc" value="1" step="0.1"><input type="number" id="gWc" value="1" step="0.1">
+    <div class="row"><label data-en="Channel length L">채널 길이 L</label>
+      <input type="number" id="gLc" value="1" step="0.1">
+      <span style="font-size:11px;color:var(--dim)">mm</span></div>
+    <div class="row"><label data-en="Channel width W">채널 폭 W</label>
+      <input type="number" id="gWc" value="1" step="0.1">
       <span style="font-size:11px;color:var(--dim)">mm</span></div>
     <div class="row"><label data-en="Source–drain V_SD">소스–드레인 V_SD</label>
       <input type="number" id="gVsd" value="10" step="1">
@@ -1234,8 +1237,11 @@ document.documentElement.style.setProperty("--z", UIZ);
     <h2 data-en="Gate-modulation spectra">게이트 변조 스펙트럼</h2>
     <div class="row"><label data-en="Plot">그래프</label>
       <select id="gY4"><option value="ratio" data-en="ΔT/T, ΔR/R (relative to 0 V)">ΔT/T, ΔR/R (0 V 대비)</option><option value="mT" data-en="ΔT/T at several voltages">ΔT/T (여러 전압)</option><option value="mR" data-en="ΔR/R at several voltages">ΔR/R (여러 전압)</option><option value="vV" data-en="ΔT/T, ΔR/R vs voltage (at the probe frequency)">ΔT/T, ΔR/R 대 전압 (비교 주파수에서)</option><option value="ds" data-en="Δσ₁ of the sheet (film, Si, sum)">면전도 변화 Δσ₁ (막, Si, 합)</option><option value="ex" data-en="Δσ₁, Δσ₂ extracted from the measurement">측정에서 뽑은 Δσ₁, Δσ₂</option></select></div>
-    <div class="row"><label data-en="Range">범위</label>
-      <input type="number" id="gW0" value="50" step="10"><input type="number" id="gW1" value="4000" step="100">
+    <div class="row"><label data-en="Range: from">범위: 시작</label>
+      <input type="number" id="gW0" value="50" step="10">
+      <span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="row"><label data-en="Range: to">범위: 끝</label>
+      <input type="number" id="gW1" value="4000" step="100">
       <span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
     <div class="row"><label data-en="Substrate index n_s">기판 굴절률 n_s</label>
       <input type="number" id="gNs" value="3.42" step="0.01"></div>
@@ -1249,13 +1255,18 @@ document.documentElement.style.setProperty("--z", UIZ);
       <span style="font-size:11px;color:var(--dim)">V</span></div>
     <div class="row"><label data-en="Substrate doping N_{sub}">기판 도핑 N_{sub}</label>
       <input type="number" id="gNsub" value="" step="any" placeholder="—" style="flex:1 1 0;min-width:0">
-      <span style="font-size:11px;color:var(--dim)">cm⁻³</span>
-      <label style="flex:0 0 auto;font-size:11px;color:var(--dim);display:flex;align-items:center;gap:3px"><input type="checkbox" id="gInv" checked style="flex:0 0 auto"><span data-en="inversion">반전층</span></label></div>
+      <span style="font-size:11px;color:var(--dim)">cm⁻³</span></div>
+    <div class="row"><label data-en="Inversion layer">반전층</label>
+      <input type="checkbox" id="gInv" checked style="flex:0 0 auto">
+      <span style="font-size:11px;color:var(--dim)" data-en="included">넣는다</span></div>
     <div class="row"><label data-en="Si-layer values">Si 층 값</label>
       <select id="gSiP"><option value="sai" data-en="Sai 2007: n-Si accumulation layer, room temperature">Sai 2007: n-Si 축적층, 상온</option><option value="horng" data-en="Horng 2011: p-Si, 100 K">Horng 2011: p-Si, 100 K</option><option value="tsui" data-en="Tsui 1978: inversion layer, 1.2 K">Tsui 1978: 반전층, 1.2 K</option><option value="user" data-en="custom">직접 입력</option></select></div>
-    <div class="row"><label data-en="Si layer γ_{Si}, m_{Si}">Si 층 γ_{Si}, m_{Si}</label>
-      <input type="number" id="gGSi" value="132" step="10"><input type="number" id="gMSi" value="0.26" step="0.01">
-      <span style="font-size:11px;color:var(--dim)">cm⁻¹, m_e</span></div>
+    <div class="row"><label data-en="Si layer γ_{Si}">Si 층 γ_{Si}</label>
+      <input type="number" id="gGSi" value="132" step="10">
+      <span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="row"><label data-en="Si layer m_{Si}">Si 층 m_{Si}</label>
+      <input type="number" id="gMSi" value="0.26" step="0.01">
+      <span style="font-size:11px;color:var(--dim)">m_e</span></div>
     <div class="row"><label data-en="Si mid-infrared term">Si 중적외선 항</label>
       <input type="checkbox" id="gSiL" checked style="flex:0 0 auto">
       <span style="font-size:11px;color:var(--dim)" data-en="Lorentz, Sai et al.">Lorentz, Sai 외</span></div>
@@ -1264,11 +1275,12 @@ document.documentElement.style.setProperty("--z", UIZ);
     <div class="row"><label data-en="Measured R ratio">측정 R 비율</label>
       <input type="file" id="gFR" accept=".csv,.txt,.dat,.dpt,.asc"></div>
     <div class="row"><label data-en="Measured Δσ₁">측정 Δσ₁</label>
-      <input type="file" id="gFS" accept=".csv,.txt,.dat,.dpt,.asc" style="flex:1 1 0;min-width:0">
-      <select id="gFSU" style="flex:0 0 64px"><option value="S">S</option><option value="e2h">e²/h</option></select></div>
+      <input type="file" id="gFS" accept=".csv,.txt,.dat,.dpt,.asc" style="flex:1 1 0;min-width:0"></div>
+    <div class="row"><label data-en="Unit of Δσ₁ in the file">Δσ₁ 파일의 단위</label>
+      <select id="gFSU"><option value="S">S</option><option value="e2h">e²/h</option></select></div>
     <div class="row"><label data-en="Values in the files">파일의 값</label>
-      <select id="gFU"><option value="ratio" data-en="ratio X(V)/X(0)">비 X(V)/X(0)</option><option value="diff" data-en="difference ΔX/X">차 ΔX/X</option><option value="pct" data-en="ΔX/X in %">ΔX/X (%)</option></select>
-      <button id="gFClr" class="btn" style="flex:0 0 auto" data-en="Clear">지우기</button></div>
+      <select id="gFU"><option value="ratio" data-en="ratio X(V)/X(0)">비 X(V)/X(0)</option><option value="diff" data-en="difference ΔX/X">차 ΔX/X</option><option value="pct" data-en="ΔX/X in %">ΔX/X (%)</option></select></div>
+    <div class="row"><button id="gFClr" class="btn" data-en="Clear the measured files">측정 파일 지우기</button></div>
     <div class="note" id="gFInfo" data-raw="1"></div>
     <div class="row"><button id="gCsv" class="btn" data-en="Export CSV">CSV 내보내기</button></div>
     <div class="note" data-en="Film: a Drude layer of thickness t (n, m*, γ, ε_∞ above); Si accumulation layer: a sheet conductance (sheet density |n_{2D}|) at the interface; ratio of the spectra at ΔV and at 0 V. ΔV &gt; 0 puts electrons in the film and positive charge on the Si side. Dashed: film only. Defaults of γ_{Si}, m_{Si} and the mid-infrared term (27 % of the carriers as a Lorentz term at 360 cm⁻¹, width 1400 cm⁻¹): accumulation layer of n-Si measured by Sai <i>et al.</i> (2007). <a class=&quot;fxl&quot; data-fx=&quot;fx-s14f&quot;>Details</a>">막: 두께 t 의 Drude 층 (위의 n, m*, γ, ε_∞); Si 축적층: 계면의 면전도 (면밀도 |n_{2D}|); ΔV 와 0 V 스펙트럼의 비. ΔV &gt; 0 은 막에 전자를, Si 쪽에 양전하를 둔다. 점선: 막만. γ_{Si}, m_{Si} 의 기본값과 중적외선 항 (캐리어의 27 % 를 360 cm⁻¹, 폭 1400 cm⁻¹ 의 Lorentz 항으로): Sai <i>et al.</i> (2007) 이 잰 n-Si 축적층의 값. <a class="fxl" data-fx="fx-s14f">자세히</a></div>
@@ -5437,6 +5449,7 @@ c 추정 readout: c 이전 → 추정, RMS 이전 → 이후, ∂비율/∂ln c,
 <tr><td>2026-11</td><td>v147</td><td>그래프의 범위 상자: Ellipsometry · Ellipsometry Fit 탭에서 적용 · 자동 범위 · 범례 옮기기가 바로 반영되지 않던 것 고침; 「범례 제자리」 는 범례를 옮긴 그림에서만 보임</td></tr>
 <tr><td>2026-11</td><td>v148</td><td>그래프의 「자동 범위」 가 모든 데이터를 보이게 하고 「기본 범위」 를 따로 둠; 쉼표 목록을 칸 여러 개 + 「+」 로; 1e6 꼴을 10<sup>6</sup> 꼴로 (글 · 눈금 · 입력 칸); 슬라이더를 더블클릭해 최소 · 최대를 정함</td></tr>
 <tr><td>2026-11</td><td>v149</td><td>Multilayer: 입사 매질 (ambient), cm⁻¹ / eV / nm 단위, 입사각 훑기, δ<sub>s</sub> · δ<sub>p</sub> 위상 그림, 구조 전체의 R<sub>p</sub> 최소각, 전반사 임계각, 가시광 예제, 검산 추가 (예전 fresnel.html 의 기능을 옮김)</td></tr>
+<tr><td>2026-11</td><td>v150</td><td>Gating 탭의 입력을 한 줄에 하나씩; Formulas · Manual 탭에서는 옆 패널 폭 조절 손잡이를 감춤</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -6924,6 +6937,7 @@ s-sensitivity table (warns if the verdict flips with s). c-estimate readout: c b
 <tr><td>2026-11</td><td>v147</td><td>Plot range box: Apply, Auto range and moving the legend now take effect at once on the Ellipsometry and Ellipsometry Fit tabs; “Reset legend” is shown only for a plot whose legend was moved</td></tr>
 <tr><td>2026-11</td><td>v148</td><td>“Auto range” of a plot now shows every data point, with a separate “Default range”; comma lists became several boxes with a “+” button; 1e6 is shown as 10<sup>6</sup> (text, tick labels, input boxes); double-click a slider to set its minimum and maximum</td></tr>
 <tr><td>2026-11</td><td>v149</td><td>Multilayer: ambient medium, units cm⁻¹ / eV / nm, angle sweep, phase plot of δ<sub>s</sub>, δ<sub>p</sub>, angle of minimum R<sub>p</sub> of the whole structure, critical angle, visible-range examples, more checks (features of the former fresnel.html)</td></tr>
+<tr><td>2026-11</td><td>v150</td><td>Gating tab: one input per row; the side-panel width handle is hidden on the Formulas and Manual tabs</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -8456,7 +8470,7 @@ const TS_GK = {"ω":["ps","pe","ph","p","c","TO","LO","ef"], "ε":["∞","xx","x
 const TS_QUICK = new RegExp("[_^\\uE000\\uE001ωερστΛ" + TS_SUPC + TS_SUBC + "]");
 // v148: 과학적 표기 (1.5e-8) 를 1.5×10⁻⁸ 꼴로.  앞이 글자 · 점이 아니고 뒤가 글자 · 점이 아닌 수만.
 const TS_SCI = /(?<![\w.])(\d+(?:\.\d+)?)[eE]([+\-−]?)(\d{1,3})(?![\w.])/, TS_SCIG = new RegExp(TS_SCI.source, "g");
-const tsSci = s => s.replace(TS_SCIG, (m, a, sg, ex) => (a === "1" ? "" : a + "×") + "10^{" + (sg === "-" || sg === "−" ? "−" : "") + (+ex) + "}");
+const tsSci = s => s.replace(TS_SCIG, (m, a, sg, ex) => +ex === 0 ? a : (a === "1" ? "" : a + "×") + "10^{" + (sg === "-" || sg === "−" ? "−" : "") + (+ex) + "}");
 const tsRaw = s => String(s).replace(/_/g, "\uE000").replace(/\^/g, "\uE001");
 const tsUn = s => s.replace(/\uE000/g, "_").replace(/\uE001/g, "^");
 const tsMap = (t, from, to) => Array.from(t, c => to[from.indexOf(c)]).join("");
@@ -13649,7 +13663,7 @@ const I18N = {
 };
 function applyLang(){
   for(const [id,[ko,en]] of Object.entries(I18N)){
-    const el = $b(id); if(el) el.innerHTML = LANG === "en" ? en : ko;
+    const el = $b(id); if(el && el.dataset.en === undefined) el.innerHTML = LANG === "en" ? en : ko;
   }
   document.querySelectorAll("[data-en]").forEach(el=>{
     if(!el.dataset.ko) el.dataset.ko = el.innerHTML;
@@ -17616,7 +17630,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (lasb_simulator v149)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (lasb_simulator v150)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; Psi, Delta from the averaged N, C, S`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -17886,7 +17900,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (lasb_simulator v149); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (lasb_simulator v150); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   L.push([u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", "angle_deg", "Psi_data", "Delta_data", "Psi_model", "Delta_model", "N_data", "C_data", "S_data", "N_model", "C_model", "S_model"].join(","));
@@ -18070,6 +18084,36 @@ efNKInfo();
   document.addEventListener("keydown", e => { if(dl.style.display !== "block") return; if(e.key === "Escape") close(); else if(e.key === "Enter"){ apply(false); e.preventDefault(); } });
   document.addEventListener("mousedown", e => { if(dl.style.display === "block" && !dl.contains(e.target)) close(); }, true);
 })();
+</script>
+<style id="gCss">
+  #gOut .gl{padding-left:1.6em; text-indent:-0.6em; margin-left:0.6em}
+  #gOut .gh{margin-top:9px; font-weight:600}
+  #gOut .gh:first-child{margin-top:0}
+</style>
+<script>
+// v150: Gating 의 읽기 상자 — 한 줄에 값 하나.  updateG 가 만든 글 (값들이 쉼표 · 세미콜론 · 빈칸으로 이어진 줄) 을 다 만든 뒤에 나눈다: 계산과 글의 내용은 그대로.
+//   나누는 곳: 괄호 밖의 「, 」 「; 」 와 &nbsp;.  span (경고 문장) 안과 괄호 안에서는 나누지 않는다.  「→」 로 이어진 것 (앞 → 뒤, 유도의 사슬) 은 한 줄에 둔다.
+function gTidy(){
+  const o = document.getElementById("gOut"); if(!o || o.querySelector(".gl, .gh")) return; const out = [];
+  for(const line of o.innerHTML.split(/<br\s*\/?>/i)){
+    const items = []; let cur = "", par = 0, sp = 0, i = 0; const push = () => { const t = cur.replace(/^(?:\s|&nbsp;)+|(?:\s|&nbsp;)+$/g, ""); if(t) items.push(t); cur = ""; };
+    while(i < line.length){ const c = line[i];
+      if(c === "<"){ const j = line.indexOf(">", i), tag = line.slice(i, j + 1); if(/^<span\b/i.test(tag) || /^<a\b/i.test(tag)) sp++; else if(/^<\/(span|a)>/i.test(tag)) sp--; cur += tag; i = j + 1; continue; }
+      if(line.startsWith("&nbsp;", i)){ if(!par && !sp){ push(); i += 6; continue; } cur += "&nbsp;"; i += 6; continue; }
+      if(c === "(") par++; else if(c === ")") par = Math.max(0, par - 1);
+      if(!par && !sp && (c === "," || c === ";") && /\s/.test(line[i + 1] || "")){ push(); i += 2; continue; }
+      cur += c; i++; }
+    push();
+    for(const t of items){ const m = /^(<b>[①-⑨][\s\S]*?<\/b>)([\s\S]*)$/.exec(t);
+      if(m){ out.push(`<div class="gh">${m[1].replace(/<\/?b>/g, "")}</div>`); const rest = m[2].replace(/^(?:\s|&nbsp;)+/, ""); if(rest) out.push(`<div class="gl">${rest}</div>`); }
+      else out.push(`<div class="gl">${t}</div>`); }
+  }
+  o.innerHTML = out.join("");
+}
+{ const ug = updateG; updateG = function(){ const r = ug.apply(this, arguments); try { gTidy(); } catch(e){} return r; }; if(document.getElementById("pageG").style.display !== "none") updateG(); }
+// v150: 폭 조절 손잡이는 옆 패널 (aside) 이 있는 탭에서만 보인다
+(() => { const g = document.getElementById("sidegrip"), up = () => { const a = Array.from(document.querySelectorAll(".app")).find(a => a.style.display !== "none"); g.style.display = a && a.querySelector(":scope > aside") ? "" : "none"; };
+  const st2 = showTab; showTab = function(w){ st2(w); up(); }; up(); })();
 </script>
 </body>
 </html>
