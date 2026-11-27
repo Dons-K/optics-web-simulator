@@ -301,7 +301,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v151</span>
+  <span class="ver" id="appVer">v152</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -323,6 +323,7 @@ document.documentElement.style.setProperty("--z", UIZ);
   <button id="tabS">Spectra</button>
   <button id="tabB">Reflectivity Merge</button>
   <button id="tabD">KK Transform</button>
+  <button id="tabX">Extended Drude</button>
   <button id="tabG">Gating</button>
   <i class="tsep"></i>
   <button id="tabC">Formulas &amp; Constants</button>
@@ -1314,6 +1315,68 @@ document.documentElement.style.setProperty("--z", UIZ);
     <div class="r0panel"><canvas id="cvG2"></canvas></div>
     <div class="r0panel"><canvas id="cvG3"></canvas></div>
     <div class="r0panel"><canvas id="cvG4"></canvas></div>
+  </div>
+</main>
+</div>
+<!-- ═════════════ TAB X : Extended Drude (v152) ═════════════ -->
+<div class="app" id="pageX" style="display:none">
+<aside>
+  <h1 data-en="Extended Drude analysis">확장 Drude 분석</h1>
+  <div class="sub open" data-en="From the complex conductivity σ̃(ω) = σ₁ + iσ₂ of one material: the frequency-dependent scattering rate 1/τ(ω) and mass enhancement m*(ω)/m<sub>b</sub>. Convention e<sup>−iωt</sup> (a Drude term has σ₂ &gt; 0), ω in cm⁻¹, σ in (Ω·cm)⁻¹. <a class=&quot;fxl&quot; data-fx=&quot;fx-s21&quot;>Formulas</a>">한 물질의 복소 전도도 σ̃(ω) = σ₁ + iσ₂ 에서 진동수에 따라 변하는 산란율 1/τ(ω) 와 질량 증강 m*(ω)/m<sub>b</sub> 를 구한다. 규약 e<sup>−iωt</sup> (Drude 항의 σ₂ &gt; 0), ω 는 cm⁻¹, σ 는 (Ω·cm)⁻¹. <a class="fxl" data-fx="fx-s21">식</a></div>
+
+  <div class="sec">
+    <h2 data-en="Data">데이터</h2>
+    <div class="row"><label data-en="Source">소스</label>
+      <select id="xdSrc"><option value="mlA" data-en="Multilayer tab: a layer of structure A">Multilayer 탭: 구조 A 의 층</option><option value="mlB" data-en="Multilayer tab: a layer of structure B">Multilayer 탭: 구조 B 의 층</option><option value="kk" data-en="Result of the KK Transform tab">KK Transform 탭의 결과</option><option value="paste" data-en="Pasted text or a file">붙여넣기 · 파일</option></select></div>
+    <div id="xdMlBox">
+      <div class="row"><label data-en="Layer">층</label><select id="xdLay"></select></div>
+      <div class="row"><label data-en="Free carriers only">자유 전하 항만</label>
+        <input type="checkbox" id="xdFree" checked style="flex:0 0 auto">
+        <span style="font-size:11px;color:var(--dim)"><span data-en="Drude, superfluid, Mattis–Bardeen">Drude · 초유체 · Mattis–Bardeen</span></span></div>
+      <div class="row"><label data-en="Range: from">범위: 시작</label>
+        <input type="number" id="xdW0" value="20" step="1" min="0.1" data-smax="1000"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+      <div class="row"><label data-en="Range: to">범위: 끝</label>
+        <input type="number" id="xdW1" value="4000" step="10" min="1" data-smax="20000"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+      <div class="note" data-en="Takes the dielectric model of the chosen layer as it is set in the Multilayer tab — for a film inside a stack (for example STO / superconducting film / NGO) this is the film alone, without the other layers. With “free carriers only” the layer's ε<sub>∞</sub>, Lorentz terms and TO–LO table are left out, so ε<sub>H</sub> is not needed.">Multilayer 탭에 넣은 그 층의 유전 모형을 그대로 가져온다 — 여러 층 속의 박막 (예: STO / 초전도 박막 / NGO) 이면 다른 층을 뺀 그 박막만의 응답이다. 「자유 전하 항만」 이면 그 층의 ε<sub>∞</sub>, Lorentz 항, TO–LO 표를 빼므로 ε<sub>H</sub> 가 필요 없다.</div>
+    </div>
+    <div id="xdKkBox" style="display:none">
+      <div class="note" data-en="Uses σ₁, σ₂ of the KK Transform tab as they are now (open that tab once first). This is for a bulk sample: the KK of a reflectance measured on a film on a substrate does not give the conductivity of the film.">KK Transform 탭의 지금 σ₁, σ₂ 를 쓴다 (그 탭을 먼저 한 번 연다). 벌크 시료용이다: 기판 위 박막에서 잰 반사율을 KK 해서는 박막의 전도도가 나오지 않는다.</div>
+    </div>
+    <div id="xdPsBox" style="display:none">
+      <textarea id="xdTxt" rows="6" spellcheck="false" style="width:100%;font:11px/1.45 ui-monospace,Consolas,monospace;padding:6px" placeholder="ω      σ₁      σ₂&#10;50     5210    812&#10;…"></textarea>
+      <div class="row" style="margin-top:8px"><label data-en="File">파일</label><input type="file" id="xdFile" accept=".txt,.dat,.csv,.tsv"></div>
+      <div class="row"><label data-en="Columns">열</label>
+        <select id="xdCols"><option value="sig">ω, σ₁, σ₂</option><option value="eps">ω, ε₁, ε₂</option><option value="nk">ω, n, k</option></select></div>
+      <div class="row"><label data-en="Unit of ω">ω 의 단위</label>
+        <select id="xdXu"><option value="cm">cm⁻¹</option><option value="meV">meV</option><option value="eV">eV</option><option value="THz">THz</option></select></div>
+      <div class="row"><label data-en="Flip the sign of σ₂">σ₂ 부호 뒤집기</label>
+        <input type="checkbox" id="xdFlip" style="flex:0 0 auto">
+        <span style="font-size:11px;color:var(--dim)"><span data-en="for data written with e<sup>+iωt</sup>">e<sup>+iωt</sup> 로 적은 자료</span></span></div>
+      <div class="note" data-en="Three numeric columns; lines starting with # are skipped. σ in (Ω·cm)⁻¹. This is where the conductivity of a film obtained from a layer-model fit (RefFIT and the like) goes: export σ₁, σ₂ (or ε₁, ε₂) of the film from the fit and paste them here.">숫자 세 열; # 로 시작하는 줄은 건너뛴다. σ 는 (Ω·cm)⁻¹. 층 모형 맞춤 (RefFIT 등) 으로 얻은 박막의 전도도를 넣는 곳이다: 맞춤에서 박막의 σ₁, σ₂ (또는 ε₁, ε₂) 를 내보내 여기에 붙인다.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 data-en="Analysis">분석</h2>
+    <div class="row" id="xdEhRow"><label>ε<sub>H</sub></label>
+      <input type="number" id="xdEh" value="1" step="0.1" min="1" data-smax="30"></div>
+    <div class="row"><label>ω<sub>p</sub></label>
+      <input type="number" id="xdWp" value="" step="any" min="0" placeholder="—"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="row"><label data-en="Sum-rule cutoff ω<sub>c</sub>">합 규칙 상한 ω<sub>c</sub></label>
+      <input type="number" id="xdWc" value="" step="any" min="0" placeholder="—"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="row"><label data-en="Line 1/τ = ω">1/τ = ω 선</label>
+      <input type="checkbox" id="xdLine" checked style="flex:0 0 auto"></div>
+    <div class="note" data-en="ε<sub>H</sub>: everything that is not the free carriers (interband transitions, ε<sub>∞</sub>) is taken out of σ₂ as a constant: σ₂<sup>f</sup> = σ₂ + ω(ε<sub>H</sub> − 1)/D. ω<sub>p</sub> empty: the model value when the source is a Multilayer layer with free carriers only, otherwise the sum rule up to ω<sub>c</sub> (empty = top of the data). 1/τ and m*/m<sub>b</sub> are both proportional to ω<sub>p</sub>², so ω<sub>p</sub> and ε<sub>H</sub> are inputs that have to be justified. <a class=&quot;fxl&quot; data-fx=&quot;fx-s21&quot;>Details</a>">ε<sub>H</sub>: 자유 전하가 아닌 것 (띠간 전이, ε<sub>∞</sub>) 을 상수로 보고 σ₂ 에서 뺀다: σ₂<sup>f</sup> = σ₂ + ω(ε<sub>H</sub> − 1)/D. ω<sub>p</sub> 를 비우면: 소스가 Multilayer 층이고 자유 전하 항만이면 모형의 값, 아니면 ω<sub>c</sub> 까지의 합 규칙 (비우면 데이터 끝까지). 1/τ 와 m*/m<sub>b</sub> 는 둘 다 ω<sub>p</sub>² 에 비례하므로 ω<sub>p</sub> 와 ε<sub>H</sub> 는 근거를 대야 하는 입력이다. <a class="fxl" data-fx="fx-s21">자세히</a></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="xdSave" data-en="Save the result (.txt)">결과 저장 (.txt)</button></div>
+  </div>
+</aside>
+<main>
+  <div class="readout" id="xdOut"></div>
+  <div id="xdwrap">
+    <div class="r0panel"><canvas id="cvXD1"></canvas></div>
+    <div class="r0panel"><canvas id="cvXD2"></canvas></div>
+    <div class="r0panel"><canvas id="cvXD3"></canvas></div>
+    <div class="r0panel"><canvas id="cvXD4"></canvas></div>
   </div>
 </main>
 </div>
@@ -3964,6 +4027,16 @@ substrate Si semi
   <h3 id="fx-s20f" data-en="References">참고 문헌</h3>
   <span data-en="D. Nuzhnyy, J. Petzelt, S. Kamba, X. Martí, T. Čechal, C. M. Brooks, D. G. Schlom, J. Phys.: Condens. Matter <b>23</b>, 045901 (2011) — factorized-model tables for the NdGaO₃ (110) substrate: Table 1 (E ∥ [001], ε<sub>∞</sub> = 3.93), Table 2 (E ∥ [1-10], ε<sub>∞</sub> = 3.2). The paper writes the formula with +iωγ (e<sup>+iωt</sup>); here it is converted to −iωγ. The table values were transcribed from the PDF, and only the agreement of the static ε with the sum of Δε in the tables was checked (18.6 vs 18.7, etc.) — compare once with the original tables before use.">D. Nuzhnyy, J. Petzelt, S. Kamba, X. Martí, T. Čechal, C. M. Brooks, D. G. Schlom, J. Phys.: Condens. Matter <b>23</b>, 045901 (2011) — NdGaO₃ (110) 기판의 인수분해 모형 표 1 (E ∥ [001], ε<sub>∞</sub> = 3.93), 표 2 (E ∥ [1-10], ε<sub>∞</sub> = 3.2). 논문의 식은 +iωγ (e<sup>+iωt</sup>) 로 적혀 있어 여기서는 −iωγ 로 옮겼다. 표의 값은 PDF 에서 옮겼고, 정적 ε 이 표의 Δε 합과 맞는지 (18.6 대 18.7 등) 만 대조했다 — 쓰기 전에 원 표와 한 번 견줄 것.</span><br>
   <span data-en="D. C. Mattis, J. Bardeen, Phys. Rev. <b>111</b>, 412 (1958) — see the note above.">D. C. Mattis, J. Bardeen, Phys. Rev. <b>111</b>, 412 (1958) — 위 주의 참조.</span>
+
+  <h2 id="fx-s21" data-en="21. Extended Drude analysis (Extended Drude tab)">21. 확장 Drude 분석 (Extended Drude 탭)</h2>
+<span data-en="Conventions: time dependence e<sup>−iωt</sup>, Gaussian. The result is two real functions, 1/τ(ω) and m*(ω)/m<sub>b</sub>, of the complex conductivity σ̃(ω) = σ₁ + iσ₂ of one material. No coordinates or magnetic field enter (B = 0, isotropic or one principal axis).">규약: 시간 의존성 e<sup>−iωt</sup>, Gaussian. 여기서 구하는 것은 한 물질의 복소 전도도 σ̃(ω) = σ₁ + iσ₂ 에서 나오는 두 실함수 1/τ(ω), m*(ω)/m<sub>b</sub> 이다. 좌표나 자기장은 들어오지 않는다 (B = 0, 등방 또는 한 주축의 응답).</span><br>
+<h3 data-en="21a. From the Drude formula to a frequency-dependent rate">21a. Drude 식에서 진동수에 따라 변하는 산란율로</h3><span data-en="① Drude formula (Section 4, B = 0): with a constant scattering rate γ">① Drude 식 (4절, B = 0): 산란율 γ 가 상수일 때</span><span class="eq">σ̃(ω) = (ω<sub>p</sub>²/4π) · 1/(γ − iω)</span><span data-en="② Replace γ by a complex memory function M(ω) = 1/τ(ω) − iωλ(ω) (1/τ and λ real):">② γ 를 복소 메모리 함수 M(ω) = 1/τ(ω) − iωλ(ω) 로 바꾼다 (1/τ, λ 는 실함수):</span><span class="eq">σ̃(ω) = (ω<sub>p</sub>²/4π) · 1/(M(ω) − iω) = (ω<sub>p</sub>²/4π) · 1/(1/τ(ω) − iω[1 + λ(ω)])</span><span data-en="Write 1 + λ(ω) ≡ m*(ω)/m<sub>b</sub>. ③ Take the reciprocal:">1 + λ(ω) ≡ m*(ω)/m<sub>b</sub> 로 적는다. ③ 양변의 역수:</span><span class="eq">1/σ̃ = (4π/ω<sub>p</sub>²) · [1/τ(ω) − iω m*(ω)/m<sub>b</sub>]</span><span data-en="④ The left side in σ₁, σ₂: 1/σ̃ = 1/(σ₁ + iσ₂) = (σ₁ − iσ₂)/(σ₁² + σ₂²). Equating real and imaginary parts">④ 왼쪽을 σ₁, σ₂ 로: 1/σ̃ = 1/(σ₁ + iσ₂) = (σ₁ − iσ₂)/(σ₁² + σ₂²). 실수부와 허수부를 따로 맞추면</span><span class="eq">Re: σ₁/(σ₁² + σ₂²) = (4π/ω<sub>p</sub>²) · 1/τ &nbsp;⇒&nbsp; <b>1/τ(ω) = (ω<sub>p</sub>²/4π) · σ₁/(σ₁² + σ₂²)</b></span><span class="eq">Im: −σ₂/(σ₁² + σ₂²) = −(4π/ω<sub>p</sub>²) · ω m*/m<sub>b</sub> &nbsp;⇒&nbsp; <b>m*(ω)/m<sub>b</sub> = (ω<sub>p</sub>²/4πω) · σ₂/(σ₁² + σ₂²)</b></span><span data-en="⑤ Practical units (Section 3): with ω, ω<sub>p</sub>, 1/τ in cm⁻¹ and σ in (Ω·cm)⁻¹, D = Z₀/2π = 59.9585 takes the place of 4π (σ̃ = ω<sub>p</sub>²/[D(γ − iω)]):">⑤ 실용 단위 (3절): ω, ω<sub>p</sub>, 1/τ 를 cm⁻¹, σ 를 (Ω·cm)⁻¹ 로 쓰면 4π 자리에 D = Z₀/2π = 59.9585 가 온다 (σ̃ = ω<sub>p</sub>²/[D(γ − iω)]):</span><span class="eq"><b>1/τ(ω) = (ω<sub>p</sub>²/D) · σ₁/(σ₁² + σ₂²)</b>, &nbsp; <b>m*(ω)/m<sub>b</sub> = (ω<sub>p</sub>²/Dω) · σ₂/(σ₁² + σ₂²)</b></span><span data-en="Sign: with e<sup>−iωt</sup> a Drude term has σ₂ = (ω<sub>p</sub>²/D)·ω/(γ² + ω²) &gt; 0, hence m*/m<sub>b</sub> &gt; 0. Data written with e<sup>+iωt</sup> have σ₂ of the opposite sign. In SI, 4π → 1/ε₀ (σ̃ = ε₀ω<sub>p</sub>²/(γ − iω), ω in rad/s).">부호: e<sup>−iωt</sup> 에서 Drude 의 σ₂ = (ω<sub>p</sub>²/D)·ω/(γ² + ω²) &gt; 0 이므로 m*/m<sub>b</sub> &gt; 0. e<sup>+iωt</sup> 로 적은 자료는 σ₂ 의 부호가 반대다. SI 로는 4π → 1/ε₀ (σ̃ = ε₀ω<sub>p</sub>²/(γ − iω), ω 는 rad/s).</span><br>
+<h3 data-en="21b. Taking out what is not the free carriers: ε<sub>H</sub>">21b. 자유 전하가 아닌 것을 빼기: ε<sub>H</sub></h3><span data-en="Since ε = 1 + iDσ̃/ω (Section 1), σ̃ = −iω(ε − 1)/D, that is σ₁ = ωε₂/D, σ₂ = −ω(ε₁ − 1)/D. If everything outside the free carriers (interband transitions, ion cores) is a real constant ε<sub>H</sub> in this range, ε = ε<sub>H</sub> + iDσ̃<sup>f</sup>/ω and">ε = 1 + iDσ̃/ω (1절) 이므로 σ̃ = −iω(ε − 1)/D, 곧 σ₁ = ωε₂/D, σ₂ = −ω(ε₁ − 1)/D. 자유 전하 밖의 기여 (띠간 전이, 이온 심) 를 이 구간에서 실수 상수 ε<sub>H</sub> 로 보면 ε = ε<sub>H</sub> + iDσ̃<sup>f</sup>/ω 이고</span><span class="eq">σ̃<sup>f</sup> = −iω(ε − ε<sub>H</sub>)/D &nbsp;⇒&nbsp; σ₁<sup>f</sup> = ωε₂/D = σ₁, &nbsp; σ₂<sup>f</sup> = −ω(ε₁ − ε<sub>H</sub>)/D = σ₂ + ω(ε<sub>H</sub> − 1)/D</span><span data-en="In the formulas of 21a, σ̃<sup>f</sup> replaces σ̃. With ε<sub>H</sub> = 1, σ₂ is used as it is. Where ε<sub>H</sub> is not constant (near phonons or low interband transitions) this subtraction is not valid. When the source is a Multilayer layer with “free carriers only”, σ̃<sup>f</sup> is built from the Drude, superfluid and Mattis–Bardeen terms of the model alone, and ε<sub>H</sub> is not used.">21a 의 식에는 σ̃ 대신 σ̃<sup>f</sup> 를 넣는다. ε<sub>H</sub> = 1 이면 σ₂ 그대로다. ε<sub>H</sub> 가 상수가 아닌 구간 (포논, 낮은 띠간 전이 근처) 에서는 이 빼기가 맞지 않는다. 소스가 Multilayer 의 층이고 「자유 전하 항만」 이면 모형에서 Drude · 초유체 · Mattis–Bardeen 항만 더해 σ̃<sup>f</sup> 를 만들므로 ε<sub>H</sub> 를 쓰지 않는다.</span><br>
+<h3 data-en="21c. ω<sub>p</sub>">21c. ω<sub>p</sub></h3><span data-en="Both 1/τ and m*/m<sub>b</sub> are proportional to ω<sub>p</sub>² (same shape, different size). From the sum rule: integrating the Drude σ₁ = (ω<sub>p</sub>²/D)·γ/(ω² + γ²), with ∫₀<sup>∞</sup> γ/(ω² + γ²) dω = [atan(ω/γ)]₀<sup>∞</sup> = π/2,">1/τ 와 m*/m<sub>b</sub> 는 둘 다 ω<sub>p</sub>² 에 비례한다 (모양은 그대로, 크기만). 합 규칙으로 정할 때: Drude 의 σ₁ = (ω<sub>p</sub>²/D)·γ/(ω² + γ²) 를 적분하면 ∫₀<sup>∞</sup> γ/(ω² + γ²) dω = [atan(ω/γ)]₀<sup>∞</sup> = π/2 이므로</span><span class="eq">∫₀<sup>∞</sup> σ₁ dω = πω<sub>p</sub>²/(2D) &nbsp;⇒&nbsp; ω<sub>p</sub>² = (2D/π) ∫₀<sup>ω<sub>c</sub></sup> σ₁(ω) dω</span><span data-en="The cutoff ω<sub>c</sub> has to be where all the free-carrier weight is in and the interband transitions are not yet (the fourth plot shows the value as a function of ω<sub>c</sub>). Trapezoid rule; below the first point σ₁ is taken flat at its first value. <span class=&quot;warn&quot;>In the superconducting state the weight that has gone into the δ function at ω = 0 is not in this integral</span> — enter the ω<sub>p</sub> fixed in the normal state.">상한 ω<sub>c</sub> 는 자유 전하의 weight 가 다 들어오고 띠간 전이는 아직 들어오지 않는 곳으로 잡아야 한다 (넷째 그림이 ω<sub>c</sub> 에 따른 값을 보인다). 적분은 사다리꼴, 첫 점 아래는 σ₁ 을 첫 점의 값으로 평평하게 둔다. <span class="warn">초전도 상태에서는 ω = 0 의 δ 함수로 간 weight 가 이 적분에 들어오지 않는다</span> — 정상 상태에서 정한 ω<sub>p</sub> 를 넣는다.</span><br>
+<h3 data-en="21d. A film inside a stack">21d. 여러 층 속의 박막</h3><span data-en="What goes into this analysis is σ̃(ω) of the film material, not the reflectance or transmittance of the whole sample. A KK transform of R(ω) measured on a film on a substrate (for example STO / superconducting film / NGO) gives a mixture with the substrate and the cap layer. The σ̃ of the film comes from a layer model: fit the model of the film layer to the measurement in the structure of the Multilayer tab (Section 20) and choose that layer as the source, or export σ₁, σ₂ of the film from a layer-model fit in another program and paste them. <span class=&quot;warn&quot;>This tab does not invert measured R or T for the σ̃ of a film.</span> With a single Drude term the result is flat, 1/τ = γ and m*/m<sub>b</sub> = 1 — a frequency dependence appears only as far as the model contains one (several Drude terms, superfluid, Mattis–Bardeen).">이 분석에 넣는 것은 그 박막 물질의 σ̃(ω) 이지 시료 전체의 반사율이나 투과율이 아니다. 기판 위 박막 (예: STO / 초전도 박막 / NGO) 에서 잰 R(ω) 를 그대로 KK 하면 기판과 덮개층이 섞인 값이 나온다. 박막의 σ̃ 는 층 모형으로 구한다: Multilayer 탭의 구조 (20절) 에서 박막 층의 모형을 측정에 맞춘 뒤 그 층을 소스로 고르거나, 다른 프로그램의 층 모형 맞춤에서 박막의 σ₁, σ₂ 를 내보내 붙여 넣는다. <span class="warn">이 탭은 측정한 R · T 에서 박막의 σ̃ 를 거꾸로 푸는 일은 하지 않는다.</span> 모형이 Drude 항 하나뿐이면 1/τ = γ, m*/m<sub>b</sub> = 1 로 평평하다 — 진동수 의존성은 모형에 넣은 만큼만 (Drude 여럿, 초유체, Mattis–Bardeen) 나온다.</span><br>
+<h3 data-en="21e. Verification">21e. 검산</h3>
+  <div id="xdVerifyBox" class="g">계산 중…</div><br>
+<h3 data-en="21f. References">21f. 참고 문헌</h3><span data-en="W. Götze, P. Wölfle, Phys. Rev. B <b>6</b>, 1226 (1972) — memory function. J. W. Allen, J. C. Mikkelsen, Phys. Rev. B <b>15</b>, 2952 (1977) — the Drude formula with a frequency-dependent rate and mass. A. V. Puchkov, D. N. Basov, T. Timusk, J. Phys.: Condens. Matter <b>8</b>, 10049 (1996); D. N. Basov, T. Timusk, Rev. Mod. Phys. <b>77</b>, 721 (2005) — optical data of high-T<sub>c</sub> superconductors in terms of 1/τ(ω), m*(ω). The derivation above is rewritten in the convention of this program (e<sup>−iωt</sup>, cm⁻¹); check the equation numbers and the convention of the originals before citing.">W. Götze, P. Wölfle, Phys. Rev. B <b>6</b>, 1226 (1972) — 메모리 함수. J. W. Allen, J. C. Mikkelsen, Phys. Rev. B <b>15</b>, 2952 (1977) — 진동수에 따라 변하는 산란율과 질량으로 적은 Drude 식. A. V. Puchkov, D. N. Basov, T. Timusk, J. Phys.: Condens. Matter <b>8</b>, 10049 (1996); D. N. Basov, T. Timusk, Rev. Mod. Phys. <b>77</b>, 721 (2005) — 1/τ(ω), m*(ω) 로 본 고온 초전도체의 광학 자료. 위 유도는 이 프로그램의 규약 (e<sup>−iωt</sup>, cm⁻¹) 으로 다시 적은 것이다; 인용할 때는 원문의 식 번호와 규약을 확인할 것.</span>
   </div>
 </main>
 </div>
@@ -4003,6 +4076,7 @@ substrate Si semi
 <tr><td><span class="ui">Spectra</span></td><td>측정 스펙트럼 여러 개 (Bruker OPUS 파일 그대로, 또는 2열 텍스트) 를 겹쳐 그리고, 골라내고, 평균 — 시료에 대한 가정 없음</td><td><a href="#m-S-ko">→</a></td></tr>
 <tr><td><span class="ui">Reflectivity Merge</span></td><td>측정 구간 병합, 레벨 정합, 금 기준거울 보정 → 절대반사율</td><td><a href="#m-B-ko">→</a></td></tr>
 <tr><td><span class="ui">KK Transform</span></td><td>R(ω) → θ → σ₁, σ₂; 외삽 진단; 온도 시리즈 spectral weight</td><td><a href="#m-D-ko">→</a></td></tr>
+<tr><td><span class="ui">Extended Drude</span></td><td>복소 전도도 → 산란율 1/τ(ω), 질량 증강 m*(ω)/m<sub>b</sub> — Multilayer 의 한 층, KK 결과, 붙여 넣은 σ 또는 ε</td><td><a href="#m-X-ko">→</a></td></tr>
 <tr><td><span class="ui">Gating</span></td><td>게이트 전압 → 면전하 → 차폐 깊이 → n, ω<sub>p</sub>, σ<sub>DC</sub> 변화</td><td><a href="#m-G-ko">→</a></td></tr>
 <tr><td><span class="ui">Formulas &amp; Constants</span></td><td>규약, 상수, 유도, 다른 프로그램과의 규약 대응, 실시간 검산</td><td>—</td></tr>
 <tr><td><span class="ui">Manual</span></td><td>이 문서</td><td>—</td></tr>
@@ -5229,6 +5303,25 @@ c 추정 readout: c 이전 → 추정, RMS 이전 → 이후, ∂비율/∂ln c,
 <li>합성 데이터로 만든 시험 시리즈와 RefFIT 벤치마크 결과는 결정 기록에 있다.</li>
 </ul>
 </section>
+<section id="m-X-ko">
+<h2>Extended Drude — 확장 Drude 분석</h2>
+<p>한 물질의 복소 전도도 σ̃(ω) 에서 진동수에 따라 변하는 산란율 1/τ(ω) 와 질량 증강 m*(ω)/m<sub>b</sub> 를 구한다. 식과 유도는 <b>Formulas &amp; Constants</b> 21절.</p>
+<h3>소스</h3>
+<ul>
+<li><span class="ui">Multilayer 탭: 구조 A (B) 의 층</span> — 그 탭에 넣은 층 하나의 유전 모형. 여러 층 속의 박막 (예: STO / 초전도 박막 / NGO) 이면 박막 층을 고른다. <span class="ui">자유 전하 항만</span> 을 켜면 그 층의 Drude · 초유체 · Mattis–Bardeen 항만 쓴다.</li>
+<li><span class="ui">KK Transform 탭의 결과</span> — 벌크 시료용. 그 탭을 먼저 한 번 연다.</li>
+<li><span class="ui">붙여넣기 · 파일</span> — 숫자 세 열 (ω, σ₁, σ₂ / ω, ε₁, ε₂ / ω, n, k). 다른 프로그램의 층 모형 맞춤에서 얻은 박막의 σ 를 넣는 곳.</li>
+</ul>
+<h3>분석</h3>
+<ul>
+<li><span class="ui">ε<sub>H</sub></span> — 자유 전하가 아닌 기여. σ₂ 에서 ω(ε<sub>H</sub> − 1)/D 만큼을 뺀다.</li>
+<li><span class="ui">ω<sub>p</sub></span> — 비우면 모형의 값 (Multilayer 층, 자유 전하 항만) 또는 <span class="ui">ω<sub>c</sub></span> 까지의 합 규칙. 결과는 ω<sub>p</sub>² 에 비례한다.</li>
+<li>그림: σ₁ · σ₂, 1/τ(ω) (점선 1/τ = ω), m*/m<sub>b</sub>, 합 규칙의 ω<sub>p</sub>(ω<sub>c</sub>). <span class="ui">결과 저장</span> 은 ω, σ₁, σ₂<sup>f</sup>, 1/τ, m*/m<sub>b</sub> 다섯 열.</li>
+</ul>
+<p><span class="warn">측정한 R · T 에서 박막의 σ̃ 를 거꾸로 푸는 기능은 없다.</span> 박막의 σ̃ 는 층 모형으로 정한 뒤 이 탭에 넣는다.</p>
+<h3>슬라이더와 범위 (v152)</h3>
+<p>숫자 칸이 하나인 줄에는 슬라이더가 함께 있다. 슬라이더 옆의 <span class="ui">↔</span> (또는 슬라이더 더블클릭) 로 최소 · 최대를 정하고, 정한 범위는 이 브라우저에 남는다. Multilayer 의 층 카드에서는 숫자 칸을 누르면 그 아래에 그 값의 슬라이더가 한 줄 나온다.</p>
+</section>
 <section id="m-G-ko">
 <h2>Gating — 게이팅 실험 계산</h2>
 <p>전계효과 게이트가 유도하는 면전하가 시료 안에서 차폐 깊이 λ 만큼 퍼진다고 보고, 3D 농도 변화 Δn_{3D} 와 그에 따른 ω_p·σ_DC·E_F 변화를 추정한다. 이어서 λ 를 광학 침투 깊이 δ 와 비교해, 벌크 반사율에서 그 변화가 얼마나 희석되어 보이는지 가늠한다. 그래핀 같은 2D 계가 아니라 벌크·박막 일반 물질을 가정하며, 차폐는 축퇴 포물선 밴드의 Thomas–Fermi 선형 차폐로 다룬다 (Formulas §14).</p>
@@ -5460,6 +5553,7 @@ c 추정 readout: c 이전 → 추정, RMS 이전 → 이후, ∂비율/∂ln c,
 <tr><td>2026-11</td><td>v149</td><td>Multilayer: 입사 매질 (ambient), cm⁻¹ / eV / nm 단위, 입사각 훑기, δ<sub>s</sub> · δ<sub>p</sub> 위상 그림, 구조 전체의 R<sub>p</sub> 최소각, 전반사 임계각, 가시광 예제, 검산 추가 (예전 fresnel.html 의 기능을 옮김)</td></tr>
 <tr><td>2026-11</td><td>v150</td><td>Gating 탭의 입력을 한 줄에 하나씩; Formulas · Manual 탭에서는 옆 패널 폭 조절 손잡이를 감춤</td></tr>
 <tr><td>2026-11</td><td>v151</td><td>화면 틀: 제목 막대 (이름 · 판 · 규약), 묶음으로 나눈 탭, 옆 패널의 절 머리띠, 입력 · 슬라이더 · 단추 모양 통일. 파일 이름 optics_simulator</td></tr>
+<tr><td>2026-11</td><td>v152</td><td>Extended Drude 탭 (1/τ(ω), m*(ω)/m<sub>b</sub>; 소스: Multilayer 의 층 · KK 결과 · 붙여넣기), Formulas 21절; 숫자 칸마다 슬라이더와 「↔」 (최소 · 최대), Multilayer 카드의 슬라이더</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -5492,6 +5586,7 @@ It is a single HTML file that runs in the browser with no server, installation, 
 <tr><td><span class="ui">Spectra</span></td><td>Overlays many measured spectra (Bruker OPUS files as they are, or two-column text), lets you weed them and averages them — nothing assumed about the sample</td><td><a href="#m-S-en">→</a></td></tr>
 <tr><td><span class="ui">Reflectivity Merge</span></td><td>merging of spectral segments, level matching, gold-mirror correction → absolute reflectance</td><td><a href="#m-B-en">→</a></td></tr>
 <tr><td><span class="ui">KK Transform</span></td><td>R(ω) → θ → σ₁, σ₂; extrapolation diagnostics; temperature-series spectral weight</td><td><a href="#m-D-en">→</a></td></tr>
+<tr><td><span class="ui">Extended Drude</span></td><td>Complex conductivity → scattering rate 1/τ(ω) and mass enhancement m*(ω)/m<sub>b</sub> — a Multilayer layer, the KK result, or pasted σ or ε</td><td><a href="#m-X-en">→</a></td></tr>
 <tr><td><span class="ui">Gating</span></td><td>gate voltage → sheet charge → screening depth → change of n, ω<sub>p</sub>, σ<sub>DC</sub></td><td><a href="#m-G-en">→</a></td></tr>
 <tr><td><span class="ui">Formulas &amp; Constants</span></td><td>conventions, constants, derivations, convention mapping to other programs, live checks</td><td>—</td></tr>
 <tr><td><span class="ui">Manual</span></td><td>this document</td><td>—</td></tr>
@@ -6719,6 +6814,25 @@ s-sensitivity table (warns if the verdict flips with s). c-estimate readout: c b
 <li>The synthetic test series and the RefFIT benchmark are described in the decision log.</li>
 </ul>
 </section>
+<section id="m-X-en">
+<h2>Extended Drude — extended Drude analysis</h2>
+<p>From the complex conductivity σ̃(ω) of one material: the frequency-dependent scattering rate 1/τ(ω) and the mass enhancement m*(ω)/m<sub>b</sub>. Formulas and derivation: Section 21 of <b>Formulas &amp; Constants</b>.</p>
+<h3>Source</h3>
+<ul>
+<li><span class="ui">Multilayer tab: a layer of structure A (B)</span> — the dielectric model of one layer set in that tab. For a film inside a stack (for example STO / superconducting film / NGO) choose the film layer. With <span class="ui">Free carriers only</span> just the Drude, superfluid and Mattis–Bardeen terms of that layer are used.</li>
+<li><span class="ui">Result of the KK Transform tab</span> — for bulk samples. Open that tab once first.</li>
+<li><span class="ui">Pasted text or a file</span> — three numeric columns (ω, σ₁, σ₂ / ω, ε₁, ε₂ / ω, n, k). This is where the σ of a film from a layer-model fit in another program goes.</li>
+</ul>
+<h3>Analysis</h3>
+<ul>
+<li><span class="ui">ε<sub>H</sub></span> — everything that is not the free carriers. ω(ε<sub>H</sub> − 1)/D is taken out of σ₂.</li>
+<li><span class="ui">ω<sub>p</sub></span> — if empty: the model value (Multilayer layer, free carriers only) or the sum rule up to <span class="ui">ω<sub>c</sub></span>. The results are proportional to ω<sub>p</sub>².</li>
+<li>Plots: σ₁ and σ₂, 1/τ(ω) (dashed line 1/τ = ω), m*/m<sub>b</sub>, sum-rule ω<sub>p</sub>(ω<sub>c</sub>). <span class="ui">Save the result</span> writes five columns: ω, σ₁, σ₂<sup>f</sup>, 1/τ, m*/m<sub>b</sub>.</li>
+</ul>
+<p><span class="warn">There is no inversion of measured R or T for the σ̃ of a film.</span> Fix the σ̃ of the film with a layer model first, then bring it here.</p>
+<h3>Sliders and their ranges (v152)</h3>
+<p>A row with a single number box also has a slider. The <span class="ui">↔</span> next to a slider (or a double-click on the slider) sets its minimum and maximum; the range is kept in this browser. In the layer cards of the Multilayer tab, clicking a number box shows a slider for that value in a line below it.</p>
+</section>
 <section id="m-G-en">
 <h2>Gating — Gating Calculator</h2>
 <p>Estimates the 3D density change Δn_{3D} produced by a field-effect gate, assuming the induced sheet charge spreads over a screening depth λ in the sample, and the resulting shifts of ω_p, σ_DC and E_F. It then compares λ with the optical penetration depth δ to gauge how strongly the change is diluted in bulk reflectivity. A general bulk or thin-film material is assumed, not a 2D system such as graphene; screening is linear Thomas–Fermi screening of a degenerate parabolic band (Formulas §14).</p>
@@ -6950,6 +7064,7 @@ s-sensitivity table (warns if the verdict flips with s). c-estimate readout: c b
 <tr><td>2026-11</td><td>v149</td><td>Multilayer: ambient medium, units cm⁻¹ / eV / nm, angle sweep, phase plot of δ<sub>s</sub>, δ<sub>p</sub>, angle of minimum R<sub>p</sub> of the whole structure, critical angle, visible-range examples, more checks (features of the former fresnel.html)</td></tr>
 <tr><td>2026-11</td><td>v150</td><td>Gating tab: one input per row; the side-panel width handle is hidden on the Formulas and Manual tabs</td></tr>
 <tr><td>2026-11</td><td>v151</td><td>Window frame: title bar (name, version, convention), grouped tabs, section bands in the side panel, uniform inputs, sliders and buttons. File name optics_simulator</td></tr>
+<tr><td>2026-11</td><td>v152</td><td>Extended Drude tab (1/τ(ω), m*(ω)/m<sub>b</sub>; sources: a Multilayer layer, the KK result, pasted data), Section 21 of Formulas; a slider with “↔” (min, max) for every single-number row, and a slider in the Multilayer cards</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -8157,11 +8272,12 @@ function pltLeg(cv, pw, ph){ const s = PLT[cv.id]; return s && isFinite(s.dx) ? 
 // 범례 상자 (배경) — 옮긴 범례가 곡선 위에 놓여도 읽히게 한다. 반환: 상자 {x,y,w,h}
 function pltLegBox(g, x, y, w, h){ g.save(); g.fillStyle = "rgba(255,255,255,0.86)"; g.fillRect(x, y, w, h); g.restore(); return {x, y, w, h}; }
 function pltRedraw(){
-  const k = ["A","B","S","D","E","G","F","R","L","M","N"].find(q => $b("page"+q) && $b("page"+q).style.display !== "none");
+  const k = ["A","B","S","D","E","G","F","R","L","M","N","X"].find(q => $b("page"+q) && $b("page"+q).style.display !== "none");
   if(k === "A") schedule(); else if(k === "B") updateB(); else if(k === "S") updateS();
   else if(k === "D"){ updateD(); if(typeof KKMRES !== "undefined" && KKMRES) kkMDraw(); }
   else if(k === "E") updateE(); else if(k === "G") updateG(); else if(k === "F") updateF(); else if(k === "R") updateR(); else if(k === "L") updateL();
   else if(k === "M") updateM(); else if(k === "N") efDraw();          // v147: 빠져 있던 두 탭
+  else if(k === "X") updateX();
 }
 function pltPos(cv, e){ const b = cv.getBoundingClientRect(), k = cv.width/b.width; return [(e.clientX - b.left)*k, (e.clientY - b.top)*k, k, b]; }
 function pltInLeg(cv, e){ const P = cv._plt; if(!P || !P.leg) return false; const [x, y] = pltPos(cv, e), L = P.leg;
@@ -12131,7 +12247,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v151)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v152)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -12424,11 +12540,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v151)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v152)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v151)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v152)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -17201,6 +17317,7 @@ function showTab(which){
   $b("pageG").style.display = which==="G" ? "" : "none";
   $b("pageF").style.display = which==="F" ? "" : "none";
   $b("pageH").style.display = which==="H" ? "" : "none";
+  $b("pageX").style.display = which==="X" ? "" : "none"; $b("tabX").classList.toggle("on", which==="X");
   $b("tabA").classList.toggle("on", which==="A");
   $b("tabB").classList.toggle("on", which==="B");
   $b("tabS").classList.toggle("on", which==="S");
@@ -17226,6 +17343,7 @@ function showTab(which){
   else if(which==="G") updateG();
   else if(which==="F") updateF();
   else if(which==="H") manApply();
+  else if(which==="X") updateX();
   else runVerify();
 }
 // 설명 링크 (v97): 사이드바 「자세히」 → Formulas 탭의 해당 항목, 「탭으로」 → 그 탭으로 돌아가기
@@ -17254,6 +17372,126 @@ $b("tabE").onclick=()=>showTab("E");
 $b("tabG").onclick=()=>showTab("G");
 $b("tabF").onclick=()=>showTab("F");
 $b("tabH").onclick=()=>showTab("H");
+$b("tabX").onclick=()=>showTab("X");
+// ═════════ v152: Extended Drude 탭 ═════════
+// σ̃ᶠ = σ₁ + i[σ₂ + ω(ε_H − 1)/D],  1/τ(ω) = (ω_p²/D)·Re(1/σ̃ᶠ),  m*(ω)/m_b = −(ω_p²/Dω)·Im(1/σ̃ᶠ)   (e^{−iωt}, D = SIGC; Formulas 21).  KK 탭의 kkDerived 와 같은 식.
+let XD = null;
+const XD_U = {cm:1, meV:8.065544, eV:8065.544, THz:33.35641};
+function xdCalc(w, s1, s2, cfg){
+  const N = w.length, D = SIGC, s2f = new Float64Array(N), tau = new Float64Array(N), mst = new Float64Array(N), swp = new Float64Array(N);
+  let sw = s1[0]*w[0];                                   // 데이터 아래는 σ₁ 을 첫 점의 값으로 평평하게 (KK 탭과 같게)
+  for(let i=0;i<N;i++){ s2f[i] = s2[i] + w[i]*(cfg.eh - 1)/D; if(i) sw += 0.5*(s1[i] + s1[i-1])*(w[i] - w[i-1]); swp[i] = sw > 0 ? Math.sqrt(2*D*sw/Math.PI) : NaN; }
+  let wp = cfg.wp, src = "input", ic = -1;
+  if(!(wp > 0)){
+    if(cfg.wpModel > 0){ wp = cfg.wpModel; src = "model"; }
+    else { ic = N - 1; if(cfg.wc > 0){ ic = 0; for(let i=1;i<N;i++) if(Math.abs(w[i] - cfg.wc) < Math.abs(w[ic] - cfg.wc)) ic = i; } wp = swp[ic]; src = "sw"; }
+  }
+  const c = wp*wp/D;
+  for(let i=0;i<N;i++){ const m2 = s1[i]*s1[i] + s2f[i]*s2f[i]; tau[i] = c*s1[i]/m2; mst[i] = c*s2f[i]/(m2*w[i]); }
+  return {s2f, tau, mst, swp, wp, src, wc: ic >= 0 ? w[ic] : NaN};
+}
+function xdParse(txt){
+  const rows = [];
+  for(const line of txt.split(/[\r\n]+/)){ const t = line.trim(); if(!t || /^[#%!\/]/.test(t)) continue; const c = t.split(/[\s,;\t]+/).map(Number); if(c.length >= 3 && isFinite(c[0]) && isFinite(c[1]) && isFinite(c[2])) rows.push(c); }
+  return rows;
+}
+// 층의 모형에서 자유 전하 항만 남긴 것 (바탕이 「직접」 이나 내장 표일 때만 나눌 수 있다)
+function xdFreeModel(m){ if(m.nk || m.cauchy || m.sell || m.file || m.ref) return null; if(!(m.dr.length || m.sf || m.mb)) return null; return {einf:1, tolo:[], dr:m.dr, lo:[], sf:m.sf, mb:m.mb}; }
+function xdSource(){
+  const src = $b("xdSrc").value, D = SIGC;
+  if(src === "paste"){
+    const rows = xdParse($b("xdTxt").value), u = XD_U[$b("xdXu").value] || 1, md = $b("xdCols").value, fl = $b("xdFlip").checked ? -1 : 1;
+    const pts = rows.map(c => [c[0]*u, c[1], c[2]]).filter(c => c[0] > 0).sort((a, b) => a[0] - b[0]).filter((c, i, A) => !i || c[0] > A[i-1][0]);
+    if(pts.length < 5) return {err:T("숫자 세 열 (ω, " + (md === "sig" ? "σ₁, σ₂" : md === "eps" ? "ε₁, ε₂" : "n, k") + ") 로 된 줄이 다섯 줄 이상 있어야 한다.", "At least five lines with three numeric columns (ω, " + (md === "sig" ? "σ₁, σ₂" : md === "eps" ? "ε₁, ε₂" : "n, k") + ") are needed.")};
+    const N = pts.length, w = new Float64Array(N), s1 = new Float64Array(N), s2 = new Float64Array(N);
+    pts.forEach((c, i) => { w[i] = c[0]; let a = c[1], b = c[2];
+      if(md === "nk"){ const n = a, k = b; a = n*n - k*k; b = 2*n*k; }
+      if(md === "sig"){ s1[i] = a; s2[i] = fl*b; } else { s1[i] = w[i]*b/D; s2[i] = -w[i]*(a - 1)/D; } });
+    return {w, s1, s2, name:T("붙여 넣은 자료", "pasted data") + ` (${md === "sig" ? "σ₁, σ₂" : md === "eps" ? "ε₁, ε₂" : "n, k"}${fl < 0 && md === "sig" ? T(", σ₂ 부호 뒤집음", ", sign of σ₂ flipped") : ""})`};
+  }
+  if(src === "kk"){
+    if(typeof KKOUT === "undefined" || !KKOUT || !(KKOUT.w.length > 8)) return {err:T("KK Transform 탭의 결과가 아직 없다 — 그 탭을 먼저 한 번 연다.", "No result of the KK Transform tab yet — open that tab once first.")};
+    const a = 2, b = KKOUT.w.length - 3;                 // 양 끝 두 점은 KK 탭과 같이 뺀다
+    return {w:KKOUT.w.slice(a, b + 1), s1:KKOUT.s1.slice(a, b + 1), s2:KKOUT.s2.slice(a, b + 1), name:T("KK Transform 탭의 결과", "result of the KK Transform tab")};
+  }
+  const k = src === "mlB" ? "B" : "A", S = mlParse($b("ml" + k).value);
+  if(S.errs.length || !S.sub) return {err:T(`Multilayer 탭의 구조 ${k} 를 읽지 못했다${k === "B" ? " (비어 있을 수 있다)" : ""} — 그 탭의 알림을 볼 것.`, `Structure ${k} of the Multilayer tab could not be read${k === "B" ? " (it may be empty)" : ""} — see the messages in that tab.`)};
+  const L = S.layers.map(l => ({name:l.name, m:l.m})).concat([{name:S.sub.name + T(" (기판)", " (substrate)"), m:S.sub.m}]), sel = $b("xdLay"), sig = k + "|" + L.map(l => l.name).join("|");
+  if(sel.dataset.sig !== sig){ const was = sel.dataset.sig && sel.dataset.sig[0] === k && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].textContent : null, ki = was === null ? -1 : L.findIndex(l => String(l.name) === was), keep = ki >= 0 ? String(ki) : null; sel.innerHTML = L.map((l, i) => `<option value="${i}">${String(l.name).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</option>`).join(""); sel.dataset.sig = sig;
+    const met = L.findIndex(l => xdFreeModel(l.m)); sel.value = keep !== null && +keep < L.length ? keep : String(Math.max(0, met)); }
+  const lay = L[+sel.value] || L[0], free = $b("xdFree").checked, mf = free ? xdFreeModel(lay.m) : null;
+  if(free && !mf) return {err:T(`층 「${lay.name}」 에는 따로 떼어 낼 자유 전하 항 (Drude · 초유체 · Mattis–Bardeen) 이 없다 — 다른 층을 고르거나 「자유 전하 항만」 을 끈다.`, `Layer “${lay.name}” has no separate free-carrier term (Drude, superfluid, Mattis–Bardeen) — choose another layer or switch off “free carriers only”.`)};
+  let w0 = parseFloat($b("xdW0").value), w1 = parseFloat($b("xdW1").value); if(!(w0 > 0)) w0 = 1; if(!(w1 > w0*1.01)) w1 = w0*10;
+  const N = 600, w = new Float64Array(N), s1 = new Float64Array(N), s2 = new Float64Array(N), m = mf || lay.m;
+  for(let i=0;i<N;i++){ w[i] = w0*Math.pow(w1/w0, i/(N - 1)); const e = mlEps(m, w[i]); s1[i] = w[i]*e.im/D; s2[i] = -w[i]*(e.re - 1)/D; }
+  let wpModel = NaN; if(mf && !mf.mb){ const q = mf.dr.reduce((a, d) => a + d.wp2, 0) + (mf.sf && !mf.sf.two ? mf.sf.wps2 : 0); if(q > 0) wpModel = Math.sqrt(q); }
+  return {w, s1, s2, wpModel, free:!!mf, sc:!!(mf ? (mf.sf || mf.mb) : (lay.m.sf || lay.m.mb)), name:T(`Multilayer 구조 ${k} 의 층 「${lay.name}」`, `layer “${lay.name}” of Multilayer structure ${k}`) + (mf ? T(" — 자유 전하 항만", " — free carriers only") : T(" — 층의 ε 전체", " — the whole ε of the layer"))};
+}
+function updateX(){
+  const src = $b("xdSrc").value, ml = src === "mlA" || src === "mlB"; $b("xdMlBox").style.display = ml ? "" : "none"; $b("xdKkBox").style.display = src === "kk" ? "" : "none"; $b("xdPsBox").style.display = src === "paste" ? "" : "none";
+  const out = $b("xdOut"), cvs = ["cvXD1", "cvXD2", "cvXD3", "cvXD4"].map($b); let d;
+  try { d = xdSource(); } catch(e){ d = {err:String(e)}; }
+  if(d.err){ XD = null; out.innerHTML = `<span class="warn">${d.err}</span>`; cvs.forEach(c => { c.width = c.width; }); $b("xdEhRow").style.opacity = ""; return; }
+  $b("xdEhRow").style.opacity = d.free ? 0.45 : "";
+  const num = id => { const v = parseFloat($b(id).value); return isFinite(v) ? v : NaN; }, eh = d.free ? 1 : (num("xdEh") >= 0 ? num("xdEh") : 1);
+  const r = xdCalc(d.w, d.s1, d.s2, {eh, wp:num("xdWp"), wc:num("xdWc"), wpModel:d.wpModel}), w = d.w, N = w.length;
+  XD = {...d, ...r, eh};
+  const f4 = v => isFinite(v) ? (Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? tsSci(v.toExponential(3)) : String(+v.toPrecision(4))) : "—";
+  const nNegT = Array.from(r.tau).filter(v => v < 0).length, nNegM = Array.from(r.mst).filter(v => v < 0).length;
+  const pick = [0, Math.round((N - 1)/4), Math.round((N - 1)/2), Math.round(3*(N - 1)/4), N - 1].filter((v, i, A) => A.indexOf(v) === i);
+  let h = `<div><b>${T("소스", "Source")}</b>: ${d.name}; ${N} ${T("점", "points")}, ${f4(w[0])} – ${f4(w[N-1])} cm⁻¹</div>`;
+  h += `<div><b>ω<sub>p</sub></b> = ${f4(r.wp)} cm⁻¹ (${f4(r.wp/8065.544)} eV) — ${r.src === "input" ? T("넣은 값", "as entered") : r.src === "model" ? T("모형의 값: √(Σω<sub>p,j</sub>²)", "model value: √(Σω<sub>p,j</sub>²)") : T(`합 규칙: ω<sub>p</sub>² = (2D/π)∫σ₁dω, 0 – ${f4(r.wc)} cm⁻¹ (첫 점 아래는 σ₁ 을 평평하게)`, `sum rule: ω<sub>p</sub>² = (2D/π)∫σ₁dω, 0 – ${f4(r.wc)} cm⁻¹ (σ₁ flat below the first point)`)}; &nbsp; <b>ε<sub>H</sub></b> = ${d.free ? T("쓰지 않음 (자유 전하 항만)", "not used (free carriers only)") : f4(eh)}</div>`;
+  h += `<table style="margin-top:6px"><tr><th>ω (cm⁻¹)</th><th>σ₁</th><th>σ₂<sup>f</sup></th><th>1/τ (cm⁻¹)</th><th>(1/τ)/ω</th><th>m*/m<sub>b</sub></th></tr>` + pick.map(i => `<tr><td>${f4(w[i])}</td><td>${f4(d.s1[i])}</td><td>${f4(r.s2f[i])}</td><td>${f4(r.tau[i])}</td><td>${f4(r.tau[i]/w[i])}</td><td>${f4(r.mst[i])}</td></tr>`).join("") + `</table>`;
+  const warn = [];
+  if(r.src === "sw" && d.sc) warn.push(T("이 층에는 초전도 항이 있다: ω = 0 의 δ 함수에 있는 spectral weight 는 합 규칙의 적분에 들어오지 않으므로 ω<sub>p</sub> 가 작게 나온다 — ω<sub>p</sub> 를 직접 넣을 것.", "This layer has a superconducting term: the spectral weight in the δ function at ω = 0 is not in the sum-rule integral, so ω<sub>p</sub> comes out too small — enter ω<sub>p</sub>."));
+  if(nNegM) warn.push(T(`m*/m<sub>b</sub> &lt; 0 인 점 ${nNegM} 개 (σ₂<sup>f</sup> &lt; 0): 그 구간은 자유 전하의 응답으로 볼 수 없다 — ε<sub>H</sub> 가 작거나, 띠간 전이 · 포논이 섞여 있다.`, `${nNegM} points with m*/m<sub>b</sub> &lt; 0 (σ₂<sup>f</sup> &lt; 0): there the response is not that of free carriers — ε<sub>H</sub> is too small, or interband transitions or phonons are mixed in.`));
+  if(nNegT) warn.push(T(`1/τ &lt; 0 인 점 ${nNegT} 개 (σ₁ &lt; 0): 입력을 볼 것.`, `${nNegT} points with 1/τ &lt; 0 (σ₁ &lt; 0): check the input.`));
+  if(src === "paste" && $b("xdCols").value === "sig") warn.push(T("σ₂ 의 부호: 이 프로그램은 e<sup>−iωt</sup> 라서 Drude 금속의 σ₂ 가 양수다. 자료가 반대이면 「σ₂ 부호 뒤집기」.", "Sign of σ₂: this program uses e<sup>−iωt</sup>, so σ₂ of a Drude metal is positive. If the data are the other way round, use “flip the sign of σ₂”."));
+  out.innerHTML = h + warn.map(t => `<div class="warn" style="margin-top:4px;white-space:normal">${t}</div>`).join("");
+  // 값이 사실상 상수이면 (Drude 하나: 1/τ = γ, m*/m_b = 1) 반올림 잡음 대신 0 – 2 배의 눈금으로
+  const clip = C => { const q = kkMRobust(C, w[0], w[N-1]); if(!q) return q; const m = 0.5*(q[0] + q[1]); return Math.abs(q[1] - q[0]) < 1e-6*Math.max(Math.abs(m), 1e-300) ? [Math.min(0, 2*m), Math.max(0, 2*m)] : q; };
+  const x0 = w[0], x1 = w[N-1], X = Array.from(w), C1 = [{x:X, y:Array.from(d.s1), color:"#d62728", label:"σ₁", lw:1.4}, {x:X, y:Array.from(r.s2f), color:"#1f77b4", label:d.free || eh === 1 ? "σ₂" : "σ₂ᶠ", lw:1.4}];
+  kkMPlot(cvs[0], C1, {x0, x1, hl:[0], title:T("복소 전도도  [(Ω·cm)⁻¹]", "Complex conductivity  [(Ω·cm)⁻¹]"), xlab:WNX, ylab:"σ (Ω⁻¹cm⁻¹)"});
+  const C2 = [{x:X, y:Array.from(r.tau), color:"#111111", label:"1/τ(ω)", lw:1.6}]; if($b("xdLine").checked) C2.push({x:X, y:X, color:"#888888", label:"1/τ = ω", lw:1, dash:true});
+  kkMPlot(cvs[1], C2, {x0, x1, hl:[0], yclip:clip([C2[0]]), title:T("산란율 1/τ(ω)  [cm⁻¹]", "Scattering rate 1/τ(ω)  [cm⁻¹]"), xlab:WNX, ylab:"1/τ (cm⁻¹)"});
+  const C3 = [{x:X, y:Array.from(r.mst), color:"#111111", label:"m*/m_b", lw:1.6}];
+  kkMPlot(cvs[2], C3, {x0, x1, hl:[1], yclip:clip(C3), title:T("질량 증강 m*(ω)/m_b = 1 + λ(ω)", "Mass enhancement m*(ω)/m_b = 1 + λ(ω)"), xlab:WNX, ylab:"m*/m_b"});
+  const C4 = [{x:X, y:Array.from(r.swp), color:"#2ca02c", label:"√((2D/π)∫σ₁dω)", lw:1.4}];
+  kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
+}
+function xdSaveText(){
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v152); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+    `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
+  for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
+  return L.join("\n") + "\n";
+}
+{ let t = null; const go = () => { clearTimeout(t); t = setTimeout(() => { if($b("pageX").style.display !== "none") updateX(); }, 30); };
+  $b("pageX").querySelector("aside").addEventListener("input", go); $b("pageX").querySelector("aside").addEventListener("change", go);
+  $b("xdFile").addEventListener("change", e => { const f = e.target.files[0]; if(!f) return; const rd = new FileReader(); rd.onload = () => { $b("xdTxt").value = String(rd.result); go(); }; rd.readAsText(f); });
+  $b("xdSave").onclick = () => { const t = xdSaveText(); if(!t) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], {type:"text/plain"})); a.download = "extended_drude.txt"; a.click(); URL.revokeObjectURL(a.href); };
+  ["langKo", "langEn"].forEach(id => $b(id).addEventListener("click", () => setTimeout(go, 60))); }
+// 검산 (Formulas 21): Drude 하나 → 1/τ = γ, m*/m_b = 1; 합 규칙 = 해석식; Multilayer 의 층
+function xdVerify(){
+  const box = $b("xdVerifyBox"); if(!box) return; const D = SIGC, rows = [], ok = (e, tol) => `<span class="${e < (tol || 1e-9) ? "g" : "warn"}">${e.toExponential(1)}</span>`;
+  const wp = 9000, g = 60, eh = 3.2, N = 4000, w = new Float64Array(N), s1 = new Float64Array(N), s2 = new Float64Array(N);
+  for(let i=0;i<N;i++){ w[i] = 1 + i*2; const d = w[i]*w[i] + g*g, e1 = eh - wp*wp/d, e2 = wp*wp*g/(w[i]*d); s1[i] = w[i]*e2/D; s2[i] = -w[i]*(e1 - 1)/D; }
+  const r = xdCalc(w, s1, s2, {eh, wp}); let e1 = 0, e2 = 0; for(let i=0;i<N;i++){ e1 = Math.max(e1, Math.abs(r.tau[i]/g - 1)); e2 = Math.max(e2, Math.abs(r.mst[i] - 1)); }
+  rows.push([T("Drude 하나 (ω<sub>p</sub> = 9000, γ = 60, ε<sub>∞</sub> = 3.2 cm⁻¹), ε<sub>H</sub> = 3.2: max |1/τ ÷ γ − 1|", "One Drude term (ω<sub>p</sub> = 9000, γ = 60, ε<sub>∞</sub> = 3.2), ε<sub>H</sub> = 3.2: max |1/τ ÷ γ − 1|"), ok(e1)]);
+  rows.push([T("같은 자료: max |m*/m<sub>b</sub> − 1|", "Same data: max |m*/m<sub>b</sub> − 1|"), ok(e2)]);
+  const r2 = xdCalc(w, s1, s2, {eh, wp:NaN, wc:NaN}), an = wp*Math.sqrt((2/Math.PI)*Math.atan(w[N-1]/g) + (2/Math.PI)*(w[0]*g/(w[0]*w[0] + g*g) - Math.atan(w[0]/g)));
+  rows.push([T("합 규칙의 ω<sub>p</sub> (0 – 7999 cm⁻¹, 첫 점 아래 평평) ÷ 해석식 ω<sub>p</sub>[(2/π)(atan(ω<sub>c</sub>/γ) − atan(ω₁/γ) + ω₁γ/(ω₁² + γ²))]<sup>1/2</sup> − 1 (사다리꼴 적분의 오차)", "Sum-rule ω<sub>p</sub> (0 – 7999 cm⁻¹, flat below the first point) ÷ the closed form ω<sub>p</sub>[(2/π)(atan(ω<sub>c</sub>/γ) − atan(ω₁/γ) + ω₁γ/(ω₁² + γ²))]<sup>1/2</sup> − 1 (error of the trapezoid rule)"), ok(Math.abs(r2.wp/an - 1), 1e-4)]);
+  { const S = mlParse("layer f 6nm\n einf 5\n D sdc=5000 g=350\n L 600 900 30\nsubstrate v semi\n vac"), mf = xdFreeModel(S.layers[0].m), ww = new Float64Array(300), a = new Float64Array(300), b = new Float64Array(300);
+    for(let i=0;i<300;i++){ ww[i] = 20 + i*10; const e = mlEps(mf, ww[i]); a[i] = ww[i]*e.im/D; b[i] = -ww[i]*(e.re - 1)/D; }
+    const q = xdCalc(ww, a, b, {eh:1, wp:NaN, wpModel:Math.sqrt(mf.dr[0].wp2)}); let e = 0; for(let i=0;i<300;i++) e = Math.max(e, Math.abs(q.tau[i]/350 - 1), Math.abs(q.mst[i] - 1));
+    rows.push([T("Multilayer 의 층 (ε<sub>∞</sub> = 5, Drude σ<sub>dc</sub> = 5000, γ = 350, Lorentz 하나), 자유 전하 항만, 모형의 ω<sub>p</sub>: max(|1/τ ÷ 350 − 1|, |m*/m<sub>b</sub> − 1|)", "A Multilayer layer (ε<sub>∞</sub> = 5, Drude σ<sub>dc</sub> = 5000, γ = 350, one Lorentz term), free carriers only, model ω<sub>p</sub>: max(|1/τ ÷ 350 − 1|, |m*/m<sub>b</sub> − 1|)"), ok(e)]); }
+  { const g1 = 30, g2 = 400, p1 = 6000, p2 = 8000, W = 250, z = (p, g) => { const d = W*W + g*g; return [p*p*g/(D*d), p*p*W/(D*d)]; }, A = z(p1, g1), B = z(p2, g2), sr = A[0] + B[0], si = A[1] + B[1], P2 = p1*p1 + p2*p2, m2 = sr*sr + si*si;
+    const q = xdCalc(Float64Array.of(W), Float64Array.of(sr), Float64Array.of(si), {eh:1, wp:Math.sqrt(P2)});
+    // 따로 구한 값: M(ω) = 1/τ − iω m*/m = (ω_p²/D)/σ̃ 를 두 Drude 의 병렬 합에서 직접
+    const n1 = {re:g1, im:-W}, n2 = {re:g2, im:-W}, inv = c => { const d = c.re*c.re + c.im*c.im; return {re:c.re/d, im:-c.im/d}; }, i1 = inv(n1), i2 = inv(n2), sum = {re:(p1*p1*i1.re + p2*p2*i2.re)/P2, im:(p1*p1*i1.im + p2*p2*i2.im)/P2}, M = inv(sum);
+    rows.push([T("Drude 둘 (6000/30, 8000/400 cm⁻¹), ω = 250: 1/τ, m*/m<sub>b</sub> 가 M(ω) = [Σ(ω<sub>p,j</sub>²/Σω<sub>p</sub>²)/(γ<sub>j</sub> − iω)]⁻¹ 의 실수부, −허수부/ω 와 같다", "Two Drude terms (6000/30, 8000/400 cm⁻¹), ω = 250: 1/τ and m*/m<sub>b</sub> equal the real part and −imaginary part/ω of M(ω) = [Σ(ω<sub>p,j</sub>²/Σω<sub>p</sub>²)/(γ<sub>j</sub> − iω)]⁻¹"), ok(Math.max(Math.abs(q.tau[0]/M.re - 1), Math.abs(q.mst[0]/(-M.im/W) - 1)))]); }
+  box.innerHTML = `<table class="wrap">` + rows.map(r => `<tr><td style="text-align:left">${r[0]}</td><td>${r[1]}</td></tr>`).join("") + `</table>`;
+}
+
 // ---------- Manual: 언어별 본문 전환 + 목차 생성 ----------
 function manApply(){
   const body = $b("manBody"); if(!body) return;
@@ -17416,6 +17654,7 @@ function runVerify(){
   const ok = maxdiff < 1e-9;
   try{ tfVerify(); }catch(e){ $b("tfVerifyBox").textContent = tr_("검산 실패: ","Verification failed: ") + e; }
   try{ rcVerify(); }catch(e){ if($b("rcVerifyBox")) $b("rcVerifyBox").textContent = tr_("검산 실패: ","Verification failed: ") + e; }
+  try{ xdVerify(); }catch(e){ if($b("xdVerifyBox")) $b("xdVerifyBox").textContent = String(e); }
   try{ mlVerify(); }catch(e){ if($b("mlVerifyBox")) $b("mlVerifyBox").textContent = tr_("검산 실패: ","Verification failed: ") + e; }
   $b("verifyBox").innerHTML =
     `<div style="margin-bottom:6px">${tr_(`현재 파라미터(캐리어`,`With`)} ${carriers.length}${tr_(`개, B =`,` carriers and B =`)} ${B} ${tr_(`T)로`,`T,`)}
@@ -17642,7 +17881,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v151)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v152)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; Psi, Delta from the averaged N, C, S`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -17912,7 +18151,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v151); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v152); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   L.push([u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", "angle_deg", "Psi_data", "Delta_data", "Psi_model", "Delta_model", "N_data", "C_data", "S_data", "N_model", "C_model", "S_model"].join(","));
@@ -18043,6 +18282,20 @@ efNKInfo();
   #pltDlg, #rngDlg{border-radius:8px; box-shadow:0 8px 28px rgba(16,24,40,.18)}
   #sidegrip:hover{background:var(--hi); opacity:.35}
   #mvbar button.on{color:var(--hi); box-shadow:inset 0 2px 0 var(--hi)}
+</style>
+<style id="xdCss">
+  /* v152: Extended Drude 탭의 그림 격자, 슬라이더와 범위 단추 */
+  #xdwrap{display:grid; grid-template-columns:repeat(var(--cols,2),1fr); gap:12px; max-width:var(--plotmax); width:100%}
+  @media (max-width:900px){ #xdwrap{grid-template-columns:1fr} }
+  #xdOut{white-space:normal}
+  .row.aslr > input[type=number]{flex:0 0 84px; width:84px}
+  .rngb{flex:0 0 18px; width:18px; height:22px; padding:0; border:0; border-radius:3px; background:transparent; color:var(--dim); cursor:pointer; font-size:14px; line-height:1}
+  .rngb:hover{color:var(--hi); background:var(--wash)}
+  #mlCards .mls{display:flex; align-items:center; gap:6px; margin:1px 0 6px}
+  #mlCards .mls label{flex:0 0 auto; font-size:11px; color:var(--hi); line-height:1.2}
+  #mlCards .mls input[type=range]{flex:1 1 0; width:0; height:18px; padding:0; border:0}
+  #mlCards input.slon{border-color:var(--hi)}
+  @media (max-width:900px){ .rngb{flex-basis:30px; width:30px; height:34px; font-size:15px} .row.aslr > input[type=number]{flex-basis:92px; width:92px} #mlCards .mls input[type=range]{height:32px} }
 </style>
 <style id="mobileCss">
   /* v145: 폰 화면.  문서의 맨 끝에 두어 앞의 규칙들을 덮는다. */
@@ -18198,6 +18451,56 @@ function gTidy(){
 // v150: 폭 조절 손잡이는 옆 패널 (aside) 이 있는 탭에서만 보인다
 (() => { const g = document.getElementById("sidegrip"), up = () => { const a = Array.from(document.querySelectorAll(".app")).find(a => a.style.display !== "none"); g.style.display = a && a.querySelector(":scope > aside") ? "" : "none"; };
   const st2 = showTab; showTab = function(w){ st2(w); up(); }; up(); })();
+</script>
+<script>
+// v152: 슬라이더.  ① 옆 패널에서 숫자 칸이 하나뿐인 줄에 슬라이더를 넣는다 (값이 비어 있는 칸은 빼고).  ② 모든 슬라이더 옆에 「↔」 — 최소 · 최대 (v148 의 더블클릭 창을 연다).
+//        ③ Multilayer 카드: 숫자 칸을 고르면 그 아래에 그 값의 슬라이더 한 줄.   범위는 v148 과 같은 저장소 (lasb_slider_rng) 에 슬라이더 id 로 남는다.
+(() => { const KEY = "lasb_slider_rng";
+  const stored = id => { try { const q = (JSON.parse(localStorage.getItem(KEY) || "{}") || {})[id]; return q && q[1] > q[0] ? q : null; } catch(e){ return null; } };
+  const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10)*p; };
+  const fire = (e, t) => e.dispatchEvent(new Event(t, {bubbles:true}));
+  // 처음 범위: 칸의 min · max (또는 data-smin · data-smax) 가 있으면 그것, 없으면 지금 값의 0 – 2 배 (1 · 2 · 5 × 10ⁿ 으로 올림)
+  function range0(n){ const v = parseFloat(n.value), st = parseFloat(n.step), at = k => { const a = n.getAttribute(k); return a !== null && a !== "" && isFinite(+a) ? +a : NaN; };
+    let lo, hi; if(v > 0){ lo = 0; hi = nice(2*v); if(isFinite(st) && st > 0) hi = Math.max(hi, 20*st); } else if(v < 0){ hi = nice(-2*v); lo = -hi; } else { hi = isFinite(st) && st > 0 ? nice(100*st) : 1; lo = -hi; }
+    const mn = isFinite(at("data-smin")) ? at("data-smin") : at("min"), mx = isFinite(at("data-smax")) ? at("data-smax") : at("max");
+    if(isFinite(mn)){ lo = mn; if(v === 0 && !(mx > lo)) hi = lo + (isFinite(st) && st > 0 ? nice(100*st) : 1); } if(isFinite(mx)) hi = mx; if(!(hi > lo)) hi = lo + 1; return [lo, hi]; }
+  function setup(s, n, id){ const [lo, hi] = range0(n), q = stored(id), st = parseFloat(n.step); s.id = id; s.min = lo; s.max = hi; s.dataset.min0 = lo; s.dataset.max0 = hi; if(q){ s.min = q[0]; s.max = q[1]; }
+    s.dataset.st = isFinite(st) && st > 0 ? st : ""; fit(s); s.title = "더블클릭 또는 ↔: 최소 · 최대 / double-click or ↔: min · max"; put(s, n); }
+  // 걸음: 칸의 step 의 정수배로 400 걸음 안쪽, step 이 없으면 범위의 1/400
+  function fit(s){ const span = s.max - s.min, st = parseFloat(s.dataset.st); s.step = st > 0 ? st*Math.max(1, Math.ceil(span/st/400)) : span/400; }
+  const put = (s, n) => { const v = parseFloat(n.value); if(isFinite(v)) s.value = v; };
+  const take = (s, n) => { const st = parseFloat(s.dataset.st), v = parseFloat(s.value); n.value = st > 0 ? String(+(Math.round(v/st)*st).toPrecision(10)) : String(+v.toPrecision(4)); };
+  const rbtn = s => { const b = document.createElement("button"); b.type = "button"; b.className = "rngb"; b.textContent = "↔"; b.title = "최소 · 최대 / min · max"; b.tabIndex = -1;
+    b.onclick = e => { e.preventDefault(); e.stopPropagation(); s._v0 = null; const r = b.getBoundingClientRect(); s.dispatchEvent(new MouseEvent("dblclick", {bubbles:true, cancelable:true, clientX:r.left, clientY:r.bottom})); }; return b; };
+  // ① 옆 패널의 줄
+  const made = [];
+  document.querySelectorAll("aside .row").forEach(row => { if(row.querySelector("input[type=range], select, textarea, .toggle, .lst, input[type=text], input[type=checkbox], input[type=file]")) return;
+    const ns = row.querySelectorAll("input[type=number]"); if(ns.length !== 1) return; const n = ns[0]; if(!n.id || n.value === "" || n.disabled || n.readOnly || n.style.display === "none") return;
+    const s = document.createElement("input"); s.type = "range"; setup(s, n, n.id + "_sl"); n.parentNode.insertBefore(s, n); n.parentNode.insertBefore(rbtn(s), n); row.classList.add("aslr"); n._sl = s; made.push([s, n]);
+    s.addEventListener("input", () => { take(s, n); fire(n, "input"); }); s.addEventListener("change", () => fire(n, "change")); });
+  // 범위를 바꾼 뒤 걸음을 다시 맞춘다 (v148 의 창이 min · max 를 바꾼다)
+  const refit = () => made.forEach(([s]) => fit(s)); document.getElementById("rngOk").addEventListener("click", () => setTimeout(refit, 0)); document.getElementById("rngDef").addEventListener("click", () => setTimeout(refit, 0));
+  // 칸을 손으로 고치거나 프로그램이 값을 바꾸면 (예제 · 저장 불러오기) 슬라이더가 따라간다
+  const sync = () => made.forEach(([s, n]) => { if(document.activeElement !== s) put(s, n); });
+  document.addEventListener("input", e => { const n = e.target; if(n && n._sl && document.activeElement !== n._sl) put(n._sl, n); }, true);
+  document.addEventListener("change", () => setTimeout(sync, 0), true); document.addEventListener("click", () => setTimeout(sync, 30), true);
+  const st3 = showTab; showTab = function(w){ st3(w); sync(); };
+  // ② 원래 있던 슬라이더에도 ↔
+  document.querySelectorAll(".row > input[type=range][id]").forEach(s => { if(s.nextElementSibling && s.nextElementSibling.classList.contains("rngb")) return; s.parentNode.insertBefore(rbtn(s), s.nextSibling); });
+  // ③ Multilayer 카드
+  const host = document.getElementById("mlCards"); let cur = null;
+  if(host){ host.addEventListener("focusin", e => { const n = e.target; if(!n || n.tagName !== "INPUT" || n.type !== "number" || !n.dataset.f || n === cur && host.contains(cur) && host.querySelector(".mls")) return;
+      host.querySelectorAll(".mls").forEach(x => x.remove()); host.querySelectorAll(".slon").forEach(x => x.classList.remove("slon")); if(n.value === "" || !isFinite(parseFloat(n.value))){ cur = null; return; }
+      const c = n.closest(".mlc"), t = n.closest("[data-t]"), id = ["mls", ML_ED, c.dataset.b, n.dataset.f, t ? t.dataset.t : "", n.dataset.q || ""].join("_");
+      const row = document.createElement("div"); row.className = "row mls"; const lab = document.createElement("label"), prev = n.previousElementSibling; lab.innerHTML = prev && prev.tagName === "LABEL" ? prev.innerHTML : (n.title || "").split("[")[0].trim();
+      const s = document.createElement("input"); s.type = "range"; if(n.dataset.f === "d") n.setAttribute("data-smin", "0"); setup(s, n, id); row.appendChild(lab); row.appendChild(s); row.appendChild(rbtn(s));
+      const at = n.closest(".mlr"); if(at) at.parentNode.insertBefore(row, at.nextSibling); else { const b = c.querySelector(".mlb"); b.insertBefore(row, b.firstChild); }
+      n.classList.add("slon"); cur = n; s._n = n; s.addEventListener("input", () => { take(s, n); fire(n, "input"); }); });
+    host.addEventListener("input", e => { if(e.target === cur){ const s = host.querySelector(".mls input[type=range]"); if(s) put(s, cur); } });
+    document.getElementById("rngOk").addEventListener("click", () => setTimeout(() => { const s = host.querySelector(".mls input[type=range]"); if(s){ fit(s); if(s._n) put(s, s._n); } }, 0));
+    document.getElementById("rngDef").addEventListener("click", () => setTimeout(() => { const s = host.querySelector(".mls input[type=range]"); if(s){ fit(s); if(s._n) put(s, s._n); } }, 0)); }
+  window._aslCount = made.length;
+})();
 </script>
 <style id="proCssM">
   @media (max-width:900px){
