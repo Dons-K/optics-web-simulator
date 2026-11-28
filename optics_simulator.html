@@ -301,7 +301,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v153</span>
+  <span class="ver" id="appVer">v154</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1706,7 +1706,11 @@ substrate Si semi
     <div class="row"><label data-en="Weighting">가중</label>
       <select id="efWt" style="flex:1 1 0;min-width:0"><option value="auto" data-en="automatic: Ψ, Δ / σ if the data have σ, else N, C, S">자동: σ 가 있으면 Ψ, Δ / σ, 없으면 N, C, S</option><option value="ncs" data-en="N, C, S / 0.001 (CompleteEASE)">N, C, S / 0.001 (CompleteEASE)</option><option value="sig" data-en="Ψ, Δ / σ (measured σ of a WVASE file)">Ψ, Δ / σ (WVASE 파일의 측정 σ)</option></select></div>
     <div class="row"><label data-en="Fit: grid of starts per bounded parameter">맞춤: 한계 있는 변수의 시작 격자 수</label><input type="number" id="efNg" value="1" min="1" step="1"></div>
+    <div class="row"><label data-en="Method">방법</label>
+      <select id="efMeth" style="flex:1 1 0;min-width:0"><option value="lm" data-en="Levenberg–Marquardt (fast; near the start)">Levenberg–Marquardt (빠름; 시작값 근처)</option><option value="nm" data-en="Nelder–Mead simplex (no derivatives; slow)">Nelder–Mead simplex (도함수 없음; 느림)</option><option value="ms" data-en="30 random starts + LM (limits needed)">무작위 시작 30 곳 + LM (한계 필요)</option><option value="de" data-en="Differential evolution → LM (global; limits needed)">Differential evolution → LM (전역; 한계 필요)</option></select></div>
     <div class="row"><button id="efCalc" class="btn" data-en="MSE only">MSE 만</button><button id="efFit" class="btn" data-en="Fit">맞춤</button></div>
+    <div class="row"><label data-en="Uniqueness: parameter no.">유일성: 변수 번호</label><input type="number" id="efUj" value="1" min="1" step="1" style="flex:0 0 60px"><button id="efUniq" class="btn" data-en="Scan">훑기</button></div>
+    <div class="note" data-en="Methods (v154): all minimise the same sum of squares. Levenberg–Marquardt goes to the minimum nearest the start. Simplex uses no derivatives. “Random starts” and “differential evolution” search the whole box of limits, so every fit parameter needs both limits (e.g. 100nm?[50:500]); they take thousands of model evaluations. Uniqueness: after a fit, the chosen parameter (numbered as in the list of the readout) is stepped over its limits (or ±20 %) while the others are refitted — a flat MSE curve means the parameter is not determined.">방법 (v154): 모두 같은 제곱합을 줄인다. Levenberg–Marquardt 는 시작값에서 가장 가까운 최솟값으로 간다. Simplex 는 도함수를 쓰지 않는다. 「무작위 시작」 과 「differential evolution」 은 한계의 상자 전체를 뒤지므로 맞춤 변수마다 위아래 한계가 있어야 하고 (예: 100nm?[50:500]), 모형을 수천 번 계산한다. 유일성: 맞춘 뒤에, 고른 변수 (읽기 칸의 목록 순서대로 1, 2, …) 를 한계 (없으면 ±20 %) 안에서 옮겨 가며 나머지를 다시 맞춘다 — MSE 곡선이 평평하면 그 변수는 정해지지 않는다.</div>
     <div class="row"><label data-en="Point by point: start at">점별: 시작</label>
       <select id="efDir" style="flex:1 1 0;min-width:0"><option value="low" data-en="low energy">낮은 에너지</option><option value="high" data-en="high energy">높은 에너지</option></select>
       <button id="efPbp" class="btn" data-en="Point by point">점별 n, k</button></div>
@@ -1727,6 +1731,7 @@ substrate Si semi
     <div class="r0panel" id="efP2"><canvas id="cvEF2"></canvas></div>
     <div class="r0panel" id="efP6" style="display:none"><canvas id="cvEF6"></canvas></div>
     <div class="r0panel"><canvas id="cvEF3"></canvas></div>
+    <div class="r0panel" id="efP7" style="display:none"><canvas id="cvEF7"></canvas></div>
     <div class="r0panel" id="efP4" style="display:none"><canvas id="cvEF4"></canvas></div>
     <div class="r0panel" id="efP5" style="display:none"><canvas id="cvEF5"></canvas></div>
   </div>
@@ -2423,6 +2428,7 @@ substrate Si semi
   <span data-en="<b>Fitting</b>. The sum of squares of the residual vector r(p) is reduced by Levenberg–Marquardt. The Jacobian J<sub>ij</sub> = ∂r<sub>i</sub>/∂p<sub>j</sub> is a forward difference (h = 10<sup>−6</sup> max(|p<sub>j</sub>|, 10<sup>−4</sup>)), and the step δ solves"><b>맞춤</b>. 잔차 벡터 r(p) 의 제곱합을 Levenberg–Marquardt 로 줄인다. 자코비안 J<sub>ij</sub> = ∂r<sub>i</sub>/∂p<sub>j</sub> 는 전진 차분 (h = 10<sup>−6</sup> max(|p<sub>j</sub>|, 10<sup>−4</sup>)) 이고, 걸음 δ 는</span>
   <span class="eq">[J<sup>T</sup>J + λ diag(J<sup>T</sup>J)] δ = −J<sup>T</sup>r</span>
   <span data-en="If the sum of squares decreases the step is accepted and λ divided by 5; otherwise λ is multiplied by 5 and the step solved again (initial λ = 10<sup>−3</sup>). The iteration stops when the relative decrease of the sum of squares is below 10<sup>−12</sup> or the relative change of the parameters below 10<sup>−10</sup>. The parameters have no bounds; a step to values for which the model cannot be evaluated (negative thickness, etc.) is rejected. The start is the values written in the model text and a single fit is done — there is no search from several starts, so a parameter with several minima, such as the thickness of a thick film, needs a start close to the answer.">에서 구한다. 제곱합이 줄면 걸음을 받아들이고 λ 를 5 로 나누며, 아니면 λ 에 5 를 곱해 다시 푼다 (λ 의 처음 값 10<sup>−3</sup>). 제곱합의 상대 감소가 10<sup>−12</sup> 아래이거나 변수의 상대 변화가 10<sup>−10</sup> 아래면 멈춘다. 변수에는 경계를 두지 않는다; 모형을 계산할 수 없는 값 (음의 두께 등) 으로 가는 걸음은 버린다. 시작값은 모형 글에 적힌 값이고 한 번만 맞춘다 — 여러 시작값에서 찾지 않으므로 두꺼운 막의 두께처럼 극소가 여럿인 변수는 시작값을 가까이 주어야 한다.</span><br>
+  <span data-en="<b>Fit methods</b> (v154). All four reduce the same sum of squares Σ r<sub>i</sub>², and the standard errors and correlations afterwards come from the same expression (below) — they differ in where they start and how they search. (1) Levenberg–Marquardt (above): the fastest, but it goes to the minimum nearest the start. (2) Nelder–Mead simplex: a simplex of m + 1 points is moved by reflection (1), expansion (2), contraction (½) and shrinking (½); it uses no derivatives and so proceeds when the difference Jacobian is unreliable, but it is slow, converges poorly with many parameters, and is also a local search. The first simplex is 5 % of the width of the limits for each parameter (5 % of the value without limits), limits are kept by clipping, and it stops at 400(m + 1) model evaluations. (3) Random starts: LM from 30 points drawn uniformly in the box of limits and from the written values, the best kept; the readout says how many fits reached that same minimum (few means several minima, and a better one may remain). (4) Differential evolution (rand/1/bin, F = 0.7, CR = 0.9): max(20, 10m) individuals are spread over the box, and in each generation every individual is compared with a trial mixed from “three others, a + F(b − c)”, the better one kept; it stops when the sums of squares of the population agree within 10<sup>−8</sup> or at 300 generations, and LM finishes from the best individual. It is strong for problems with many minima such as interference fringes, but takes thousands of model evaluations and does not guarantee the global minimum. (3) and (4) use a fixed seed, so the same input gives the same result. References: K. Levenberg, Q. Appl. Math. 2, 164 (1944); D. W. Marquardt, J. Soc. Ind. Appl. Math. 11, 431 (1963); J. A. Nelder, R. Mead, Comput. J. 7, 308 (1965); R. Storn, K. Price, J. Glob. Optim. 11, 341 (1997). RefFIT uses Levenberg–Marquardt only (pp. 8–12 of its manual).<br><b>Uniqueness</b> (v154). After a fit the parameter p<sub>j</sub> is fixed in turn at 21 points over its limits (without limits: the wider of ±20 % of the value and ±5σ<sub>j</sub>) and the other parameters are refitted by LM; MSE(p<sub>j</sub>) is plotted (with the denominator N − m of the original fit). Whereas the standard error only sees the curvature at the minimum, this curve shows over a finite range how far the other parameters make up for a change of p<sub>j</sub> — if it is flat, the data do not determine p<sub>j</sub> (example: R and T of a metal film much thinner than the wavelength depend only on σ·d, so d and σ<sub>dc</sub> are not determined separately). The “range with MSE ≤ 1.1 × minimum + 0.01” in the readout (the 0.01 is a floor for noise-free data, where the minimum is 0) is a marker chosen by this program, not a confidence interval."><b>맞춤 방법</b> (v154). 넷 모두 같은 제곱합 Σ r<sub>i</sub>² 를 줄이고, 끝난 뒤의 표준오차 · 상관 계수는 같은 식 (아래) 으로 구한다 — 다른 것은 어디에서 시작해 어떻게 찾아가는가다. ① Levenberg–Marquardt (위): 가장 빠르지만 시작값에서 가장 가까운 최솟값으로 간다. ② Nelder–Mead simplex: m + 1 개 점의 simplex 를 반사 (1) · 확장 (2) · 수축 (½) · 줄임 (½) 으로 옮긴다; 도함수를 쓰지 않아 차분 자코비안이 믿기 어려울 때도 진행하지만, 느리고 변수가 많으면 수렴이 나빠지며 역시 국소 탐색이다. 처음 simplex 는 변수마다 한계 폭의 5 % (한계가 없으면 값의 5 %), 한계는 잘라서 지키고, 모형 계산 400(m + 1) 번에서 멈춘다. ③ 무작위 시작: 한계의 상자 안에서 고르게 뽑은 30 점과 적힌 값에서 각각 LM 을 하고 가장 좋은 것을 택한다; 몇 번이 같은 최솟값에 닿았는지를 적는다 (적으면 최솟값이 여럿이라는 뜻이고, 더 좋은 것이 남아 있을 수 있다). ④ Differential evolution (rand/1/bin, F = 0.7, CR = 0.9): 개체 max(20, 10m) 개를 상자 안에 뿌리고, 세대마다 각 개체를 「다른 세 개체 a + F(b − c)」 와 섞은 시험 개체와 견줘 좋은 쪽을 남긴다; 개체들의 제곱합이 10<sup>−8</sup> 안으로 모이거나 300 세대에서 멈추고, 가장 좋은 개체에서 LM 으로 마무리한다. 간섭 무늬처럼 최솟값이 많은 문제에 강하지만 모형을 수천 번 계산하고, 전역 최솟값을 보장하지는 않는다. ③ · ④ 는 난수의 씨앗이 고정되어 같은 입력에서 같은 결과를 낸다. 참고: K. Levenberg, Q. Appl. Math. 2, 164 (1944); D. W. Marquardt, J. Soc. Ind. Appl. Math. 11, 431 (1963); J. A. Nelder, R. Mead, Comput. J. 7, 308 (1965); R. Storn, K. Price, J. Glob. Optim. 11, 341 (1997). RefFIT 은 Levenberg–Marquardt 만 쓴다 (그 매뉴얼 8–12 쪽).<br><b>유일성</b> (v154). 맞춘 뒤 변수 p<sub>j</sub> 를 한계 (없으면 값의 ±20 % 와 ±5σ<sub>j</sub> 가운데 넓은 쪽) 의 21 점에 차례로 고정하고 나머지 변수를 LM 으로 다시 맞춘 MSE(p<sub>j</sub>) 를 그린다 (분모 N − m 은 원래 맞춤의 것). 표준오차가 최솟값에서의 곡률만 보는 것과 달리 이 곡선은 유한한 범위에서 다른 변수가 p<sub>j</sub> 의 변화를 얼마나 메우는지를 보인다 — 평평하면 p<sub>j</sub> 는 이 데이터로 정해지지 않는다 (예: 파장보다 훨씬 얇은 금속 막의 R, T 는 σ·d 에만 의존하므로 d 와 σ<sub>dc</sub> 가 따로 정해지지 않는다). 읽기 칸의 「MSE ≤ 1.1 × 최솟값 + 0.01 인 구간」 은 (0.01 은 잡음 없는 데이터에서 최솟값이 0 이 될 때를 위한 바닥) 이 프로그램이 정한 표시이고 신뢰 구간이 아니다.</span><br>
   <span data-en="<b>Errors</b>. At the solution J is recalculated by central differences and"><b>오차</b>. 해에서 J 를 중심 차분으로 다시 구하고</span>
   <span class="eq">Cov = s² (J<sup>T</sup>J)<sup>−1</sup>, &nbsp; s² = Σ r<sub>i</sub>²/(3n − m) = MSE², &nbsp; σ<sub>j</sub> = MSE √[(J<sup>T</sup>J)<sup>−1</sup>]<sub>jj</sub>, &nbsp; ρ<sub>jk</sub> = Cov<sub>jk</sub>/(σ<sub>j</sub>σ<sub>k</sub>)</span>
   <span data-en="(σ<sub>j</sub> is the standard error; the bracketed ±1.645σ<sub>j</sub> is the 90 % interval of a normal distribution). This assumes residuals that are independent noise of equal size, so when the model deviates systematically from the data (MSE above the noise level) it is not a literal confidence interval. The CompleteEASE manual only states that its error bars come from the 90 % confidence intervals and gives no formula; whether the values of this tab equal them has not been compared yet.">를 낸다 (σ<sub>j</sub> 는 표준오차; 괄호 안의 ±1.645σ<sub>j</sub> 는 정규 분포의 90 % 구간). 이것은 잔차가 서로 독립이고 크기가 같은 잡음이라는 가정의 값이어서, 모형이 데이터를 계통적으로 벗어나면 (MSE 가 잡음 수준보다 크면) 문자 그대로의 신뢰 구간이 아니다. CompleteEASE 의 매뉴얼은 그 오차 막대가 「90 % 신뢰 구간에서 온다」 고만 적고 식은 주지 않는다; 이 탭의 값이 그것과 같은지는 아직 견주지 않았다.</span><br>
@@ -5572,6 +5578,7 @@ c 추정 readout: c 이전 → 추정, RMS 이전 → 이후, ∂비율/∂ln c,
 <tr><td>2026-11</td><td>v151</td><td>화면 틀: 제목 막대 (이름 · 판 · 규약), 묶음으로 나눈 탭, 옆 패널의 절 머리띠, 입력 · 슬라이더 · 단추 모양 통일. 파일 이름 optics_simulator</td></tr>
 <tr><td>2026-11</td><td>v152</td><td>Extended Drude 탭 (1/τ(ω), m*(ω)/m<sub>b</sub>; 소스: Multilayer 의 층 · KK 결과 · 붙여넣기), Formulas 21절; 숫자 칸마다 슬라이더와 「↔」 (최소 · 최대), Multilayer 카드의 슬라이더</td></tr>
 <tr><td>2026-11</td><td>v153</td><td>맞춤 탭 (이름 Ellipsometry Fit → Fit) 이 R(ω), T(ω) 도 맞춘다: 열 R · T · σ, 입사각 · 편광, 맨 기판에 대한 비, Ψ·Δ 와 함께 맞춤, R + T 의 점별 n, k; Formulas 16절에 RefFIT 매뉴얼의 쪽과 코드 −2 · −6 · −1000</td></tr>
+<tr><td>2026-11</td><td>v154</td><td>Fit 탭: 맞춤 방법 고르기 (Levenberg–Marquardt · Nelder–Mead simplex · 무작위 시작 + LM · differential evolution → LM), 유일성 검사 (변수 하나를 훑으며 나머지를 다시 맞춘 MSE 곡선)</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7084,6 +7091,7 @@ s-sensitivity table (warns if the verdict flips with s). c-estimate readout: c b
 <tr><td>2026-11</td><td>v151</td><td>Window frame: title bar (name, version, convention), grouped tabs, section bands in the side panel, uniform inputs, sliders and buttons. File name optics_simulator</td></tr>
 <tr><td>2026-11</td><td>v152</td><td>Extended Drude tab (1/τ(ω), m*(ω)/m<sub>b</sub>; sources: a Multilayer layer, the KK result, pasted data), Section 21 of Formulas; a slider with “↔” (min, max) for every single-number row, and a slider in the Multilayer cards</td></tr>
 <tr><td>2026-11</td><td>v153</td><td>The fit tab (renamed Ellipsometry Fit → Fit) also fits R(ω), T(ω): columns R, T, σ, angle and polarisation, ratio to the bare substrate, joint fit with Ψ, Δ, point-by-point n, k from R + T; Section 16 of Formulas lists the pages of the RefFIT manual and codes −2, −6, −1000</td></tr>
+<tr><td>2026-11</td><td>v154</td><td>Fit tab: choice of method (Levenberg–Marquardt, Nelder–Mead simplex, random starts + LM, differential evolution → LM) and a uniqueness scan (MSE with one parameter stepped and the others refitted)</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -12266,7 +12274,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v153)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v154)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -12559,11 +12567,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v153)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v154)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v153)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v154)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -17479,7 +17487,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v153); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v154); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -17900,7 +17908,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v153)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v154)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; Psi, Delta from the averaged N, C, S`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -18096,6 +18104,52 @@ function efLM(f, p0, maxIt, lo, hi){
   }
   return {p, r, c, it, stop, atb:p.map((v, a) => v <= L[a] || v >= U[a])};
 }
+// v154: 다른 최적화 방법.  cost(p) = Σ r² (계산할 수 없으면 ∞).
+const efRng = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0)/4294967296; };          // mulberry32 (씨앗이 같으면 결과가 같다)
+const efSS = r => { if(!r) return Infinity; let c = 0; for(let i = 0; i < r.length; i++) c += r[i]*r[i]; return c; };
+// Nelder–Mead (반사 1, 확장 2, 수축 ½, 줄임 ½).  한계는 잘라서 지킨다.  처음 simplex: 변수마다 한계 폭의 5 % (한계가 없으면 값의 5 %).
+function efNM(cost, p0, lo, hi, maxE){
+  const m = p0.length, clip = v => v.map((x, a) => Math.min(Math.max(x, lo[a]), hi[a])); let ne = 0, stop = "maxit"; const C = v => { ne++; return cost(v); };
+  const S = [clip(p0)]; for(let j = 0; j < m; j++){ const v = S[0].slice(); let s = isFinite(lo[j]) && isFinite(hi[j]) ? 0.05*(hi[j] - lo[j]) : 0.05*Math.abs(v[j]) || 1e-3; if(v[j] + s > hi[j]) s = -s; v[j] += s; S.push(clip(v)); }
+  const F = S.map(C), mix = (a, b, t) => clip(a.map((x, k) => x + t*(b[k] - x)));
+  while(ne < maxE){
+    const o = F.map((x, i) => i).sort((a, b) => F[a] - F[b]), Ss = o.map(i => S[i]), Fs = o.map(i => F[i]); for(let i = 0; i <= m; i++){ S[i] = Ss[i]; F[i] = Fs[i]; }
+    const size = Math.max(...S.slice(1).map(v => Math.max(...v.map((x, k) => Math.abs(x - S[0][k])/Math.max(Math.abs(S[0][k]), 1e-12)))));
+    if(isFinite(F[m]) && F[m] - F[0] <= 1e-13*Math.abs(F[0]) + 1e-28 && size < 1e-8){ stop = "conv"; break; }
+    const cen = S[0].map((x, k) => { let t = 0; for(let i = 0; i < m; i++) t += S[i][k]; return t/m; }), xr = mix(cen, S[m], -1), fr = C(xr);
+    if(fr < F[0]){ const xe = mix(cen, S[m], -2), fe = C(xe); if(fe < fr){ S[m] = xe; F[m] = fe; } else { S[m] = xr; F[m] = fr; } }
+    else if(fr < F[m - 1]){ S[m] = xr; F[m] = fr; }
+    else { const xc = fr < F[m] ? mix(cen, xr, 0.5) : mix(cen, S[m], 0.5), fc = C(xc);
+      if(fc < Math.min(fr, F[m])){ S[m] = xc; F[m] = fc; } else for(let i = 1; i <= m; i++){ S[i] = mix(S[0], S[i], 0.5); F[i] = C(S[i]); } }
+  }
+  let b = 0; for(let i = 1; i <= m; i++) if(F[i] < F[b]) b = i; return {p:S[b], c:F[b], ne, stop};
+}
+// Differential evolution (rand/1/bin, F = 0.7, CR = 0.9; Storn & Price 1997).  개체 수 max(20, 10m), 300 세대까지; 개체들의 cost 가 10⁻⁸ 안으로 모이면 멈춘다.
+function efDE(cost, lo, hi, seed){
+  const m = lo.length, NP = Math.max(20, 10*m), rnd = efRng(seed || 20261128), pop = [], F = []; let ne = 0, gen = 0, stop = "maxit";
+  for(let i = 0; i < NP; i++){ const v = lo.map((a, k) => a + rnd()*(hi[k] - a)); pop.push(v); F.push(cost(v)); ne++; }
+  for(; gen < 300; gen++){
+    for(let i = 0; i < NP; i++){ let a, b, c; do a = Math.floor(rnd()*NP); while(a === i); do b = Math.floor(rnd()*NP); while(b === i || b === a); do c = Math.floor(rnd()*NP); while(c === i || c === a || c === b);
+      const jr = Math.floor(rnd()*m), u = pop[i].map((x, k) => { if(!(rnd() < 0.9 || k === jr)) return x; const y = pop[a][k] + 0.7*(pop[b][k] - pop[c][k]); return y < lo[k] || y > hi[k] ? lo[k] + rnd()*(hi[k] - lo[k]) : y; }), fu = cost(u); ne++;
+      if(fu <= F[i]){ pop[i] = u; F[i] = fu; } }
+    const mn = Math.min(...F), mx = Math.max(...F); if(isFinite(mx) && mx - mn <= 1e-8*mn + 1e-24){ stop = "conv"; gen++; break; }
+  }
+  let b = 0; for(let i = 1; i < NP; i++) if(F[i] < F[b]) b = i; return {p:pop[b], c:F[b], gen, ne, stop};
+}
+// 유일성 (v154): 맞춘 뒤의 EF 에서, 변수 j 를 [a, b] 의 21 점에 고정하고 나머지를 LM 으로 다시 맞춘 MSE.  가운데 (맞춘 값에 가장 가까운 점) 에서 양쪽으로, 앞 점의 해에서 시작한다.
+function efUniq(){
+  const R = EF, say = s => { $b("efOut").innerHTML += "\n" + `<span class="warn">${mlHtml(s)}</span>`; };
+  if(!R || R.pbp || !R.P.length) return R ? say(T("유일성: 맞춤 변수 (?) 가 있는 모형을 먼저 맞춘다.", "Uniqueness: first fit a model with fit parameters (?).")) : null;
+  const P = R.P, j = Math.round(+$b("efUj").value || 1) - 1; if(!(j >= 0 && j < P.length)) return say(T(`유일성: 변수 번호는 1–${P.length}.`, `Uniqueness: the parameter number is 1–${P.length}.`));
+  EF_EV = R.ev; EF_WT = R.wt; EF_REF = R.ref;
+  const f = v => { const S = efParse(efBuild(R.text0, P, v, false)); return S.errs.length ? null : efResid(S, R.pts); }, v0 = R.vals, c0 = v0[j], sg = R.sig && isFinite(R.sig[j]) ? R.sig[j] : 0;
+  let a = P[j].lo, b = P[j].hi; if(!(isFinite(a) && isFinite(b))){ const w = Math.max(0.2*Math.abs(c0), 5*sg) || 1; a = Math.max(c0 - w, P[j].lo); b = Math.min(c0 + w, P[j].hi); }
+  const NS = 21, xs = Array.from({length:NS}, (x, k) => a + (b - a)*k/(NS - 1)), ms = Array(NS).fill(NaN), ot = P.map((p, k) => k).filter(k => k !== j), lo = ot.map(k => P[k].lo), hi = ot.map(k => P[k].hi), den = R.NR > R.m ? R.NR - R.m : 1;
+  let k0 = 0; xs.forEach((x, k) => { if(Math.abs(x - c0) < Math.abs(xs[k0] - c0)) k0 = k; });
+  const at = (x, st) => { const g = u => { const v = v0.slice(); v[j] = x; ot.forEach((o, t) => v[o] = u[t]); return f(v); }; if(!ot.length){ const c = efSS(g([])); return isFinite(c) ? {c, u:[]} : null; } const s = efLM(g, st, 200, lo, hi); return s ? {c:s.c, u:s.p} : null; };
+  efConvRun(R.conv, () => { for(const dir of [1, -1]){ let u = ot.map(o => v0[o]); for(let k = dir > 0 ? k0 : k0 - 1; k >= 0 && k < NS; k += dir){ const s = at(xs[k], u); if(s){ ms[k] = Math.sqrt(s.c/den); u = s.u; } } } });
+  R.uniq = {j, xs, ms, label:P[j].label, best:c0}; efDraw();
+}
 // 앞의 점 H = [[w, n, k], …] 의 최소제곱 직선을 w 까지 이은 값 (점별 풀이의 시작값)
 const efExt = (H, w) => { const m = H.length, xm = H.reduce((s, q) => s + q[0], 0)/m, sxx = H.reduce((s, q) => s + (q[0] - xm)**2, 0);
   return [1, 2].map(c => { const ym = H.reduce((s, q) => s + q[c], 0)/m, sxy = H.reduce((s, q) => s + (q[0] - xm)*(q[c] - ym), 0); return ym + (sxx > 0 ? sxy/sxx*(w - xm) : 0); }); };
@@ -18136,9 +18190,15 @@ function efRun(mode){
       else if(ng > 1){ const tot = ng**gi.length; if(tot > 20000) return T(`시작 격자가 ${tot} 점이다 (한도 20000) — 격자 수나 한계 있는 변수를 줄인다.`, `The grid of starts has ${tot} points (limit 20000) — reduce the number per parameter or the bounded parameters.`);
         const cand = []; for(let t = 0; t < tot; t++){ const v = v0.slice(); let u = t; for(const j of gi){ v[j] = lo[j] + (u % ng + 0.5)*(hi[j] - lo[j])/ng; u = Math.floor(u/ng); } const r = f(v); if(r){ let c = 0; for(let i = 0; i < r.length; i++) c += r[i]*r[i]; cand.push([c, v]); } }
         cand.sort((a, c) => a[0] - c[0]); starts = [v0, ...cand.slice(0, 3).map(x => x[1])]; grid = `; 시작 격자 ${tot} 점의 MSE 를 계산해 가장 작은 ${Math.min(3, cand.length)} 점과 적힌 값에서 맞추고 가장 좋은 것을 택함`; gridE = `; MSE evaluated on a grid of ${tot} starts, fits run from the best ${Math.min(3, cand.length)} and from the written values, the best one kept`; }
-      let q = null; for(const s of starts){ const t = efLM(f, s, 300, lo, hi); if(t && (!q || t.c < q.c)) q = t; }
+      const meth = $b("efMeth").value, cost = v => efSS(f(v)); let q = null, mK = "", mE = "";
+      if((meth === "de" || meth === "ms") && !(lo.every(isFinite) && hi.every(isFinite))) return T("이 방법은 맞춤 변수마다 위아래 한계가 있어야 한다 (예: 100nm?[50:500]).", "This method needs both limits on every fit parameter (e.g. 100nm?[50:500]).");
+      if(meth === "nm"){ for(const s of starts){ const g = efNM(cost, s, lo, hi, 400*P.length + 400), r = f(g.p); if(r && (!q || g.c < q.c)) q = {p:g.p, r, c:g.c, it:g.ne, stop:g.stop, atb:g.p.map((v, a) => v <= lo[a] || v >= hi[a])}; } }
+      else if(meth === "de"){ const g = efDE(cost, lo, hi); q = isFinite(g.c) ? efLM(f, g.p, 300, lo, hi) : null; mK = `differential evolution ${g.gen} 세대 (모형 계산 ${g.ne} 번${g.stop === "maxit" ? "; 세대 한도에서 멈춤" : ""}) → `; mE = `differential evolution, ${g.gen} generations (${g.ne} model evaluations${g.stop === "maxit" ? "; stopped at the generation limit" : ""}) → `; }
+      else if(meth === "ms"){ const rnd = efRng(12345), cs = []; for(const s of [...starts, ...Array.from({length:30}, () => lo.map((a, k) => a + rnd()*(hi[k] - a)))]){ const t = efLM(f, s, 300, lo, hi); if(t){ cs.push(t.c); if(!q || t.c < q.c) q = t; } }
+        const nb = q ? cs.filter(c => c <= q.c*(1 + 1e-6) + 1e-20).length : 0; mK = `무작위 시작 30 곳 + 적힌 값 — ${cs.length} 번의 맞춤 가운데 ${nb} 번이 가장 좋은 최솟값에 닿음 → `; mE = `30 random starts and the written values — ${nb} of ${cs.length} fits reached the best minimum → `; }
+      else for(const s of starts){ const t = efLM(f, s, 300, lo, hi); if(t && (!q || t.c < q.c)) q = t; }
       if(!q) return T("시작값에서 모형을 계산할 수 없다.", "The model cannot be evaluated at the starting values.");
-      R.vals = q.p; R.atb = q.atb; R.info = T(`Levenberg–Marquardt ${q.it} 번 되풀이` + (q.stop === "maxit" ? " (되풀이 한도에서 멈춤 — 수렴하지 않았을 수 있다)" : "") + grid, `Levenberg–Marquardt, ${q.it} iteration(s)` + (q.stop === "maxit" ? " (stopped at the iteration limit — may not have converged)" : "") + gridE);
+      R.vals = q.p; R.atb = q.atb; R.info = T((meth === "nm" ? `Nelder–Mead simplex, 모형 계산 ${q.it} 번` : mK + `Levenberg–Marquardt ${q.it} 번 되풀이`) + (q.stop === "maxit" ? " (되풀이 한도에서 멈춤 — 수렴하지 않았을 수 있다)" : "") + grid, (meth === "nm" ? `Nelder–Mead simplex, ${q.it} model evaluations` : mE + `Levenberg–Marquardt, ${q.it} iteration(s)`) + (q.stop === "maxit" ? " (stopped at the iteration limit — may not have converged)" : "") + gridE);
       const J = efJac(f, q.p, q.r, true);
       const fr = P.map((p, j) => j).filter(j => !q.atb[j]);      // v144: 한계에 닿은 변수는 고정된 것으로 보고 오차 · 상관에서 뺀다
       if(J && NR > P.length && fr.length){ const A0 = efJtJ(J, q.r.length), A = fr.map(a => fr.map(c => A0[a][c])), m = fr.length, inv = []; let good = true;
@@ -18186,6 +18246,8 @@ function efDraw(){
     mlPlot($b("cvEF4"), [{x:sx, y:Float64Array.from(id2, y1), color:col[0], mark:true, label:ep ? "ε_1" : "n"}], {...o, title:T(`점별 ${ep ? "ε_1" : "n"} — ${R.pbp.name}`, `Point-by-point ${ep ? "ε_1" : "n"} — ${R.pbp.name}`) + cnd, ylab:ep ? "ε_1" : "n"});
     mlPlot($b("cvEF5"), [{x:sx, y:Float64Array.from(id2, y2), color:col[2], mark:true, label:ep ? "ε_2" : "k"}], {...o, title:T(`점별 ${ep ? "ε_2" : "k"} — ${R.pbp.name}`, `Point-by-point ${ep ? "ε_2" : "k"} — ${R.pbp.name}`) + cnd, ylab:ep ? "ε_2" : "k", hl:[0]}); }
   $b("efP5").style.display = R.pbp ? "" : "none";
+  $b("efP7").style.display = R.uniq ? "" : "none";
+  if(R.uniq){ const U = R.uniq; mlPlot($b("cvEF7"), [{x:Float64Array.from(U.xs), y:Float64Array.from(U.ms), color:col[0], mark:true, label:"MSE"}, {x:Float64Array.from([U.best]), y:Float64Array.from([R.mse]), color:col[2], mark:true, lw:0.01, label:T("맞춘 값", "fitted value")}], {x0:U.xs[0], x1:U.xs[U.xs.length - 1], xlab:U.label, title:T("유일성: 이 변수를 고정하고 나머지를 다시 맞춘 MSE", "Uniqueness: MSE with this parameter fixed and the others refitted"), ylab:"MSE"}); }
   // 읽기
   L.push(T(`데이터: ${R.D.kind}, ${n} 점 (입사각 ${angA.join(", ")}°), x ${+x0.toPrecision(6)}–${+x1.toPrecision(6)} ${u === "cm" ? "cm^{−1}" : u}; 규약 ${R.conv < 0 ? "e^(+iωt)" : "e^(−iωt)"}` + (u === "eV" ? `; λ = ${+(1e7/R.ev).toPrecision(7)} nm·eV / E` : ""), `Data: ${R.D.kind}, ${n} points (angle of incidence ${angA.join(", ")}°), x ${+x0.toPrecision(6)}–${+x1.toPrecision(6)} ${u === "cm" ? "cm^{−1}" : u}; convention ${R.conv < 0 ? "e^(+iωt)" : "e^(−iωt)"}` + (u === "eV" ? `; λ = ${+(1e7/R.ev).toPrecision(7)} nm·eV / E` : "")));
   L.push(`MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(5) : "—"}   (n = ${n}, m = ${R.m}${R.pbp ? T(` — 점별 n, k ${R.mpbp} 개 포함`, ` — including ${R.mpbp} point-by-point n, k`) : ""};  ` + (pi.length ? `√[Σ r²/(N − m)], N = ${R.NR}; r = (ΔR, ΔT)/σ` + (!pe.length ? "" : K === 3 ? ", (ΔN, ΔC, ΔS)/0.001" : ", ΔΨ/σ_Ψ, ΔΔ/σ_Δ") + ")" : K === 3 ? `√[Σ((ΔN)² + (ΔC)² + (ΔS)²)/0.001²/(3n − m)])` : `√[Σ((ΔΨ/σ_Ψ)² + (ΔΔ/σ_Δ)²)/(2n − m)])`));
@@ -18201,12 +18263,16 @@ function efDraw(){
     L.push(T(`점별 n, k (${mlNm(R.pbp.name)}; ${R.pbp.disp ? "x 마다 분산식의 값에서 시작" : (R.pbp.ave >= 2 ? "앞 " + R.pbp.ave + " 점의 직선 외삽에서 시작" : "앞 점의 해에서 시작")}${R.pbp.pos ? "; ε_2 ≥ 0 조건" : ""}): ${R.pbp.nw} 개의 x 가운데 ${q.length} 개에서 풀림; 점마다의 잔차 (rms${K === 3 ? ", × 1000" : ", σ 단위"}) 최대 ${+worst.toPrecision(3)}` + (neg ? `; k < 0 인 점 ${neg} 개 — 모형의 나머지 (두께, 다른 층) 가 맞지 않는다는 신호` : "") + `. 파일 「pbp」 로 등록했다 (모형에서 file pbp).`,
                `Point-by-point n, k (${mlNm(R.pbp.name)}; ${R.pbp.disp ? "each x started from the dispersion formula" : (R.pbp.ave >= 2 ? "started from a straight line through the previous " + R.pbp.ave + " points" : "started from the previous solution")}${R.pbp.pos ? "; ε_2 ≥ 0 imposed" : ""}): solved at ${q.length} of ${R.pbp.nw} values of x; largest residual per point (rms${K === 3 ? ", × 1000" : ", in units of σ"}) ${+worst.toPrecision(3)}` + (neg ? `; ${neg} point(s) with k < 0 — a sign that the rest of the model (thickness, other layers) is off` : "") + `. Registered as the file “pbp” (file pbp in a model).`));
     if(R.pbp.rows.length <= 40) for(const v of R.pbp.rows) L.push(`   x = ${+v.x.toPrecision(6)}   n = ${isFinite(v.n) ? v.n.toFixed(5) : "—"}   k = ${isFinite(v.k) ? v.k.toFixed(5) : "—"}   ε_1 = ${isFinite(v.n) ? (v.n*v.n - v.k*v.k).toFixed(4) : "—"}   ε_2 = ${isFinite(v.n) ? (2*v.n*v.k).toFixed(4) : "—"}`); }
+  if(R.uniq){ const U = R.uniq, ok = U.ms.map((v, k) => k).filter(k => isFinite(U.ms[k])), mn = Math.min(...ok.map(k => U.ms[k])), mx = Math.max(...ok.map(k => U.ms[k])), kb = ok.find(k => U.ms[k] === mn); let ka = kb, kc = kb; while(ka > 0 && U.ms[ka - 1] <= 1.1*mn + 0.01) ka--; while(kc < U.xs.length - 1 && U.ms[kc + 1] <= 1.1*mn + 0.01) kc++;
+    const e0 = ka === 0, e1 = kc === U.xs.length - 1, rg = `${efNum(U.xs[ka])}–${efNum(U.xs[kc])}`;
+    L.push(T(`유일성 (${mlNm(U.label)}; ${efNum(U.xs[0])}–${efNum(U.xs[U.xs.length - 1])} 의 ${U.xs.length} 점, ${ok.length} 점에서 풀림): MSE ${+mn.toPrecision(4)}–${+mx.toPrecision(4)}; MSE ≤ 1.1 × 최솟값 + 0.01 인 구간 ${rg}` + (e0 && e1 ? " — 훑은 범위 전체: 이 데이터로는 이 변수가 정해지지 않는다 (다른 변수가 대신 움직여 같은 맞춤을 낸다)." : e0 || e1 ? " — 훑은 범위의 한쪽 끝에 닿는다." : "."),
+               `Uniqueness (${mlNm(U.label)}; ${U.xs.length} points over ${efNum(U.xs[0])}–${efNum(U.xs[U.xs.length - 1])}, solved at ${ok.length}): MSE ${+mn.toPrecision(4)}–${+mx.toPrecision(4)}; MSE ≤ 1.1 × minimum + 0.01 over ${rg}` + (e0 && e1 ? " — the whole scanned range: these data do not determine this parameter (the others move to give the same fit)." : e0 || e1 ? " — reaching one end of the scanned range." : "."))); }
   for(const w of R.warn) L.push(w);
   $b("efOut").innerHTML = L.map(mlHtml).join("\n");
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v153); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v154); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
@@ -18235,7 +18301,7 @@ function efSim(){
 function efNKInfo(){ const k = Object.keys(ML_FILES); $b("efNKInfo").innerHTML = mlHtml(T("읽은 파일: ", "Loaded: ") + (k.map(s => `${mlNm(s)} (${ML_FILES[s].w.length} ${T("점", "points")})`).join("; ") || "—")); }
 $b("tabN").onclick = () => showTab("N");
 $b("efCalc").onclick = () => efRun("calc"); $b("efFit").onclick = () => efRun("fit"); $b("efPbp").onclick = () => { efRun("pbp"); efNKInfo(); }; $b("efSim").onclick = efSim; $b("efCsv").onclick = efCsv;
-$b("efShow").addEventListener("change", () => efDraw());
+$b("efShow").addEventListener("change", () => efDraw()); $b("efUniq").onclick = efUniq;
 for(const id of ["efKind", "efPol", "efRef", "efRth", "efSy"]) $b(id).addEventListener("change", () => { if($b("efData").value.trim()) efRun("calc"); });
 $b("efDF").addEventListener("change", e => { const f = e.target.files[0]; if(!f) return; fileAsText(f).then(t => { $b("efData").value = t; efRun("calc"); }); });
 $b("efNK").addEventListener("change", async e => {      // n, k 파일 → ML_FILES (ε₁ = n² − k², ε₂ = 2nk).  머리말의 열 이름이 e1 · eps1 · ε 로 시작하면 ε₁, ε₂ 로 읽는다
