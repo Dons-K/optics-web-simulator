@@ -301,7 +301,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v156</span>
+  <span class="ver" id="appVer">v157</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -2455,6 +2455,7 @@ substrate Si semi
   <span data-en="<b>Errors</b>. At the solution J is recalculated by central differences and"><b>오차</b>. 해에서 J 를 중심 차분으로 다시 구하고</span>
   <span class="eq">Cov = s² (J<sup>T</sup>J)<sup>−1</sup>, &nbsp; s² = Σ r<sub>i</sub>²/(3n − m) = MSE², &nbsp; σ<sub>j</sub> = MSE √[(J<sup>T</sup>J)<sup>−1</sup>]<sub>jj</sub>, &nbsp; ρ<sub>jk</sub> = Cov<sub>jk</sub>/(σ<sub>j</sub>σ<sub>k</sub>)</span>
   <span data-en="(σ<sub>j</sub> is the standard error; the bracketed ±1.645σ<sub>j</sub> is the 90 % interval of a normal distribution). This assumes residuals that are independent noise of equal size, so when the model deviates systematically from the data (MSE above the noise level) it is not a literal confidence interval. The CompleteEASE manual only states that its error bars come from the 90 % confidence intervals and gives no formula; whether the values of this tab equal them has not been compared yet.">를 낸다 (σ<sub>j</sub> 는 표준오차; 괄호 안의 ±1.645σ<sub>j</sub> 는 정규 분포의 90 % 구간). 이것은 잔차가 서로 독립이고 크기가 같은 잡음이라는 가정의 값이어서, 모형이 데이터를 계통적으로 벗어나면 (MSE 가 잡음 수준보다 크면) 문자 그대로의 신뢰 구간이 아니다. CompleteEASE 의 매뉴얼은 그 오차 막대가 「90 % 신뢰 구간에서 온다」 고만 적고 식은 주지 않는다; 이 탭의 값이 그것과 같은지는 아직 견주지 않았다.</span><br>
+  <span data-en="<b>Standard errors with the N, C, S weighting</b> (v157). The s²(J<sup>T</sup>J)<sup>−1</sup> above assumes independent residuals of equal variance. With the N, C, S weighting this does not hold: the (N, C, S) of a point are tied by N² + C² + S² = 1, so there are only two independent noise terms (Ψ, Δ), and the size with which the noise of Ψ and Δ appears in N, C, S differs from point to point. In tests with 200 random problems each the standard deviation of (value − true)/σ was not 1 but 1.23–1.42 (correcting only the number of independent residuals would leave √(3/2) = 1.22; for fits of R, T it was 0.96–1.06). For the N, C, S weighting a sandwich estimate clustered by point is therefore used: C = (J<sup>T</sup>J)<sup>−1</sup> [Σ<sub>points</sub> g g<sup>T</sup>] (J<sup>T</sup>J)<sup>−1</sup> · n/(n − m), g = Σ<sub>residuals i of the point</sub> J<sub>i</sub> r<sub>i</sub> (n the number of points; an intensity point is a cluster of one residual). The standard errors are √C<sub>jj</sub> and the correlations C<sub>jk</sub>/√(C<sub>jj</sub>C<sub>kk</sub>). This estimate does not assume the variance of the residuals but reads it from the data, so with few points (below a few tens) its own scatter is large. The definition of the MSE (denominator 3n − m) is unchanged. The σ weighting (σ<sub>Ψ</sub>, σ<sub>Δ</sub>) and fits of R, T alone keep the earlier expression. References for the cluster sandwich estimate: K.-Y. Liang, S. L. Zeger, Biometrika 73, 13 (1986); H. White, Econometrica 48, 817 (1980).<br><b>Other minima</b> (v157). “Random starts” and “library” run LM from several starts, so fits that ended elsewhere than the best (any parameter differing by more than 1 % of the width of its limits) are listed with their MSE, up to 4. A notice is given if the MSE is within 5 % of the best — such solutions cannot be told apart by these data (example: fitting d and n of a film to p-polarised R at 60° alone, another pair with a similar n·d gives the same MSE). Not finding one does not mean there is none (only what the 30 starts or the 5 library points reached is seen); LM, simplex and differential evolution end at one place and have no such list."><b>N, C, S 가중의 표준오차</b> (v157). 위의 s²(J<sup>T</sup>J)<sup>−1</sup> 는 잔차들이 독립이고 분산이 같다고 본 것이다. N, C, S 가중에서는 그렇지 않다: 한 점의 (N, C, S) 는 N² + C² + S² = 1 로 묶여 독립인 잡음이 둘 (Ψ, Δ) 뿐이고, Ψ 와 Δ 의 잡음이 N, C, S 로 옮겨지는 크기도 점마다 다르다. 무작위 문제 200 개씩의 시험에서 (값 − 참값)/σ 의 표준편차가 1 이 아니라 1.23–1.42 였다 (독립인 잔차의 수만 고쳐도 √(3/2) = 1.22 가 남는다; R · T 의 맞춤에서는 0.96–1.06). 그래서 N, C, S 가중에서는 점을 묶음으로 한 sandwich 추정을 쓴다: C = (J<sup>T</sup>J)<sup>−1</sup> [Σ<sub>점</sub> g g<sup>T</sup>] (J<sup>T</sup>J)<sup>−1</sup> · n/(n − m), g = Σ<sub>그 점의 잔차 i</sub> J<sub>i</sub> r<sub>i</sub> (n 은 점의 수; 세기 점은 잔차 하나가 한 묶음). 표준오차는 √C<sub>jj</sub>, 상관 계수는 C<sub>jk</sub>/√(C<sub>jj</sub>C<sub>kk</sub>). 이 추정은 잔차의 분산을 가정하지 않고 데이터에서 읽으므로 점이 적으면 (수십 점 아래) 그 자체의 흩어짐이 크다. MSE 의 정의 (분모 3n − m) 는 바꾸지 않았다. σ 가중 (σ<sub>Ψ</sub>, σ<sub>Δ</sub>) 과 R · T 만의 맞춤은 예전 식 그대로다. 참고: 묶음 (cluster) sandwich 추정 — K.-Y. Liang, S. L. Zeger, Biometrika 73, 13 (1986); H. White, Econometrica 48, 817 (1980).<br><b>다른 최솟값</b> (v157). 「무작위 시작」 과 「라이브러리」 는 여러 시작점에서 LM 을 하므로, 가장 좋은 것과 다른 곳 (어느 변수든 한계 폭의 1 % 넘게 다름) 에서 끝난 맞춤을 MSE 와 함께 4 개까지 적는다. MSE 가 가장 좋은 것의 5 % 안이면 알린다 — 그런 해는 이 데이터로 가릴 수 없다 (예: 60° 의 p 편광 R 만으로 막의 d 와 n 을 맞출 때, n·d 가 비슷한 다른 쌍이 같은 MSE 를 낸다). 찾지 못했다고 해서 없는 것은 아니다 (시작점 30 곳 · 라이브러리의 5 점에서 닿은 것만 본다); LM, simplex, differential evolution 은 한 곳에서 끝나므로 이 목록이 없다.</span><br>
   <span data-en="<b>Dispersion formulas</b> (only in the model text of this tab; λ in μm, E in eV)."><b>분산식</b> (이 탭의 모형 글에서만; λ 는 μm, E 는 eV).</span>
   <span class="eq">cauchy A B C: &nbsp; n = A + B/λ² + C/λ⁴; &nbsp;&nbsp; urbach α β E<sub>edge</sub>: &nbsp; k = α exp[β (E − E<sub>edge</sub>)]</span>
   <span class="eq">sellmeier ε<sub>∞</sub> A E<sub>c</sub> P: &nbsp; n² = ε<sub>∞</sub> + A λ²/(λ² − E<sub>c</sub>²) − P λ²</span>
@@ -5613,6 +5614,7 @@ c 추정 readout: c 이전 → 추정, RMS 이전 → 이후, ∂비율/∂ln c,
 <tr><td>2026-11</td><td>v154</td><td>Fit 탭: 맞춤 방법 고르기 (Levenberg–Marquardt · Nelder–Mead simplex · 무작위 시작 + LM · differential evolution → LM), 유일성 검사 (변수 하나를 훑으며 나머지를 다시 맞춘 MSE 곡선)</td></tr>
 <tr><td>2026-11</td><td>v155</td><td>Fit 탭: 「라이브러리 → LM」 (미리 계산한 스펙트럼 격자를 두고 다시 씀) 과 「신경망 (라이브러리로 학습) → LM」</td></tr>
 <tr><td>2026-11</td><td>v156</td><td>Grating (RCWA) 탭: Ψ·Δ 와 Mueller 행렬의 맞춤 (스펙트럼 라이브러리 → Levenberg–Marquardt; 선폭 · 높이 · 두께 · 주기 · 상수 n, k)</td></tr>
+<tr><td>2026-11</td><td>v157</td><td>Fit 탭: N, C, S 가중의 표준오차를 점마다 묶은 sandwich 추정으로 (무작위 문제 시험에서 약 30 % 작게 나오던 것); 무작위 시작 · 라이브러리가 닿은 다른 최솟값을 적고 MSE 가 5 % 안이면 알림</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7128,6 +7130,7 @@ s-sensitivity table (warns if the verdict flips with s). c-estimate readout: c b
 <tr><td>2026-11</td><td>v154</td><td>Fit tab: choice of method (Levenberg–Marquardt, Nelder–Mead simplex, random starts + LM, differential evolution → LM) and a uniqueness scan (MSE with one parameter stepped and the others refitted)</td></tr>
 <tr><td>2026-11</td><td>v155</td><td>Fit tab: “Library → LM” (a precalculated grid of spectra, kept and reused) and “Neural network trained on the library → LM”</td></tr>
 <tr><td>2026-11</td><td>v156</td><td>Grating (RCWA) tab: fit of Ψ, Δ and the Mueller matrix (library of spectra → Levenberg–Marquardt; widths, height, thicknesses, periods, constant n, k)</td></tr>
+<tr><td>2026-11</td><td>v157</td><td>Fit tab: standard errors with the N, C, S weighting from a sandwich estimate clustered by point (they came out about 30 % too small in tests on random problems); other minima reached by random starts or the library are listed, with a notice if their MSE is within 5 %</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -12310,7 +12313,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v156)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v157)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -12603,11 +12606,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v156)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v157)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v156)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v157)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -17661,7 +17664,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v156); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v157); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -18082,7 +18085,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v156)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v157)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; Psi, Delta from the averaged N, C, S`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -18417,11 +18420,11 @@ function efRun(mode){
       else if(ng > 1){ const tot = ng**gi.length; if(tot > 20000) return T(`시작 격자가 ${tot} 점이다 (한도 20000) — 격자 수나 한계 있는 변수를 줄인다.`, `The grid of starts has ${tot} points (limit 20000) — reduce the number per parameter or the bounded parameters.`);
         const cand = []; for(let t = 0; t < tot; t++){ const v = v0.slice(); let u = t; for(const j of gi){ v[j] = lo[j] + (u % ng + 0.5)*(hi[j] - lo[j])/ng; u = Math.floor(u/ng); } const r = f(v); if(r){ let c = 0; for(let i = 0; i < r.length; i++) c += r[i]*r[i]; cand.push([c, v]); } }
         cand.sort((a, c) => a[0] - c[0]); starts = [v0, ...cand.slice(0, 3).map(x => x[1])]; grid = `; 시작 격자 ${tot} 점의 MSE 를 계산해 가장 작은 ${Math.min(3, cand.length)} 점과 적힌 값에서 맞추고 가장 좋은 것을 택함`; gridE = `; MSE evaluated on a grid of ${tot} starts, fits run from the best ${Math.min(3, cand.length)} and from the written values, the best one kept`; }
-      const meth = $b("efMeth").value, cost = v => efSS(f(v)); let q = null, mK = "", mE = "";
+      const meth = $b("efMeth").value, cost = v => efSS(f(v)), all = []; let q = null, mK = "", mE = "";
       if(["de", "ms", "lib", "nn"].includes(meth) && !(lo.every(isFinite) && hi.every(isFinite))) return T("이 방법은 맞춤 변수마다 위아래 한계가 있어야 한다 (예: 100nm?[50:500]).", "This method needs both limits on every fit parameter (e.g. 100nm?[50:500]).");
       if(meth === "nm"){ for(const s of starts){ const g = efNM(cost, s, lo, hi, 400*P.length + 400), r = f(g.p); if(r && (!q || g.c < q.c)) q = {p:g.p, r, c:g.c, it:g.ne, stop:g.stop, atb:g.p.map((v, a) => v <= lo[a] || v >= hi[a])}; } }
       else if(meth === "de"){ const g = efDE(cost, lo, hi); q = isFinite(g.c) ? efLM(f, g.p, 300, lo, hi) : null; mK = `differential evolution ${g.gen} 세대 (모형 계산 ${g.ne} 번${g.stop === "maxit" ? "; 세대 한도에서 멈춤" : ""}) → `; mE = `differential evolution, ${g.gen} generations (${g.ne} model evaluations${g.stop === "maxit" ? "; stopped at the generation limit" : ""}) → `; }
-      else if(meth === "ms"){ const rnd = efRng(12345), cs = []; for(const s of [...starts, ...Array.from({length:30}, () => lo.map((a, k) => a + rnd()*(hi[k] - a)))]){ const t = efLM(f, s, 300, lo, hi); if(t){ cs.push(t.c); if(!q || t.c < q.c) q = t; } }
+      else if(meth === "ms"){ const rnd = efRng(12345), cs = []; for(const s of [...starts, ...Array.from({length:30}, () => lo.map((a, k) => a + rnd()*(hi[k] - a)))]){ const t = efLM(f, s, 300, lo, hi); if(t){ cs.push(t.c); all.push(t); if(!q || t.c < q.c) q = t; } }
         const nb = q ? cs.filter(c => c <= q.c*(1 + 1e-6) + 1e-20).length : 0; mK = `무작위 시작 30 곳 + 적힌 값 — ${cs.length} 번의 맞춤 가운데 ${nb} 번이 가장 좋은 최솟값에 닿음 → `; mE = `30 random starts and the written values — ${nb} of ${cs.length} fits reached the best minimum → `; }
       else if(meth === "lib" || meth === "nn"){
         const m = P.length, auto = Math.min(60, Math.max(3, Math.floor(Math.pow(4000, 1/m) + 1e-9))), nd = Math.max(2, Math.round(+$b("efLibN").value) || auto), tot = Math.pow(nd, m);
@@ -18437,15 +18440,27 @@ function efRun(mode){
           const er = P.map((p, k) => `${mlNm(p.label)} ±${+nn.rms[k].toPrecision(3)}`).join(", "), pt = P.map((p, k) => `${mlNm(p.label)} = ${efNum(pv[k])}`).join(", ");
           mK += `신경망 (입력 ${nn.F} → ${nn.H} → ${nn.H} → ${m}; ${nn.nTr} 점으로 ${nn.epochs} 번 돌려 학습${fresh ? " " + (nn.ms/1000).toFixed(1) + " s" : " — 앞서 학습한 것을 다시 씀"}; ${nn.nVa ? "학습에 쓰지 않은 " + nn.nVa + " 점" : "학습 점"}에 잡음 σ 를 더해 본 rms 오차: ${er}) 의 예측 ${pt} → `;
           mE += `neural network (inputs ${nn.F} → ${nn.H} → ${nn.H} → ${m}; trained on ${nn.nTr} points for ${nn.epochs} epochs${fresh ? " in " + (nn.ms/1000).toFixed(1) + " s" : " — reused"}; rms error on ${nn.nVa ? nn.nVa + " held-out points" : "the training points"} with noise σ added: ${er}) predicts ${pt} → `; }
-        for(const s of st){ const t = efLM(f, s, 300, lo, hi); if(t && (!q || t.c < q.c)) q = t; } }
+        for(const s of st){ const t = efLM(f, s, 300, lo, hi); if(t) all.push(t); if(t && (!q || t.c < q.c)) q = t; } }
       else for(const s of starts){ const t = efLM(f, s, 300, lo, hi); if(t && (!q || t.c < q.c)) q = t; }
       if(!q) return T("시작값에서 모형을 계산할 수 없다.", "The model cannot be evaluated at the starting values.");
       R.vals = q.p; R.atb = q.atb; R.info = T((meth === "nm" ? `Nelder–Mead simplex, 모형 계산 ${q.it} 번` : mK + `Levenberg–Marquardt ${q.it} 번 되풀이`) + (q.stop === "maxit" ? " (되풀이 한도에서 멈춤 — 수렴하지 않았을 수 있다)" : "") + grid, (meth === "nm" ? `Nelder–Mead simplex, ${q.it} model evaluations` : mE + `Levenberg–Marquardt, ${q.it} iteration(s)`) + (q.stop === "maxit" ? " (stopped at the iteration limit — may not have converged)" : "") + gridE);
       const J = efJac(f, q.p, q.r, true);
+      // v157: 전역 탐색이 닿은 다른 최솟값 (가장 좋은 것과 어느 변수든 한계 폭의 1 % 넘게 다른 것; 서로 겹치는 것은 하나로), MSE 가 작은 순으로 4 개까지
+      { const far = (a, c) => a.some((x, k) => Math.abs(x - c[k]) > 0.01*(isFinite(hi[k] - lo[k]) ? hi[k] - lo[k] : Math.max(Math.abs(x), Math.abs(c[k]), 1e-300))), alts = [];
+        for(const t of all.slice().sort((a, c) => a.c - c.c)) if(far(t.p, q.p) && !alts.some(a => !far(a.p, t.p)) && alts.length < 4) alts.push({p:t.p.slice(), mse:Math.sqrt(t.c/Math.max(NR - P.length, 1))});
+        R.alts = alts; const m0 = Math.sqrt(q.c/Math.max(NR - P.length, 1)), near = alts.filter(a => a.mse <= 1.05*m0 + 1e-12);
+        if(near.length) R.warn.push(T(`MSE 가 가장 좋은 것의 5 % 안인 다른 해가 ${near.length} 개 있다 (아래 「다른 최솟값」) — 이 데이터로는 그 해들을 가릴 수 없고, 표준오차는 이것을 담지 않는다.`, `${near.length} other solution(s) have an MSE within 5 % of the best (“other minima” below) — these data cannot tell them apart, and the standard errors do not contain this.`)); }
       const fr = P.map((p, j) => j).filter(j => !q.atb[j]);      // v144: 한계에 닿은 변수는 고정된 것으로 보고 오차 · 상관에서 뺀다
       if(J && NR > P.length && fr.length){ const A0 = efJtJ(J, q.r.length), A = fr.map(a => fr.map(c => A0[a][c])), m = fr.length, inv = []; let good = true;
         for(let j = 0; j < m; j++){ const e = Array(m).fill(0); e[j] = 1; const col = efSolve(A, e); if(!col){ good = false; break; } inv.push(col); }
-        if(good && inv.every((c, j) => c[j] > 0)){ const s2 = q.c/(NR - P.length); R.sig = P.map(() => NaN); R.corr = P.map(() => P.map(() => NaN)); fr.forEach((a, j) => { R.sig[a] = Math.sqrt(s2*inv[j][j]); fr.forEach((c, k) => R.corr[a][c] = inv[j][k]/Math.sqrt(inv[j][j]*inv[k][k])); }); } }
+        if(good && inv.every((c, j) => c[j] > 0)){ const s2 = q.c/(NR - P.length); let C = inv.map(c => c.map(x => x*s2));
+          // v157: N, C, S 가중 — 한 점의 세 잔차는 독립이 아니고 (N² + C² + S² = 1) 크기도 점마다 다르다.  점을 묶음으로 한 sandwich 추정:
+          //   C = (JᵀJ)⁻¹ [Σ_점 g gᵀ] (JᵀJ)⁻¹ · n_점/(n_점 − m),  g = Σ_(그 점의 잔차) J_i r_i.   (세기 점은 잔차 하나가 한 묶음)
+          if(EF_WT === "ncs" && pe.length && n > P.length){ const Bm = fr.map(() => Array(m).fill(0)); let i = 0;
+            for(const p of pts){ const k = p.q ? 1 : K, g = fr.map(a => { let s = 0; for(let t = 0; t < k; t++) s += J[a][i + t]*q.r[i + t]; return s; }); i += k; for(let a = 0; a < m; a++) for(let c = 0; c < m; c++) Bm[a][c] += g[a]*g[c]; }
+            const fac = n/(n - P.length), IB = inv.map(ra => Bm.map((x, c) => { let s = 0; for(let t = 0; t < m; t++) s += ra[t]*Bm[t][c]; return s; }));
+            C = IB.map(ra => inv.map((x, c) => { let s = 0; for(let t = 0; t < m; t++) s += ra[t]*inv[t][c]; return s*fac; })); R.rob = true; }
+          if(C.every((c, j) => c[j] > 0)){ R.sig = P.map(() => NaN); R.corr = P.map(() => P.map(() => NaN)); fr.forEach((a, j) => { R.sig[a] = Math.sqrt(C[j][j]); fr.forEach((c, k) => R.corr[a][c] = C[j][k]/Math.sqrt(C[j][j]*C[k][k])); }); } } }
     }
     R.S = efParse(plain(R.vals)); R.r = efResid(R.S, pts); if(!R.r) return T("이 값에서 모형을 계산할 수 없다.", "The model cannot be evaluated at these values."); return null;
   });
@@ -18505,6 +18520,8 @@ function efDraw(){
     L.push(T(`점별 n, k (${mlNm(R.pbp.name)}; ${R.pbp.disp ? "x 마다 분산식의 값에서 시작" : (R.pbp.ave >= 2 ? "앞 " + R.pbp.ave + " 점의 직선 외삽에서 시작" : "앞 점의 해에서 시작")}${R.pbp.pos ? "; ε_2 ≥ 0 조건" : ""}): ${R.pbp.nw} 개의 x 가운데 ${q.length} 개에서 풀림; 점마다의 잔차 (rms${K === 3 ? ", × 1000" : ", σ 단위"}) 최대 ${+worst.toPrecision(3)}` + (neg ? `; k < 0 인 점 ${neg} 개 — 모형의 나머지 (두께, 다른 층) 가 맞지 않는다는 신호` : "") + `. 파일 「pbp」 로 등록했다 (모형에서 file pbp).`,
                `Point-by-point n, k (${mlNm(R.pbp.name)}; ${R.pbp.disp ? "each x started from the dispersion formula" : (R.pbp.ave >= 2 ? "started from a straight line through the previous " + R.pbp.ave + " points" : "started from the previous solution")}${R.pbp.pos ? "; ε_2 ≥ 0 imposed" : ""}): solved at ${q.length} of ${R.pbp.nw} values of x; largest residual per point (rms${K === 3 ? ", × 1000" : ", in units of σ"}) ${+worst.toPrecision(3)}` + (neg ? `; ${neg} point(s) with k < 0 — a sign that the rest of the model (thickness, other layers) is off` : "") + `. Registered as the file “pbp” (file pbp in a model).`));
     if(R.pbp.rows.length <= 40) for(const v of R.pbp.rows) L.push(`   x = ${+v.x.toPrecision(6)}   n = ${isFinite(v.n) ? v.n.toFixed(5) : "—"}   k = ${isFinite(v.k) ? v.k.toFixed(5) : "—"}   ε_1 = ${isFinite(v.n) ? (v.n*v.n - v.k*v.k).toFixed(4) : "—"}   ε_2 = ${isFinite(v.n) ? (2*v.n*v.k).toFixed(4) : "—"}`); }
+  if(R.rob) L.push(T("표준오차 · 상관: 점마다 묶은 sandwich 추정 (N, C, S 의 세 잔차는 독립이 아니다; Formulas 11f).", "Standard errors and correlations: sandwich estimate clustered by point (the three residuals N, C, S of a point are not independent; Formulas 11f)."));
+  if(R.alts && R.alts.length){ L.push(T("다른 최솟값 (전역 탐색이 닿은 것):", "Other minima (reached by the global search):")); for(const a of R.alts) L.push(`   MSE ${+a.mse.toPrecision(4)}:  ` + R.P.map((p, k) => `${mlNm(p.label)} = ${efNum(a.p[k])}`).join(", ")); }
   if(R.uniq){ const U = R.uniq, ok = U.ms.map((v, k) => k).filter(k => isFinite(U.ms[k])), mn = Math.min(...ok.map(k => U.ms[k])), mx = Math.max(...ok.map(k => U.ms[k])), kb = ok.find(k => U.ms[k] === mn); let ka = kb, kc = kb; while(ka > 0 && U.ms[ka - 1] <= 1.1*mn + 0.01) ka--; while(kc < U.xs.length - 1 && U.ms[kc + 1] <= 1.1*mn + 0.01) kc++;
     const e0 = ka === 0, e1 = kc === U.xs.length - 1, rg = `${efNum(U.xs[ka])}–${efNum(U.xs[kc])}`;
     L.push(T(`유일성 (${mlNm(U.label)}; ${efNum(U.xs[0])}–${efNum(U.xs[U.xs.length - 1])} 의 ${U.xs.length} 점, ${ok.length} 점에서 풀림): MSE ${+mn.toPrecision(4)}–${+mx.toPrecision(4)}; MSE ≤ 1.1 × 최솟값 + 0.01 인 구간 ${rg}` + (e0 && e1 ? " — 훑은 범위 전체: 이 데이터로는 이 변수가 정해지지 않는다 (다른 변수가 대신 움직여 같은 맞춤을 낸다)." : e0 || e1 ? " — 훑은 범위의 한쪽 끝에 닿는다." : "."),
@@ -18514,7 +18531,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v156); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v157); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
