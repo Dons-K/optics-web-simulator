@@ -301,7 +301,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v158</span>
+  <span class="ver" id="appVer">v159</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1712,6 +1712,7 @@ substrate Si semi
     <div class="row"><button id="efCalc" class="btn" data-en="MSE only">MSE 만</button><button id="efFit" class="btn" data-en="Fit">맞춤</button></div>
     <div class="row"><label data-en="Uniqueness: parameter no.">유일성: 변수 번호</label><input type="number" id="efUj" value="1" min="1" step="1" style="flex:0 0 60px"><button id="efUniq" class="btn" data-en="Scan">훑기</button></div>
     <div class="note" data-en="Methods (v154): all minimise the same sum of squares. Levenberg–Marquardt goes to the minimum nearest the start. Simplex uses no derivatives. “Random starts” and “differential evolution” search the whole box of limits, so every fit parameter needs both limits (e.g. 100nm?[50:500]); they take thousands of model evaluations. Uniqueness: after a fit, the chosen parameter (numbered as in the list of the readout) is stepped over its limits (or ±20 %) while the others are refitted — a flat MSE curve means the parameter is not determined.">방법 (v154): 모두 같은 제곱합을 줄인다. Levenberg–Marquardt 는 시작값에서 가장 가까운 최솟값으로 간다. Simplex 는 도함수를 쓰지 않는다. 「무작위 시작」 과 「differential evolution」 은 한계의 상자 전체를 뒤지므로 맞춤 변수마다 위아래 한계가 있어야 하고 (예: 100nm?[50:500]), 모형을 수천 번 계산한다. 유일성: 맞춘 뒤에, 고른 변수 (읽기 칸의 목록 순서대로 1, 2, …) 를 한계 (없으면 ±20 %) 안에서 옮겨 가며 나머지를 다시 맞춘다 — MSE 곡선이 평평하면 그 변수는 정해지지 않는다.</div>
+    <div class="note" data-en="Variational dielectric function (v159): in a layer, the line “vdf 500:4000 n=40” adds a correction whose ε₂ is piecewise linear through 40 equally spaced anchors from 500 to 4000 cm⁻¹ (zero at both ends) and whose ε₁ is its exact Kramers–Kronig transform. “Fit” expands it into “vdf 500:4000 0? 0? …” and fits the amplitudes. Use it in two steps: first fit an ordinary model (Drude, Lorentz), remove the ? from its parameters, then add the vdf line. Keep the anchors at no more than half the number of data points. The n, k (or ε) of that layer are plotted and written to the CSV with σ₁. <a class=&quot;fxl&quot; data-fx=&quot;fx-s11g&quot;>Equations</a>">변분 유전 함수 (v159): 층 안에 「vdf 500:4000 n=40」 줄을 적으면, ε₂ 가 500–4000 cm⁻¹ 의 고른 닻점 40 개를 잇는 꺾은선 (양 끝은 0) 이고 ε₁ 이 그 Kramers–Kronig 변환인 보정이 더해진다. 「맞춤」 이 이것을 「vdf 500:4000 0? 0? …」 로 펴서 진폭을 맞춘다. 두 단계로 쓴다: 먼저 보통의 모형 (Drude, Lorentz) 을 맞추고 그 변수의 ? 를 지운 다음 vdf 줄을 더한다. 닻점은 데이터 점의 절반 이하로 둔다. 그 층의 n, k (또는 ε) 를 그리고 CSV 에 σ₁ 과 함께 적는다. <a class="fxl" data-fx="fx-s11g">식</a></div>
     <div class="note" data-en="Library and neural network (v155): the model spectra are calculated once on a grid over the box of limits (the library) and kept; while the model text, the limits and the x points of the data stay the same, further data are matched against it without recalculating. “Library → LM” starts LM from the 5 nearest library spectra. “Neural network” trains a small network on the library (spectrum → parameters), predicts the parameters from the data, and LM finishes from there; the readout gives its error on library points held out from training.">라이브러리와 신경망 (v155): 한계의 상자에 격자를 놓아 모형 스펙트럼을 한 번 계산해 두고 (라이브러리), 모형 글 · 한계 · 데이터의 x 점이 그대로인 동안에는 다른 데이터가 와도 다시 계산하지 않고 견준다. 「라이브러리 → LM」 은 가장 가까운 라이브러리 스펙트럼 5 개에서 LM 을 시작한다. 「신경망」 은 라이브러리로 작은 신경망 (스펙트럼 → 변수) 을 학습시켜 데이터에서 변수를 바로 예측하고 거기서 LM 으로 마무리한다; 학습에 쓰지 않은 라이브러리 점에서의 오차를 읽기 칸에 적는다.</div>
     <div class="row"><label data-en="Point by point: start at">점별: 시작</label>
       <select id="efDir" style="flex:1 1 0;min-width:0"><option value="low" data-en="low energy">낮은 에너지</option><option value="high" data-en="high energy">높은 에너지</option></select>
@@ -2471,6 +2472,35 @@ substrate Si semi
   <span data-en="Points to note: (1) Ψ, Δ at one angle are two numbers and determine n, k exactly — a zero residual does not mean that the solution is right, and an error in the fixed thickness goes straight into n, k (interference fringes showing up in n, k, or k &lt; 0, are the sign). (2) There can be several solutions, so the start and the direction can lead to different branches. (3) Each point is solved separately, so the Kramers–Kronig relations are not guaranteed. The procedure is that of the point-by-point fit of WVASE as its manual describes it (see the comparison below); what that program does numerically at a limit is not described there.">주의할 점: (1) 한 각의 Ψ, Δ 는 수 둘이어서 n, k 둘을 꼭 맞게 정한다 — 잔차가 0 이어도 해가 옳다는 뜻은 아니고, 고정한 두께가 틀리면 그 오차가 그대로 n, k 에 들어간다 (간섭 무늬가 n, k 에 비치거나 k &lt; 0 이 나오는 것이 그 신호). (2) 해가 여럿일 수 있어 시작값과 진행 방향에 따라 다른 가지로 갈 수 있다. (3) 점마다 따로 풀므로 Kramers–Kronig 관계가 보장되지 않는다. 절차는 WVASE 메뉴얼에 적힌 point-by-point 맞춤과 같다 (아래의 대조); 한계에 닿았을 때 그 프로그램이 수치적으로 어떻게 하는지는 메뉴얼에 없다.</span><br>
   <span data-en="<b>Checked</b>. With records of CompleteEASE simulations: from Ψ, Δ of a 100 nm film of n = 1.46 on a substrate 3.88 + 0.02i (70°, 7 points) a fit of the thickness started at 80 nm gives 100.0000 nm with an MSE of the order of 10<sup>−4</sup> (the record has 6 decimals); from Ψ, Δ of a 50 nm film (2.0 + 0.5i) on a substrate 1.5 (60°) the point-by-point solution gives n = 2.0000, k = 0.5000 at all seven points."><b>확인한 것</b>. CompleteEASE 의 모의 기록으로: 기판 3.88 + 0.02i 위 n = 1.46 막 100 nm (70°, 7 점) 의 Ψ, Δ 에서 두께를 80 nm 에서 시작해 맞추면 100.0000 nm, MSE 10<sup>−4</sup> 수준 (그 기록이 소수 6 자리이기 때문); 기판 1.5 위 (2.0 + 0.5i) 막 50 nm (60°) 의 Ψ, Δ 에서 점별로 풀면 일곱 점 모두 n = 2.0000, k = 0.5000.</span><br>
   </div>
+
+  <h3 id="fx-s11g" data-en="11g. Kramers–Kronig-constrained variational dielectric function (v159)">11g. Kramers–Kronig 제약 변분 유전 함수 (v159)</h3>
+  <span data-en="  <b>Definition.</b> A correction ε<sub>var</sub>(ω) is added to the dielectric function of a layer: ε = ε<sub>mod</sub> + ε<sub>var</sub>. At anchors x<sub>1</sub> &lt; … &lt; x<sub>N</sub> (equal spacing Δ) ε<sub>2,var</sub>(x<sub>i</sub>) = A<sub>i</sub>, linear in between, A<sub>1</sub> = A<sub>N</sub> = 0, zero outside. That is ε<sub>2,var</sub> = Σ<sub>i</sub> A<sub>i</sub> Λ<sub>i</sub>(ω) with Λ<sub>i</sub> the triangle that is 1 at x<sub>i</sub> and 0 at x<sub>i±1</sub>.<br>
+  <b>Derivation of ε<sub>1</sub></b> (e<sup>−iωt</sup>, ε<sub>2</sub> &gt; 0 for absorption). Kramers–Kronig: ε<sub>1</sub>(ω) − 1 = (2/π) P∫<sub>0</sub><sup>∞</sup> x ε<sub>2</sub>(x)/(x² − ω²) dx; the correction carries no “−1” (ε<sub>mod</sub> has it). On one interval [p, q] with ε<sub>2</sub> = a + bx, splitting x/(x² − ω²) = ½[1/(x − ω) + 1/(x + ω)],<br>
+  &nbsp;&nbsp;∫ (a + bx)/(x − ω) dx = bx + (a + bω) ln|x − ω|, &nbsp; ∫ (a + bx)/(x + ω) dx = bx + (a − bω) ln(x + ω),<br>
+  &nbsp;&nbsp;I(p, q) = P∫<sub>p</sub><sup>q</sup> x(a + bx)/(x² − ω²) dx = b(q − p) + ½(a + bω) ln|(q − ω)/(p − ω)| + ½(a − bω) ln[(q + ω)/(p + ω)].<br>
+  Rising side of Λ<sub>i</sub>, [x<sub>i−1</sub>, x<sub>i</sub>]: b = 1/Δ, a = −x<sub>i−1</sub>/Δ, so a + bω = (ω − x<sub>i−1</sub>)/Δ, a − bω = −(ω + x<sub>i−1</sub>)/Δ. Falling side [x<sub>i</sub>, x<sub>i+1</sub>]: b = −1/Δ, a = x<sub>i+1</sub>/Δ, so a + bω = (x<sub>i+1</sub> − ω)/Δ, a − bω = (x<sub>i+1</sub> + ω)/Δ. The terms b(q − p) of the two sides are +1 and −1 and cancel. Collecting the logarithms anchor by anchor, with g(ω, y) ≡ (y + ω) ln(y + ω) + (y − ω) ln|y − ω|:<br>
+  &nbsp;&nbsp;at x<sub>i−1</sub>: ½·(1/Δ)[−(ω − x<sub>i−1</sub>) ln|x<sub>i−1</sub> − ω| + (ω + x<sub>i−1</sub>) ln(x<sub>i−1</sub> + ω)] = g(ω, x<sub>i−1</sub>)/(2Δ),<br>
+  &nbsp;&nbsp;at x<sub>i+1</sub>: ½·(1/Δ)[(x<sub>i+1</sub> − ω) ln|x<sub>i+1</sub> − ω| + (x<sub>i+1</sub> + ω) ln(x<sub>i+1</sub> + ω)] = g(ω, x<sub>i+1</sub>)/(2Δ),<br>
+  &nbsp;&nbsp;at x<sub>i</sub> (one from each side): −g(ω, x<sub>i</sub>)/Δ.<br>
+  (At x<sub>i</sub>: the upper end of the rising side gives ½[(ω − x<sub>i−1</sub>)/Δ] ln|x<sub>i</sub> − ω|, the lower end of the falling side −½[(x<sub>i+1</sub> − ω)/Δ] ln|x<sub>i</sub> − ω|; their sum is ½[(2ω − x<sub>i−1</sub> − x<sub>i+1</sub>)/Δ] ln|x<sub>i</sub> − ω| = [(ω − x<sub>i</sub>)/Δ] ln|x<sub>i</sub> − ω| (equal spacing: x<sub>i−1</sub> + x<sub>i+1</sub> = 2x<sub>i</sub>). The (x + ω) part gives −[(ω + x<sub>i</sub>)/Δ] ln(x<sub>i</sub> + ω) in the same way.)<br>
+  Multiplying by (2/π), one triangle has<br>
+  &nbsp;&nbsp;ε<sub>1</sub><sup>Λ<sub>i</sub></sup>(ω) = [g(ω, x<sub>i−1</sub>) − 2g(ω, x<sub>i</sub>) + g(ω, x<sub>i+1</sub>)]/(πΔ),<br>
+  and ε<sub>1,var</sub>(ω) = Σ<sub>i</sub> A<sub>i</sub> ε<sub>1</sub><sup>Λ<sub>i</sub></sup>(ω) = (1/πΔ) Σ<sub>j</sub> g(ω, x<sub>j</sub>) (A<sub>j−1</sub> − 2A<sub>j</sub> + A<sub>j+1</sub>) — the program uses the latter form (one g per anchor). When ω equals an anchor, t ln|t| → 0 and nothing diverges (which is also why the end amplitudes must be 0: otherwise ε<sub>2</sub> is discontinuous and ε<sub>1</sub> diverges logarithmically). This is the form of the RefFIT manual (p. 18, Eq. 2-21); the second term of g printed there is (x − y) ln|x − y|, whereas the derivation above and numerical integration give (y − x) ln|y − x| (the difference noted in D-GEN-23).<br>
+  <b>Use</b> (the two steps of the RefFIT manual, pp. 19–21). (1) Fit an ordinary model ε<sub>mod</sub> — it carries the influence of spectral weight outside the measured range on ε<sub>1</sub> inside it. (2) Fix its parameters, add the vdf line and fit only the A<sub>i</sub>; since ε<sub>var</sub> is a small correction the A<sub>i</sub> may be negative. Keep the anchors at no more than half the number of data points (too dense a mesh gives spurious oscillations of ε<sub>1</sub>, ε<sub>2</sub>). Unlike the classical KK transformation it is not limited to normal-incidence R of a bulk sample (R, T of a film on a substrate, oblique incidence, Ψ, Δ).<br>
+  <b>Checks and limits.</b> The expression for ε<sub>1</sub> agrees with a numerical principal-value integral within 10<sup>−5</sup> (the difference of 4·10<sup>−6</sup> is at the level of the error of the numerical integral) (v159/t159.py). The performance on the problem where the point-by-point solution failed (D-GEN-27: R + T of random Lorentz films) is in D-ML-69 and bench/RESULT_fit_bench7.md. Only equally spaced anchors. The Jacobian is by numerical differences (RefFIT uses the analytic ∂ε/∂A<sub>i</sub>) — fast for tens of amplitudes, slow for hundreds. A standard error comes out for every amplitude, but neighbouring amplitudes are strongly correlated, so they cannot be used directly as an error band of σ₁(ω). The fit has not been compared with a VDF fit made in RefFIT. Reference: A. B. Kuzmenko, Rev. Sci. Instrum. 76, 083108 (2005).">  <b>정의.</b> 층의 유전 함수에 보정 ε<sub>var</sub>(ω) 를 더한다: ε = ε<sub>mod</sub> + ε<sub>var</sub>. 닻점 x<sub>1</sub> &lt; … &lt; x<sub>N</sub> (고른 간격 Δ) 에서 ε<sub>2,var</sub>(x<sub>i</sub>) = A<sub>i</sub>, 그 사이는 직선, A<sub>1</sub> = A<sub>N</sub> = 0, 범위 밖은 0. 곧 ε<sub>2,var</sub> = Σ<sub>i</sub> A<sub>i</sub> Λ<sub>i</sub>(ω), Λ<sub>i</sub> 는 x<sub>i</sub> 에서 1 이고 x<sub>i±1</sub> 에서 0 인 삼각형.<br>
+  <b>ε<sub>1</sub> 의 유도</b> (e<sup>−iωt</sup>, ε<sub>2</sub> &gt; 0 이 흡수). Kramers–Kronig: ε<sub>1</sub>(ω) − 1 = (2/π) P∫<sub>0</sub><sup>∞</sup> x ε<sub>2</sub>(x)/(x² − ω²) dx; 보정 항에는 「−1」 이 없다 (ε<sub>mod</sub> 가 갖는다). 한 구간 [p, q] 에서 ε<sub>2</sub> = a + bx 라 하고 x/(x² − ω²) = ½[1/(x − ω) + 1/(x + ω)] 로 나누면<br>
+  &nbsp;&nbsp;∫ (a + bx)/(x − ω) dx = bx + (a + bω) ln|x − ω|, &nbsp; ∫ (a + bx)/(x + ω) dx = bx + (a − bω) ln(x + ω),<br>
+  &nbsp;&nbsp;I(p, q) = P∫<sub>p</sub><sup>q</sup> x(a + bx)/(x² − ω²) dx = b(q − p) + ½(a + bω) ln|(q − ω)/(p − ω)| + ½(a − bω) ln[(q + ω)/(p + ω)].<br>
+  삼각형 Λ<sub>i</sub> 의 오르는 변 [x<sub>i−1</sub>, x<sub>i</sub>]: b = 1/Δ, a = −x<sub>i−1</sub>/Δ, 그래서 a + bω = (ω − x<sub>i−1</sub>)/Δ, a − bω = −(ω + x<sub>i−1</sub>)/Δ. 내리는 변 [x<sub>i</sub>, x<sub>i+1</sub>]: b = −1/Δ, a = x<sub>i+1</sub>/Δ, 그래서 a + bω = (x<sub>i+1</sub> − ω)/Δ, a − bω = (x<sub>i+1</sub> + ω)/Δ. 두 변의 b(q − p) 는 +1 과 −1 로 지워진다. 로그 항을 닻점별로 모으면, g(ω, y) ≡ (y + ω) ln(y + ω) + (y − ω) ln|y − ω| 로 써서<br>
+  &nbsp;&nbsp;x<sub>i−1</sub> 의 항: ½·(1/Δ)[−(ω − x<sub>i−1</sub>) ln|x<sub>i−1</sub> − ω| + (ω + x<sub>i−1</sub>) ln(x<sub>i−1</sub> + ω)] = g(ω, x<sub>i−1</sub>)/(2Δ),<br>
+  &nbsp;&nbsp;x<sub>i+1</sub> 의 항: ½·(1/Δ)[(x<sub>i+1</sub> − ω) ln|x<sub>i+1</sub> − ω| + (x<sub>i+1</sub> + ω) ln(x<sub>i+1</sub> + ω)] = g(ω, x<sub>i+1</sub>)/(2Δ),<br>
+  &nbsp;&nbsp;x<sub>i</sub> 의 항 (두 변에서 하나씩): ½·(1/Δ)[(ω − x<sub>i</sub>) ln|x<sub>i</sub> − ω| − (ω + x<sub>i</sub>) ln(x<sub>i</sub> + ω)]·2 = −g(ω, x<sub>i</sub>)/Δ.<br>
+  (x<sub>i</sub> 에서: 오르는 변의 위끝은 ½(a + bω) ln|x<sub>i</sub> − ω| = ½[(ω − x<sub>i−1</sub>)/Δ] ln|x<sub>i</sub> − ω|, 내리는 변의 아래끝은 −½[(x<sub>i+1</sub> − ω)/Δ] ln|x<sub>i</sub> − ω|; 합은 ½[(2ω − x<sub>i−1</sub> − x<sub>i+1</sub>)/Δ] ln|x<sub>i</sub> − ω| = [(ω − x<sub>i</sub>)/Δ] ln|x<sub>i</sub> − ω| (고른 간격이라 x<sub>i−1</sub> + x<sub>i+1</sub> = 2x<sub>i</sub>). (x + ω) 쪽도 같은 방법으로 −[(ω + x<sub>i</sub>)/Δ] ln(x<sub>i</sub> + ω).)<br>
+  (2/π) 를 곱하면 삼각형 하나의 ε<sub>1</sub> 은<br>
+  &nbsp;&nbsp;ε<sub>1</sub><sup>Λ<sub>i</sub></sup>(ω) = [g(ω, x<sub>i−1</sub>) − 2g(ω, x<sub>i</sub>) + g(ω, x<sub>i+1</sub>)]/(πΔ),<br>
+  그리고 ε<sub>1,var</sub>(ω) = Σ<sub>i</sub> A<sub>i</sub> ε<sub>1</sub><sup>Λ<sub>i</sub></sup>(ω) = (1/πΔ) Σ<sub>j</sub> g(ω, x<sub>j</sub>) (A<sub>j−1</sub> − 2A<sub>j</sub> + A<sub>j+1</sub>) — 프로그램은 뒤의 꼴로 계산한다 (닻점마다 g 를 한 번). ω 가 닻점과 같으면 t ln|t| → 0 이라 발산이 없다 (양 끝의 A 가 0 이어야 하는 까닭이기도 하다: 0 이 아니면 ε<sub>2</sub> 가 끊겨 ε<sub>1</sub> 이 로그로 발산한다). RefFIT 매뉴얼 (18 쪽, 식 2-21) 의 꼴과 같다; 거기 적힌 g 의 둘째 항은 (x − y) ln|x − y| 인데 위의 유도와 수치 적분은 (y − x) ln|y − x| 다 (D-GEN-23 에서 적은 차이).<br>
+  <b>쓰는 법</b> (RefFIT 매뉴얼 19–21 쪽의 두 단계). ① 보통의 모형 ε<sub>mod</sub> 로 맞춘다 — 측정 범위 밖의 스펙트럼 무게가 범위 안의 ε<sub>1</sub> 에 주는 영향은 ε<sub>mod</sub> 가 맡는다. ② 그 변수를 고정하고 vdf 줄을 더해 A<sub>i</sub> 만 맞춘다; ε<sub>var</sub> 는 작은 보정이므로 A<sub>i</sub> 는 음수여도 된다. 닻점은 데이터 점의 절반 이하 (너무 촘촘하면 ε<sub>1</sub>, ε<sub>2</sub> 에 거짓 진동). 고전 KK 변환과 달리 수직 입사의 벌크 R 이 아니어도 (기판 위 막의 R · T, 경사 입사, Ψ · Δ) 쓸 수 있다.<br>
+  <b>검산과 한계.</b> ε<sub>1</sub> 의 식은 수치 주값 적분과 10<sup>−5</sup> 안에서 같다 (차 4·10<sup>−6</sup> 은 수치 적분 쪽의 오차 수준) (v159/t159.py). 점별 풀이가 틀리던 문제 (D-GEN-27: 무작위 Lorentz 막의 R + T) 에서의 성적은 D-ML-69 와 bench/RESULT_fit_bench7.md 에 있다. 닻점은 고른 간격만 된다. 자코비안은 수치 차분이다 (RefFIT 은 ∂ε/∂A<sub>i</sub> 의 해석식을 쓴다) — 진폭 수십 개까지는 빠르지만 수백 개는 느리다. 표준오차는 진폭마다 나오지만 이웃 진폭끼리 강하게 얽혀 있어 σ₁(ω) 의 오차 띠로 바로 쓸 수 없다. RefFIT 의 VDF 맞춤 결과와 견준 것은 아니다. 참고: A. B. Kuzmenko, Rev. Sci. Instrum. 76, 083108 (2005).</span><br>
 
   <h2 id="fx-s12" data-en="12. Surface layers (Setup Wizard)">12. 표면층 (설정 마법사)</h2>
   <span data-en="Layer stack (top → bottom): air / roughness / oxide / bulk.">층 구성 (위 → 아래): 공기 / 거칠기 / 산화막 / 벌크.</span>
@@ -5616,6 +5646,7 @@ c 추정 readout: c 이전 → 추정, RMS 이전 → 이후, ∂비율/∂ln c,
 <tr><td>2026-11</td><td>v156</td><td>Grating (RCWA) 탭: Ψ·Δ 와 Mueller 행렬의 맞춤 (스펙트럼 라이브러리 → Levenberg–Marquardt; 선폭 · 높이 · 두께 · 주기 · 상수 n, k)</td></tr>
 <tr><td>2026-11</td><td>v157</td><td>Fit 탭: N, C, S 가중의 표준오차를 점마다 묶은 sandwich 추정으로 (무작위 문제 시험에서 약 30 % 작게 나오던 것); 무작위 시작 · 라이브러리가 닿은 다른 최솟값을 적고 MSE 가 5 % 안이면 알림</td></tr>
 <tr><td>2026-11</td><td>v158</td><td>Grating 탭의 맞춤: Ψ·Δ 데이터의 표준오차를 파수마다 묶은 sandwich 추정으로; Fit 탭의 점별 n, k: R · T 로 풀 때 가지가 바뀔 수 있음을 알리고 뛰는 곳의 수를 적음</td></tr>
+<tr><td>2026-11</td><td>v159</td><td>Fit 탭: Kramers–Kronig 제약 변분 유전 함수 — 층에 「vdf ω₁:ω_N n=N」 줄 (ε₂ 는 닻점 사이의 꺾은선, ε₁ 은 그 KK 변환); 그 층의 n, k · σ₁ 을 그리고 CSV 로</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7133,6 +7164,7 @@ s-sensitivity table (warns if the verdict flips with s). c-estimate readout: c b
 <tr><td>2026-11</td><td>v156</td><td>Grating (RCWA) tab: fit of Ψ, Δ and the Mueller matrix (library of spectra → Levenberg–Marquardt; widths, height, thicknesses, periods, constant n, k)</td></tr>
 <tr><td>2026-11</td><td>v157</td><td>Fit tab: standard errors with the N, C, S weighting from a sandwich estimate clustered by point (they came out about 30 % too small in tests on random problems); other minima reached by random starts or the library are listed, with a notice if their MSE is within 5 %</td></tr>
 <tr><td>2026-11</td><td>v158</td><td>Grating fit: standard errors for Ψ, Δ data from a sandwich estimate clustered by wavenumber; point-by-point n, k of the Fit tab: a notice that the branch can change when solved from R, T, with the number of jumps</td></tr>
+<tr><td>2026-11</td><td>v159</td><td>Fit tab: Kramers–Kronig-constrained variational dielectric function — a line “vdf ω₁:ω_N n=N” in a layer (ε₂ piecewise linear through the anchors, ε₁ its KK transform); n, k and σ₁ of that layer plotted and exported</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -12315,7 +12347,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v158)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v159)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -12608,11 +12640,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v158)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v159)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v158)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v159)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -17110,6 +17142,7 @@ function mlEps(m, w){
   m.dr.forEach((d, i) => add(i === 0 && m.sf && m.sf.two ? Math.max(0, d.wp2 - m.sf.wps2) : d.wp2, 0, d.g));
   for(const l of m.lo) add(l.wp2, l.w0, l.g);
   if(m.sf) e.re -= m.sf.wps2/(w*w);
+  if(m.vdf){ const v = efVdfAt(m.vdf, w); e.re += v.re; e.im += v.im; }          // v159
   if(m.mb){
     const b = m.mb, t = b.T/b.Tc;
     if(t >= 1) e.im += 60*b.sn/w;
@@ -17673,7 +17706,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v158); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v159); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -18094,7 +18127,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v158)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v159)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; Psi, Delta from the averaged N, C, S`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -18218,15 +18251,32 @@ function efBuild(text, P, vals, mark){
   return L.join("\n");
 }
 // 모형 글 → 구조 (mlParse 의 것에 cauchy, urb, sell, pbp 를 더한다).  이 탭의 줄은 빼고 mlParse 에 넘긴 뒤, 줄이 속한 층에 붙인다.
+// v159: 변분 유전 함수 (A. B. Kuzmenko, Rev. Sci. Instrum. 76, 083108 (2005); Formulas 11g).  V = {x: 닻점 (고른 간격, N 개), A: 그 점의 ε₂ (A[0] = A[N−1] = 0)}
+//   ε₂(ω) = 닻점 사이의 직선 보간;  ε₁(ω) = (1/π) Σ_i A_i [ g(ω, x_(i−1))/Δ − 2 g(ω, x_i)/Δ + g(ω, x_(i+1))/Δ ],  g(ω, y) = (y + ω) ln(y + ω) + (y − ω) ln|y − ω|  (0·ln 0 = 0),  Δ = 닻점의 간격
+function efVdfAt(V, w){
+  const x = V.x, A = V.A, N = x.length, D = x[1] - x[0], gl = t => t === 0 ? 0 : t*Math.log(Math.abs(t)), g = y => gl(y + w) + gl(y - w); let im = 0, re = 0;
+  if(w > x[0] && w < x[N - 1]){ const t = (w - x[0])/D, i = Math.min(Math.floor(t), N - 2), f = t - i; im = A[i]*(1 - f) + A[i + 1]*f; }
+  // Σ_i A_i (g_(i−1) − 2 g_i + g_(i+1)) = Σ_j g_j (A_(j−1) − 2 A_j + A_(j+1)):  g 를 닻점마다 한 번만 계산
+  for(let j = 0; j < N; j++){ const c = (j > 0 ? A[j - 1] : 0) - 2*A[j] + (j < N - 1 ? A[j + 1] : 0); if(c !== 0) re += c*g(x[j]); }
+  return {re:re/(Math.PI*D), im};
+}
+// 「vdf a:b n=N」 (줄임꼴) 을 맞춤 직전에 「vdf a:b 0? 0? …」 (진폭 N − 2 개) 로 편다
+function efVdfExpand(text){ return text.split("\n").map(l => { const m = /^(\s*vdf\s+\S+)\s+n=(\d+)\s*(#.*)?$/i.exec(l); return m && +m[2] >= 3 ? m[1] + " " + Array(+m[2] - 2).fill("0?").join(" ") + (m[3] ? "  " + m[3] : "") : l; }).join("\n"); }
 function efParse(text){
   const keep = [], ext = []; let bi = -1;
   text.replace(/\r/g, "").split("\n").forEach((raw, ln) => { const tk = raw.replace(/#.*$/, "").trim().split(/[\s,;]+/), key = (tk[0] || "").toLowerCase();
     if(key === "layer" || key === "substrate") bi++;
-    if(["cauchy", "urbach", "sellmeier", "pbp"].includes(key)){ ext.push({bi, key, a:tk.slice(1).map(Number), ln}); keep.push(""); } else keep.push(raw); });
+    if(key === "vdf"){ ext.push({bi, key, a:[], raw:tk.slice(1), ln}); keep.push(""); }
+    else if(["cauchy", "urbach", "sellmeier", "pbp"].includes(key)){ ext.push({bi, key, a:tk.slice(1).map(Number), ln}); keep.push(""); } else keep.push(raw); });
   const S = mlParse(keep.join("\n")); if(S.errs.length) return S;
   const B = [...S.layers, S.sub], E = (ln, msg) => S.errs.push(T(`${ln + 1} 번째 줄: ${msg}`, `line ${ln + 1}: ${msg}`));
   for(const x of ext){ const b = B[x.bi], a = x.a, bad = a.some(v => !isFinite(v)); if(!b){ E(x.ln, T(`layer 나 substrate 줄이 먼저 와야 한다`, `a layer or substrate line must come first`)); continue; }
-    if(x.key === "cauchy"){ if(a.length < 1 || bad) E(x.ln, `cauchy A [B [C]]`); else b.m.cauchy = {A:a[0], B:a[1] || 0, C:a[2] || 0}; }
+    if(x.key === "vdf"){ const r = x.raw, rg = /^([-+\d.eE]+):([-+\d.eE]+)$/.exec(r[0] || ""), sh = r.length === 2 ? /^n=(\d+)$/i.exec(r[1]) : null, w1 = rg ? +rg[1] : NaN, w2 = rg ? +rg[2] : NaN;
+      const am = sh ? Array(Math.max(+sh[1] - 2, 0)).fill(0) : r.slice(1).map(s => parseFloat(s));
+      if(!rg || !(w1 > 0) || !(w2 > w1) || am.length < 1 || am.some(v => !isFinite(v))) E(x.ln, T("vdf ω_처음:ω_끝 A₂ A₃ … (닻점 사이의 ε₂; cm⁻¹), 또는 vdf ω_처음:ω_끝 n=닻점 수", "vdf ω_first:ω_last A₂ A₃ … (ε₂ at the anchors; cm⁻¹), or vdf ω_first:ω_last n=number of anchors"));
+      else if(b.m.vdf) E(x.ln, T("vdf 는 층마다 하나", "one vdf per layer"));
+      else { const N = am.length + 2; b.m.vdf = {x:Float64Array.from({length:N}, (v, i) => w1 + (w2 - w1)*i/(N - 1)), A:Float64Array.from([0, ...am, 0])}; } }
+    else if(x.key === "cauchy"){ if(a.length < 1 || bad) E(x.ln, `cauchy A [B [C]]`); else b.m.cauchy = {A:a[0], B:a[1] || 0, C:a[2] || 0}; }
     else if(x.key === "urbach"){ if(a.length < 3 || bad) E(x.ln, `urbach amp exponent edge`); else b.m.urb = {a:a[0], b:a[1], e:a[2]}; }
     else if(x.key === "sellmeier"){ if(a.length < 3 || bad) E(x.ln, `sellmeier einf amp center [pole]`); else b.m.sell = {einf:a[0], amp:a[1], c:a[2], pole:a[3] || 0}; }
     else b.m.pbp = true;
@@ -18396,7 +18446,7 @@ const efExt = (H, w) => { const m = H.length, xm = H.reduce((s, q) => s + q[0], 
 function efPts(D){ const a = parseFloat($b("efX0").value), b = parseFloat($b("efX1").value); return D.pts.filter(p => (!isFinite(a) || p.x >= Math.min(a, isFinite(b) ? b : a)) && (!isFinite(b) || p.x <= Math.max(b, isFinite(a) ? a : b))); }
 function efMsg(html){ $b("efOut").innerHTML = html; $b("efwrap").style.display = "none"; EF = null; }
 function efRun(mode){
-  efHc(); const D = efReadData(), conv = $b("efConv").value === "p" ? -1 : +1, text0 = $b("efModel").value.replace(/\r/g, "");
+  efHc(); const D = efReadData(), conv = $b("efConv").value === "p" ? -1 : +1, text0 = mode === "fit" ? efVdfExpand($b("efModel").value.replace(/\r/g, "")) : $b("efModel").value.replace(/\r/g, "");
   if(!D.pts.length) return efMsg(`<span class="warn">${D.bad ? T(`WVASE 파일의 단위 「${D.bad}」 는 읽지 못한다 (nm, eV 만).`, `The unit “${D.bad}” of the WVASE file is not supported (nm and eV only).`) : T("데이터를 읽지 못했다 (열: x, Ψ, Δ; 또는 R, T — 「열」 을 고르거나 머리말에 R, T 를 적는다).", "No data could be read (columns: x, Ψ, Δ; or R, T — choose “Columns” or name them R, T in a heading).")}</span>`);
   const pts = efPts(D); if(!pts.length) return efMsg(`<span class="warn">${T("x 의 범위 안에 점이 없다.", "No points inside the range of x.")}</span>`);
   const P = efFree(text0), v0 = P.map(p => p.val), plain = v => efBuild(text0, P, v, false), S0 = efParse(plain(v0));
@@ -18404,6 +18454,7 @@ function efRun(mode){
   const f = v => { const S = efParse(plain(v)); return S.errs.length ? null : efResid(S, pts); }, n = pts.length;
   const pe = pts.filter(p => !p.q); EF_WT = $b("efWt").value !== "ncs" && pe.length && pe.every(p => p.sp > 0 && p.sd > 0) ? "sig" : "ncs"; const K = EF_WT === "sig" ? 2 : 3, NR = K*pe.length + (n - pe.length); EF_REF = $b("efRef").value;
   const R = {D, pts, conv, wt:EF_WT, K, NR, ref:EF_REF, ev:EF_EV, P, text0, mode, n, m:P.length, vals:v0, sig:null, corr:null, info:"", pbp:null, warn:[...S0.warns, ...(D.warn || [])]};
+  { const nv = P.filter(p => / · vdf #/.test(p.label)).length; const nx = new Set(pts.map(p => p.w)).size; if(nv > nx/2) R.warn.push(T(`VDF 의 진폭이 ${nv} 개로 데이터의 x 점 ${nx} 개의 절반을 넘는다 — 닻점이 너무 촘촘하면 ε₁, ε₂ 에 거짓 진동이 생긴다 (RefFIT 매뉴얼 20–21 쪽의 권고: 데이터 점의 절반 이하).`, `The VDF has ${nv} amplitudes, more than half of the ${nx} x points of the data — too dense a mesh gives spurious oscillations of ε₁, ε₂ (the RefFIT manual, pp. 20–21, advises at most half the number of data points).`)); }
   if($b("efWt").value === "sig" && EF_WT !== "sig" && pe.length) R.warn.push(T("이 데이터에는 σ_Ψ, σ_Δ 가 없어 N, C, S 의 가중으로 계산했다.", "These data have no σ_Ψ, σ_Δ; the N, C, S weighting was used."));
   const B0 = [...S0.layers, S0.sub], wlo = Math.min(...pts.map(p => p.w)), whi = Math.max(...pts.map(p => p.w));
   for(const b of B0) if(b.m.file){ const F = ML_FILES[b.m.file]; if(F.w[0] > wlo*(1 + 1e-9) || F.w[F.w.length - 1] < whi*(1 - 1e-9)) R.warn.push(T(`${mlNm(b.name)}: 파일 ${mlNm(b.m.file)} 의 범위 (${+efXof(F.w[0], D.unit).toPrecision(5)}–${+efXof(F.w[F.w.length - 1], D.unit).toPrecision(5)}) 가 데이터보다 좁다 — 밖은 직선으로 이어 쓴다.`, `${mlNm(b.name)}: file ${mlNm(b.m.file)} covers ${+efXof(F.w[0], D.unit).toPrecision(5)}–${+efXof(F.w[F.w.length - 1], D.unit).toPrecision(5)}, less than the data — extrapolated linearly outside.`)); }
@@ -18512,12 +18563,19 @@ function efDraw(){
   const rs = !pe.length ? [] : K === 3 ? [{x:rx, y:rr(0), color:col[0], mark:true, lw:0.01, label:"N"}, {x:rx, y:rr(1), color:col[1], mark:true, lw:0.01, label:"C"}, {x:rx, y:rr(2), color:col[2], mark:true, lw:0.01, label:"S"}] : [{x:rx, y:rr(0), color:col[0], mark:true, lw:0.01, label:"Ψ"}, {x:rx, y:rr(1), color:col[2], mark:true, lw:0.01, label:"Δ"}];
   ["R", "T"].forEach((qq, a) => { const ii = idx.filter(i => pts[i].q === qq); if(ii.length) rs.push({x:Float64Array.from(ii, i => pts[i].x), y:Float64Array.from(ii, i => R.r[off[i]]), color:col[3 + a], mark:true, lw:0.01, label:qq}); });
   mlPlot($b("cvEF3"), rs, {...o, title:pi.length ? T("잔차: (데이터 − 모형)/σ", "Residuals: (data − model)/σ") + (pe.length && K === 3 ? T(" — N, C, S 는 σ = 0.001", " — σ = 0.001 for N, C, S") : "") : K === 3 ? T("잔차: (데이터 − 모형) × 1000", "Residuals: (data − model) × 1000") : T("잔차: (데이터 − 모형)/σ", "Residuals: (data − model)/σ"), ylab:pi.length ? "/σ" : K === 3 ? "× 10^{−3}" : "/σ", hl:[0]});
-  $b("efP4").style.display = R.pbp ? "" : "none";
+  const vb = !R.pbp && R.S ? [...R.S.layers, R.S.sub].find(b => b && b.m.vdf) : null;
+  $b("efP4").style.display = R.pbp || vb ? "" : "none";
   if(R.pbp){ const q = R.pbp.rows, px = Float64Array.from(q, v => v.x), id2 = q.map((v, i) => i).sort((a, b) => px[a] - px[b]), sx = Float64Array.from(id2, i => px[i]);
     const ep = $b("efShow").value === "eps", y1 = i => ep ? q[i].n*q[i].n - q[i].k*q[i].k : q[i].n, y2 = i => ep ? 2*q[i].n*q[i].k : q[i].k, cnd = R.pbp.pos ? T(" (ε_2 ≥ 0 조건)", " (ε_2 ≥ 0 imposed)") : "";
     mlPlot($b("cvEF4"), [{x:sx, y:Float64Array.from(id2, y1), color:col[0], mark:true, label:ep ? "ε_1" : "n"}], {...o, title:T(`점별 ${ep ? "ε_1" : "n"} — ${R.pbp.name}`, `Point-by-point ${ep ? "ε_1" : "n"} — ${R.pbp.name}`) + cnd, ylab:ep ? "ε_1" : "n"});
     mlPlot($b("cvEF5"), [{x:sx, y:Float64Array.from(id2, y2), color:col[2], mark:true, label:ep ? "ε_2" : "k"}], {...o, title:T(`점별 ${ep ? "ε_2" : "k"} — ${R.pbp.name}`, `Point-by-point ${ep ? "ε_2" : "k"} — ${R.pbp.name}`) + cnd, ylab:ep ? "ε_2" : "k", hl:[0]}); }
-  $b("efP5").style.display = R.pbp ? "" : "none";
+  $b("efP5").style.display = R.pbp || vb ? "" : "none";
+  if(vb){ const ep = $b("efShow").value === "eps", gx = new Float64Array(NG), y1 = new Float64Array(NG), y2 = new Float64Array(NG), ax = [], a2 = [];          // v159: VDF 가 있는 층의 n, k (또는 ε); 닻점을 점으로
+    const nk = e => { const md = Math.hypot(e.re, e.im), nn = Math.sqrt(Math.max((md + e.re)/2, 0)), kk = Math.sqrt(Math.max((md - e.re)/2, 0)); return ep ? [e.re, e.im] : [nn, e.im < 0 ? -kk : kk]; };
+    for(let i = 0; i < NG; i++){ gx[i] = x0 + (x1 - x0)*i/(NG - 1); const v = nk(mlEps(vb.m, efW(gx[i], u))); y1[i] = v[0]; y2[i] = v[1]; }
+    for(const w of vb.m.vdf.x){ const xx = efXof(w, u); if(xx >= Math.min(x0, x1) && xx <= Math.max(x0, x1)){ ax.push(xx); a2.push(nk(mlEps(vb.m, w))[1]); } }
+    mlPlot($b("cvEF4"), [{x:gx, y:y1, color:col[0], label:ep ? "ε_1" : "n"}], {x0, x1, xlab:XL, title:T(`${ep ? "ε_1" : "n"} — ${mlNm(vb.name)} (모형 + VDF)`, `${ep ? "ε_1" : "n"} — ${mlNm(vb.name)} (model + VDF)`), ylab:ep ? "ε_1" : "n"});
+    mlPlot($b("cvEF5"), [{x:gx, y:y2, color:col[2], label:ep ? "ε_2" : "k"}, {x:Float64Array.from(ax), y:Float64Array.from(a2), color:col[2], mark:true, lw:0.01, label:T("닻점", "anchors")}], {x0, x1, xlab:XL, title:T(`${ep ? "ε_2" : "k"} — ${mlNm(vb.name)} (모형 + VDF)`, `${ep ? "ε_2" : "k"} — ${mlNm(vb.name)} (model + VDF)`), ylab:ep ? "ε_2" : "k", hl:[0]}); }
   $b("efP7").style.display = R.uniq ? "" : "none";
   if(R.uniq){ const U = R.uniq; mlPlot($b("cvEF7"), [{x:Float64Array.from(U.xs), y:Float64Array.from(U.ms), color:col[0], mark:true, label:"MSE"}, {x:Float64Array.from([U.best]), y:Float64Array.from([R.mse]), color:col[2], mark:true, lw:0.01, label:T("맞춘 값", "fitted value")}], {x0:U.xs[0], x1:U.xs[U.xs.length - 1], xlab:U.label, title:T("유일성: 이 변수를 고정하고 나머지를 다시 맞춘 MSE", "Uniqueness: MSE with this parameter fixed and the others refitted"), ylab:"MSE"}); }
   // 읽기
@@ -18528,7 +18586,9 @@ function efDraw(){
   if(R.D.dp && R.D.dp.length){ const dv = R.D.dp.map(q => q.d).filter(isFinite).sort((a, b) => a - b); L.push(T(`탈편광 (dpolE) ${dv.length} 점: 중앙값 ${+dv[dv.length >> 1].toPrecision(3)} %, 최대 ${+dv[dv.length - 1].toPrecision(3)} % — 읽기만 하고 맞춤에는 쓰지 않는다.`, `Depolarisation (dpolE), ${dv.length} points: median ${+dv[dv.length >> 1].toPrecision(3)} %, maximum ${+dv[dv.length - 1].toPrecision(3)} % — read but not used in the fit.`)); }
   if(R.mode === "fit" && R.info) L.push(R.info);
   if(R.P.length){ L.push(T(R.mode === "fit" ? "맞춘 변수 (값 ± 표준오차; 괄호는 90 % 구간 ±1.645σ):" : "변수 (? 가 붙은 것; 맞추지 않은 현재 값):", R.mode === "fit" ? "Fit parameters (value ± standard error; in brackets the 90 % interval ±1.645σ):" : "Parameters (marked ?; current values, not fitted):"));
-    R.P.forEach((p, j) => L.push(`   ${mlNm(p.label)} = ${efNum(R.vals[j])}` + (R.sig && !isFinite(R.sig[j]) ? T("  (한계에 닿음 — 오차 없음)", "  (at its limit — no error estimate)") : R.sig ? ` ± ${+R.sig[j].toPrecision(3)}  (±${+(1.645*R.sig[j]).toPrecision(3)})` : R.mode === "fit" ? T("  (오차를 구하지 못함)", "  (no error estimate)") : "")));
+    const vd = R.P.map((p, j) => j).filter(j => / · vdf #/.test(R.P[j].label)), hideV = vd.length > 8;
+    if(hideV){ const vv = vd.map(j => R.vals[j]), ss = R.sig ? vd.map(j => R.sig[j]).filter(isFinite) : []; L.push(T(`   VDF 진폭 ${vd.length} 개 (모형 글에 적혀 있다): ${efNum(Math.min(...vv))} … ${efNum(Math.max(...vv))}` + (ss.length ? `; 표준오차의 중앙값 ${+ss.sort((a, c) => a - c)[ss.length >> 1].toPrecision(3)}` : ""), `   ${vd.length} VDF amplitudes (written in the model text): ${efNum(Math.min(...vv))} … ${efNum(Math.max(...vv))}` + (ss.length ? `; median standard error ${+ss.sort((a, c) => a - c)[ss.length >> 1].toPrecision(3)}` : ""))); }
+    R.P.forEach((p, j) => (hideV && vd.includes(j)) ? 0 : L.push(`   ${mlNm(p.label)} = ${efNum(R.vals[j])}` + (R.sig && !isFinite(R.sig[j]) ? T("  (한계에 닿음 — 오차 없음)", "  (at its limit — no error estimate)") : R.sig ? ` ± ${+R.sig[j].toPrecision(3)}  (±${+(1.645*R.sig[j]).toPrecision(3)})` : R.mode === "fit" ? T("  (오차를 구하지 못함)", "  (no error estimate)") : "")));
     if(R.corr && R.P.length > 1 && R.P.length <= 8){ L.push(T("상관 계수:", "Correlation coefficients:")); R.corr.forEach((row, j) => L.push("   " + row.map(v => isFinite(v) ? (v < 0 ? "−" : " ") + Math.abs(v).toFixed(3) : "   —  ").join("  ") + `   ${mlNm(R.P[j].label)}`)); }
     if(R.corr){ let mx = 0; R.corr.forEach((row, j) => row.forEach((v, k) => { if(k > j && isFinite(v)) mx = Math.max(mx, Math.abs(v)); })); if(mx > 0.95) L.push(T(`주의: 상관 계수의 크기가 ${mx.toFixed(3)} 인 변수 쌍이 있다 — 따로 정해지지 않는다.`, `Note: a pair of parameters has a correlation of magnitude ${mx.toFixed(3)} — they are not determined separately.`)); } }
   if(R.pbp){ const q = R.pbp.rows.filter(v => isFinite(v.n)), worst = Math.max(...q.map(v => v.rms)), neg = q.filter(v => v.k < -1e-6).length;
@@ -18546,7 +18606,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v158); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v159); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
@@ -18556,6 +18616,9 @@ function efCsv(){
   R.pts.forEach((p, i) => { if(p.q) return; const [N, C, S] = R.mod[i]; L.push([p.x, p.th, efPsi(p.N, p.C, p.S), efDel(p.S, p.C), efPsi(N, C, S), efDel(S, C), p.N, p.C, p.S, N, C, S].map(v => +(+v).toPrecision(9)).join(",")); });
   if(R.pbp){ L.push(`# point-by-point n, k of layer ${R.pbp.name}`); L.push([u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", "w_cm-1", "n", "k", "eps1", "eps2", R.K === 3 ? "rms_residual_x1000" : "rms_residual_in_sigma"].join(","));
     for(const v of R.pbp.rows) L.push([v.x, v.w, v.n, v.k, v.n*v.n - v.k*v.k, 2*v.n*v.k, v.rms].map(q => isFinite(q) ? +(+q).toPrecision(9) : "NaN").join(",")); }
+  { const vb = !R.pbp && R.S ? [...R.S.layers, R.S.sub].find(b => b && b.m.vdf) : null;
+    if(vb){ L.push(`# layer ${vb.name}: dielectric function of the model + VDF at the data x (exp(-i w t): eps2 > 0; sigma1 = w eps2/59.9585 in (Ohm cm)^-1, w in cm^-1)`); L.push([u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", "w_cm-1", "eps1", "eps2", "n", "k", "sigma1_S_per_cm"].join(","));
+      for(const xx of [...new Set(R.pts.map(p => p.x))].sort((a, c) => a - c)){ const w = efW(xx, u), e = mlEps(vb.m, w), md = Math.hypot(e.re, e.im); L.push([xx, w, e.re, e.im, Math.sqrt(Math.max((md + e.re)/2, 0)), Math.sqrt(Math.max((md - e.re)/2, 0))*(e.im < 0 ? -1 : 1), w*e.im/SIGC].map(v => +(+v).toPrecision(9)).join(",")); } } }
   kkDl(L.join("\n") + "\n", "ellipsometry_fit.csv");
 }
 // 모형으로 모의 데이터를 만들어 데이터 칸에 적는다 (CompleteEASE 의 복사 글과 같은 꼴)
