@@ -301,7 +301,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v161</span>
+  <span class="ver" id="appVer">v162</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1696,7 +1696,7 @@ substrate Si semi
   nk 3.88 0.02</textarea>
     <div class="row"><label data-en="n, k files">n, k 파일</label><input type="file" id="efNK" multiple accept=".csv,.txt,.dat" style="flex:1 1 0;min-width:0"></div>
     <div class="note" id="efNKInfo"></div>
-    <div class="note" data-en="Top layer first, as in the Multilayer tab (layer name thickness / substrate name semi; nk n k, einf, D, L, TOLO, file name). A number followed by ? is a fit parameter. Only in this tab: cauchy A B C (n = A + B/λ² + C/λ⁴, λ in μm), urbach amp exponent edge (k = amp·exp[exponent·(E − edge)], eV), sellmeier ε∞ amp center pole (n² = ε∞ + amp·λ²/(λ² − center²) − pole·λ², μm), pbp (the layer whose n, k are found point by point; the start is the nk line, continued from point to point, or — if the layer has a cauchy or sellmeier line and no nk — the value of that formula at each x). n, k files: columns x, n, k (heading or the unit above); use as file name.">위층부터 적는다 — Multilayer 탭과 같은 문법 (layer 이름 두께 / substrate 이름 semi; nk n k, einf, D, L, TOLO, file 이름). 숫자 뒤에 ? 를 붙이면 맞출 변수다. 이 탭에만 있는 줄: cauchy A B C (n = A + B/λ² + C/λ⁴, λ 는 μm), urbach amp exponent edge (k = amp·exp[exponent·(E − edge)], eV), sellmeier ε∞ amp center pole (n² = ε∞ + amp·λ²/(λ² − center²) − pole·λ², μm), pbp (n, k 를 점별로 구할 층; 시작값은 nk 줄이고 점에서 점으로 이어 가거나, nk 없이 cauchy · sellmeier 줄이 있으면 x 마다 그 식의 값). n, k 파일: 열 x, n, k (머리말 또는 위의 단위); file 이름 으로 쓴다.</div>
+    <div class="note" data-en="Top layer first, as in the Multilayer tab (layer name thickness / substrate name semi; nk n k, einf, D, L, TOLO, TL, CL, FANO, file name; Formulas 11h for the last three). A number followed by ? is a fit parameter. Only in this tab: cauchy A B C (n = A + B/λ² + C/λ⁴, λ in μm), urbach amp exponent edge (k = amp·exp[exponent·(E − edge)], eV), sellmeier ε∞ amp center pole (n² = ε∞ + amp·λ²/(λ² − center²) − pole·λ², μm), pbp (the layer whose n, k are found point by point; the start is the nk line, continued from point to point, or — if the layer has a cauchy or sellmeier line and no nk — the value of that formula at each x). n, k files: columns x, n, k (heading or the unit above); use as file name.">위층부터 적는다 — Multilayer 탭과 같은 문법 (layer 이름 두께 / substrate 이름 semi; nk n k, einf, D, L, TOLO, TL, CL, FANO, file 이름; 뒤의 셋은 Formulas 11h). 숫자 뒤에 ? 를 붙이면 맞출 변수다. 이 탭에만 있는 줄: cauchy A B C (n = A + B/λ² + C/λ⁴, λ 는 μm), urbach amp exponent edge (k = amp·exp[exponent·(E − edge)], eV), sellmeier ε∞ amp center pole (n² = ε∞ + amp·λ²/(λ² − center²) − pole·λ², μm), pbp (n, k 를 점별로 구할 층; 시작값은 nk 줄이고 점에서 점으로 이어 가거나, nk 없이 cauchy · sellmeier 줄이 있으면 x 마다 그 식의 값). n, k 파일: 열 x, n, k (머리말 또는 위의 단위); file 이름 으로 쓴다.</div>
   </div>
 
   <div class="sec">
@@ -2504,6 +2504,59 @@ substrate Si semi
   <b>쓰는 법</b> (RefFIT 매뉴얼 19–21 쪽의 두 단계). ① 보통의 모형 ε<sub>mod</sub> 로 맞춘다 — 측정 범위 밖의 스펙트럼 무게가 범위 안의 ε<sub>1</sub> 에 주는 영향은 ε<sub>mod</sub> 가 맡는다. ② 그 변수를 고정하고 vdf 줄을 더해 A<sub>i</sub> 만 맞춘다; ε<sub>var</sub> 는 작은 보정이므로 A<sub>i</sub> 는 음수여도 된다. 닻점은 데이터 점의 절반 이하 (너무 촘촘하면 ε<sub>1</sub>, ε<sub>2</sub> 에 거짓 진동). 고전 KK 변환과 달리 수직 입사의 벌크 R 이 아니어도 (기판 위 막의 R · T, 경사 입사, Ψ · Δ) 쓸 수 있다.<br>
   <b>검산과 한계.</b> ε<sub>1</sub> 의 식은 수치 주값 적분과 10<sup>−5</sup> 안에서 같다 (차 4·10<sup>−6</sup> 은 수치 적분 쪽의 오차 수준) (v159/t159.py). 점별 풀이가 틀리던 문제 (D-GEN-27: 무작위 Lorentz 막의 R + T) 에서의 성적은 D-ML-69 와 bench/RESULT_fit_bench7.md 에 있다. 닻점은 고른 간격만 된다. 자코비안은 수치 차분이다 (RefFIT 은 ∂ε/∂A<sub>i</sub> 의 해석식을 쓴다) — 진폭 수십 개까지는 빠르지만 수백 개는 느리다. 표준오차는 진폭마다 나오지만 이웃 진폭끼리 강하게 얽혀 있어 σ₁(ω) 의 오차 띠로 바로 쓸 수 없다. RefFIT 의 VDF 맞춤 결과와 견준 것은 아니다. 참고: A. B. Kuzmenko, Rev. Sci. Instrum. 76, 083108 (2005).<br>  <b>모형 없이 (v161).</b> 진폭 수십 개를 0 에서 바로 맞추면 수렴하지 않는다 (시험: 두께를 알아도 MSE 170–220, |Δn| 중앙값 0.10–0.14). 그래서 「모형 없이」 단추는 순서를 둔다: ① pbp 줄이 있는 층의 n, k 를 점별로 푼다 (11f). ② ε<sub>2</sub> = 2nk 와 ε<sub>1</sub> = n² − k² 를 세 점 중앙값으로 걸러 (튀는 한 점을 누른다), 닻점 (데이터 범위를 아래로 10 %, 위로 15 % 넓힌 구간에 고른 간격; 진폭의 수는 x 점 수의 0.4 배, 40 까지) 에서의 ε<sub>2</sub> 를 진폭의 시작값으로 삼는다; 범위 밖은 양 끝의 0 까지 직선. ③ ε<sub>∞</sub> 의 시작값은 (점별 ε<sub>1</sub>) − (그 진폭의 ε<sub>1,var</sub>) 의 중앙값. ④ ε<sub>∞</sub> 와 진폭을 LM 으로 맞춘다. 같은 종류의 무작위 막 15 개 (타원계, 두께를 안다) 에서 손으로 한 같은 순서의 결과: |Δn| 중앙값 0.0024 · 90 % 점 0.014, |Δk| 0.0022 · 0.012 (점별만은 0.0003 · 0.002 이지만 드물게 0.5 까지 튀고 KK 를 보장하지 않는다). 측정 범위 밖의 흡수가 범위 안의 ε<sub>1</sub> 에 주는 몫은 ε<sub>∞</sub> 하나로만 나타내므로, 범위의 끝 가까이에서는 오차가 크다. 두께를 함께 맞추지 않는다.</span><br>
 
+  <h3 id="fx-s11h" data-en="11h. Tauc–Lorentz, Cody–Lorentz and Fano lines (v162)">11h. Tauc–Lorentz · Cody–Lorentz · Fano 줄 (v162)</h3>
+  <span data-en="  <b>Conventions.</b> Time dependence e<sup>−iωt</sup>, ε = ε<sub>1</sub> + iε<sub>2</sub> (ε<sub>2</sub> &gt; 0 for absorption). All numbers on the three lines are energies in cm<sup>−1</sup>; a trailing <code>eV</code> makes the line read every number in eV (conversion: 8065.544 cm<sup>−1</sup>/eV in the Multilayer tab; in the Fit tab that tab's eV ↔ wavelength setting — default λ = 1240/E, i.e. 8064.516). Each term is added to ε of the layer (ε<sub>∞</sub> is the einf line).<br>
+  <b>(1) Tauc–Lorentz</b> — <code>TL A E<sub>0</sub> C E<sub>g</sub></code>. The definition is the same in the CompleteEASE manual, Eqs. 10-17 to 10-19 (p. 10-439; Amp, Eo, Br, Eg), and in the RefFIT manual, p. 63 (code −55: ω<sub>0</sub>, ω<sub>g</sub>; −56: A, γ):<br>
+  &nbsp;&nbsp;ε<sub>2</sub>(E) = A E<sub>0</sub> C (E − E<sub>g</sub>)² / {E [(E² − E<sub>0</sub>²)² + C²E²]} &nbsp;(E &gt; E<sub>g</sub>), &nbsp; 0 &nbsp;(E ≤ E<sub>g</sub>).<br>
+  Just above E<sub>g</sub>, ε<sub>2</sub> ∝ (E − E<sub>g</sub>)²/E² (Tauc law, Eq. 10-15); for E ≫ E<sub>0</sub>, ε<sub>2</sub> → A E<sub>0</sub> C/E³. ε<sub>1</sub> is the closed form of ε<sub>1</sub>(E) = (2/π) P∫<sub>E<sub>g</sub></sub><sup>∞</sup> x ε<sub>2</sub>(x)/(x² − E²) dx (Jellison &amp; Modine, Appl. Phys. Lett. 69, 371 (1996), erratum 69, 2137) — the same function the Magneto-Optics tab uses (Section 6), which agrees with RefFIT within 0.004 % (check of v41). The closed form contains α = (4E<sub>0</sub>² − C²)<sup>1/2</sup>, so C &lt; 2E<sub>0</sub> is required. The CompleteEASE manual states that it constrains E<sub>g</sub> &lt; E<sub>0</sub> and Br &lt; 2E<sub>0</sub> internally when fitting (p. 10-440); this program evaluates with C = 1.999 E<sub>0</sub> when C ≥ 2E<sub>0</sub> and says so. E<sub>g</sub> is not constrained (the expression gives ε<sub>2</sub> ≥ 0 also for E<sub>g</sub> ≥ E<sub>0</sub>).<br>
+  <b>(2) Cody–Lorentz</b> — <code>CL A E<sub>0</sub> Br E<sub>g</sub> E<sub>p</sub> E<sub>t</sub> E<sub>u</sub></code>. Definition: CompleteEASE manual, Eqs. 10-20 to 10-24 (pp. 10-440 – 10-441); original paper: Ferlauto et al., J. Appl. Phys. 92, 2424 (2002). With E<sub>gt</sub> ≡ E<sub>g</sub> + E<sub>t</sub>,<br>
+  &nbsp;&nbsp;G(E) = (E − E<sub>g</sub>)² / [(E − E<sub>g</sub>)² + E<sub>p</sub>²], &nbsp; L(E) = A Br E<sub>0</sub> E / [(E² − E<sub>0</sub>²)² + Br²E²],<br>
+  &nbsp;&nbsp;ε<sub>2</sub>(E) = G(E) L(E) &nbsp;(E &gt; E<sub>gt</sub>), &nbsp;&nbsp; ε<sub>2</sub>(E) = [E<sub>gt</sub> G(E<sub>gt</sub>) L(E<sub>gt</sub>)/E] exp[(E − E<sub>gt</sub>)/E<sub>u</sub>] &nbsp;(0 &lt; E ≤ E<sub>gt</sub>).<br>
+  Reading it: for E − E<sub>g</sub> ≪ E<sub>p</sub>, G → (E − E<sub>g</sub>)²/E<sub>p</sub>², so ε<sub>2</sub> ∝ (E − E<sub>g</sub>)² (Cody law, Eq. 10-16; L is nearly constant over that narrow range); for E − E<sub>g</sub> ≫ E<sub>p</sub>, G → 1 and the shape is Lorentzian. At E = E<sub>gt</sub> the lower expression gives E<sub>gt</sub> G L/E<sub>gt</sub>·e⁰ = G(E<sub>gt</sub>) L(E<sub>gt</sub>), equal to the upper one (continuous; the slope has a kink). E<sub>t</sub> is measured from E<sub>g</sub> — the manual notes that Ferlauto's E<sub>t</sub> is an absolute energy (E<sub>t</sub><sup>Ferlauto</sup> = E<sub>g</sub> + E<sub>t</sub>). The Urbach expression grows as 1/E for E → 0, which leaves σ<sub>1</sub>(0) = E<sub>gt</sub> G(E<sub>gt</sub>) L(E<sub>gt</sub>) e<sup>−E<sub>gt</sub>/E<sub>u</sub></sup>/59.96 (Ω·cm)<sup>−1</sup> (read off the formula by this program; negligible when E<sub>u</sub> ≪ E<sub>gt</sub>).<br>
+  <b>Computing ε<sub>1</sub></b> (the integral of Eq. 10-24, numerically). First, P∫<sub>0</sub><sup>∞</sup> dx/(x² − ω²) = 0: since 1/(x² − ω²) = (1/2ω)[1/(x − ω) − 1/(x + ω)], the antiderivative is (1/2ω) ln|(x − ω)/(x + ω)|. The principal value is the sum over [0, ω − δ] and [ω + δ, ∞):<br>
+  &nbsp;&nbsp;(1/2ω){ln[δ/(2ω − δ)] − ln 1} + (1/2ω){ln 1 − ln[δ/(2ω + δ)]} = (1/2ω) ln[(2ω + δ)/(2ω − δ)] → 0 &nbsp;(δ → 0).<br>
+  Subtracting this integral times ω ε<sub>2</sub>(ω) therefore changes nothing:<br>
+  &nbsp;&nbsp;ε<sub>1</sub>(ω) = (2/π) P∫<sub>0</sub><sup>∞</sup> x ε<sub>2</sub>(x)/(x² − ω²) dx = (2/π) ∫<sub>0</sub><sup>∞</sup> [x ε<sub>2</sub>(x) − ω ε<sub>2</sub>(ω)]/(x² − ω²) dx.<br>
+  The integrand is now finite at x = ω: numerator and denominator vanish together, and l'Hôpital gives [ε<sub>2</sub>(ω) + ω ε<sub>2</sub>′(ω)]/(2ω). The quadrature runs over a finite range [x<sub>a</sub>, x<sub>b</sub>], so only the part of the subtracted term inside the range has been removed. Restoring it,<br>
+  &nbsp;&nbsp;ε<sub>1</sub>(ω) ≈ (2/π) { Σ<sub>j</sub> w<sub>j</sub> [x<sub>j</sub> ε<sub>2</sub>(x<sub>j</sub>) − ω ε<sub>2</sub>(ω)]/(x<sub>j</sub>² − ω²) + (ε<sub>2</sub>(ω)/2) [ln|(x<sub>b</sub> − ω)/(x<sub>b</sub> + ω)| − ln|(x<sub>a</sub> − ω)/(x<sub>a</sub> + ω)|] },<br>
+  (second term: ω ε<sub>2</sub>(ω) P∫<sub>x<sub>a</sub></sub><sup>x<sub>b</sub></sup> dx/(x² − ω²) with the antiderivative above). w<sub>j</sub> are Simpson weights × dx/du on four segments: 10<sup>−6</sup>·E<sub>gt</sub>/2 – E<sub>gt</sub>/2 (logarithmic), E<sub>gt</sub>/2 – E<sub>gt</sub> (refined towards E<sub>gt</sub>, spacing ≈ E<sub>u</sub>/32), E<sub>gt</sub> – E<sub>top</sub> (uniform, spacing ≈ min(Br, E<sub>p</sub>)/32; E<sub>top</sub> = max(E<sub>0</sub>, E<sub>gt</sub>) + 8Br + 6E<sub>p</sub>), E<sub>top</sub> – 3000 E<sub>top</sub> (logarithmic). The kink at E<sub>gt</sub> is a segment boundary. Neglected: [0, x<sub>a</sub>], where x ε<sub>2</sub> is constant, ≈ −(constant)·x<sub>a</sub>/ω²; [x<sub>b</sub>, ∞), where ε<sub>2</sub> ≈ A E<sub>0</sub> Br/x³, ≈ A E<sub>0</sub> Br/(3x<sub>b</sub>³). The node values are computed once per parameter set.<br>
+  <b>Difference from CompleteEASE.</b> The manual states that CompleteEASE uses Ferlauto's closed form (p. 10-441). This program integrates the same ε<sub>2</sub> numerically, so the values should agree within the numerical error, but <b>no comparison against a CompleteEASE run has been made.</b><br>
+  <b>(3) Fano</b> — <code>FANO ω<sub>0</sub> ω<sub>p</sub> γ ω<sub>q</sub></code>. RefFIT's “Fano-shaped Lorentz oscillator” (code −65: ω<sub>p</sub>, ω<sub>q</sub>; −66: ω<sub>0</sub>, γ; manual p. 64):<br>
+  &nbsp;&nbsp;ε(ω) = [ω<sub>p</sub>²/(ω<sub>0</sub>² − ω² − iγω)] (1 + iω<sub>q</sub>/ω)² + (ω<sub>p</sub>ω<sub>q</sub>/ω<sub>0</sub>ω)².<br>
+  Real and imaginary parts: with a ≡ ω<sub>0</sub>² − ω², b ≡ γω, D ≡ a² + b², r ≡ ω<sub>q</sub>/ω, 1/(a − ib) = (a + ib)/D and (1 + ir)² = (1 − r²) + 2ir; the product is (a + ib)[(1 − r²) + 2ir] = [a(1 − r²) − 2br] + i[b(1 − r²) + 2ar]. Hence<br>
+  &nbsp;&nbsp;ε<sub>1</sub> = ω<sub>p</sub>²[a(1 − r²) − 2br]/D + (ω<sub>p</sub>ω<sub>q</sub>/ω<sub>0</sub>ω)², &nbsp;&nbsp; ε<sub>2</sub> = ω<sub>p</sub>²[b(1 − r²) + 2ar]/D.<br>
+  For ω<sub>q</sub> = 0, r = 0 and the term is the Lorentz line (L ω<sub>0</sub> ω<sub>p</sub> γ). The manual states that the conventional Fano asymmetry parameter (U. Fano, Phys. Rev. 124, 1866 (1961)) can be read as q = ω<sub>0</sub>/ω<sub>q</sub>. The following three points were derived from the formula by this program and confirmed numerically (v162/t162.py):<br>
+  &nbsp;&nbsp;(i) ω → 0: in the real part of the first term a(−r²)/D → −ω<sub>0</sub>²ω<sub>q</sub>²/(ω<sub>0</sub>⁴ω²), i.e. −ω<sub>p</sub>²ω<sub>q</sub>²/(ω<sub>0</sub>²ω²), which the second term +ω<sub>p</sub>²ω<sub>q</sub>²/(ω<sub>0</sub>²ω²) cancels exactly — the reason for the second term (without it a negative superfluid-like term would remain).<br>
+  &nbsp;&nbsp;(ii) In the imaginary part, for ω → 0, b(−r²) + 2ar → (−γω<sub>q</sub>² + 2ω<sub>0</sub>²ω<sub>q</sub>)/ω, so ε<sub>2</sub> → ω<sub>p</sub>²ω<sub>q</sub>(2ω<sub>0</sub>² − γω<sub>q</sub>)/(ω<sub>0</sub>⁴ω): the term adds a dc conductivity σ<sub>1</sub>(0) = ω<sub>p</sub>²ω<sub>q</sub>(2ω<sub>0</sub>² − γω<sub>q</sub>)/(59.96 ω<sub>0</sub>⁴) (Ω·cm)<sup>−1</sup>.<br>
+  &nbsp;&nbsp;(iii) ω → ∞: the first term → −ω<sub>p</sub>²/ω² and the second is +ω<sub>p</sub>²ω<sub>q</sub>²/(ω<sub>0</sub>²ω²), so ε → −ω<sub>p</sub>²(1 − ω<sub>q</sub>²/ω<sub>0</sub>²)/ω². The sum-rule weight is (2/π)∫<sub>0</sub><sup>∞</sup> ω ε<sub>2</sub> dω = ω<sub>p</sub>²(1 − ω<sub>q</sub>²/ω<sub>0</sub>²): it differs from ω<sub>p</sub>² when ω<sub>q</sub> ≠ 0.<br>
+  ε<sub>2</sub> can be negative on one side of the resonance (the 2ar term changes sign at ω<sub>0</sub>). As the manual warns, the term must rest on enough background (Drude, a broad Lorentzian) for the total ε<sub>2</sub> to be positive. <b>No numerical comparison against a RefFIT run has been made</b> — the formula is as printed in the manual.<br>
+  <b>Checks</b> (v162/t162.py, v162/chk.js). The numerical KK applied to the Tauc–Lorentz ε<sub>2</sub> agrees with the Jellison–Modine closed form: max |Δε<sub>1</sub>|/max|ε<sub>1</sub>| ≈ 4·10<sup>−6</sup> (spacing 1/32). For four Cody–Lorentz parameter sets the difference from values computed separately with scipy (QUADPACK Cauchy principal value) is at most 3·10<sup>−6</sup> of max|ε<sub>1</sub>|, and at most 2.5·10<sup>−5</sup> from a separately coded quadrature in node (Simpson in a logarithmic variable). For Fano, ε<sub>1</sub> obtained from ε<sub>2</sub> by numerical KK equals the ε<sub>1</sub> of the formula within 10<sup>−6</sup>.">  <b>규약.</b> 시간 의존 e<sup>−iωt</sup>, ε = ε<sub>1</sub> + iε<sub>2</sub> (흡수에서 ε<sub>2</sub> &gt; 0). 세 줄의 수는 모두 에너지이고 단위는 cm<sup>−1</sup> 이다; 줄 끝에 <code>eV</code> 를 적으면 모든 수를 eV 로 읽는다 (환산값: Multilayer 탭은 8065.544 cm<sup>−1</sup>/eV, Fit 탭은 그 탭의 「eV ↔ 파장」 설정 — 기본 λ = 1240/E, 곧 8064.516). 각 항은 층의 ε 에 더해진다 (ε<sub>∞</sub> 는 einf 줄이 따로 맡는다).<br>
+  <b>① Tauc–Lorentz</b> — <code>TL A E<sub>0</sub> C E<sub>g</sub></code>. 정의는 CompleteEASE 매뉴얼 식 10-17 – 10-19 (10-439 쪽; Amp, Eo, Br, Eg) 와 RefFIT 매뉴얼 63 쪽 (코드 −55: ω<sub>0</sub>, ω<sub>g</sub>; −56: A, γ) 이 같다:<br>
+  &nbsp;&nbsp;ε<sub>2</sub>(E) = A E<sub>0</sub> C (E − E<sub>g</sub>)² / {E [(E² − E<sub>0</sub>²)² + C²E²]} &nbsp;(E &gt; E<sub>g</sub>), &nbsp; 0 &nbsp;(E ≤ E<sub>g</sub>).<br>
+  E<sub>g</sub> 바로 위에서 ε<sub>2</sub> ∝ (E − E<sub>g</sub>)²/E² (Tauc 법칙, 식 10-15), E ≫ E<sub>0</sub> 에서 ε<sub>2</sub> → A E<sub>0</sub> C/E³. ε<sub>1</sub> 은 ε<sub>1</sub>(E) = (2/π) P∫<sub>E<sub>g</sub></sub><sup>∞</sup> x ε<sub>2</sub>(x)/(x² − E²) dx 의 닫힌 꼴 (Jellison &amp; Modine, Appl. Phys. Lett. 69, 371 (1996), 정오표 69, 2137) 로 계산한다 — Magneto-Optics 탭이 쓰는 것과 같은 함수이고 (6절), RefFIT 과 0.004 % 안에서 같다 (v41 의 검산). 닫힌 꼴에는 α = (4E<sub>0</sub>² − C²)<sup>1/2</sup> 가 들어가므로 C &lt; 2E<sub>0</sub> 이어야 한다. CompleteEASE 는 맞출 때 E<sub>g</sub> &lt; E<sub>0</sub>, Br &lt; 2E<sub>0</sub> 로 안에서 묶는다고 적고 있다 (10-440 쪽); 이 프로그램은 C ≥ 2E<sub>0</sub> 이면 C = 1.999 E<sub>0</sub> 로 계산하고 알린다. E<sub>g</sub> 에는 묶음을 두지 않는다 (위 식은 E<sub>g</sub> ≥ E<sub>0</sub> 에서도 ε<sub>2</sub> ≥ 0).<br>
+  <b>② Cody–Lorentz</b> — <code>CL A E<sub>0</sub> Br E<sub>g</sub> E<sub>p</sub> E<sub>t</sub> E<sub>u</sub></code>. 정의는 CompleteEASE 매뉴얼 식 10-20 – 10-24 (10-440 – 10-441 쪽); 원 논문은 Ferlauto et al., J. Appl. Phys. 92, 2424 (2002). E<sub>gt</sub> ≡ E<sub>g</sub> + E<sub>t</sub> 로 두고<br>
+  &nbsp;&nbsp;G(E) = (E − E<sub>g</sub>)² / [(E − E<sub>g</sub>)² + E<sub>p</sub>²], &nbsp; L(E) = A Br E<sub>0</sub> E / [(E² − E<sub>0</sub>²)² + Br²E²],<br>
+  &nbsp;&nbsp;ε<sub>2</sub>(E) = G(E) L(E) &nbsp;(E &gt; E<sub>gt</sub>), &nbsp;&nbsp; ε<sub>2</sub>(E) = [E<sub>gt</sub> G(E<sub>gt</sub>) L(E<sub>gt</sub>)/E] exp[(E − E<sub>gt</sub>)/E<sub>u</sub>] &nbsp;(0 &lt; E ≤ E<sub>gt</sub>).<br>
+  읽는 법: E − E<sub>g</sub> ≪ E<sub>p</sub> 에서 G → (E − E<sub>g</sub>)²/E<sub>p</sub>² 이라 ε<sub>2</sub> ∝ (E − E<sub>g</sub>)² (Cody 법칙, 식 10-16; L 은 그 좁은 구간에서 거의 상수), E − E<sub>g</sub> ≫ E<sub>p</sub> 에서 G → 1 이라 Lorentz 꼴. E = E<sub>gt</sub> 에서 아래 식의 값은 E<sub>gt</sub> G L/E<sub>gt</sub>·e⁰ = G(E<sub>gt</sub>) L(E<sub>gt</sub>) 로 위 식과 같다 (연속; 기울기는 꺾인다). E<sub>t</sub> 는 E<sub>g</sub> 에서 잰 값이다 — 매뉴얼은 Ferlauto 의 E<sub>t</sub> 가 절대 에너지라는 차이를 적어 두었다 (E<sub>t</sub><sup>Ferlauto</sup> = E<sub>g</sub> + E<sub>t</sub>). Urbach 쪽 식은 E → 0 에서 1/E 로 커지므로 σ<sub>1</sub>(0) = E<sub>gt</sub> G(E<sub>gt</sub>) L(E<sub>gt</sub>) e<sup>−E<sub>gt</sub>/E<sub>u</sub></sup>/59.96 (Ω·cm)<sup>−1</sup> 이 남는다 (이 프로그램이 식에서 읽은 것; E<sub>u</sub> ≪ E<sub>gt</sub> 이면 무시할 크기).<br>
+  <b>ε<sub>1</sub> 의 계산</b> (식 10-24 의 적분을 수치로). 먼저 P∫<sub>0</sub><sup>∞</sup> dx/(x² − ω²) = 0 임을 보인다: 1/(x² − ω²) = (1/2ω)[1/(x − ω) − 1/(x + ω)] 이므로 원시함수는 (1/2ω) ln|(x − ω)/(x + ω)|. 주값은 [0, ω − δ] 와 [ω + δ, ∞) 의 합:<br>
+  &nbsp;&nbsp;(1/2ω){ln[δ/(2ω − δ)] − ln 1} + (1/2ω){ln 1 − ln[δ/(2ω + δ)]} = (1/2ω) ln[(2ω + δ)/(2ω − δ)] → 0 &nbsp;(δ → 0).<br>
+  따라서 ω ε<sub>2</sub>(ω) 를 곱한 이 적분을 빼도 값이 바뀌지 않는다:<br>
+  &nbsp;&nbsp;ε<sub>1</sub>(ω) = (2/π) P∫<sub>0</sub><sup>∞</sup> x ε<sub>2</sub>(x)/(x² − ω²) dx = (2/π) ∫<sub>0</sub><sup>∞</sup> [x ε<sub>2</sub>(x) − ω ε<sub>2</sub>(ω)]/(x² − ω²) dx.<br>
+  이제 피적분 함수는 x = ω 에서 유한하다: 분자·분모가 함께 0 이므로 l'Hôpital 로 [ε<sub>2</sub>(ω) + ω ε<sub>2</sub>′(ω)]/(2ω). 수치 적분은 유한 구간 [x<sub>a</sub>, x<sub>b</sub>] 에서 하므로, 뺀 항 가운데 구간 안의 몫만 빠진다. 그 몫을 되돌리면<br>
+  &nbsp;&nbsp;ε<sub>1</sub>(ω) ≈ (2/π) { Σ<sub>j</sub> w<sub>j</sub> [x<sub>j</sub> ε<sub>2</sub>(x<sub>j</sub>) − ω ε<sub>2</sub>(ω)]/(x<sub>j</sub>² − ω²) + (ε<sub>2</sub>(ω)/2) [ln|(x<sub>b</sub> − ω)/(x<sub>b</sub> + ω)| − ln|(x<sub>a</sub> − ω)/(x<sub>a</sub> + ω)|] },<br>
+  (둘째 항: ω ε<sub>2</sub>(ω) P∫<sub>x<sub>a</sub></sub><sup>x<sub>b</sub></sup> dx/(x² − ω²) 에 위의 원시함수를 넣은 것). w<sub>j</sub> 는 구간별 Simpson 가중치 × dx/du 이고, 구간은 넷이다: 10<sup>−6</sup>·E<sub>gt</sub>/2 – E<sub>gt</sub>/2 (로그 간격), E<sub>gt</sub>/2 – E<sub>gt</sub> (E<sub>gt</sub> 쪽으로 촘촘하게, 간격 ≈ E<sub>u</sub>/32), E<sub>gt</sub> – E<sub>top</sub> (같은 간격 ≈ min(Br, E<sub>p</sub>)/32; E<sub>top</sub> = max(E<sub>0</sub>, E<sub>gt</sub>) + 8Br + 6E<sub>p</sub>), E<sub>top</sub> – 3000 E<sub>top</sub> (로그 간격). 기울기가 꺾이는 E<sub>gt</sub> 는 구간의 경계다. 버린 부분: [0, x<sub>a</sub>] 는 x ε<sub>2</sub> 가 상수라 ≈ −(상수)·x<sub>a</sub>/ω², [x<sub>b</sub>, ∞) 는 ε<sub>2</sub> ≈ A E<sub>0</sub> Br/x³ 이라 ≈ A E<sub>0</sub> Br/(3x<sub>b</sub>³). 매듭 값은 변수 조합마다 한 번 계산해 둔다.<br>
+  <b>CompleteEASE 와의 차이.</b> 매뉴얼은 CompleteEASE 가 Ferlauto 의 닫힌 꼴을 쓴다고 적고 있다 (10-441 쪽). 이 프로그램은 같은 ε<sub>2</sub> 의 수치 적분이라 값은 수치 오차 안에서 같아야 하지만, <b>CompleteEASE 를 실행해 비교하지는 않았다.</b><br>
+  <b>③ Fano</b> — <code>FANO ω<sub>0</sub> ω<sub>p</sub> γ ω<sub>q</sub></code>. RefFIT 의 “Fano-shaped Lorentz oscillator” (코드 −65: ω<sub>p</sub>, ω<sub>q</sub>; −66: ω<sub>0</sub>, γ; 매뉴얼 64 쪽):<br>
+  &nbsp;&nbsp;ε(ω) = [ω<sub>p</sub>²/(ω<sub>0</sub>² − ω² − iγω)] (1 + iω<sub>q</sub>/ω)² + (ω<sub>p</sub>ω<sub>q</sub>/ω<sub>0</sub>ω)².<br>
+  실수·허수부: a ≡ ω<sub>0</sub>² − ω², b ≡ γω, D ≡ a² + b², r ≡ ω<sub>q</sub>/ω 로 두면 1/(a − ib) = (a + ib)/D, (1 + ir)² = (1 − r²) + 2ir 이고, 곱은 (a + ib)[(1 − r²) + 2ir] = [a(1 − r²) − 2br] + i[b(1 − r²) + 2ar]. 따라서<br>
+  &nbsp;&nbsp;ε<sub>1</sub> = ω<sub>p</sub>²[a(1 − r²) − 2br]/D + (ω<sub>p</sub>ω<sub>q</sub>/ω<sub>0</sub>ω)², &nbsp;&nbsp; ε<sub>2</sub> = ω<sub>p</sub>²[b(1 − r²) + 2ar]/D.<br>
+  ω<sub>q</sub> = 0 이면 r = 0 이라 Lorentz 줄 (L ω<sub>0</sub> ω<sub>p</sub> γ) 과 같다. 매뉴얼은 통상의 Fano 비대칭 변수 (U. Fano, Phys. Rev. 124, 1866 (1961)) 를 q = ω<sub>0</sub>/ω<sub>q</sub> 로 읽을 수 있다고 적는다. 아래 세 가지는 이 프로그램이 위 식에서 유도했고 수치로 확인했다 (v162/t162.py):<br>
+  &nbsp;&nbsp;(i) ω → 0: 첫 항의 실수부에서 a(−r²)/D → −ω<sub>0</sub>²ω<sub>q</sub>²/(ω<sub>0</sub>⁴ω²) 이라 −ω<sub>p</sub>²ω<sub>q</sub>²/(ω<sub>0</sub>²ω²) 이 나오고, 둘째 항 +ω<sub>p</sub>²ω<sub>q</sub>²/(ω<sub>0</sub>²ω²) 이 정확히 지운다 — 둘째 항이 있는 까닭 (없으면 음의 초유체 꼴 항이 남는다).<br>
+  &nbsp;&nbsp;(ii) 허수부는 ω → 0 에서 b(−r²) + 2ar → (−γω<sub>q</sub>² + 2ω<sub>0</sub>²ω<sub>q</sub>)/ω 이므로 ε<sub>2</sub> → ω<sub>p</sub>²ω<sub>q</sub>(2ω<sub>0</sub>² − γω<sub>q</sub>)/(ω<sub>0</sub>⁴ω): 이 항은 직류 전도도 σ<sub>1</sub>(0) = ω<sub>p</sub>²ω<sub>q</sub>(2ω<sub>0</sub>² − γω<sub>q</sub>)/(59.96 ω<sub>0</sub>⁴) (Ω·cm)<sup>−1</sup> 를 더한다.<br>
+  &nbsp;&nbsp;(iii) ω → ∞: 첫 항 → −ω<sub>p</sub>²/ω², 둘째 항 = +ω<sub>p</sub>²ω<sub>q</sub>²/(ω<sub>0</sub>²ω²) 이므로 ε → −ω<sub>p</sub>²(1 − ω<sub>q</sub>²/ω<sub>0</sub>²)/ω². 합 규칙의 무게는 (2/π)∫<sub>0</sub><sup>∞</sup> ω ε<sub>2</sub> dω = ω<sub>p</sub>²(1 − ω<sub>q</sub>²/ω<sub>0</sub>²) 로, ω<sub>q</sub> 에 따라 ω<sub>p</sub>² 에서 달라진다.<br>
+  ε<sub>2</sub> 는 공명의 한쪽에서 음이 될 수 있다 (2ar 항이 ω<sub>0</sub> 에서 부호를 바꾼다). 매뉴얼의 주의대로 전체 ε<sub>2</sub> 가 양이 되도록 충분한 배경 (Drude, 넓은 Lorentz) 위에 놓아야 한다. <b>RefFIT 을 실행해 수치를 맞대 보지는 않았다</b> — 식은 매뉴얼에 인쇄된 대로다.<br>
+  <b>검산</b> (v162/t162.py · v162/chk.js). 수치 KK 를 Tauc–Lorentz 의 ε<sub>2</sub> 에 그대로 써서 Jellison–Modine 닫힌 꼴과 비교: 최대 차 |Δε<sub>1</sub>|/max|ε<sub>1</sub>| ≈ 4·10<sup>−6</sup> (간격 1/32). Cody–Lorentz 네 가지 변수 조합에서, scipy (QUADPACK 의 Cauchy 주값 적분) 로 따로 계산한 값과의 차는 max|ε<sub>1</sub>| 의 3·10<sup>−6</sup> 이하, node 로 따로 짠 적분 (로그 변수의 Simpson) 과는 2.5·10<sup>−5</sup> 이하. Fano 는 ε<sub>2</sub> 에서 수치 KK 로 구한 ε<sub>1</sub> 이 식의 ε<sub>1</sub> 과 10<sup>−6</sup> 안에서 같다.</span><br>
+
   <h2 id="fx-s12" data-en="12. Surface layers (Setup Wizard)">12. 표면층 (설정 마법사)</h2>
   <span data-en="Layer stack (top → bottom): air / roughness / oxide / bulk.">층 구성 (위 → 아래): 공기 / 거칠기 / 산화막 / 벌크.</span>
 
@@ -3101,6 +3154,8 @@ substrate Si semi
   <tr><td style="text-align:left" data-en="Multilayer R, T at normal incidence">수직 입사 다층 R · T</td><td style="text-align:left" data-en="Multilayer tab (Section 12)">Multilayer 탭 (12절)</td><td style="text-align:left" data-en="code −2 (p. 71): R, T agree; the complex r has the opposite sign (verified by running)">코드 −2 (71 쪽): R, T 일치; 복소 r 은 부호가 반대 (실행 확인)</td><td style="text-align:left">—</td></tr>
   <tr><td style="text-align:left">Extended Drude</td><td style="text-align:left" data-en="1/τ, m*/m<sub>b</sub> (Section 21)">1/τ, m*/m<sub>b</sub> (21절)</td><td style="text-align:left" data-en="code −6 (p. 77): its outputs R = 1/τ, T = 1/τ*, Rp = m*/m agree (verified by running)">코드 −6 (77 쪽): 출력 R = 1/τ, T = 1/τ*, Rp = m*/m 이 일치 (실행 확인)</td><td style="text-align:left">—</td></tr>
   <tr><td style="text-align:left" data-en="Factorised (TO–LO) form">인수분해 (TO–LO) 식</td><td style="text-align:left" data-en="the TOLO line">TOLO 줄</td><td style="text-align:left" data-en="codes −1000, −1001, −1002 in the Wo field (Table 4-3, pp. 61–67): agree (verified by running)">Wo 칸의 코드 −1000 · −1001 · −1002 (표 4-3, 61–67 쪽): 일치 (실행 확인)</td><td style="text-align:left">—</td></tr>
+  <tr><td style="text-align:left" data-en="Fano-shaped Lorentz oscillator">Fano 꼴 Lorentz 진동자</td><td style="text-align:left" data-en="the FANO line (Section 11h)">FANO 줄 (11h 절)</td><td style="text-align:left" data-en="codes −65, −66 (p. 64): formula as printed; not verified by running">코드 −65 · −66 (64 쪽): 인쇄된 식 그대로; 실행 확인은 하지 않음</td><td style="text-align:left">—</td></tr>
+  <tr><td style="text-align:left" data-en="Tauc–Lorentz, Cody–Lorentz in a layer">층의 Tauc–Lorentz · Cody–Lorentz</td><td style="text-align:left" data-en="the TL and CL lines (Section 11h)">TL · CL 줄 (11h 절)</td><td style="text-align:left" data-en="TL: codes −55, −56 (p. 63; the same function as in the Magneto-Optics tab). Cody–Lorentz is not in RefFIT (definition from the CompleteEASE manual)">TL: 코드 −55 · −56 (63 쪽; Magneto-Optics 탭과 같은 함수). Cody–Lorentz 는 RefFIT 에 없다 (정의는 CompleteEASE 매뉴얼)</td><td style="text-align:left">—</td></tr>
   <tr><td style="text-align:left" data-en="Error bars in an R, T fit">R · T 맞춤의 오차 막대</td><td style="text-align:left" data-en="Fit tab: σ column, else the entered value (default 0.01)">Fit 탭: σ 열, 없으면 적은 값 (기본 0.01)</td><td style="text-align:left" data-en="0.01 when there are no error bars (p. 97)">오차 막대가 없으면 0.01 (97 쪽)</td><td style="text-align:left">—</td></tr>
   <tr><td style="text-align:left" data-en="Superconducting (Mattis–Bardeen) term">초전도 (Mattis–Bardeen) 항</td><td style="text-align:left" data-en="the MB line">MB 줄</td><td style="text-align:left" data-en="the manual documents no code for a BCS model — not compared">매뉴얼에 BCS 모형의 코드가 없다 — 견주지 못했다</td><td style="text-align:left">—</td></tr>
   </table>
@@ -4032,6 +4087,9 @@ substrate Si semi
   <tr><td style="text-align:left"><code>einf v</code></td><td style="text-align:left" data-en="ε<sub>∞</sub> (1 if omitted)">ε<sub>∞</sub> (없으면 1)</td></tr>
   <tr><td style="text-align:left"><code>D ωp γ</code> · <code>D sdc=σ g=γ</code> · <code>D rho=ρ g=γ</code></td><td style="text-align:left" data-en="Drude. Given as σ<sub>dc</sub> [(Ω·cm)⁻¹] or ρ [mΩ·cm], ω<sub>p</sub>² = 60 σ<sub>dc</sub> γ. Any number of terms.">Drude. σ<sub>dc</sub> [(Ω·cm)⁻¹] 나 ρ [mΩ·cm] 로 주면 ω<sub>p</sub>² = 60 σ<sub>dc</sub> γ. 개수 제한 없음.</td></tr>
   <tr><td style="text-align:left"><code>L ω₀ ωp γ</code></td><td style="text-align:left" data-en="Lorentz oscillator">Lorentz 진동자</td></tr>
+  <tr><td style="text-align:left"><code>FANO ω₀ ωp γ ωq</code></td><td style="text-align:left" data-en="Fano-shaped Lorentz oscillator (RefFIT codes −65/−66); ω<sub>q</sub> = 0 is the Lorentz line. Its ε<sub>2</sub> can be negative — put it on a background. Formulas 11h.">Fano 꼴 Lorentz 진동자 (RefFIT 코드 −65/−66); ω<sub>q</sub> = 0 이면 Lorentz 줄. ε<sub>2</sub> 가 음이 될 수 있으니 배경 위에 놓는다. Formulas 11h.</td></tr>
+  <tr><td style="text-align:left"><code>TL A E₀ C Eg</code> [<code>eV</code>]</td><td style="text-align:left" data-en="Tauc–Lorentz (CompleteEASE Amp, Eo, Br, Eg; RefFIT −55/−56). cm⁻¹, or eV with a trailing eV. Formulas 11h.">Tauc–Lorentz (CompleteEASE 의 Amp, Eo, Br, Eg; RefFIT −55/−56). cm⁻¹, 줄 끝에 eV 를 적으면 eV. Formulas 11h.</td></tr>
+  <tr><td style="text-align:left"><code>CL A E₀ Br Eg Ep Et Eu</code> [<code>eV</code>]</td><td style="text-align:left" data-en="Cody–Lorentz (CompleteEASE Eqs. 10-20 – 10-24); ε<sub>1</sub> by numerical Kramers–Kronig. Formulas 11h.">Cody–Lorentz (CompleteEASE 식 10-20 – 10-24); ε<sub>1</sub> 은 수치 Kramers–Kronig. Formulas 11h.</td></tr>
   <tr><td style="text-align:left"><code>TOLO ω_TO γ_TO ω_LO γ_LO</code></td><td style="text-align:left" data-en="One factor of the factorized model. A table can be pasted as it is (comma or tab separated is also read).">인수분해 모형의 인수 하나. 표를 그대로 붙여 넣으면 된다 (쉼표·탭 구분도 읽는다).</td></tr>
   <tr><td style="text-align:left"><code>SF lam=294nm</code> · <code>SF wps=5413</code> [<code>two</code>]</td><td style="text-align:left" data-en="Superfluid term −ω<sub>ps</sub>²/ω², λ = 1/(2πω<sub>ps</sub>). With <code>two</code>, ω<sub>ps</sub>² is taken out of ω<sub>p</sub>² of the first Drude term (two-fluid).">초유체 항 −ω<sub>ps</sub>²/ω², λ = 1/(2πω<sub>ps</sub>). <code>two</code> 를 붙이면 첫 Drude 의 ω<sub>p</sub>² 에서 ω<sub>ps</sub>² 을 뺀다 (두 유체).</td></tr>
   <tr><td style="text-align:left"><code>MB sn=σ gap=2Δ₀ Tc=K T=K</code></td><td style="text-align:left">Mattis–Bardeen. σ<sub>n</sub> [(Ω·cm)⁻¹], 2Δ₀ [cm⁻¹].</td></tr>
@@ -4700,6 +4758,9 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><td><code>einf 5</code></td><td>ε<sub>∞</sub> (없으면 1).</td><td>—</td></tr>
 <tr><td><code>D 9000 200</code> · <code>D sdc=5000 g=350</code> · <code>D rho=0.2 g=350</code></td><td>Drude: ω<sub>p</sub>, γ. 또는 σ<sub>dc</sub> 나 ρ 와 γ — ω<sub>p</sub>² = 60σ<sub>dc</sub>γ. 여러 줄 가능.</td><td>cm<sup>−1</sup>; (Ω·cm)⁻¹; mΩ·cm</td></tr>
 <tr><td><code>L 104 1300 12</code></td><td>Lorentz: ω<sub>0</sub>, ω<sub>p</sub>, γ.</td><td>cm<sup>−1</sup></td></tr>
+<tr><td><code>FANO 104 1300 12 20</code></td><td>Fano 꼴 Lorentz (RefFIT 코드 −65/−66): ω<sub>0</sub>, ω<sub>p</sub>, γ, ω<sub>q</sub>. ω<sub>q</sub> = 0 이면 Lorentz. ε<sub>2</sub> 가 음이 될 수 있어 배경 (Drude, 넓은 Lorentz) 이 있어야 한다. 식과 극한은 Formulas 11h.</td><td>cm<sup>−1</sup></td></tr>
+<tr><td><code>TL 100 4.0 2.0 1.5 eV</code></td><td>Tauc–Lorentz: A, E<sub>0</sub>, C, E<sub>g</sub> (CompleteEASE 의 Amp, Eo, Br, Eg). C ≥ 2E<sub>0</sub> 이면 C = 1.999 E<sub>0</sub> 로 계산하고 알린다.</td><td>cm<sup>−1</sup>; 줄 끝에 <code>eV</code> 를 적으면 eV</td></tr>
+<tr><td><code>CL 60 3.8 2.2 1.7 1.0 0.2 0.06 eV</code></td><td>Cody–Lorentz: A, E<sub>0</sub>, Br, E<sub>g</sub>, E<sub>p</sub>, E<sub>t</sub>, E<sub>u</sub> (CompleteEASE 식 10-20 – 10-24; E<sub>t</sub> 는 E<sub>g</sub> 에서 잰 값). ε<sub>1</sub> 은 수치 Kramers–Kronig (Formulas 11h); CompleteEASE 실행값과 맞대 보지는 않았다.</td><td>cm<sup>−1</sup>; 줄 끝에 <code>eV</code> 를 적으면 eV</td></tr>
 <tr><td><code>TOLO 167.2 2.5 168.5 4.6</code></td><td>인수분해 (TO–LO) 모형의 인수: ω<sub>TO</sub>, γ<sub>TO</sub>, ω<sub>LO</sub>, γ<sub>LO</sub>. 개수 제한 없음. 표를 붙여 넣고 줄 앞에 TOLO 만 달면 된다 (쉼표·탭도 읽는다).</td><td>cm<sup>−1</sup></td></tr>
 <tr><td><code>SF lam=294nm</code> · <code>SF wps=5413</code> · 끝에 <code>two</code></td><td>초유체 항 −ω<sub>ps</sub>²/ω². λ = 1/(2πω<sub>ps</sub>). <code>two</code>: 첫 Drude 의 ω<sub>p</sub>² 에서 ω<sub>ps</sub>² 을 뺀다 (두 유체). ω<sub>ps</sub> &gt; ω<sub>p</sub> 이면 알리고 정상 성분을 0 으로 둔다.</td><td>nm; cm<sup>−1</sup></td></tr>
 <tr><td><code>MB sn=8000 gap=60 Tc=40 T=10</code></td><td>Mattis–Bardeen (s 파, 더러운 극한): σ<sub>n</sub>, 2Δ<sub>0</sub>, T<sub>c</sub>, T. Δ(T) 는 BCS 보간식. T ≥ T<sub>c</sub> 이면 σ = σ<sub>n</sub>.</td><td>(Ω·cm)⁻¹; cm<sup>−1</sup>; K</td></tr>
@@ -5651,6 +5712,7 @@ c 추정 readout: c 이전 → 추정, RMS 이전 → 이후, ∂비율/∂ln c,
 <tr><td>2026-11</td><td>v159</td><td>Fit 탭: Kramers–Kronig 제약 변분 유전 함수 — 층에 「vdf ω₁:ω_N n=N」 줄 (ε₂ 는 닻점 사이의 꺾은선, ε₁ 은 그 KK 변환); 그 층의 n, k · σ₁ 을 그리고 CSV 로</td></tr>
 <tr><td>2026-11</td><td>v160</td><td>Fit 탭의 신경망: 학습 자료를 라이브러리 격자가 아니라 한계 상자 안의 무작위 표본 4000 개로 (학습 자료의 실험에 따라); 라이브러리 · 학습 자료는 시작값이 달라도 다시 씀</td></tr>
 <tr><td>2026-11</td><td>v161</td><td>Fit 탭: 「모형 없이 (점별 → KK)」 — 점별 n, k 를 풀고 그 ε₂ 를 변분 유전 함수의 시작값으로 넣어 Kramers–Kronig 를 지키는 ε(ω) 까지 한 번에</td></tr>
+<tr><td>2026-11</td><td>v162</td><td>층 모형에 Tauc–Lorentz (TL), Cody–Lorentz (CL), Fano (FANO) 줄 — Multilayer · Fit 에서 쓰고 맞출 수 있다. 정의는 CompleteEASE · RefFIT 매뉴얼, 유도와 검산은 Formulas 11h</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -6220,6 +6282,9 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <tr><td><code>einf 5</code></td><td>ε<sub>∞</sub> (1 when omitted).</td><td>—</td></tr>
 <tr><td><code>D 9000 200</code> · <code>D sdc=5000 g=350</code> · <code>D rho=0.2 g=350</code></td><td>Drude: ω<sub>p</sub>, γ. Or σ<sub>dc</sub> or ρ with γ — ω<sub>p</sub>² = 60σ<sub>dc</sub>γ. Any number of lines.</td><td>cm<sup>−1</sup>; (Ω·cm)⁻¹; mΩ·cm</td></tr>
 <tr><td><code>L 104 1300 12</code></td><td>Lorentz: ω<sub>0</sub>, ω<sub>p</sub>, γ.</td><td>cm<sup>−1</sup></td></tr>
+<tr><td><code>FANO 104 1300 12 20</code></td><td>Fano-shaped Lorentz (RefFIT codes −65/−66): ω<sub>0</sub>, ω<sub>p</sub>, γ, ω<sub>q</sub>. ω<sub>q</sub> = 0 is the Lorentz line. ε<sub>2</sub> can be negative, so it needs a background (Drude, a broad Lorentzian). Formula and limits: Formulas 11h.</td><td>cm<sup>−1</sup></td></tr>
+<tr><td><code>TL 100 4.0 2.0 1.5 eV</code></td><td>Tauc–Lorentz: A, E<sub>0</sub>, C, E<sub>g</sub> (CompleteEASE Amp, Eo, Br, Eg). For C ≥ 2E<sub>0</sub> it is evaluated with C = 1.999 E<sub>0</sub>, with a notice.</td><td>cm<sup>−1</sup>; eV with a trailing <code>eV</code></td></tr>
+<tr><td><code>CL 60 3.8 2.2 1.7 1.0 0.2 0.06 eV</code></td><td>Cody–Lorentz: A, E<sub>0</sub>, Br, E<sub>g</sub>, E<sub>p</sub>, E<sub>t</sub>, E<sub>u</sub> (CompleteEASE Eqs. 10-20 – 10-24; E<sub>t</sub> is measured from E<sub>g</sub>). ε<sub>1</sub> by numerical Kramers–Kronig (Formulas 11h); not compared against a CompleteEASE run.</td><td>cm<sup>−1</sup>; eV with a trailing <code>eV</code></td></tr>
 <tr><td><code>TOLO 167.2 2.5 168.5 4.6</code></td><td>One factor of the factorised (TO–LO) model: ω<sub>TO</sub>, γ<sub>TO</sub>, ω<sub>LO</sub>, γ<sub>LO</sub>. Any number. Paste a table and put TOLO in front of each line (commas and tabs are read).</td><td>cm<sup>−1</sup></td></tr>
 <tr><td><code>SF lam=294nm</code> · <code>SF wps=5413</code> · trailing <code>two</code></td><td>Superfluid term −ω<sub>ps</sub>²/ω². λ = 1/(2πω<sub>ps</sub>). <code>two</code>: ω<sub>ps</sub>² is taken out of ω<sub>p</sub>² of the first Drude term (two-fluid). A warning is given when ω<sub>ps</sub> &gt; ω<sub>p</sub>, and the normal part is set to 0.</td><td>nm; cm<sup>−1</sup></td></tr>
 <tr><td><code>MB sn=8000 gap=60 Tc=40 T=10</code></td><td>Mattis–Bardeen (s wave, dirty limit): σ<sub>n</sub>, 2Δ<sub>0</sub>, T<sub>c</sub>, T. Δ(T) from the BCS interpolation formula. σ = σ<sub>n</sub> for T ≥ T<sub>c</sub>.</td><td>(Ω·cm)⁻¹; cm<sup>−1</sup>; K</td></tr>
@@ -7171,6 +7236,7 @@ s-sensitivity table (warns if the verdict flips with s). c-estimate readout: c b
 <tr><td>2026-11</td><td>v159</td><td>Fit tab: Kramers–Kronig-constrained variational dielectric function — a line “vdf ω₁:ω_N n=N” in a layer (ε₂ piecewise linear through the anchors, ε₁ its KK transform); n, k and σ₁ of that layer plotted and exported</td></tr>
 <tr><td>2026-11</td><td>v160</td><td>Neural network of the Fit tab: trained on 4000 random samples within the limits instead of the library grid (following the training-set study); the library and the training set are reused when only the start values differ</td></tr>
 <tr><td>2026-11</td><td>v161</td><td>Fit tab: “Model-free (point by point → KK)” — n, k solved point by point, their ε₂ used as the start of the variational function, giving a Kramers–Kronig-consistent ε(ω) in one step</td></tr>
+<tr><td>2026-11</td><td>v162</td><td>Tauc–Lorentz (TL), Cody–Lorentz (CL) and Fano (FANO) lines in the layer model — usable and fittable in Multilayer and Fit. Definitions from the CompleteEASE and RefFIT manuals; derivations and checks in Formulas 11h</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -12353,7 +12419,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v161)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v162)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -12646,11 +12712,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v161)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v162)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v161)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v162)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -17031,9 +17097,36 @@ function mlLen(tok, def){
   return +m[1]*({nm:1e-7, um:1e-4, "μm":1e-4, "µm":1e-4, mm:0.1, cm:1}[m[2] || def]);
 }
 // 구조 글 → {layers:[{name, d, m}], sub:{name, mode, d, m}, errs, warns}.  m = 모형 (mlEps 가 읽는다)
+// v162: Tauc–Lorentz · Cody–Lorentz · Fano 줄 (Multilayer · Fit 의 층 모형).  시간 의존 e^{−iωt}, ε = ε₁ + iε₂.  에너지는 모두 cm⁻¹.
+// Fano (RefFIT 코드 −65/−66; Guide to RefFIT 64 쪽):  ε = ω_p²/(ω_0² − ω² − iγω)·(1 + iω_q/ω)² + (ω_p ω_q/(ω_0 ω))²
+function mlFano(f, w){ const a = f.w0*f.w0 - w*w, b = f.g*w, D = a*a + b*b, r = f.wq/w, c = 1 - r*r, wp2 = f.wp*f.wp, s = f.wp*f.wq/(f.w0*w);
+  return {re:wp2*(a*c - 2*b*r)/D + s*s, im:wp2*(b*c + 2*a*r)/D}; }
+// Cody–Lorentz 의 ε₂ (CompleteEASE Software Manual 식 10-21 – 10-23; Ferlauto et al., J. Appl. Phys. 92, 2424 (2002))
+function mlCodyE2(c, E){ const G = x => { const d = x - c.Eg; return d*d/(d*d + c.Ep*c.Ep); }, L = x => c.A*c.B*c.E0*x/((x*x - c.E0*c.E0)*(x*x - c.E0*c.E0) + c.B*c.B*x*x), Egt = c.Eg + c.Et;
+  if(!(E > 0)) return 0; return E > Egt ? G(E)*L(E) : Egt*G(Egt)*L(Egt)/E*Math.exp((E - Egt)/c.Eu); }
+// ε₁ 은 식 10-24 의 KK 적분.  P∫₀^∞ dx/(x² − ω²) = 0 이므로 특이점을 빼고 쓸 수 있다:
+//   ε₁(ω) = (2/π) ∫₀^∞ [x ε₂(x) − ω ε₂(ω)]/(x² − ω²) dx      (피적분 함수는 x = ω 에서 유한: [ε₂ + ω ε₂′]/(2ω))
+// 적분은 [x_a, x_b] 에서 구간별 Simpson 으로 하고 (구간의 경계에 기울기가 꺾이는 E_gt 를 둔다), 뺀 항의 유한 구간 몫을 되돌린다:
+//   ω ε₂(ω) P∫_{x_a}^{x_b} dx/(x² − ω²) = (ε₂(ω)/2) [ln|(x_b − ω)/(x_b + ω)| − ln|(x_a − ω)/(x_a + ω)|]
+function mlCodyGrid(c){ const Egt = c.Eg + c.Et, N = ML_CL_N, xs = [], ws = [], even = k => 2*Math.ceil(k/2), top = Math.max(c.E0, Egt) + 8*c.B + 6*c.Ep;
+  const seg = (K, fx, dx) => { for(let i = 0; i <= K; i++){ const u = i/K; xs.push(fx(u)); ws.push((i === 0 || i === K ? 1 : i%2 ? 4 : 2)/(3*K)*dx(u)); } };      // Simpson × dx/du
+  let st = 1e-9*top;
+  if(Egt > 0){ const half = Egt/2, eu = Math.min(c.Eu, Egt), b = Math.log(Egt/eu + 1), sb = Math.sinh(b), K = Math.min(4000, even(Math.max(2*N, half*b*N/(eu*sb)))), l6 = 6*Math.LN10;
+    seg(4*N, u => half*Math.exp(-l6*(1 - u)), u => half*Math.exp(-l6*(1 - u))*l6);                       // 1/E 꼬리: 10⁻⁶·E_gt/2 … E_gt/2 (로그 간격)
+    seg(K, u => Egt - half*Math.sinh(b*(1 - u))/sb, u => half*b*Math.cosh(b*(1 - u))/sb); st = Egt; }      // Urbach 꼬리: E_gt 쪽으로 촘촘하게 (간격 ≈ E_u/N)
+  seg(Math.min(6000, even((top - st)*N/Math.min(c.B, c.Ep))), u => st + (top - st)*u, u => top - st);      // Cody 시작 · Lorentz 봉우리 (간격 ≈ min(B, E_p)/N)
+  const l3 = Math.log(3000); seg(even(l3*N/1.6), u => top*Math.exp(l3*u), u => top*Math.exp(l3*u)*l3);     // 높은 쪽 꼬리 (ε₂ ∝ E⁻³; 로그 간격)
+  const x = Float64Array.from(xs); return {x, w:Float64Array.from(ws), xf:x.map(v => v*mlCodyE2(c, v))}; }
+let ML_CL_N = 32;
+function mlCody(c, w){ const hit = c.memo && c.memo.get(w); if(hit) return hit; if(!c.kk) c.kk = mlCodyGrid(c); if(!c.memo) c.memo = new Map();
+  const {x, w:W, xf} = c.kk, n = x.length, f = mlCodyE2(c, w), wf = w*f, w2 = w*w, d = 1e-5*w, lim = (f + w*(mlCodyE2(c, w + d) - mlCodyE2(c, w - d))/(2*d))/(2*w); let s = 0;
+  for(let j = 0; j < n; j++){ const q = x[j] - w; s += W[j]*(Math.abs(q) < 1e-7*w ? lim : (xf[j] - wf)/(x[j]*x[j] - w2)); }
+  const a = x[0], b = x[n - 1], e = {re:2/Math.PI*(s + f/2*(Math.log(Math.abs((b - w)/(b + w))) - Math.log(Math.abs((a - w)/(a + w))))), im:f};
+  if(c.memo.size < 20000) c.memo.set(w, e); return e; }
+let ML_EVL = 8065.544;      // 줄 끝의 eV 를 읽는 환산값: Multilayer 는 8065.544, Fit 탭은 그 탭이 고른 값 (efParse 가 잠깐 바꾼다)
 function mlParse(text){
   const out = {layers:[], sub:null, amb:null, errs:[], warns:[]}; let cur = null;
-  const newM = () => ({einf:null, dr:[], lo:[], tolo:[], sf:null, mb:null, file:null, ref:null, nk:null});
+  const newM = () => ({einf:null, dr:[], lo:[], tolo:[], sf:null, mb:null, file:null, ref:null, nk:null, tl:[], cl:[], fano:[]});
   const kv = toks => { const o = {_:[]}; for(const t of toks){ const m = /^([A-Za-z]+)=(.+)$/.exec(t); if(m) o[m[1].toLowerCase()] = m[2]; else o._.push(t); } return o; };
   text.split(/\r?\n/).forEach((raw, ln) => {
     const line = raw.replace(/#.*$/, "").trim(); if(!line) return;
@@ -17068,6 +17161,17 @@ function mlParse(text){
       m.dr.push({wp2, g});
     }
     else if(key === "l"){ const w0 = num(a[0], "ω_0"), wp = num(a[1], "ω_p"), g = num(a[2], "γ"); if(a.length < 3) return E("L ω_0 ω_p γ"); m.lo.push({w0, wp2:wp*wp, g}); }
+    else if(key === "tl" || key === "cl" || key === "fano"){          // v162
+      const ev = a.length > 0 && /^ev$/i.test(a[a.length - 1]), need = {tl:4, cl:7, fano:4}[key], v = (ev ? a.slice(0, -1) : a).slice(0, need).map(s => parseFloat(s)*(ev ? ML_EVL : 1));
+      const use = {tl:"TL A E_0 C E_g", cl:"CL A E_0 Br E_g E_p E_t E_u", fano:"FANO ω_0 ω_p γ ω_q"}[key] + T(" (cm⁻¹; 줄 끝에 eV 를 적으면 eV)", " (cm⁻¹; a trailing eV reads the line in eV)");
+      if(v.length < need || v.some(x => !isFinite(x))) return E(use);
+      if(key === "tl"){ const [A, w0, C, wg] = v; if(!(w0 > 0 && C > 0)) return E(use + "; E_0 > 0, C > 0");
+        if(C >= 2*w0) out.warns.push(T(`${ln + 1} 번째 줄: TL 의 C ≥ 2E_0 — 닫힌 꼴이 없어 C = 1.999 E_0 로 계산한다`, `line ${ln + 1}: TL with C ≥ 2E_0 — no closed form; evaluated with C = 1.999 E_0`));
+        m.tl.push({A, w0, C:Math.min(C, 1.999*w0), wg:Math.max(wg, 0)}); }
+      else if(key === "cl"){ const [A, E0, B, Eg, Ep, Et, Eu] = v; if(!(E0 > 0 && B > 0 && Ep > 0 && Eu > 0)) return E(use + "; E_0, Br, E_p, E_u > 0");
+        m.cl.push({A, E0, B, Eg:Math.max(Eg, 0), Ep, Et:Math.max(Et, 0), Eu}); }
+      else { const [w0, wp, g, wq] = v; if(!(w0 > 0 && g > 0)) return E(use + "; ω_0 > 0, γ > 0"); m.fano.push({w0, wp, g, wq}); }
+    }
     else if(key === "tolo"){ if(a.length < 4) return E("TOLO ω_TO γ_TO ω_LO γ_LO"); m.tolo.push(a.slice(0, 4).map((s, i) => num(s, ["ω_TO","γ_TO","ω_LO","γ_LO"][i]))); }
     else if(key === "sf"){
       let wps = NaN;
@@ -17088,7 +17192,7 @@ function mlParse(text){
     else E(T(`모르는 줄 「${tk[0]}」`, `unknown line “${tk[0]}”`));
   });
   if(!out.sub) out.errs.push(T("substrate 줄이 없다 (떠 있는 막은 substrate vac semi 아래에 vac)", "no substrate line (for a free-standing film: substrate vac semi, then vac)"));
-  if(out.amb){ const m = out.amb.m, konst = !m.dr.length && !m.lo.length && !m.tolo.length && !m.sf && !m.mb && !m.file && !m.ref && !m.cauchy && !m.sell;          // 상수면 여기서 바로 본다; 분산이 있으면 계산할 때 (mlAt)
+  if(out.amb){ const m = out.amb.m, konst = !m.dr.length && !m.lo.length && !m.tl.length && !m.cl.length && !m.fano.length && !m.tolo.length && !m.sf && !m.mb && !m.file && !m.ref && !m.cauchy && !m.sell;          // 상수면 여기서 바로 본다; 분산이 있으면 계산할 때 (mlAt)
     if(konst){ const e = m.nk || {re:m.einf === null ? 1 : m.einf, im:0}; if(Math.abs(e.im) > 1e-12 || !(e.re > 0)) out.errs.push(T("입사 매질은 흡수가 없어야 한다 (Im ε = 0, Re ε > 0)", "The ambient must be lossless (Im ε = 0, Re ε > 0)")); } }
   for(const b of [...out.layers, ...(out.sub ? [out.sub] : [])]){
     const m = b.m;
@@ -17147,6 +17251,9 @@ function mlEps(m, w){
   const add = (wp2, w0, g) => { const a = w0*w0 - w*w, b = w*g, D = a*a + b*b; e.re += wp2*a/D; e.im += wp2*b/D; };
   m.dr.forEach((d, i) => add(i === 0 && m.sf && m.sf.two ? Math.max(0, d.wp2 - m.sf.wps2) : d.wp2, 0, d.g));
   for(const l of m.lo) add(l.wp2, l.w0, l.g);
+  if(m.tl) for(const t of m.tl){ const v = tlEps(w, t.A, t.w0, t.C, t.wg); e.re += v.e1; e.im += v.e2; }          // v162
+  if(m.cl) for(const c of m.cl){ const v = mlCody(c, w); e.re += v.re; e.im += v.im; }
+  if(m.fano) for(const f of m.fano){ const v = mlFano(f, w); e.re += v.re; e.im += v.im; }
   if(m.sf) e.re -= m.sf.wps2/(w*w);
   if(m.vdf){ const v = efVdfAt(m.vdf, w); e.re += v.re; e.im += v.im; }          // v159
   if(m.mb){
@@ -17335,6 +17442,9 @@ const ML_TERMS = {
   Dr:{ko:"Drude — 비저항과 γ 로", en:"Drude — by resistivity and γ", f:["ρ", "γ"], u:["mΩ·cm", "cm^{−1}"], def:[1, 100]},
   Dw:{ko:"Drude — 플라스마 진동수와 γ 로", en:"Drude — by plasma frequency and γ", f:["ω_p", "γ"], u:["cm^{−1}", "cm^{−1}"], def:[5000, 100]},
   L:{ko:"Lorentz 진동자", en:"Lorentz oscillator", f:["ω_0", "ω_p", "γ"], u:["cm^{−1}", "cm^{−1}", "cm^{−1}"], def:[100, 500, 10]},
+  FANO:{ko:"Fano 꼴 Lorentz", en:"Fano-shaped Lorentz", f:["ω_0", "ω_p", "γ", "ω_q"], u:["cm^{−1}", "cm^{−1}", "cm^{−1}", "cm^{−1}"], def:[100, 500, 10, 20]},
+  TL:{ko:"Tauc–Lorentz", en:"Tauc–Lorentz", f:["A", "E_0", "C", "E_g"], u:["cm^{−1}", "cm^{−1}", "cm^{−1}", "cm^{−1}"], def:[800000, 32000, 16000, 12000]},
+  CL:{ko:"Cody–Lorentz", en:"Cody–Lorentz", f:["A", "E_0", "Br", "E_g", "E_p", "E_t", "E_u"], u:["cm^{−1}", "cm^{−1}", "cm^{−1}", "cm^{−1}", "cm^{−1}", "cm^{−1}", "cm^{−1}"], def:[500000, 30000, 18000, 14000, 8000, 1600, 500]},
   SF:{ko:"초유체 — 침투 깊이 λ 로", en:"Superfluid — by penetration depth λ", f:["λ"], u:["nm"], def:[300]},
   SFw:{ko:"초유체 — 플라스마 진동수로", en:"Superfluid — by plasma frequency", f:["ω_ps"], u:["cm^{−1}"], def:[5000]},
   MB:{ko:"Mattis–Bardeen (s 파)", en:"Mattis–Bardeen (s wave)", f:["σ_n", "2Δ_0", "T_c", "T"], u:["(Ω·cm)^{−1}", "cm^{−1}", "K", "K"], def:[5000, 60, 40, 5]}};
@@ -17356,6 +17466,7 @@ function mlDocOf(text){
     if(key === "einf") cur.einf = a[0] ?? "";
     else if(key === "d"){ if(o.sdc !== undefined) cur.terms.push({t:"Ds", v:[o.sdc, o.g ?? ""]}); else if(o.rho !== undefined) cur.terms.push({t:"Dr", v:[o.rho, o.g ?? ""]}); else cur.terms.push({t:"Dw", v:[o._[0] ?? "", o._[1] ?? ""]}); }
     else if(key === "l") cur.terms.push({t:"L", v:[a[0] ?? "", a[1] ?? "", a[2] ?? ""]});
+    else if((key === "tl" || key === "cl" || key === "fano") && a.length >= ML_TERMS[key.toUpperCase()].f.length + (/^ev$/i.test(a[a.length - 1]) ? 1 : 0)) cur.terms.push({t:key.toUpperCase(), v:a.slice(0, ML_TERMS[key.toUpperCase()].f.length), ev:/^ev$/i.test(a[a.length - 1])});          // v162
     else if(key === "tolo") cur.tolo += (cur.tolo ? "\n" : "") + a.slice(0, 4).join(" ");
     else if(key === "sf"){ const two = o._.some(t => t.toLowerCase() === "two"); if(o.lam !== undefined){ const l = len(o.lam); cur.terms.push({t:"SF", v:[l ? String(+l[0]*({um:1e3, mm:1e6, cm:1e7}[l[1]] || 1)) : o.lam], two}); } else cur.terms.push({t:"SFw", v:[o.wps ?? o._.find(t => isFinite(+t)) ?? ""], two}); }
     else if(key === "mb") cur.terms.push({t:"MB", v:[o.sn ?? "", o.gap ?? "", o.tc ?? "", o.t ?? ""]});
@@ -17378,14 +17489,14 @@ function mlTextOf(D){
     if(b.einf !== "" && (t === "none" || t === "preset")) L.push("  einf " + b.einf);
     for(const r of b.tolo.split(/\r?\n/)){ const v = r.replace(/#.*$/, "").trim().replace(/^tolo\s+/i, "").split(/[\s,;]+/).filter(x => x !== ""); if(v.length >= 4) L.push("  TOLO " + v.slice(0, 4).join(" ")); }
     for(const m of b.terms){ const v = m.v.map(x => x === "" ? 0 : x);
-      L.push("  " + ({Ds:`D sdc=${v[0]} g=${v[1]}`, Dr:`D rho=${v[0]} g=${v[1]}`, Dw:`D ${v[0]} ${v[1]}`, L:`L ${v[0]} ${v[1]} ${v[2]}`, SF:`SF lam=${v[0]}nm${m.two ? " two" : ""}`, SFw:`SF wps=${v[0]}${m.two ? " two" : ""}`, MB:`MB sn=${v[0]} gap=${v[1]} Tc=${v[2]} T=${v[3]}`})[m.t]); }
+      L.push("  " + ({Ds:`D sdc=${v[0]} g=${v[1]}`, Dr:`D rho=${v[0]} g=${v[1]}`, Dw:`D ${v[0]} ${v[1]}`, L:`L ${v[0]} ${v[1]} ${v[2]}`, FANO:"FANO " + v.join(" ") + (m.ev ? " eV" : ""), TL:"TL " + v.join(" ") + (m.ev ? " eV" : ""), CL:"CL " + v.join(" ") + (m.ev ? " eV" : ""), SF:`SF lam=${v[0]}nm${m.two ? " two" : ""}`, SFw:`SF wps=${v[0]}${m.two ? " two" : ""}`, MB:`MB sn=${v[0]} gap=${v[1]} Tc=${v[2]} T=${v[3]}`})[m.t]); }
     for(const x of b.extra) L.push("  " + x);
   }
   return L.join("\n");
 }
 // 층의 색 (단면 그림과 카드의 띠): 전도 항이 있으면 금속색, 진공은 흰색, 그 밖은 유전체색 — 층 번호로 조금씩 달리한다
 function mlColor(b, i){
-  const metal = b.terms.some(t => t.t !== "L") || b.base.t === "ma";
+  const metal = b.terms.some(t => !["L", "TL", "CL", "FANO"].includes(t.t)) || b.base.t === "ma";
   if(b.base.t === "vac") return "#ffffff";
   if(b.kind === "amb") return "#eaf3fb";
   if(b.kind === "sub") return "#d9dde3";
@@ -17412,8 +17523,9 @@ function mlRender(){
     if(free) h += `<div class="mlr"><label>ε<sub>∞</sub></label><input type="number" data-f="einf" value="${esc(b.einf)}" step="any" placeholder="${bt === "preset" ? T("표의 값", "from the table") : "1"}"></div>`;
     b.terms.forEach((m, j) => { const K = ML_TERMS[m.t];
       h += `<div class="mlt" data-t="${j}"><div class="mlr"><select data-f="tt" data-re="1" style="flex:1 1 0" title="${T("항의 종류", "kind of term")}">${Object.keys(ML_TERMS).map(k => opt(k, m.t, T(ML_TERMS[k].ko, ML_TERMS[k].en))).join("")}</select><button class="x" data-act="tdel" title="${T("항 지우기", "delete term")}">✕</button></div><div class="mlr">`
-        + K.f.map((lab, q) => `<label title="${mlPlain(K.u[q])}">${mlHtml(lab)}</label><input type="number" data-f="tv" data-q="${q}" value="${esc(m.v[q] ?? "")}" step="any" title="${mlPlain(lab)} [${mlPlain(K.u[q])}]">` + (K.f.length <= 2 ? `<label>${mlHtml(K.u[q])}</label>` : "")).join("")
-        + `</div>` + (m.t === "SF" || m.t === "SFw" ? `<div class="mlr"><label style="color:var(--ink)"><input type="checkbox" data-f="two"${m.two ? " checked" : ""} style="width:auto;height:auto;flex:none;vertical-align:-2px"> ${T("두 유체: 첫 Drude 의 ω<sub>p</sub>² 에서 ω<sub>ps</sub>² 을 뺀다", "two-fluid: ω<sub>ps</sub>² is taken out of ω<sub>p</sub>² of the first Drude term")}</label></div>` : "") + `</div>`; });
+        + K.f.map((lab, q) => (q === 4 ? `</div><div class="mlr">` : "") + `<label title="${m.ev ? "eV" : mlPlain(K.u[q])}">${mlHtml(lab)}</label><input type="number" data-f="tv" data-q="${q}" value="${esc(m.v[q] ?? "")}" step="any" title="${mlPlain(lab)} [${m.ev ? "eV" : mlPlain(K.u[q])}]">` + (K.f.length <= 2 ? `<label>${mlHtml(K.u[q])}</label>` : "")).join("")
+        + `</div>` + (m.t === "TL" || m.t === "CL" || m.t === "FANO" ? `<div class="mlr"><label style="color:var(--ink)"><input type="checkbox" data-f="ev" data-re="1"${m.ev ? " checked" : ""} style="width:auto;height:auto;flex:none;vertical-align:-2px"> ${T("eV 로 적는다 (끄면 cm<sup>−1</sup>)", "values in eV (off: cm<sup>−1</sup>)")}</label></div>` : "")
+        + (m.t === "SF" || m.t === "SFw" ? `<div class="mlr"><label style="color:var(--ink)"><input type="checkbox" data-f="two"${m.two ? " checked" : ""} style="width:auto;height:auto;flex:none;vertical-align:-2px"> ${T("두 유체: 첫 Drude 의 ω<sub>p</sub>² 에서 ω<sub>ps</sub>² 을 뺀다", "two-fluid: ω<sub>ps</sub>² is taken out of ω<sub>p</sub>² of the first Drude term")}</label></div>` : "") + `</div>`; });
     if(b.tolo || b.showTolo) h += `<div class="mlr"><label>${mlHtml(T("TO–LO 표: 한 줄에 ω_TO γ_TO ω_LO γ_LO (cm^{−1})", "TO–LO table: ω_TO γ_TO ω_LO γ_LO per line (cm^{−1})"))}</label></div><textarea data-f="tolo" rows="${Math.min(8, Math.max(3, b.tolo.split("\n").length + 1))}" spellcheck="false">${esc(b.tolo)}</textarea>`;
     h += `<div class="mlr"><select data-f="addterm" data-re="1" style="flex:1 1 0"><option value="">${T("+ 항 추가…", "+ Add a term…")}</option>${Object.keys(ML_TERMS).map(k => `<option value="${k}">${T(ML_TERMS[k].ko, ML_TERMS[k].en)}</option>`).join("")}${b.tolo || b.showTolo ? "" : `<option value="tolo">${T("TO–LO 표 (인수분해 모형)", "TO–LO table (factorised model)")}</option>`}</select></div>`;
     if(b.extra.length) h += `<div class="note" style="color:#c0392b">${T("읽지 못한 줄", "lines not understood")}: ${b.extra.map(esc).join(" / ")}</div>`;
@@ -17427,7 +17539,8 @@ $b("mlCards").addEventListener("input", ev => {
   const e = ev.target, c = e.closest(".mlc"); if(!c || !e.dataset.f) return; const b = ML_DOC[ML_ED][+c.dataset.b], f = e.dataset.f, row = e.closest("[data-t]"), m = row ? b.terms[+row.dataset.t] : null;
   if(f === "name") b.name = e.value.replace(/\s+/g, " ").replace(/#/g, "").trim() ; else if(f === "d") b.d = e.value; else if(f === "du") b.du = e.value; else if(f === "mode"){ b.mode = e.value; if(b.mode !== "semi" && b.d === "") b.d = "0.5"; }
   else if(f === "einf") b.einf = e.value; else if(f === "tolo") b.tolo = e.value; else if(f === "tv") m.v[+e.dataset.q] = e.value; else if(f === "two") m.two = e.checked;
-  else if(f === "tt"){ m.t = e.value; m.v = ML_TERMS[m.t].def.map(String); }
+  else if(f === "ev"){ m.ev = e.checked; m.v = m.v.map(x => x === "" || !isFinite(+x) ? x : String(+(+x*(m.ev ? 1/8065.544 : 8065.544)).toPrecision(7))); }          // v162: 단위를 바꾸면 수도 함께 환산
+  else if(f === "tt"){ m.t = e.value; m.v = ML_TERMS[m.t].def.map(String); m.ev = false; }
   else if(f === "base"){ b.base = {t:e.value, v:e.value === "preset" ? "NGO001_5K" : e.value === "nk" ? "1.5 0" : e.value === "file" ? (Object.keys(ML_FILES)[0] || "") : ""}; if(e.value === "preset") b.einf = ""; }
   else if(f === "basev") b.base.v = e.value; else if(f === "nkn" || f === "nkk"){ const v = b.base.v.trim().split(/\s+/); if(f === "nkn") v[0] = e.value; else v[1] = e.value; b.base.v = (v[0] || "1") + " " + (v[1] || "0"); }
   else if(f === "addterm"){ if(e.value === "tolo") b.showTolo = true; else if(e.value) b.terms.push({t:e.value, v:ML_TERMS[e.value].def.map(String), two:false}); }
@@ -17471,7 +17584,7 @@ function mlSketch(S, D, tag, thDeg, active){
   const sum = m => { const p = [];
     if(m.nk) p.push(m.nk.re === 1 && m.nk.im === 0 ? T("진공", "vacuum") : "ε = " + +m.nk.re.toPrecision(4) + (m.nk.im ? " + " + +m.nk.im.toPrecision(3) + "i" : "")); else if(m.file) p.push(mlNm(m.file)); else if(m.ref === "a") p.push(T("MO 탭 모델", "MO tab model")); else if(m.ref === "sub") p.push(T("TF 탭 기판", "TF tab substrate")); else if(m.einf !== null) p.push("ε_∞ = " + m.einf);
     if(m.tolo.length) p.push("TO–LO × " + m.tolo.length); if(m.dr.length) p.push("Drude" + (m.dr.length > 1 ? " × " + m.dr.length : "") + ", σ_dc = " + +m.dr.reduce((t, d) => t + d.wp2/(60*d.g), 0).toPrecision(3));
-    if(m.lo.length) p.push("Lorentz × " + m.lo.length); if(m.sf) p.push((m.sf.two ? T("두 유체", "two-fluid") : T("초유체", "superfluid")) + ", λ = " + +(1e7/(2*Math.PI*Math.sqrt(m.sf.wps2))).toPrecision(3) + " nm"); if(m.mb) p.push("MB, 2Δ_0 = " + m.mb.gap + ", T/T_c = " + +(m.mb.T/m.mb.Tc).toPrecision(2));
+    if(m.lo.length) p.push("Lorentz × " + m.lo.length); if(m.tl.length) p.push("Tauc–Lorentz × " + m.tl.length); if(m.cl.length) p.push("Cody–Lorentz × " + m.cl.length); if(m.fano.length) p.push("Fano × " + m.fano.length); if(m.sf) p.push((m.sf.two ? T("두 유체", "two-fluid") : T("초유체", "superfluid")) + ", λ = " + +(1e7/(2*Math.PI*Math.sqrt(m.sf.wps2))).toPrecision(3) + " nm"); if(m.mb) p.push("MB, 2Δ_0 = " + m.mb.gap + ", T/T_c = " + +(m.mb.T/m.mb.Tc).toPrecision(2));
     let cut = false; while(p.length > 1 && mlPlain(p.join(" · ")).length > 54){ p.pop(); cut = true; } if(cut) p.push("…");                 // 층 안에 들어갈 만큼만 (첨자 표기를 자르지 않게 항 단위로 줄인다)
     return mlSvg(p.join(" · ")); };
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -17712,7 +17825,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v161); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v162); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -18133,7 +18246,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v161)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v162)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; Psi, Delta from the averaged N, C, S`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -18274,7 +18387,7 @@ function efParse(text){
     if(key === "layer" || key === "substrate") bi++;
     if(key === "vdf"){ ext.push({bi, key, a:[], raw:tk.slice(1), ln}); keep.push(""); }
     else if(["cauchy", "urbach", "sellmeier", "pbp"].includes(key)){ ext.push({bi, key, a:tk.slice(1).map(Number), ln}); keep.push(""); } else keep.push(raw); });
-  const S = mlParse(keep.join("\n")); if(S.errs.length) return S;
+  ML_EVL = EF_EV; let S; try { S = mlParse(keep.join("\n")); } finally { ML_EVL = 8065.544; } if(S.errs.length) return S;
   const B = [...S.layers, S.sub], E = (ln, msg) => S.errs.push(T(`${ln + 1} 번째 줄: ${msg}`, `line ${ln + 1}: ${msg}`));
   for(const x of ext){ const b = B[x.bi], a = x.a, bad = a.some(v => !isFinite(v)); if(!b){ E(x.ln, T(`layer 나 substrate 줄이 먼저 와야 한다`, `a layer or substrate line must come first`)); continue; }
     if(x.key === "vdf"){ const r = x.raw, rg = /^([-+\d.eE]+):([-+\d.eE]+)$/.exec(r[0] || ""), sh = r.length === 2 ? /^n=(\d+)$/i.exec(r[1]) : null, w1 = rg ? +rg[1] : NaN, w2 = rg ? +rg[2] : NaN;
@@ -18651,7 +18764,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v161); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v162); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
