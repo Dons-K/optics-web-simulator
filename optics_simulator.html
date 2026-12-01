@@ -301,7 +301,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v172</span>
+  <span class="ver" id="appVer">v173</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -2387,7 +2387,7 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
   <span class="eq"><b>m = M/M<sub>11</sub> = [[1, −N, 0, 0], [−N, 1, 0, 0], [0, 0, C, S], [0, 0, −S, C]]</b></span>
   <span data-en="(the same form as, e.g., Eq. 23 of arXiv:2503.22500). M<sub>11</sub> is the reflectance for unpolarised light. Checked against CompleteEASE with the e<sup>+iωt</sup> setting (constant n, k; substrates and a film on a substrate): Ψ, Δ agree to the six digits it prints, and its m<sub>12</sub> = −N, m<sub>33</sub> = C, m<sub>34</sub> = +S, m<sub>43</sub> = −S.">(예를 들어 arXiv:2503.22500 의 식 23 과 같은 꼴). M<sub>11</sub> 은 편광 없는 빛의 반사율이다. CompleteEASE 와 e<sup>+iωt</sup> 설정에서 맞춰 보았다 (n, k 상수; 기판, 기판 위의 막): Ψ, Δ 가 그쪽이 내는 여섯 자리까지 같고, 그쪽의 m<sub>12</sub> = −N, m<sub>33</sub> = C, m<sub>34</sub> = +S, m<sub>43</sub> = −S.</span><br>
   <span data-en="<b>Conventions</b>. With e<sup>+iωt</sup> (WVASE · CompleteEASE) every amplitude is the complex conjugate, J → J*. Since A* = D A with D = diag(1, 1, 1, −1) and M is real, M → D M D: the elements that mix the fourth row or column with the others (m<sub>14</sub>, m<sub>24</sub>, m<sub>34</sub>, m<sub>41</sub>, m<sub>42</sub>, m<sub>43</sub>) change sign, consistent with Δ → 360° − Δ and S → −S. With the RefFIT setting the outgoing p direction is reversed (r<sub>pp</sub>, r<sub>ps</sub> change sign)."><b>규약</b>. e<sup>+iωt</sup> (WVASE · CompleteEASE) 에서는 진폭이 모두 켤레가 된다, J → J*. A* = D A (D = diag(1, 1, 1, −1)) 이고 M 이 실수이므로 M → D M D: 넷째 행·열이 다른 것과 섞이는 원소 (m<sub>14</sub>, m<sub>24</sub>, m<sub>34</sub>, m<sub>41</sub>, m<sub>42</sub>, m<sub>43</sub>) 의 부호가 바뀐다. Δ → 360° − Δ, S → −S 와 같은 내용이다. RefFIT 설정에서는 나가는 p 의 방향이 반대다 (r<sub>pp</sub>, r<sub>ps</sub> 의 부호가 바뀐다).</span><br>
-  <span data-en="<b>Polarisation mixing</b> (B ≠ 0). The tab also shows tan Ψ<sub>ps</sub> e<sup>iΔ<sub>ps</sub></sup> = r<sub>ps</sub>/r<sub>pp</sub> and tan Ψ<sub>sp</sub> e<sup>iΔ<sub>sp</sub></sup> = r<sub>sp</sub>/r<sub>ss</sub>. These definitions, and the sign of r<sub>ps</sub>, r<sub>sp</sub> (direction of the s axis), have not been checked against CompleteEASE yet. Since r<sub>ps</sub>, r<sub>sp</sub> are odd in B and r<sub>pp</sub>, r<sub>ss</sub> even, the 2 × 2 blocks m<sub>13</sub>, m<sub>14</sub>, m<sub>23</sub>, m<sub>24</sub> and m<sub>31</sub>, m<sub>32</sub>, m<sub>41</sub>, m<sub>42</sub> are odd in B and the other elements even."><b>편광 섞임</b> (B ≠ 0). 탭은 tan Ψ<sub>ps</sub> e<sup>iΔ<sub>ps</sub></sup> = r<sub>ps</sub>/r<sub>pp</sub>, tan Ψ<sub>sp</sub> e<sup>iΔ<sub>sp</sub></sup> = r<sub>sp</sub>/r<sub>ss</sub> 도 보인다. 이 정의와 r<sub>ps</sub>, r<sub>sp</sub> 의 부호 (s 축의 방향) 는 CompleteEASE 와 아직 맞춰 보지 않았다. r<sub>ps</sub>, r<sub>sp</sub> 는 B 의 기함수, r<sub>pp</sub>, r<sub>ss</sub> 는 우함수이므로 2 × 2 덩어리 m<sub>13</sub>, m<sub>14</sub>, m<sub>23</sub>, m<sub>24</sub> 와 m<sub>31</sub>, m<sub>32</sub>, m<sub>41</sub>, m<sub>42</sub> 는 B 의 기함수이고 나머지는 우함수다.</span><br>
+  <span data-en="<b>Polarisation mixing</b> (B ≠ 0). The tab also shows A<sub>ps</sub>, A<sub>sp</sub> of WVASE (manual Eq. 6.2): tan Ψ<sub>ps</sub> e<sup>iΔ<sub>ps</sub></sup> = r<sub>sp</sub>/r<sub>pp</sub> (p into s) and tan Ψ<sub>sp</sub> e<sup>iΔ<sub>sp</sub></sup> = r<sub>ps</sub>/r<sub>ss</sub> (s into p) — up to v172 they were calculated with the subscripts taken literally, r<sub>ps</sub>/r<sub>pp</sub> and r<sub>sp</sub>/r<sub>ss</sub> (11j). The definitions now follow the manual; the sign of r<sub>ps</sub>, r<sub>sp</sub> (direction of the s axis), have not been checked against CompleteEASE yet. Since r<sub>ps</sub>, r<sub>sp</sub> are odd in B and r<sub>pp</sub>, r<sub>ss</sub> even, the 2 × 2 blocks m<sub>13</sub>, m<sub>14</sub>, m<sub>23</sub>, m<sub>24</sub> and m<sub>31</sub>, m<sub>32</sub>, m<sub>41</sub>, m<sub>42</sub> are odd in B and the other elements even."><b>편광 섞임</b> (B ≠ 0). 탭은 WVASE 의 A<sub>ps</sub>, A<sub>sp</sub> (매뉴얼 식 6.2) 도 보인다: tan Ψ<sub>ps</sub> e<sup>iΔ<sub>ps</sub></sup> = r<sub>sp</sub>/r<sub>pp</sub> (p 가 s 로), tan Ψ<sub>sp</sub> e<sup>iΔ<sub>sp</sub></sup> = r<sub>ps</sub>/r<sub>ss</sub> (s 가 p 로) — v172 까지는 첨자를 그대로 r<sub>ps</sub>/r<sub>pp</sub>, r<sub>sp</sub>/r<sub>ss</sub> 로 계산했다 (11j). 정의는 매뉴얼로 맞췄다; 다만 r<sub>ps</sub>, r<sub>sp</sub> 의 부호 (s 축의 방향) 는 CompleteEASE 와 아직 맞춰 보지 않았다. r<sub>ps</sub>, r<sub>sp</sub> 는 B 의 기함수, r<sub>pp</sub>, r<sub>ss</sub> 는 우함수이므로 2 × 2 덩어리 m<sub>13</sub>, m<sub>14</sub>, m<sub>23</sub>, m<sub>24</sub> 와 m<sub>31</sub>, m<sub>32</sub>, m<sub>41</sub>, m<sub>42</sub> 는 B 의 기함수이고 나머지는 우함수다.</span><br>
   <h3 id="fx-s11d" data-en="Depolarisation (Ellipsometry tab)">탈편광 (Ellipsometry 탭)</h3>
   <span data-en="When parts of the beam that do not interfere with each other are reflected with different Jones matrices J<sub>k</sub>, the detector adds intensities. The unnormalised Mueller matrices are therefore averaged with weights,">빛다발 안에서 서로 간섭하지 않는 성분들이 다른 존스 행렬 J<sub>k</sub> 로 반사되면 검출기는 세기를 더한다. 그래서 정규화하지 않은 뮬러 행렬을 가중해 더한다:</span>
   <span class="eq"><b>M = Σ<sub>k</sub> w<sub>k</sub> M(J<sub>k</sub>)</b>, &nbsp; Σ<sub>k</sub> w<sub>k</sub> = 1</span>
@@ -2582,6 +2582,47 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
   가중치는 두지 않는다 (ε<sub>1</sub> · ε<sub>2</sub> 의 절대 차를 같은 무게로). 읽기 칸의 RMS 는 [Σ<sub>i</sub> r<sub>2i−1</sub>²/n]<sup>1/2</sup> 와 [Σ<sub>i</sub> r<sub>2i</sub>²/n]<sup>1/2</sup>. 모든 변수에 [아래:위] 가 있으면 differential evolution (11f 의 것) 으로 상자 안을 찾은 뒤 LM, 아니면 시작값에서 LM.<br>
   <b>왜 오차 막대가 없나.</b> 대상 ε 는 측정값이 아니라 앞 단계 (점별 → VDF) 의 맞춤 결과다. 그 값들의 오차는 서로 독립이 아니고 (닻점 사이의 보간과 KK 로 묶여 있다) 크기도 이 단계에서는 알 수 없으므로, Σr² 에서 표준오차를 만들면 근거 없는 수가 된다. 그래서 이 단계는 <b>모형을 고르고 시작값을 얻는 용도</b>이고, 「층에 넣고 데이터에 맞추기」 가 그 층의 einf · vdf 줄을 이 모형으로 바꿔 측정 데이터 (Ψ · Δ, R, T) 에 다시 맞춘다. 변수의 값과 표준오차 · 상관은 그 마지막 맞춤의 것을 쓴다 (11f).<br>
   <b>한계.</b> 측정 범위 밖의 흡수는 「모형 없이」 에서 ε<sub>∞</sub> 하나로 대신했으므로, 범위의 끝 가까이에서 대상 ε<sub>1</sub> 자체가 치우쳐 있을 수 있다 — 범위 밖에 봉우리가 있는 항 (예: E<sub>0</sub> 가 범위 위에 있는 TL) 의 변수는 이 단계에서 잘 정해지지 않는다. 가중치가 없어 ε 가 큰 구간이 맞춤을 이끈다. 모형이 대상과 다른 꼴이면 RMS 가 크게 남는다 — 그림의 초록 선으로 확인한다.</span><br>
+
+  <h3 id="fx-s11j" data-en="11j. Anisotropic and magnetised layers: the Berreman 4×4 matrix (v173)">11j. 이방성 · 자기장 층: Berreman 4×4 행렬 (v173)</h3>
+  <span data-en="  <b>Syntax (structure text of the Multilayer tab).</b> Under a layer or the substrate:<br>
+  &nbsp;&nbsp;<code>axis x</code> (or <code>y</code>, <code>z</code>, <code>xy</code>, <code>xz</code>, <code>yz</code>) — the material lines that follow (einf, L, D, TL, nk …) define the dielectric function of that principal axis. Material lines before the first axis line are used for the axes not named. Uniaxial: <code>axis xy</code> (ordinary) and <code>axis z</code> (extraordinary).<br>
+  &nbsp;&nbsp;<code>euler φ θ ψ</code> (°) — rotates the principal axes into the laboratory frame: by φ about z, by θ about the new x, by ψ about the new z. A = R<sub>z</sub>(φ) R<sub>x</sub>(θ) R<sub>z</sub>(ψ), ε<sub>lab</sub> = A diag(ε<sub>x</sub>, ε<sub>y</sub>, ε<sub>z</sub>) A<sup>T</sup>.<br>
+  &nbsp;&nbsp;<code>D ω<sub>p</sub> γ wc=ω<sub>c</sub></code>, <code>L ω<sub>0</sub> ω<sub>p</sub> γ wc=ω<sub>c</sub></code> — Drude and Lorentz terms in a magnetic field (ω<sub>c</sub>: cyclotron wavenumber in cm<sup>−1</sup>, its sign that of the charge). <code>field polar</code> (default; B ∥ z) · <code>longitudinal</code> (B ∥ x) · <code>transverse</code> (B ∥ y) · <code>field b<sub>x</sub> b<sub>y</sub> b<sub>z</sub></code>.<br>
+  Laboratory frame: x along the intersection of the plane of incidence and the surface, y normal to the plane of incidence, z the surface normal (into the sample). With any such line the structure is calculated by the 4×4 method below (the Multilayer, Ellipsometry and Fit tabs all go through the same function <code>mlAt</code>). axis and wc= cannot be combined in one layer. The substrate must be semi, the ambient isotropic.<br>
+  <b>Dielectric tensor.</b> Principal-axis layer: ε<sub>lab</sub> above. Magnetised layer: ε<sub>±</sub> is ε(without ω<sub>c</sub>) with the Drude terms replaced by −ω<sub>p</sub>²/[ω(ω ∓ ω<sub>c</sub> + iγ)] and the Lorentz terms by ω<sub>p</sub>²/(ω<sub>0</sub>² − ω² ± ωω<sub>c</sub> − iγω) (the forms of the Magneto-optics tab); e<sub>1</sub> = (ε<sub>+</sub> + ε<sub>−</sub>)/2, e<sub>2</sub> = i(ε<sub>+</sub> − ε<sub>−</sub>)/2, e<sub>3</sub> = ε(without ω<sub>c</sub>); for the unit vector b of the field ε<sub>ij</sub> = e<sub>1</sub>δ<sub>ij</sub> + (e<sub>3</sub> − e<sub>1</sub>) b<sub>i</sub>b<sub>j</sub> + e<sub>2</sub> ε<sub>ijk</sub>b<sub>k</sub> (for B ∥ z: ε<sub>xy</sub> = −ε<sub>yx</sub> = e<sub>2</sub>).<br>
+  <b>Derivation of the 4×4 equation</b> (e<sup>−iωt</sup>, Gaussian; h = H, |E| = |H| in vacuum). With fields ∝ exp[i k<sub>0</sub>(ξx + qz)], k<sub>0</sub> = 2πω, ξ = n<sub>a</sub> sin θ: ∂<sub>x</sub> → i k<sub>0</sub>ξ, ∂<sub>y</sub> = 0. Maxwell: ∇×E = i k<sub>0</sub> h, ∇×h = −i k<sub>0</sub> εE. In components<br>
+  &nbsp;&nbsp;(∇×E)<sub>x</sub>: −E<sub>y</sub>′ = i k<sub>0</sub> h<sub>x</sub>; &nbsp;(∇×E)<sub>y</sub>: E<sub>x</sub>′ − i k<sub>0</sub>ξE<sub>z</sub> = i k<sub>0</sub> h<sub>y</sub>; &nbsp;(∇×E)<sub>z</sub>: i k<sub>0</sub>ξE<sub>y</sub> = i k<sub>0</sub> h<sub>z</sub><br>
+  &nbsp;&nbsp;(∇×h)<sub>x</sub>: −h<sub>y</sub>′ = −i k<sub>0</sub>(εE)<sub>x</sub>; &nbsp;(∇×h)<sub>y</sub>: h<sub>x</sub>′ − i k<sub>0</sub>ξh<sub>z</sub> = −i k<sub>0</sub>(εE)<sub>y</sub>; &nbsp;(∇×h)<sub>z</sub>: i k<sub>0</sub>ξh<sub>y</sub> = −i k<sub>0</sub>(εE)<sub>z</sub><br>
+  The two z components contain no derivative: h<sub>z</sub> = ξE<sub>y</sub>, &nbsp;E<sub>z</sub> = −(ξh<sub>y</sub> + ε<sub>zx</sub>E<sub>x</sub> + ε<sub>zy</sub>E<sub>y</sub>)/ε<sub>zz</sub>. Substituted into the other four, with Ψ = (E<sub>x</sub>, h<sub>y</sub>, E<sub>y</sub>, −h<sub>x</sub>)<sup>T</sup>: dΨ/dz = i k<sub>0</sub> Δ Ψ,<br>
+  &nbsp;&nbsp;Δ<sub>1·</sub> = (−ξε<sub>zx</sub>/ε<sub>zz</sub>, &nbsp;1 − ξ²/ε<sub>zz</sub>, &nbsp;−ξε<sub>zy</sub>/ε<sub>zz</sub>, &nbsp;0)<br>
+  &nbsp;&nbsp;Δ<sub>2·</sub> = (ε<sub>xx</sub> − ε<sub>xz</sub>ε<sub>zx</sub>/ε<sub>zz</sub>, &nbsp;−ξε<sub>xz</sub>/ε<sub>zz</sub>, &nbsp;ε<sub>xy</sub> − ε<sub>xz</sub>ε<sub>zy</sub>/ε<sub>zz</sub>, &nbsp;0)<br>
+  &nbsp;&nbsp;Δ<sub>3·</sub> = (0, 0, 0, 1)<br>
+  &nbsp;&nbsp;Δ<sub>4·</sub> = (ε<sub>yx</sub> − ε<sub>yz</sub>ε<sub>zx</sub>/ε<sub>zz</sub>, &nbsp;−ξε<sub>yz</sub>/ε<sub>zz</sub>, &nbsp;ε<sub>yy</sub> − ξ² − ε<sub>yz</sub>ε<sub>zy</sub>/ε<sub>zz</sub>, &nbsp;0)<br>
+  (row 1: E<sub>x</sub>′ = i k<sub>0</sub>(h<sub>y</sub> + ξE<sub>z</sub>); row 2: h<sub>y</sub>′ = i k<sub>0</sub>(εE)<sub>x</sub>; row 3: E<sub>y</sub>′ = i k<sub>0</sub>(−h<sub>x</sub>); row 4: (−h<sub>x</sub>)′ = i k<sub>0</sub>[(εE)<sub>y</sub> − ξ²E<sub>y</sub>].) This is the content of Berreman's equation (1972); the ordering and signs of the components are those chosen here.<br>
+  <b>Modes.</b> Eigenvalues q<sub>1…4</sub> of Δ (a quartic; coefficients by Faddeev–LeVerrier, roots by Durand–Kerner) and eigenvectors. Two downward modes (Im q &gt; 0; for Im q ≈ 0, S<sub>z</sub> ∝ Re(E<sub>x</sub>h<sub>y</sub>* − E<sub>y</sub>h<sub>x</sub>*) &gt; 0) and two upward ones. An isotropic medium is treated in closed form: q = ±√(ε − ξ²), p mode (E<sub>x</sub>, h<sub>y</sub>) = (1, ±ε/q), s mode (E<sub>y</sub>, −h<sub>x</sub>) = (1, ±q). Two roots closer than 10<sup>−6</sup> are treated as one, with a two-dimensional null space.<br>
+  <b>Joining the layers.</b> In each medium Ψ = F (f; b), the columns of F being the eigenvectors and f, b the downward and upward amplitudes. The 2×2 matrix R with b = R f at the bottom of a medium is carried upwards from the substrate (R = 0). Interface: F<sub>up</sub> (f; b) = (F<sub>below</sub><sup>↓</sup> + F<sub>below</sub><sup>↑</sup> R<sub>below</sub>) f<sub>below</sub> ≡ G f<sub>below</sub>; with F<sub>up</sub><sup>−1</sup>G = (A; B): R<sub>up</sub> = B A<sup>−1</sup>, f<sub>below</sub> = A<sup>−1</sup> f. A layer of thickness d: R<sub>top</sub> = Φ<sub>↑</sub> R<sub>bottom</sub> Φ<sub>↓</sub>, Φ<sub>↓</sub> = diag e<sup>i k<sub>0</sub>q<sub>↓</sub>d</sup>, Φ<sub>↑</sub> = diag e<sup>−i k<sub>0</sub>q<sub>↑</sub>d</sup> — both of modulus ≤ 1, so thick absorbing layers do not overflow (multiplying transfer matrices e<sup>i k<sub>0</sub>Δd</sup> does).<br>
+  <b>Jones matrix.</b> From R of the ambient (ratios of the E<sub>x</sub>, E<sub>y</sub> amplitudes), with the sign of r<sub>p</sub> used in this program (r<sub>p</sub> = − the ratio of E<sub>x</sub>) and E<sub>x</sub> = E<sub>p</sub> cos θ: r<sub>pp</sub> = −R<sub>11</sub>, r<sub>ps</sub> = −R<sub>12</sub>/cos θ, r<sub>sp</sub> = cos θ·R<sub>21</sub>, r<sub>ss</sub> = R<sub>22</sub>. (E<sub>p</sub>, E<sub>s</sub>)<sub>reflected</sub> = [[r<sub>pp</sub>, r<sub>ps</sub>], [r<sub>sp</sub>, r<sub>ss</sub>]] (E<sub>p</sub>, E<sub>s</sub>)<sub>incident</sub> — r<sub>ps</sub> is s in, p out. The generalised ellipsometry given by the Ellipsometry tab follows the definitions of WVASE (manual Eq. 6.2, p. 6-6): AnE = tan Ψ e<sup>iΔ</sup> = r<sub>pp</sub>/r<sub>ss</sub>; A<sub>ps</sub> = (p in, s out)/(p → p) = r<sub>sp</sub>/r<sub>pp</sub> of this program = tan Ψ<sub>ps</sub> e<sup>iΔ<sub>ps</sub></sup>; A<sub>sp</sub> = (s → p)/(s → s) = r<sub>ps</sub>/r<sub>ss</sub> of this program = tan Ψ<sub>sp</sub> e<sup>iΔ<sub>sp</sub></sup>. <b>The order of the subscripts differs</b>: R<sub>ps</sub> of WVASE is “p into s” (in → out), whereas r<sub>ps</sub> of this program is the matrix position (out, in) — R<sub>ps</sub> of WVASE is r<sub>sp</sub> here. Up to v172 A<sub>ps</sub> was calculated as r<sub>ps</sub>/r<sub>pp</sub> (the same value for a bulk with the field normal to the surface, where r<sub>ps</sub> = r<sub>sp</sub>) — corrected in v173, and the 16 Mueller elements. Reflectances: R<sub>p</sub> = |r<sub>pp</sub>|² + |r<sub>sp</sub>|², R<sub>s</sub> = |r<sub>ss</sub>|² + |r<sub>ps</sub>|². Transmission: S<sub>z</sub> inside the substrate (just below the interface) over the incident S<sub>z</sub>.<br>
+  <b>Checks</b> (v173/t173.py). (1) The same value on the three axes → the existing transfer matrix within 3·10<sup>−10</sup>. (2) Uniaxial bulk with the axis normal to the surface: r<sub>s</sub> = (cos θ − √(ε<sub>o</sub> − s²))/(…), r<sub>p</sub> = (√(ε<sub>o</sub>ε<sub>e</sub>) cos θ − √(ε<sub>e</sub> − s²))/(…), to 10<sup>−13</sup>. (3) Axis in the surface: the two normal-incidence reflectances. (4) A lossless biaxial film with tilted axes: R + T = 1 to 10<sup>−15</sup>. (5) Gyrotropic bulk: the exact solution of the Magneto-optics tab (jonesGyro), all four elements to 10<sup>−15</sup> — the sign conventions (place of ε<sub>xy</sub>, signs of r<sub>ps</sub>, r<sub>sp</sub>) were fixed by this. (6) Two films (biaxial + uniaxial, absorbing, tilted axes) on an isotropic substrate: a separately written 4×4 transfer matrix in numpy (products of expm of scipy and a linear solve — a different solution method), the four Jones elements to 5·10<sup>−15</sup>. (7) A Drude film in a magnetic field (wc=; polar, longitudinal, transverse) against the same reference, 3·10<sup>−14</sup>; no cross-polarisation for transverse. (8) Thick absorbing layers (50 and 500 μm): no overflow, the bulk value. (9) Rotating an in-plane axis by ±φ changes only the signs of r<sub>ps</sub>, r<sub>sp</sub>, and r<sub>ps</sub> = −r<sub>sp</sub> for a non-magnetic sample.<br>
+  <b>Limits.</b> Verified against the WVASE manual: the laboratory frame (x in the surface and in the plane of incidence, y normal to the plane of incidence, z into the sample) and the Euler rotations (φ about z, θ about x, ψ about z; ε = A diag A<sup>T</sup>; Eqs. 7.10–7.11, pp. 7-64, 7-65) are the same as here; A<sub>ps</sub>, A<sub>sp</sub> were matched as above. <b>Not verified</b>: the signs of the cross elements (the phases Δ<sub>ps</sub>, Δ<sub>sp</sub>, and their values under the e<sup>+iωt</sup> setting) — the manual gives no numerical example; no comparison with a run of other software. Crystals whose principal axes rotate with wavenumber (monoclinic, triclinic) cannot be described (fixed axes). A substrate with a back side (incoh, coh) together with anisotropy, an anisotropic ambient, and the “length 1” display when polarisation mixing is present in averages keep the definitions of the isotropic case. For two nearly coincident modes (separation 10<sup>−6</sup>–10<sup>−8</sup>) the accuracy drops to about 10<sup>−6</sup> (the 3·10<sup>−10</sup> of the isotropic limit is an example). The card editor cannot edit the material of such layers (edit the text).">  <b>적는 법 (Multilayer 탭의 구조 글).</b> 층이나 기판 아래에<br>
+  &nbsp;&nbsp;<code>axis x</code> (또는 <code>y</code>, <code>z</code>, <code>xy</code>, <code>xz</code>, <code>yz</code>) — 그 뒤의 재료 줄 (einf, L, D, TL, nk …) 이 그 주축의 유전함수가 된다. axis 줄 앞의 재료 줄은 적지 않은 주축에 쓰인다. 단축: <code>axis xy</code> (정상) 와 <code>axis z</code> (이상).<br>
+  &nbsp;&nbsp;<code>euler φ θ ψ</code> (°) — 주축을 실험실 좌표로 돌린다: z 둘레로 φ, 새 x 둘레로 θ, 새 z 둘레로 ψ. A = R<sub>z</sub>(φ) R<sub>x</sub>(θ) R<sub>z</sub>(ψ), ε<sub>lab</sub> = A diag(ε<sub>x</sub>, ε<sub>y</sub>, ε<sub>z</sub>) A<sup>T</sup>.<br>
+  &nbsp;&nbsp;<code>D ω<sub>p</sub> γ wc=ω<sub>c</sub></code>, <code>L ω<sub>0</sub> ω<sub>p</sub> γ wc=ω<sub>c</sub></code> — 자기장 속의 Drude · Lorentz 항 (ω<sub>c</sub>: 사이클로트론 파수 cm<sup>−1</sup>, 부호는 전하의 부호). <code>field polar</code> (기본; B ∥ z) · <code>longitudinal</code> (B ∥ x) · <code>transverse</code> (B ∥ y) · <code>field b<sub>x</sub> b<sub>y</sub> b<sub>z</sub></code>.<br>
+  실험실 좌표: x 는 입사면과 표면이 만나는 방향, y 는 입사면에 수직, z 는 표면 법선 (시료 속으로). 이런 줄이 하나라도 있으면 그 구조는 아래의 4×4 로 계산한다 (Multilayer · Ellipsometry · Fit 탭 모두 같은 함수 <code>mlAt</code> 을 거친다). 한 층에 axis 와 wc= 를 함께 쓸 수 없다. 기판은 semi 만, 입사 매질은 등방만.<br>
+  <b>유전 텐서.</b> 주축 층: 위의 ε<sub>lab</sub>. 자기장 층: ε<sub>±</sub> = ε(ω<sub>c</sub> 없음) 에서 Drude 항을 −ω<sub>p</sub>²/[ω(ω ∓ ω<sub>c</sub> + iγ)] 로, Lorentz 항을 ω<sub>p</sub>²/(ω<sub>0</sub>² − ω² ± ωω<sub>c</sub> − iγω) 로 바꾼 것 (Magneto-optics 탭의 식과 같은 꼴); e<sub>1</sub> = (ε<sub>+</sub> + ε<sub>−</sub>)/2, e<sub>2</sub> = i(ε<sub>+</sub> − ε<sub>−</sub>)/2, e<sub>3</sub> = ε(ω<sub>c</sub> 없음); 자기장의 단위 벡터 b 에 대해 ε<sub>ij</sub> = e<sub>1</sub>δ<sub>ij</sub> + (e<sub>3</sub> − e<sub>1</sub>) b<sub>i</sub>b<sub>j</sub> + e<sub>2</sub> ε<sub>ijk</sub>b<sub>k</sub> (B ∥ z 이면 ε<sub>xy</sub> = −ε<sub>yx</sub> = e<sub>2</sub>).<br>
+  <b>4×4 방정식의 유도</b> (e<sup>−iωt</sup>, Gaussian; h = H, 진공에서 |E| = |H|). 장을 exp[i k<sub>0</sub>(ξx + qz)], k<sub>0</sub> = 2πω, ξ = n<sub>a</sub> sin θ 로 두면 ∂<sub>x</sub> → i k<sub>0</sub>ξ, ∂<sub>y</sub> = 0. Maxwell: ∇×E = i k<sub>0</sub> h, ∇×h = −i k<sub>0</sub> εE. 성분으로<br>
+  &nbsp;&nbsp;(∇×E)<sub>x</sub>: −E<sub>y</sub>′ = i k<sub>0</sub> h<sub>x</sub>; &nbsp;(∇×E)<sub>y</sub>: E<sub>x</sub>′ − i k<sub>0</sub>ξE<sub>z</sub> = i k<sub>0</sub> h<sub>y</sub>; &nbsp;(∇×E)<sub>z</sub>: i k<sub>0</sub>ξE<sub>y</sub> = i k<sub>0</sub> h<sub>z</sub><br>
+  &nbsp;&nbsp;(∇×h)<sub>x</sub>: −h<sub>y</sub>′ = −i k<sub>0</sub>(εE)<sub>x</sub>; &nbsp;(∇×h)<sub>y</sub>: h<sub>x</sub>′ − i k<sub>0</sub>ξh<sub>z</sub> = −i k<sub>0</sub>(εE)<sub>y</sub>; &nbsp;(∇×h)<sub>z</sub>: i k<sub>0</sub>ξh<sub>y</sub> = −i k<sub>0</sub>(εE)<sub>z</sub><br>
+  z 성분 둘은 미분이 없다: h<sub>z</sub> = ξE<sub>y</sub>, &nbsp;E<sub>z</sub> = −(ξh<sub>y</sub> + ε<sub>zx</sub>E<sub>x</sub> + ε<sub>zy</sub>E<sub>y</sub>)/ε<sub>zz</sub>. 나머지 넷에 넣으면 Ψ = (E<sub>x</sub>, h<sub>y</sub>, E<sub>y</sub>, −h<sub>x</sub>)<sup>T</sup> 에 대해 dΨ/dz = i k<sub>0</sub> Δ Ψ,<br>
+  &nbsp;&nbsp;Δ<sub>1·</sub> = (−ξε<sub>zx</sub>/ε<sub>zz</sub>, &nbsp;1 − ξ²/ε<sub>zz</sub>, &nbsp;−ξε<sub>zy</sub>/ε<sub>zz</sub>, &nbsp;0)<br>
+  &nbsp;&nbsp;Δ<sub>2·</sub> = (ε<sub>xx</sub> − ε<sub>xz</sub>ε<sub>zx</sub>/ε<sub>zz</sub>, &nbsp;−ξε<sub>xz</sub>/ε<sub>zz</sub>, &nbsp;ε<sub>xy</sub> − ε<sub>xz</sub>ε<sub>zy</sub>/ε<sub>zz</sub>, &nbsp;0)<br>
+  &nbsp;&nbsp;Δ<sub>3·</sub> = (0, 0, 0, 1)<br>
+  &nbsp;&nbsp;Δ<sub>4·</sub> = (ε<sub>yx</sub> − ε<sub>yz</sub>ε<sub>zx</sub>/ε<sub>zz</sub>, &nbsp;−ξε<sub>yz</sub>/ε<sub>zz</sub>, &nbsp;ε<sub>yy</sub> − ξ² − ε<sub>yz</sub>ε<sub>zy</sub>/ε<sub>zz</sub>, &nbsp;0)<br>
+  (첫 줄: E<sub>x</sub>′ = i k<sub>0</sub>(h<sub>y</sub> + ξE<sub>z</sub>); 둘째: h<sub>y</sub>′ = i k<sub>0</sub>(εE)<sub>x</sub>; 셋째: E<sub>y</sub>′ = i k<sub>0</sub>(−h<sub>x</sub>); 넷째: (−h<sub>x</sub>)′ = i k<sub>0</sub>[(εE)<sub>y</sub> − ξ²E<sub>y</sub>].) Berreman (1972) 의 방정식과 같은 내용이고, 성분의 순서 · 부호는 여기서 정한 것이다.<br>
+  <b>모드.</b> Δ 의 고윳값 q<sub>1…4</sub> (4 차식; Faddeev–LeVerrier 로 계수를 구해 Durand–Kerner 로 푼다) 와 고유벡터. 아래로 가는 모드 둘 (Im q &gt; 0; Im q ≈ 0 이면 S<sub>z</sub> ∝ Re(E<sub>x</sub>h<sub>y</sub>* − E<sub>y</sub>h<sub>x</sub>*) &gt; 0), 위로 가는 모드 둘. 등방 매질은 닫힌 꼴: q = ±√(ε − ξ²), p 모드 (E<sub>x</sub>, h<sub>y</sub>) = (1, ±ε/q), s 모드 (E<sub>y</sub>, −h<sub>x</sub>) = (1, ±q). 두 근이 10<sup>−6</sup> 안으로 붙으면 하나로 보고 2 차원 영공간을 잡는다.<br>
+  <b>층을 잇기.</b> 각 매질에서 Ψ = F (f; b), F 의 열 = 고유벡터, f · b = 아래 · 위로 가는 진폭. 매질의 바닥에서 b = R f 인 2×2 행렬 R 을 기판 (R = 0) 에서 위로 잇는다. 경계: F<sub>위</sub> (f; b) = (F<sub>아래</sub><sup>↓</sup> + F<sub>아래</sub><sup>↑</sup> R<sub>아래</sub>) f<sub>아래</sub> ≡ G f<sub>아래</sub>; F<sub>위</sub><sup>−1</sup>G = (A; B) 이면 R<sub>위</sub> = B A<sup>−1</sup>, f<sub>아래</sub> = A<sup>−1</sup> f. 두께 d 의 층: R<sub>꼭대기</sub> = Φ<sub>↑</sub> R<sub>바닥</sub> Φ<sub>↓</sub>, Φ<sub>↓</sub> = diag e<sup>i k<sub>0</sub>q<sub>↓</sub>d</sup>, Φ<sub>↑</sub> = diag e<sup>−i k<sub>0</sub>q<sub>↑</sub>d</sup> — 둘 다 크기 ≤ 1 이라 두꺼운 흡수층에서도 넘치지 않는다 (전달 행렬 e<sup>i k<sub>0</sub>Δd</sup> 를 곱하는 방식은 넘친다).<br>
+  <b>Jones 행렬.</b> 입사 매질의 R (E<sub>x</sub>, E<sub>y</sub> 진폭의 비) 에서, 이 프로그램의 r<sub>p</sub> 부호 (r<sub>p</sub> = −E<sub>x</sub> 의 비) 와 E<sub>x</sub> = E<sub>p</sub> cos θ 로: r<sub>pp</sub> = −R<sub>11</sub>, r<sub>ps</sub> = −R<sub>12</sub>/cos θ, r<sub>sp</sub> = cos θ·R<sub>21</sub>, r<sub>ss</sub> = R<sub>22</sub>. (E<sub>p</sub>, E<sub>s</sub>)<sub>반사</sub> = [[r<sub>pp</sub>, r<sub>ps</sub>], [r<sub>sp</sub>, r<sub>ss</sub>]] (E<sub>p</sub>, E<sub>s</sub>)<sub>입사</sub> — r<sub>ps</sub> 는 s 로 들어가 p 로 나오는 것. Ellipsometry 탭이 내는 일반화 타원계는 WVASE 의 정의를 따른다 (매뉴얼 식 6.2, 6-6 쪽): AnE = tan Ψ e<sup>iΔ</sup> = r<sub>pp</sub>/r<sub>ss</sub>; A<sub>ps</sub> = (p 로 들어가 s 로 나온 것)/(p → p) = 이 프로그램의 r<sub>sp</sub>/r<sub>pp</sub> = tan Ψ<sub>ps</sub> e<sup>iΔ<sub>ps</sub></sup>; A<sub>sp</sub> = (s → p)/(s → s) = 이 프로그램의 r<sub>ps</sub>/r<sub>ss</sub> = tan Ψ<sub>sp</sub> e<sup>iΔ<sub>sp</sub></sup>. <b>첨자의 순서가 다르다</b>: WVASE 의 R<sub>ps</sub> 는 「p 가 s 로」 (들어감 → 나옴) 이고, 이 프로그램의 r<sub>ps</sub> 는 행렬의 자리 (나옴, 들어감) 다 — WVASE 의 R<sub>ps</sub> = 여기의 r<sub>sp</sub>. v172 까지는 A<sub>ps</sub> 를 r<sub>ps</sub>/r<sub>pp</sub> 로 계산했다 (자기장이 표면에 수직인 벌크에서는 r<sub>ps</sub> = r<sub>sp</sub> 라 값이 같았다) — v173 에서 고쳤다, 그리고 Mueller 행렬 16 요소. 반사율: R<sub>p</sub> = |r<sub>pp</sub>|² + |r<sub>sp</sub>|², R<sub>s</sub> = |r<sub>ss</sub>|² + |r<sub>ps</sub>|². 투과: 기판 안 (경계 바로 아래) 의 S<sub>z</sub> ÷ 입사 S<sub>z</sub>.<br>
+  <b>검산</b> (v173/t173.py). ① 세 주축에 같은 값 → 기존 전달행렬과 3·10<sup>−10</sup> 안. ② 광축이 표면에 수직인 단축 벌크: r<sub>s</sub> = (cos θ − √(ε<sub>o</sub> − s²))/(…), r<sub>p</sub> = (√(ε<sub>o</sub>ε<sub>e</sub>) cos θ − √(ε<sub>e</sub> − s²))/(…) 와 10<sup>−13</sup>. ③ 광축이 표면 안일 때 수직 입사의 두 반사율. ④ 손실 없는 이축 막 (축을 기울임) 에서 R + T = 1 이 10<sup>−15</sup>. ⑤ 자이로트로픽 벌크: Magneto-optics 탭의 정확해 (jonesGyro) 와 네 요소 모두 10<sup>−15</sup> — 부호 규약 (ε<sub>xy</sub> 의 자리, r<sub>ps</sub> · r<sub>sp</sub> 의 부호) 을 이것으로 맞췄다. ⑥ 막 두 층 (이축 + 단축, 흡수, 기울어진 축) / 등방 기판: numpy 로 따로 짠 4×4 전달행렬 (scipy 의 expm 을 곱하고 연립식을 푸는, 다른 풀이) 과 Jones 네 요소가 5·10<sup>−15</sup>. ⑦ 자기장 속의 Drude 막 (wc=; polar · longitudinal · transverse) 도 같은 기준과 3·10<sup>−14</sup>; transverse 는 교차 편광 0. ⑧ 두꺼운 흡수층 (50 · 500 μm): 넘치지 않고 벌크의 값. ⑨ 면 안의 축을 ±φ 로 돌리면 r<sub>ps</sub> · r<sub>sp</sub> 의 부호만 바뀌고, 비자성이면 r<sub>ps</sub> = −r<sub>sp</sub>.<br>
+  <b>한계.</b> WVASE 매뉴얼로 확인한 것: 실험실 좌표 (x: 표면 안 · 입사면 안, y: 입사면에 수직, z: 시료 속으로) 와 Euler 회전 (φ 는 z, θ 는 x, ψ 는 z 둘레; ε = A diag A<sup>T</sup>; 식 7.10–7.11, 7-64 · 7-65 쪽) 은 여기와 같다; A<sub>ps</sub> · A<sub>sp</sub> 는 위처럼 맞췄다. <b>확인하지 못한 것</b>: 교차 요소의 부호 (Δ<sub>ps</sub>, Δ<sub>sp</sub> 의 위상, e<sup>+iωt</sup> 설정에서의 값) — 매뉴얼에 숫자로 된 예가 없다; 다른 소프트웨어의 실행값과 견주지 않았다. 단사정 · 삼사정처럼 주축이 파수에 따라 도는 결정은 다루지 못한다 (주축 방향이 고정). 뒷면이 있는 기판 (incoh · coh) 과 이방성의 조합, 이방성 입사 매질, 대역폭 등의 평균에서 편광 섞임이 있는 경우의 「길이 1」 표시는 등방일 때의 정의를 그대로 쓴다. 거의 붙은 두 모드 (간격 10<sup>−6</sup>–10<sup>−8</sup>) 에서는 정확도가 10<sup>−6</sup> 쯤으로 떨어진다 (등방 극한의 3·10<sup>−10</sup> 은 그 예). 카드 편집기는 이런 층의 재료를 고치지 못한다 (글에서 고친다).</span><br>
 
   <h2 id="fx-s12" data-en="12. Surface layers (Setup Wizard)">12. 표면층 (설정 마법사)</h2>
   <span data-en="Layer stack (top → bottom): air / roughness / oxide / bulk.">층 구성 (위 → 아래): 공기 / 거칠기 / 산화막 / 벌크.</span>
@@ -5749,6 +5790,7 @@ c 추정 readout: c 이전 → 추정, RMS 이전 → 이후, ∂비율/∂ln c,
 <tr><td>2026-12</td><td>v170</td><td>글만: FANO · TL 줄을 RefFIT 실행값과 맞대 봄 (6 자리 일치; TL 의 ε<sub>1</sub> 은 ω = ω<sub>g</sub> 한 점에서 RefFIT 쪽이 0.2 % 큼)</td></tr>
 <tr><td>2026-12</td><td>v171</td><td>Grating 탭의 맞춤에 「대리 모형 (신경망) → LM」: 변수 → 스펙트럼의 PCA + 신경망 대리 모형 (특허 US 8,577,820 의 구도), 검증 오차를 보이고 참 RCWA 로 마무리</td></tr>
 <tr><td>2026-12</td><td>v172</td><td>Grating 탭: 라이브러리의 다시 쓰기를 고침 (맞춘 값이 입력 칸에 들어가도 다시 계산하지 않는다)</td></tr>
+<tr><td>2026-12</td><td>v173</td><td>Berreman 4×4: 이방성 층 (axis · euler) 과 자기장 속의 층 (wc= · field) — Jones 반사 행렬, 일반화 타원계, Mueller, R · T (Multilayer · Ellipsometry · Fit 이 함께 쓴다)</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7283,6 +7325,7 @@ s-sensitivity table (warns if the verdict flips with s). c-estimate readout: c b
 <tr><td>2026-12</td><td>v170</td><td>Text only: FANO and TL lines compared with a RefFIT run (agreement to 6 digits; ε<sub>1</sub> of TL is 0.2 % larger in RefFIT at the single point ω = ω<sub>g</sub>)</td></tr>
 <tr><td>2026-12</td><td>v171</td><td>Fit of the Grating tab: “Surrogate (neural network) → LM” — a PCA + network surrogate parameters → spectrum (the scheme of US 8,577,820), with its validation error shown and a refinement by the true RCWA</td></tr>
 <tr><td>2026-12</td><td>v172</td><td>Grating tab: reuse of the library fixed (it is no longer recalculated when the fitted values are written into the inputs)</td></tr>
+<tr><td>2026-12</td><td>v173</td><td>Berreman 4×4: anisotropic layers (axis, euler) and magnetised layers (wc=, field) — Jones reflection matrix, generalised ellipsometry, Mueller, R and T (shared by Multilayer, Ellipsometry and Fit)</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -12465,7 +12508,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v172)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v173)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -12758,11 +12801,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v172)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v173)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v172)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v173)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -17288,16 +17331,23 @@ function mlParse(text){
       cur = out.sub = {name:name.join(" ") || T("기판", "substrate"), mode, d, m:newM()}; return;
     }
     if(!cur) return E(T("layer 나 substrate 줄이 먼저 와야 한다", "a layer or substrate line must come first"));
-    const m = cur.m, o = kv(a);
+    if(key === "axis" || key === "euler" || key === "field"){          // v173: 이방성 (주축마다의 유전함수 + Euler 각) 과 자기장의 방향
+      if(cur === out.amb) return E(T("입사 매질은 등방이어야 한다", "the ambient must be isotropic"));
+      if(key === "axis"){ const ax = (a[0] || "").toLowerCase(); if(!/^[xyz]{1,3}$/.test(ax)) return E("axis x | y | z | xy | xz | yz"); cur.ax = cur.ax || {}; const nm = newM(); for(const ch of ax) cur.ax[ch] = nm; cur.cm = nm; return; }
+      if(key === "euler"){ const v = a.slice(0, 3).map(parseFloat); if(v.length < 3 || v.some(x => !isFinite(x))) return E(T("euler φ θ ψ (°; z – x′ – z″ 회전)", "euler φ θ ψ (°; rotations z – x′ – z″)")); cur.euler = v; cur.rot = bmRot(v); return; }
+      const w0 = (a[0] || "").toLowerCase(), named = {polar:[0, 0, 1], longitudinal:[1, 0, 0], transverse:[0, 1, 0], z:[0, 0, 1], x:[1, 0, 0], y:[0, 1, 0]}[w0]; let b = named || a.slice(0, 3).map(parseFloat);
+      const nb = Math.hypot(b[0], b[1], b[2]); if(b.length < 3 || !(nb > 0)) return E(T("field polar | longitudinal | transverse | b_x b_y b_z", "field polar | longitudinal | transverse | b_x b_y b_z")); cur.bdir = b.map(x => x/nb); return;
+    }
+    const m = cur.cm || cur.m, o = kv(a);
     if(key === "einf") m.einf = num(a[0], "ε_∞");
     else if(key === "d"){
       let wp2, g = o.g !== undefined ? num(o.g, "γ") : NaN;
       if(o.sdc !== undefined || o.rho !== undefined){ const sdc = o.sdc !== undefined ? num(o.sdc, "σ_dc") : 1000/num(o.rho, "ρ"); wp2 = 60*sdc*g; }      // ρ [mΩ·cm] → σ = 1000/ρ [S/cm]
       else { const wp = num(o._[0], "ω_p"); g = num(o._[1], "γ"); wp2 = wp*wp; }
       if(!(g > 0) || !(wp2 >= 0)) return E(T("D ω_p γ 또는 D sdc= g= (γ > 0)", "D ω_p γ or D sdc= g= (γ > 0)"));
-      m.dr.push({wp2, g});
+      m.dr.push({wp2, g, wc:o.wc !== undefined ? num(o.wc, "ω_c") : 0});
     }
-    else if(key === "l"){ const w0 = num(a[0], "ω_0"), wp = num(a[1], "ω_p"), g = num(a[2], "γ"); if(a.length < 3) return E("L ω_0 ω_p γ"); m.lo.push({w0, wp2:wp*wp, g}); }
+    else if(key === "l"){ const w0 = num(a[0], "ω_0"), wp = num(a[1], "ω_p"), g = num(a[2], "γ"); if(a.length < 3) return E("L ω_0 ω_p γ"); m.lo.push({w0, wp2:wp*wp, g, wc:o.wc !== undefined ? num(o.wc, "ω_c") : 0}); }
     else if(key === "tl" || key === "cl" || key === "fano"){          // v162
       const ev = a.length > 0 && /^ev$/i.test(a[a.length - 1]), need = {tl:4, cl:7, fano:4}[key], v = (ev ? a.slice(0, -1) : a).slice(0, need).map(s => parseFloat(s)*(ev ? ML_EVL : 1));
       const use = {tl:"TL A E_0 C E_g", cl:"CL A E_0 Br E_g E_p E_t E_u", fano:"FANO ω_0 ω_p γ ω_q"}[key] + T(" (cm⁻¹; 줄 끝에 eV 를 적으면 eV)", " (cm⁻¹; a trailing eV reads the line in eV)");
@@ -17328,6 +17378,13 @@ function mlParse(text){
     else if(key === "vac") m.nk = {re:1, im:0};
     else E(T(`모르는 줄 「${tk[0]}」`, `unknown line “${tk[0]}”`));
   });
+  for(const b of [...out.layers, ...(out.sub ? [out.sub] : [])]){          // v173
+    const hasWc = mm => mm.dr.some(d => d.wc) || mm.lo.some(l => l.wc); b.gy = hasWc(b.m);
+    if(b.ax){ if(b.gy || Object.values(b.ax).some(hasWc)) out.errs.push(T(`${mlNm(b.name)}: axis 와 wc= (자기장) 를 한 층에 함께 쓸 수 없다`, `${mlNm(b.name)}: axis and wc= (magnetic field) cannot be combined in one layer`)); }
+    else { if(b.euler) out.warns.push(T(`${mlNm(b.name)}: axis 줄이 없어 euler 는 쓰이지 않는다`, `${mlNm(b.name)}: euler is ignored without axis lines`)); if(b.bdir && !b.gy) out.warns.push(T(`${mlNm(b.name)}: wc= 가 없어 field 는 쓰이지 않는다`, `${mlNm(b.name)}: field is ignored without wc=`)); }
+    if(b.ax || b.gy) out.aniso = true; }
+  if(out.amb && (out.amb.m.dr.some(d => d.wc) || out.amb.m.lo.some(l => l.wc))) out.errs.push(T("입사 매질은 등방이어야 한다", "the ambient must be isotropic"));
+  if(out.aniso && out.sub && out.sub.mode !== "semi") out.errs.push(T("이방성 · 자기장 층이 있으면 기판은 semi (뒷면 없음) 만 된다", "with anisotropic or magnetised layers the substrate must be semi (no back side)"));
   if(!out.sub) out.errs.push(T("substrate 줄이 없다 (떠 있는 막은 substrate vac semi 아래에 vac)", "no substrate line (for a free-standing film: substrate vac semi, then vac)"));
   if(out.amb){ const m = out.amb.m, konst = !m.dr.length && !m.lo.length && !m.tl.length && !m.cl.length && !m.fano.length && !m.tolo.length && !m.sf && !m.mb && !m.file && !m.ref && !m.cauchy && !m.sell;          // 상수면 여기서 바로 본다; 분산이 있으면 계산할 때 (mlAt)
     if(konst){ const e = m.nk || {re:m.einf === null ? 1 : m.einf, im:0}; if(Math.abs(e.im) > 1e-12 || !(e.re > 0)) out.errs.push(T("입사 매질은 흡수가 없어야 한다 (Im ε = 0, Re ε > 0)", "The ambient must be lossless (Im ε = 0, Re ε > 0)")); } }
@@ -17420,9 +17477,102 @@ function mlTM(w, eps, d, eIn, eOut, s2){
   return out;
 }
 // 한 주파수의 구조 전체. 반환 {Rs, Rp, Ts, Tp, rs, rp (복소, 코히런트일 때), coh}
+// v173: Berreman 4×4 — 이방성 · 자이로트로픽 층의 반사 (Jones 2×2) 와 투과.  근거 · 유도 · 검산: D-ML-78, Formulas 9d.
+//   규약: e^{−iωt}, 장 ∝ exp[i k₀(ξ x + q z)], k₀ = 2πω.  x: 입사면 안 · 표면 위, y: 입사면에 수직, z: 표면 법선 (시료 속으로).  ξ = n_a sin θ.
+//   Ψ = (E_x, h_y, E_y, −h_x)ᵀ (h = Z₀H),  dΨ/dz = i k₀ Δ Ψ.  Maxwell: ∇×E = i k₀ h, ∇×h = −i k₀ ε E 에서 E_z, h_z 를 소거 (h_z = ξ E_y, E_z = −(ξ h_y + ε_zx E_x + ε_zy E_y)/ε_zz):
+//     Δ = [[−ξ ε_zx/ε_zz, 1 − ξ²/ε_zz, −ξ ε_zy/ε_zz, 0], [ε_xx − ε_xz ε_zx/ε_zz, −ξ ε_xz/ε_zz, ε_xy − ε_xz ε_zy/ε_zz, 0], [0, 0, 0, 1], [ε_yx − ε_yz ε_zx/ε_zz, −ξ ε_yz/ε_zz, ε_yy − ξ² − ε_yz ε_zy/ε_zz, 0]]
+//   층마다 고유모드 4 개 (q 의 4 차식) 를 아래로 가는 것 2 · 위로 가는 것 2 로 나누고, 기판에서 위로 올라오며 「위로 가는 진폭 = R · 아래로 가는 진폭」 의 R (2×2) 을 잇는다 — 커지는 지수가 나오지 않는다.
+const BM_Z = (re, im) => ({re, im: im || 0}), BM_0 = {re:0, im:0}, BM_1 = {re:1, im:0};
+const BM_GS = 1;          // 자이로트로픽 항의 부호: ε_ij = e1 δ_ij + (e3 − e1) b_i b_j + BM_GS·e2·ε_ijk b_k  (b ∥ z 에서 ε_xy = BM_GS·e2; Magneto-optics 탭의 jonesGyro 와 맞춘 값)
+// 층의 유전 텐서.  등방이면 {iso:ε}, 아니면 {e:3×3}
+function bmTensor(L, w){
+  if(L.ax){ const p = ["x", "y", "z"].map(k => mlEps(L.ax[k] || L.m, w)), A = L.rot || [[1, 0, 0], [0, 1, 0], [0, 0, 1]], e = [];
+    for(let i = 0; i < 3; i++){ e.push([]); for(let j = 0; j < 3; j++){ let re = 0, im = 0; for(let k = 0; k < 3; k++){ re += A[i][k]*A[j][k]*p[k].re; im += A[i][k]*A[j][k]*p[k].im; } e[i].push({re, im}); } }
+    return {e}; }
+  const e0 = mlEps(L.m, w); if(!L.gy) return {iso:e0};
+  // ε± = ε(ω_c 없음) + Σ [항(ω ∓ ω_c) − 항(ω_c 없음)]:  Drude −ω_p²/[ω(ω ∓ ω_c + iγ)],  Lorentz ω_p²/(ω₀² − ω² ± ω ω_c − iγω)   (Magneto-optics 탭의 epsAt 과 같은 꼴)
+  const pm = s => { let re = e0.re, im = e0.im; for(const d of L.m.dr){ if(!d.wc) continue; const a = zD(BM_Z(d.wp2), BM_Z(w*(w - s*d.wc), w*d.g)), b = zD(BM_Z(d.wp2), BM_Z(w*w, w*d.g)); re += b.re - a.re; im += b.im - a.im; }
+    for(const l of L.m.lo){ if(!l.wc) continue; const a = zD(BM_Z(l.wp2), BM_Z(l.w0*l.w0 - w*w + s*w*l.wc, -w*l.g)), b = zD(BM_Z(l.wp2), BM_Z(l.w0*l.w0 - w*w, -w*l.g)); re += a.re - b.re; im += a.im - b.im; } return {re, im}; };
+  const ep = pm(1), em = pm(-1), e1 = {re:(ep.re + em.re)/2, im:(ep.im + em.im)/2}, e2 = {re:-(ep.im - em.im)/2*BM_GS, im:(ep.re - em.re)/2*BM_GS}, b = L.bdir || [0, 0, 1], e = [];          // ε_xy = i(ε₊ − ε₋)/2
+  const lc = [[0, b[2], -b[1]], [-b[2], 0, b[0]], [b[1], -b[0], 0]];          // ε_ijk b_k
+  for(let i = 0; i < 3; i++){ e.push([]); for(let j = 0; j < 3; j++){ const bb = b[i]*b[j], d = i === j ? 1 : 0; e[i].push({re:e1.re*d + (e0.re - e1.re)*bb + e2.re*lc[i][j], im:e1.im*d + (e0.im - e1.im)*bb + e2.im*lc[i][j]}); } }
+  return {e};
+}
+// 4 차식의 근 (Durand–Kerner + Newton).  c = [c0, c1, c2, c3]: λ⁴ + c3 λ³ + c2 λ² + c1 λ + c0
+function bmQuartic(c){
+  const P = z => zA(zM(zA(zM(zA(zM(zA(z, c[3]), z), c[2]), z), c[1]), z), c[0]); let sc = 1; for(const a of c) sc = Math.max(sc, zAbs(a)); const r0 = 1 + Math.sqrt(sc);
+  let r = [0, 1, 2, 3].map(k => { const a = 0.4 + 2*Math.PI*k/4; return {re:r0*Math.cos(a), im:r0*Math.sin(a)}; });
+  for(let it = 0; it < 200; it++){ let mv = 0; for(let i = 0; i < 4; i++){ let den = BM_1; for(let j = 0; j < 4; j++) if(j !== i) den = zM(den, zS(r[i], r[j])); if(zAbs(den) < 1e-300) den = BM_Z(1e-300); const d = zD(P(r[i]), den); r[i] = zS(r[i], d); mv = Math.max(mv, zAbs(d)); } if(mv < 1e-15*r0) break; }
+  return r;
+}
+function bmSolve(A, B){          // A (n×n) X = B (n×m), 부분 피벗.  A, B 는 바뀐다
+  const n = A.length, m = B[0].length;
+  for(let c = 0; c < n; c++){ let p = c, best = zAbs(A[c][c]); for(let r = c + 1; r < n; r++){ const v = zAbs(A[r][c]); if(v > best){ best = v; p = r; } } if(best < 1e-300) return null;
+    if(p !== c){ [A[p], A[c]] = [A[c], A[p]]; [B[p], B[c]] = [B[c], B[p]]; }
+    for(let r = c + 1; r < n; r++){ const f = zD(A[r][c], A[c][c]); if(f.re === 0 && f.im === 0) continue; for(let k = c; k < n; k++) A[r][k] = zS(A[r][k], zM(f, A[c][k])); for(let k = 0; k < m; k++) B[r][k] = zS(B[r][k], zM(f, B[c][k])); } }
+  const X = B.map(r => r.slice()); for(let k = 0; k < m; k++) for(let r = n - 1; r >= 0; r--){ let s = B[r][k]; for(let j = r + 1; j < n; j++) s = zS(s, zM(A[r][j], X[j][k])); X[r][k] = zD(s, A[r][r]); }
+  return X;
+}
+// (M − q) 의 영공간 nd 차원 (완전 피벗 소거; 계수를 4 − nd 로 본다)
+function bmNull(M, q, nd){
+  const A = M.map((r, i) => r.map((v, j) => i === j ? zS(v, q) : v)), col = [0, 1, 2, 3], rk = 4 - nd;
+  for(let c = 0; c < rk; c++){ let pr = c, pc = c, best = -1; for(let i = c; i < 4; i++) for(let j = c; j < 4; j++){ const v = zAbs(A[i][j]); if(v > best){ best = v; pr = i; pc = j; } }
+    if(pr !== c) [A[pr], A[c]] = [A[c], A[pr]]; if(pc !== c){ for(let i = 0; i < 4; i++) [A[i][pc], A[i][c]] = [A[i][c], A[i][pc]]; [col[pc], col[c]] = [col[c], col[pc]]; }
+    if(best < 1e-300) continue; for(let i = 0; i < 4; i++){ if(i === c) continue; const f = zD(A[i][c], A[c][c]); for(let j = c; j < 4; j++) A[i][j] = zS(A[i][j], zM(f, A[c][j])); } }
+  const out = []; for(let f = rk; f < 4; f++){ const v = [BM_0, BM_0, BM_0, BM_0]; v[col[f]] = BM_1; for(let c = 0; c < rk; c++) v[col[c]] = zAbs(A[c][c]) < 1e-300 ? BM_0 : zK(zD(A[c][f], A[c][c]), -1); out.push(v); }
+  return out;
+}
+// 한 매질의 모드: {F: 4×4 (열 0, 1 = 아래로 가는 것; 2, 3 = 위로 가는 것), q: [4]}
+function bmModes(Tn, xi){
+  const x2 = xi*xi;
+  if(Tn.iso){ const e = Tn.iso; let q = zSqrt({re:e.re - x2, im:e.im}); if(q.im < 0 || (q.im === 0 && q.re < 0)) q = zK(q, -1); if(zAbs(q) < 1e-12) q = BM_Z(1e-12, 1e-12);
+    const y = zD(e, q), ny = zK(y, -1), nq = zK(q, -1); return {F:[[BM_1, BM_0, BM_1, BM_0], [y, BM_0, ny, BM_0], [BM_0, BM_1, BM_0, BM_1], [BM_0, q, BM_0, nq]], q:[q, q, nq, nq], iso:true}; }
+  const e = Tn.e, iz = zD(BM_1, e[2][2]), X = BM_Z(xi), m = (a, b) => zM(zM(a, b), iz);
+  const D = [[zK(zM(X, zM(e[2][0], iz)), -1), zS(BM_1, zK(iz, x2)), zK(zM(X, zM(e[2][1], iz)), -1), BM_0],
+             [zS(e[0][0], m(e[0][2], e[2][0])), zK(zM(X, zM(e[0][2], iz)), -1), zS(e[0][1], m(e[0][2], e[2][1])), BM_0],
+             [BM_0, BM_0, BM_0, BM_1],
+             [zS(e[1][0], m(e[1][2], e[2][0])), zK(zM(X, zM(e[1][2], iz)), -1), zS(zS(e[1][1], BM_Z(x2)), m(e[1][2], e[2][1])), BM_0]];
+  // 특성 다항식 (Faddeev–LeVerrier)
+  const mm = (A, B) => A.map(r => B[0].map((_, j) => { let s = BM_0; for(let k = 0; k < 4; k++) s = zA(s, zM(r[k], B[k][j])); return s; })), tr = A => zA(zA(A[0][0], A[1][1]), zA(A[2][2], A[3][3])), sh = (A, c) => A.map((r, i) => r.map((v, j) => i === j ? zA(v, c) : v));
+  const c3 = zK(tr(D), -1), M2 = mm(D, sh(D, c3)), c2 = zK(tr(M2), -0.5), M3 = mm(D, sh(M2, c2)), c1 = zK(tr(M3), -1/3), M4 = mm(D, sh(M3, c1)), c0 = zK(tr(M4), -0.25), qs = bmQuartic([c0, c1, c2, c3]);
+  // 가까운 근끼리 묶어 고유벡터를 구한다
+  const used = [false, false, false, false], vec = [], sc = Math.max(1, ...qs.map(zAbs));
+  for(let i = 0; i < 4; i++){ if(used[i]) continue; const grp = [i]; for(let j = i + 1; j < 4; j++) if(!used[j] && zAbs(zS(qs[i], qs[j])) < 1e-6*sc) grp.push(j); grp.forEach(j => used[j] = true);
+    let qm = BM_0; for(const j of grp) qm = zA(qm, qs[j]); qm = zK(qm, 1/grp.length); const nd = Math.min(grp.length, 2), V = bmNull(D, qm, nd);
+    for(let k = 0; k < grp.length; k++) vec.push({q:qm, v:V[k % nd]}); }
+  // 아래로 가는 것: Im q > 0;  Im q ≈ 0 이면 Poynting S_z = Re(E_x h_y* + E_y(−h_x)*) > 0
+  for(const o of vec){ const v = o.v, sz = v[0].re*v[1].re + v[0].im*v[1].im + v[2].re*v[3].re + v[2].im*v[3].im; o.key = Math.abs(o.q.im) > 1e-9*sc ? o.q.im : 1e-12*Math.sign(sz || o.q.re); }
+  vec.sort((a, b) => b.key - a.key); const F = [0, 1, 2, 3].map(i => vec.map(o => o.v[i]));
+  return {F, q:vec.map(o => o.q)};
+}
+// 구조 S (mlParse) 의 반사 Jones 와 투과.  돌려주는 것: {J:{rpp, rps, rsp, rss}, Rp, Rs, Tp, Ts} 또는 null
+function bmStack(S, w, th, sc){
+  const ea = S.amb ? mlEps(S.amb.m, w) : BM_1, na = Math.sqrt(ea.re), xi = na*Math.sin(th), k0 = 2*Math.PI*w, Ls = S.layers;
+  let below = bmModes(bmTensor(S.sub, w), xi), R = [[BM_0, BM_0], [BM_0, BM_0]]; const chain = [];          // chain: 위에서 아래로 곱할 2×2 들 (투과)
+  const step = up => {          // 경계: F_up [f; b] = (F_below,아래 + F_below,위 R) f_below
+    const G = [0, 1, 2, 3].map(i => [0, 1].map(j => zA(below.F[i][j], zA(zM(below.F[i][2], R[0][j]), zM(below.F[i][3], R[1][j]))))), X = bmSolve(up.F.map(r => r.slice()), G); if(!X) return false;
+    const det = zS(zM(X[0][0], X[1][1]), zM(X[0][1], X[1][0])); if(zAbs(det) < 1e-300) return false;
+    const Ai = [[zD(X[1][1], det), zK(zD(X[0][1], det), -1)], [zK(zD(X[1][0], det), -1), zD(X[0][0], det)]];
+    R = [0, 1].map(i => [0, 1].map(j => zA(zM(X[2 + i][0], Ai[0][j]), zM(X[2 + i][1], Ai[1][j])))); chain.push(Ai); return true; };
+  for(let n = Ls.length - 1; n >= 0; n--){ const d = Ls[n].d*(sc || 1); if(!(d > 0)) continue; const M = bmModes(bmTensor(Ls[n], w), xi); if(!step(M)) return null;
+    const pf = [0, 1].map(j => zPhase(M.q[j], k0*d)), pb = [0, 1].map(j => zPhase(zK(M.q[2 + j], -1), k0*d));          // 아래로: exp(i k₀ q d), 위로 (바닥 → 꼭대기): exp(−i k₀ q d) — 둘 다 크기 ≤ 1
+    R = [0, 1].map(i => [0, 1].map(j => zM(zM(pb[i], R[i][j]), pf[j]))); chain.push([[pf[0], BM_0], [BM_0, pf[1]]]); below = M; }
+  const A = bmModes({iso:ea}, xi); if(!step(A)) return null;
+  const c = A.q[0].re/na, J = {rpp:zK(R[0][0], -1), rps:zK(R[0][1], -1/c), rsp:zK(R[1][0], c), rss:R[1][1]};          // p 의 나가는 방향: 이 프로그램의 r_p = −(E_x 의 비)  →  r_pp = −R₁₁, r_ps = −R₁₂/cos θ, r_sp = cos θ·R₂₁
+  let Tm = [[BM_1, BM_0], [BM_0, BM_1]]; for(let k = chain.length - 1; k >= 0; k--){ const B = chain[k]; Tm = [0, 1].map(i => [0, 1].map(j => zA(zM(B[i][0], Tm[0][j]), zM(B[i][1], Tm[1][j])))); }
+  const sub = bmModes(bmTensor(S.sub, w), xi), flux = j => { const v = [0, 1, 2, 3].map(i => zA(zM(sub.F[i][0], Tm[0][j]), zM(sub.F[i][1], Tm[1][j]))); return v[0].re*v[1].re + v[0].im*v[1].im + v[2].re*v[3].re + v[2].im*v[3].im; };
+  const ip = zD(ea, A.q[0]).re, is = A.q[0].re, a2 = zAbs2;
+  return {J, Rp:a2(J.rpp) + a2(J.rsp), Rs:a2(J.rss) + a2(J.rps), Tp:flux(0)/ip, Ts:flux(1)/is};
+}
+// Euler 각 (°; z 둘레 φ → 새 x 둘레 θ → 새 z 둘레 ψ): 주축 좌표의 성분 → 실험실 좌표.  ε_lab = A ε_주축 Aᵀ
+function bmRot(v){ const [f, t, p] = v.map(x => x*Math.PI/180), cf = Math.cos(f), sf = Math.sin(f), ct = Math.cos(t), st = Math.sin(t), cp = Math.cos(p), sp = Math.sin(p);
+  return [[cf*cp - sf*ct*sp, -cf*sp - sf*ct*cp, sf*st], [sf*cp + cf*ct*sp, -sf*sp + cf*ct*cp, -cf*st], [st*sp, st*cp, ct]]; }
 function mlAt(S, w, th){
   const V = S.amb ? mlEps(S.amb.m, w) : {re:1, im:0}, eps = S.layers.map(l => mlEps(l.m, w)), d = S.layers.map(l => l.d), es = mlEps(S.sub.m, w);          // v149: V = 입사 매질의 ε (없으면 진공)
   if(S.amb && (Math.abs(V.im) > 1e-12 || !(V.re > 0))) return {coh:S.sub.mode !== "incoh", eps, es, ea:V, bad:true};          // 흡수 있는 입사 매질: 계산하지 않는다
+  if(S.aniso){ const o = {coh:true, eps, es, ea:V, aniso:true}, b = bmStack(S, w, th, 1); if(!b) return {...o, bad:true};          // v173: Berreman 4×4.  eps, es 는 주축 밖의 값 (등방 부분) — 그림의 ε 표시에만 쓴다
+    o.Rp = b.Rp; o.Rs = b.Rs; o.Tp = b.Tp; o.Ts = b.Ts; o.rp = b.J.rpp; o.rs = b.J.rss; o.J = b.J; o.dS = mlAng(o.rs); o.dP = mlAng(o.rp);
+    const rho = zD(o.rp, o.rs), psi = Math.atan(zAbs(rho)); let de = Math.atan2(rho.im, rho.re)*180/Math.PI; if(de < 0) de += 360; o.psi = psi*180/Math.PI; o.del = de; o.N = Math.cos(2*psi); o.C = Math.sin(2*psi)*Math.cos(de*Math.PI/180); o.S = Math.sin(2*psi)*Math.sin(de*Math.PI/180); return o; }
   const s2 = V.re*Math.sin(th)**2, F = mlTM(w, eps, d, V, es, s2), o = {coh:S.sub.mode !== "incoh", eps, es, ea:V};
   for(const pol of ["s", "p"]){
     const f = F[pol], sg = pol === "p" ? -1 : 1; let r = f.r, R, Tr;
@@ -17600,6 +17750,8 @@ function mlDocOf(text){
       for(const t of a){ const l = t.toLowerCase(), q = len(t); if(["semi","incoh","coh","noback"].includes(l)) cur.mode = l === "noback" ? "semi" : l; else if(q && /[0-9]/.test(t[0])){ cur.d = q[0]; cur.du = q[1] || "mm"; } else nm.push(t); }
       cur.name = nm.join(" "); D.push(cur); continue; }
     if(!cur){ continue; }
+    // v173: axis · euler · field 줄이나 wc= 가 있는 층은 카드로 풀지 않고 줄을 그대로 둔다 (순서가 뜻을 가진다)
+    cur.lines = cur.lines || []; if(cur.raw || key === "axis" || key === "euler" || key === "field" || /(^|[\s,;])wc=/i.test(line)){ if(!cur.raw){ cur.raw = cur.lines.slice(); cur.einf = ""; cur.terms = []; cur.tolo = ""; cur.base = {t:"none", v:""}; cur.extra = []; } cur.raw.push(line); continue; } cur.lines.push(line);
     if(key === "einf") cur.einf = a[0] ?? "";
     else if(key === "d"){ if(o.sdc !== undefined) cur.terms.push({t:"Ds", v:[o.sdc, o.g ?? ""]}); else if(o.rho !== undefined) cur.terms.push({t:"Dr", v:[o.rho, o.g ?? ""]}); else cur.terms.push({t:"Dw", v:[o._[0] ?? "", o._[1] ?? ""]}); }
     else if(key === "l") cur.terms.push({t:"L", v:[a[0] ?? "", a[1] ?? "", a[2] ?? ""]});
@@ -17620,6 +17772,7 @@ function mlTextOf(D){
   const L = [];
   for(const b of D){
     L.push(b.kind === "amb" ? `ambient ${b.name || "ambient"}` : b.kind === "layer" ? `layer ${b.name || "layer"} ${b.d === "" ? 0 : b.d}${b.du}` : `substrate ${b.name || "substrate"} ${b.mode}` + (b.mode !== "semi" ? ` ${b.d === "" ? 0.5 : b.d}${b.du}` : ""));
+    if(b.raw){ for(const x of b.raw) L.push((/^(axis|euler|field)\b/i.test(x) ? "  " : b.raw.some(y => /^axis\b/i.test(y)) ? "    " : "  ") + x); continue; }          // v173
     const t = b.base.t;
     if(t === "preset") L.push("  preset " + b.base.v); else if(t === "file") L.push("  file " + b.base.v); else if(t === "ma") L.push("  model A"); else if(t === "msub") L.push("  model sub");
     else if(t === "nk") L.push("  nk " + (b.base.v.trim() || "1 0")); else if(t === "vac") L.push("  vac");
@@ -17666,6 +17819,7 @@ function mlRender(){
     if(b.tolo || b.showTolo) h += `<div class="mlr"><label>${mlHtml(T("TO–LO 표: 한 줄에 ω_TO γ_TO ω_LO γ_LO (cm^{−1})", "TO–LO table: ω_TO γ_TO ω_LO γ_LO per line (cm^{−1})"))}</label></div><textarea data-f="tolo" rows="${Math.min(8, Math.max(3, b.tolo.split("\n").length + 1))}" spellcheck="false">${esc(b.tolo)}</textarea>`;
     h += `<div class="mlr"><select data-f="addterm" data-re="1" style="flex:1 1 0"><option value="">${T("+ 항 추가…", "+ Add a term…")}</option>${Object.keys(ML_TERMS).map(k => `<option value="${k}">${T(ML_TERMS[k].ko, ML_TERMS[k].en)}</option>`).join("")}${b.tolo || b.showTolo ? "" : `<option value="tolo">${T("TO–LO 표 (인수분해 모형)", "TO–LO table (factorised model)")}</option>`}</select></div>`;
     if(b.extra.length) h += `<div class="note" style="color:#c0392b">${T("읽지 못한 줄", "lines not understood")}: ${b.extra.map(esc).join(" / ")}</div>`;
+    if(b.raw) h += `<div class="note">${T("이방성 · 자기장 층 (axis · euler · field · wc=): 재료는 글에서 고친다 — 이 카드의 재료 칸은 쓰이지 않는다.", "Anisotropic or magnetised layer (axis · euler · field · wc=): edit the material in the text — the material fields of this card are not used.")}<pre style="margin:4px 0 0;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap">${b.raw.map(esc).join("\n")}</pre></div>`;
     h += `</div></div>`;
   });
   host.innerHTML = h;
@@ -17962,7 +18116,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v172); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v173); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -18278,7 +18432,7 @@ function emSample(ctx, w, th, B, sc, o){
   }
   let J0;
   if(ctx.kind === "A") J0 = jonesAt(w, B, ctx.m.epsinf, ctx.m.list, ctx.m.lors, Math.sin(th));
-  else { const S = sc === 1 ? ctx.S : {...ctx.S, layers:ctx.S.layers.map(l => ({...l, d:l.d*sc}))}, q = mlAt(S, w, th); J0 = q.rs && q.rp ? {rpp:q.rp, rss:q.rs, rps:{re:0, im:0}, rsp:{re:0, im:0}} : null; }
+  else { const S = sc === 1 ? ctx.S : {...ctx.S, layers:ctx.S.layers.map(l => ({...l, d:l.d*sc}))}, q = mlAt(S, w, th); J0 = q.J ? q.J : q.rs && q.rp ? {rpp:q.rp, rss:q.rs, rps:{re:0, im:0}, rsp:{re:0, im:0}} : null; }
   if(!J0) return null;
   const J = emConvJ(J0), a = J.rpp, b = J.rss;
   return {M:emMueller(J), c:[a.re*a.re + a.im*a.im, b.re*b.re + b.im*b.im, a.re*b.re + a.im*b.im, a.im*b.re - a.re*b.im], J};
@@ -18304,7 +18458,7 @@ function emPoint(ctx, x, u, o){
   const r = {J:single && !incoh ? J : null, M, psi:0.5*Math.acos(Math.min(1, Math.max(-1, N)))*D, del, N, C, S, Cb:fb*C, Sb:fb*S, dep:Math.max(0, 1 - P2), pidx:Math.sqrt(Math.max(0, (q - M[0]*M[0])/(3*M[0]*M[0]))), mix, avg:!single || incoh};
   if(!single && !incoh && o.split){ const s0 = emSample(ctx, emToW(x, u), Math.min(89.99, Math.max(0, o.thDeg))*Math.PI/180, B, 1, o);          // 평균 없는 값 (N_0, C_0, S_0): D 의 분배 N_0² − N², C_0² − C², S_0² − S² (합 = D)
     if(s0){ const m0 = (s0.c[0] + s0.c[1])/2; r.N0 = (s0.c[1] - s0.c[0])/(2*m0); r.C0 = s0.c[2]/m0; r.S0 = s0.c[3]/m0; } }
-  if(mix && r.J){ const ang = z => { let d = Math.atan2(z.im, z.re)*D; if(d < 0) d += 360; return d; }, a = zD(r.J.rps, r.J.rpp), b = zD(r.J.rsp, r.J.rss); r.psiPS = Math.atan(zAbs(a))*D; r.delPS = ang(a); r.psiSP = Math.atan(zAbs(b))*D; r.delSP = ang(b); }      // A_ps = r_ps/r_pp, A_sp = r_sp/r_ss
+  if(mix && r.J){ const ang = z => { let d = Math.atan2(z.im, z.re)*D; if(d < 0) d += 360; return d; }, a = zD(r.J.rsp, r.J.rpp), b = zD(r.J.rps, r.J.rss); r.psiPS = Math.atan(zAbs(a))*D; r.delPS = ang(a); r.psiSP = Math.atan(zAbs(b))*D; r.delSP = ang(b); }      // v173 — WVASE 의 정의 (매뉴얼 식 6.2): A_ps = 「p 가 s 로」/「p 가 p 로」 = r_sp/r_pp, A_sp = 「s 가 p 로」/「s 가 s 로」 = r_ps/r_ss  (WVASE 의 R_ps 는 들어감 → 나옴 순서; 이 프로그램의 r_ps 는 행렬의 자리 = 나옴, 들어감)
   return r;
 }
 function emContext(src){
@@ -18362,7 +18516,7 @@ function updateM(){
   $b("emP6").style.display = avg ? "" : "none";
   if(avg) mlPlot($b("cvEM6"), [{x, y:Float64Array.from(y.dep, v => 100*v), color:CK, label:"1 − N² − C² − S²"}, ...(mix ? [{x, y:Float64Array.from(y.pidx, v => 100*(1 - v*v)), color:CS, label:"1 − P_Δ²"}] : [])], {x0, x1, title:T("탈편광 (%):  1 − (N² + C² + S²)", "Depolarisation (%):  1 − (N² + C² + S²)"), xlab:XL, ylab:"%", hl:[0]});
   const mixJ = mix && !avg; $b("emP4").style.display = mixJ ? "" : "none";
-  if(mixJ) mlPlot($b("cvEM4"), [{x, y:y.psiPS, color:CS, label:"Ψ_ps"}, {x, y:y.psiSP, color:CP, label:"Ψ_sp"}], {x0, x1, title:T("편광 섞임: tan Ψ_ps = |r_ps/r_pp|,  tan Ψ_sp = |r_sp/r_ss|  (°)", "Polarisation mixing: tan Ψ_ps = |r_ps/r_pp|,  tan Ψ_sp = |r_sp/r_ss|  (°)"), xlab:XL, ylab:"Ψ_ps, Ψ_sp (°)", hl:[0]});
+  if(mixJ) mlPlot($b("cvEM4"), [{x, y:y.psiPS, color:CS, label:"Ψ_ps"}, {x, y:y.psiSP, color:CP, label:"Ψ_sp"}], {x0, x1, title:T("편광 섞임 (WVASE 의 A_ps, A_sp): tan Ψ_ps = |r_sp/r_pp| (p → s),  tan Ψ_sp = |r_ps/r_ss| (s → p)  (°)", "Polarisation mixing (A_ps, A_sp of WVASE): tan Ψ_ps = |r_sp/r_pp| (p → s),  tan Ψ_sp = |r_ps/r_ss| (s → p)  (°)"), xlab:XL, ylab:"Ψ_ps, Ψ_sp (°)", hl:[0]});
   const names = Array.from({length:16}, (_, k) => k === 0 ? "M11" : "m" + ((k >> 2) + 1) + ((k & 3) + 1));
   emGrid($b("cvEMM"), x, MM, {x0, x1, names, xlab:XL.replace(/\^\{−1\}/, "⁻¹"), title:T(`뮬러 행렬 — M11 은 편광 없는 빛의 반사율, 나머지는 mij = Mij/M11.  칸마다 세로 범위가 다르다 (오른쪽 위에 최소 … 최대).  ${cvn.replace("e^(", "exp(")}`, `Mueller matrix — M11 is the reflectance for unpolarised light; the others are mij = Mij/M11.  Each cell has its own vertical range (minimum … maximum at the upper right).  ${cvn.replace("e^(", "exp(")}`)});
   if(!EM_DRAWN){ EM_DRAWN = true; setTimeout(updateM, 120); }      // 첫 그림은 글꼴이 준비되기 전일 수 있어 (굵은 글씨·한글이 대체 글꼴로 찍힘) 한 번 더 그린다
@@ -18394,7 +18548,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v172)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v173)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -19000,7 +19154,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v172); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v173); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
