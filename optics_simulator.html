@@ -321,7 +321,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v188</span>
+  <span class="ver" id="appVer">v190</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -338,6 +338,7 @@ document.documentElement.style.setProperty("--z", UIZ);
   <button id="tabL">Multilayer</button>
   <button id="tabM">Ellipsometry</button>
   <button id="tabN">Fit</button>
+  <button id="tabQ">Model Screening</button>
   <button id="tabR">Grating (RCWA)</button>
   <i class="tsep"></i>
   <button id="tabS">Spectra</button>
@@ -1335,6 +1336,60 @@ document.documentElement.style.setProperty("--z", UIZ);
     <div class="r0panel"><canvas id="cvG2"></canvas></div>
     <div class="r0panel"><canvas id="cvG3"></canvas></div>
     <div class="r0panel"><canvas id="cvG4"></canvas></div>
+  </div>
+</main>
+</div>
+<!-- ═════════════ TAB Q : Model Screening (v189) ═════════════ -->
+<div class="app" id="pageQ" style="display:none">
+<aside>
+  <h1 data-en="Model screening">모형 가려내기</h1>
+  <div class="sub open" data-en="Takes the reflectance <span class=&quot;tx&quot;>R(\omega)</span> and the transport data <span class=&quot;tx&quot;>\rho _{xx}(B)</span>, <span class=&quot;tx&quot;>\rho _{xy}(B)</span> together, anchors them to the DC conductivity (<span class=&quot;tx&quot;>\sum _{j}\sigma _{j} = \sigma _{\mathrm{DC}} = 1/\rho _{xx}(0)</span>) and rules hypotheses out in the order “one Drude → signs → mobilities → two Drude → three”. Normal incidence, bulk, <span class=&quot;tx&quot;>B \parallel  z</span>, current <span class=&quot;tx&quot;>\parallel  x</span>, convention <span class=&quot;tx&quot;>e^{-i\omega t}</span>. <a href=&quot;#m-Q-en&quot; class=&quot;morelink&quot;>More</a>">반사율 <span class="tx">R(\omega)</span> 와 수송 <span class="tx">\rho _{xx}(B)</span>, <span class="tx">\rho _{xy}(B)</span> 를 함께 놓고, 직류 전도도를 닻 (<span class="tx">\sum _{j}\sigma _{j} = \sigma _{\mathrm{DC}} = 1/\rho _{xx}(0)</span>) 으로 삼아 「Drude 하나 → 부호 → 이동도 → Drude 둘 → 셋」 의 차례로 가설을 가려낸다. 수직 입사 · 벌크, <span class="tx">B \parallel  z</span>, 전류 <span class="tx">\parallel  x</span>, 규약 <span class="tx">e^{-i\omega t}</span>. <a href="#m-Q-ko" class="morelink">자세히</a></div>
+  <div class="sec">
+    <h2 data-en="Data">데이터</h2>
+    <div class="row"><label data-en="Reflectance">반사율</label>
+      <select id="msRsrc"><option value="50" data-en="Built-in R_abs 50 K">내장 R_abs 50 K</option><option value="300" data-en="Built-in R_abs 300 K">내장 R_abs 300 K</option><option value="file" data-en="File">파일</option></select></div>
+    <div class="row" id="msRfileRow" style="display:none"><label data-en="File (ω, R)">파일 (ω, R)</label><input type="file" id="msRfile" accept=".txt,.dat,.csv,.tsv"></div>
+    <div class="row"><label data-en="Transport">수송</label>
+      <select id="msTsrc"><option value="emb" data-en="Built-in ρxx, ρxy (10 K)">내장 ρxx, ρxy (10 K)</option><option value="file" data-en="File">파일</option></select></div>
+    <div class="row" id="msTfileRow" style="display:none"><label data-en="File (B, ρxx, ρxy)">파일 (B, ρxx, ρxy)</label><input type="file" id="msTfile" accept=".txt,.dat,.csv,.tsv"></div>
+    <div class="row"><label data-en="ω range">ω 구간</label><input type="number" id="msW0" value="130" step="10" min="0"><span style="font-size:11px;color:var(--dim)">–</span><input type="number" id="msW1" value="" step="10" min="0" placeholder="—"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="note" data-en="Reflectance file: two columns, ω [cm⁻¹] and R. Transport file: three columns, B [T], ρxx and ρxy [μΩ·cm], including the point B = 0. Lines starting with # are skipped. The files stay in this browser.">반사율 파일: 두 열 ω [cm⁻¹], R. 수송 파일: 세 열 B [T], ρxx, ρxy [μΩ·cm] — B = 0 의 점이 있어야 한다. # 로 시작하는 줄은 건너뛴다. 파일은 이 브라우저 밖으로 나가지 않는다.</div>
+  </div>
+  <div class="sec">
+    <h2 data-en="Anchor and model">닻과 모형</h2>
+    <div class="row"><label>σ<sub>DC</sub></label><input type="number" id="msSdc" value="" step="any" min="0" placeholder="1/ρxx(0)"><span style="font-size:11px;color:var(--dim)">(Ω·cm)⁻¹</span></div>
+    <div class="row"><label data-en="ω where absorption is read">흡수를 읽는 ω</label><input type="number" id="msWref" value="" step="any" min="0" placeholder="edge/3"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="row"><label data-en="Interband absorption">띠 사이 흡수</label>
+      <select id="msIb"><option value="tl">Tauc–Lorentz + Lorentz</option><option value="ll">Lorentz + Lorentz</option></select></div>
+    <div class="wc-out" id="msInfo"></div>
+    <div class="note" data-en="Component <span class=&quot;tx&quot;>j</span> is written as <span class=&quot;tx&quot;>(\sigma _{j}, \gamma _{j})</span>: <span class=&quot;tx&quot;>\omega _{p,j}^{2} = Z\sigma _{j}\gamma _{j}</span> (<span class=&quot;tx&quot;>Z = 59.96 \,\Omega</span>). Transport uses <span class=&quot;tx&quot;>(\sigma _{j}, \mu _{j})</span> and a sign. The two are linked by the mass <span class=&quot;tx&quot;>m_{j}^{*}/m_{e} = 9336/(\mu _{j}\gamma _{j})</span> (<span class=&quot;tx&quot;>\mu</span> in <span class=&quot;tx&quot;>\mathrm{cm}^{2}/\mathrm{Vs}</span>).">성분 <span class="tx">j</span> 를 <span class="tx">(\sigma _{j}, \gamma _{j})</span> 로 적는다: <span class="tx">\omega _{p,j}^{2} = Z\sigma _{j}\gamma _{j}</span> (<span class="tx">Z = 59.96 \,\Omega</span>). 수송은 <span class="tx">(\sigma _{j}, \mu _{j})</span> 와 부호. 둘을 잇는 것은 질량 <span class="tx">m_{j}^{*}/m_{e} = 9336/(\mu _{j}\gamma _{j})</span> (<span class="tx">\mu</span> 는 <span class="tx">\mathrm{cm}^{2}/\mathrm{Vs}</span>).</div>
+  </div>
+  <div class="sec">
+    <h2 data-en="Alternative and temperature check">대안과 온도 대조</h2>
+    <div class="row"><label data-en="Temperature of R">반사율의 온도</label><input type="number" id="msT1" value="50" step="1" min="0"><span style="font-size:11px;color:var(--dim)">K</span></div>
+    <div class="row"><label data-en="Second reflectance">둘째 반사율</label>
+      <select id="msR2src"><option value="300" data-en="Built-in R_abs 300 K">내장 R_abs 300 K</option><option value="50" data-en="Built-in R_abs 50 K">내장 R_abs 50 K</option><option value="file" data-en="File">파일</option><option value="none" data-en="None">없음</option></select></div>
+    <div class="row" id="msR2fileRow" style="display:none"><label data-en="File (ω, R)">파일 (ω, R)</label><input type="file" id="msR2file" accept=".txt,.dat,.csv,.tsv"></div>
+    <div class="row"><label data-en="Its temperature">그 온도</label><input type="number" id="msT2" value="300" step="1" min="0"><span style="font-size:11px;color:var(--dim)">K</span></div>
+    <div class="row"><label>σ<sub>DC</sub> (<span data-en="second">둘째</span>)</label><input type="text" id="msSdc2" value="1.84e4"><span style="font-size:11px;color:var(--dim)">(Ω·cm)⁻¹</span></div>
+    <div class="note" data-en="Row 6: the same reflectance fitted without a broad component, with a scattering rate of the narrow component that switches on above <span class=&quot;tx&quot;>\Omega _{0}</span> (Einstein mode, <span class=&quot;tx&quot;>T = 0</span>). Row 7: with a reflectance at a second temperature, how much the effective mid-infrared <span class=&quot;tx&quot;>\gamma</span> and the broad component change with temperature, compared with what phonon scattering would give (<span class=&quot;tx&quot;>\coth (\Omega _{0}/2k_{B}T)</span>, DC <span class=&quot;tx&quot;>2\pi \lambda k_{B}T</span>). <a href=&quot;#m-Q-en&quot; class=&quot;morelink&quot;>More</a>">6 째 줄: 넓은 성분 없이, 좁은 성분의 산란율이 <span class="tx">\Omega _{0}</span> 위에서 켜지는 모형 (Einstein 모드, <span class="tx">T = 0</span>) 으로 같은 반사율을 맞춘다. 7 째 줄: 둘째 온도의 반사율이 있으면 중적외의 유효 <span class="tx">\gamma</span> 와 넓은 성분이 온도에 따라 얼마나 변하는지, 그 산란이 포논일 때의 예측 (<span class="tx">\coth (\Omega _{0}/2k_{B}T)</span>, 직류 <span class="tx">2\pi \lambda k_{B}T</span>) 과 견준다. <a href="#m-Q-ko" class="morelink">자세히</a></div>
+  </div>
+  <div class="sec">
+    <h2 data-en="Verdict">판정</h2>
+    <div class="row"><label data-en="Rule-out factor (1–3)">탈락 배수 (1 – 3)</label><input type="number" id="msK" value="3" step="0.5" min="1.1"></div>
+    <div class="row"><label data-en="Fit factor (4, 5)">맞음 배수 (4 · 5)</label><input type="number" id="msK2" value="1.5" step="0.1" min="1.05"></div>
+    <div class="note" data-en="In steps 1–3 a model is ruled out when its residual exceeds this multiple of the model it is compared with. In steps 4 and 5 “fits” means within the second multiple of the minimum. These are conventions, not physics: change them and see whether the verdicts stay.">1 – 3 단계는 잔차가 견주는 모형의 이 배수를 넘으면 탈락. 4 · 5 단계는 최솟값의 둘째 배수 안을 「맞는다」 로 본다. 물리가 아니라 약속이므로 바꿔 가며 판정이 그대로인지 볼 것.</div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="msRunBtn" data-en="Run">실행</button><span id="msProg" style="font-size:11px;color:var(--dim)"></span></div>
+    <div class="row"><button class="btn" id="msSave" data-en="Save the result (.txt)">결과 저장 (.txt)</button></div>
+  </div>
+</aside>
+<main>
+  <div class="readout" id="msOut"></div>
+  <div id="mswrap">
+    <div class="r0panel"><canvas id="cvMS1"></canvas></div>
+    <div class="r0panel"><canvas id="cvMS2"></canvas></div>
+    <div class="r0panel"><canvas id="cvMS3"></canvas></div>
+    <div class="r0panel"><canvas id="cvMS4"></canvas></div>
   </div>
 </main>
 </div>
@@ -4353,6 +4408,7 @@ substrate s semi
 <tr><td><span class="ui">Spectra</span></td><td>측정 스펙트럼 여러 개 (Bruker OPUS 파일 그대로, 또는 2열 텍스트) 를 겹쳐 그리고, 골라내고, 평균 — 시료에 대한 가정 없음</td><td><a href="#m-S-ko">→</a></td></tr>
 <tr><td><span class="ui">Reflectivity Merge</span></td><td>측정 구간 병합, 레벨 정합, 금 기준거울 보정 → 절대반사율</td><td><a href="#m-B-ko">→</a></td></tr>
 <tr><td><span class="ui">KK Transform</span></td><td><span class="tx">R(\omega) \to  \theta  \to  \sigma _{1}</span>, <span class="tx">\sigma _{2}</span>; 외삽 진단; 온도 시리즈 spectral weight</td><td><a href="#m-D-ko">→</a></td></tr>
+<tr><td><span class="ui">Model Screening</span></td><td>반사율 + 수송을 직류 전도도에 묶어 가설 (Drude 의 수 · 부호 · 이동도) 을 단계마다 가려낸다</td><td><a href="#m-Q-ko">→</a></td></tr>
 <tr><td><span class="ui">Extended Drude</span></td><td>복소 전도도 → 산란율 <span class="tx">1/\tau (\omega)</span>, 질량 증강 <span class="tx">m^{*}(\omega)/m_{b}</span> — Multilayer 의 한 층, KK 결과, 붙여 넣은 <span class="tx">\sigma</span> 또는 <span class="tx">\varepsilon</span></td><td><a href="#m-X-ko">→</a></td></tr>
 <tr><td><span class="ui">Gating</span></td><td>게이트 전압 → 면전하 → 차폐 깊이 → <span class="tx"><span class="tx">n</span></span>, <span class="tx">\omega _{p}</span>, <span class="tx">\sigma _{\mathrm{DC}}</span> 변화</td><td><a href="#m-G-ko">→</a></td></tr>
 <tr><td><span class="ui">Formulas &amp; Constants</span></td><td>규약, 상수, 유도, 다른 프로그램과의 규약 대응, 실시간 검산</td><td>—</td></tr>
@@ -5559,6 +5615,57 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <li>합성 데이터로 만든 시험 시리즈와 RefFIT 벤치마크 결과는 결정 기록에 있다.</li>
 </ul>
 </section>
+<section id="m-Q-ko">
+<h2>Model Screening — 모형 가려내기</h2>
+<p>반사율 <span class="tx">R(\omega)</span> (수직 입사 · 벌크) 와 수송 <span class="tx">\rho _{xx}(B)</span>, <span class="tx">\rho _{xy}(B)</span> (<span class="tx">B \parallel  z</span>, 전류 <span class="tx">\parallel  x</span>) 를 함께 놓고, 직류 전도도를 닻으로 삼아 가설을 하나씩 줄인다. 최종 파라미터를 정하는 곳이 아니라 「무엇이 안 되는지」 를 수로 보이는 곳이다 — 파라미터는 RefFIT 에서 정한다.</p>
+<h3>적는 법</h3>
+<p>성분 <span class="tx">j</span> 를 직류 전도도 <span class="tx">\sigma _{j}</span> 와 폭 <span class="tx">\gamma _{j}</span> 로 적는다 (<span class="tx">Z = 59.96 \,\Omega</span>):</p>
+<div class="eq"><span class="tx txd">\omega _{p,j}^{2} = Z\sigma _{j}\gamma _{j},\qquad \varepsilon (\omega) = \varepsilon _{b}(\omega) - \sum _{j}\frac{Z\sigma _{j}\gamma _{j}}{\omega ^{2} + i\omega \gamma _{j}},\qquad \sum _{j}\sigma _{j} = \sigma _{\mathrm{DC}} = \frac{1}{\rho _{xx}(0)}</span></div>
+<p><span class="tx">\varepsilon _{b}</span> 는 띠 사이 흡수 (Tauc–Lorentz + Lorentz, 또는 Lorentz 둘) 와 <span class="tx">\varepsilon _{\infty}</span>. 수송은 등방 띠의 합 (부호를 넣은 이동도 <span class="tx">m_{j} = s_{j}\mu _{j}</span>):</p>
+<div class="eq"><span class="tx txd">\sigma _{xx} + i\sigma _{xy} = \sum _{j}\frac{\sigma _{j}}{1 - i m_{j}B},\qquad \rho _{xx} = \operatorname{Re}\frac{1}{\sigma _{xx} + i\sigma _{xy}},\qquad \rho _{xy} = -\operatorname{Im}\frac{1}{\sigma _{xx} + i\sigma _{xy}}</span></div>
+<h3>단계</h3>
+<table><tr><th>#</th><th>가설</th><th>계산</th><th>근거가 되는 수</th></tr>
+<tr><td>1</td><td>Drude 하나</td><td><span class="tx">\gamma</span> 를 <span class="tx">\omega _{p}^{2}/(Z\sigma _{\mathrm{DC}})</span> 에 묶고 <span class="tx">R(\omega)</span> 를 맞춘다</td><td>edge 아래의 <span class="tx">1 - R</span> (모형 / 실측), <span class="tx">\gamma</span> 를 풀었을 때의 <span class="tx">\sigma _{\mathrm{DC}}</span></td></tr>
+<tr><td>2</td><td>두 띠가 같은 부호</td><td>같은 부호 · 반대 부호 2-띠를 <span class="tx">\rho _{xx}</span>, <span class="tx">\rho _{xy}</span> 에</td><td>잔차, MR</td></tr>
+<tr><td>3</td><td>반대 부호, 이동도 같음</td><td><span class="tx">\mu</span> 를 묶은 것과 푼 것</td><td><span class="tx">\rho _{xy}</span> 의 잔차</td></tr>
+<tr><td>4</td><td>Drude 둘 (닻)</td><td>몫 <span class="tx">f = \sigma _{e}/\sigma _{\mathrm{DC}}</span> 를 <span class="tx">10^{-6}</span> 에서 <span class="tx">1 - 10^{-6}</span> 까지 훑는다: 수송은 <span class="tx">(\mu _{e}, \mu _{h})</span>, 반사율은 <span class="tx">(\gamma _{e}, \gamma _{h})</span> 와 <span class="tx">\varepsilon _{b}</span> 를 맞춘다</td><td>두 쪽이 맞는 몫의 구간과 겹치는 점의 수; 아래 부등식</td></tr>
+<tr><td>5</td><td>좁은 전자 + 좁은 정공 + 넓은 성분</td><td>넓은 성분 <span class="tx">(\sigma _{b}, \gamma _{b})</span> 는 반사율의 최적점에서; 수송에서는 자기장에 무관한 전도 <span class="tx">\sigma _{b}</span> 로 넣고 좁은 둘의 몫과 이동도를 맞춘다</td><td>반사율 rms, 수송 잔차</td></tr>
+</table>
+<h3>4 단계의 부등식</h3>
+<p><b>광학.</b> edge 아래 (<span class="tx">\varepsilon _{1} < 0</span>, <span class="tx">|\varepsilon _{1}| \gg  1</span>, <span class="tx">\varepsilon _{2} \ll  |\varepsilon _{1}|</span>) 에서 <span class="tx">k \simeq  \sqrt{|\varepsilon _{1}|}</span>, <span class="tx">n \simeq  \varepsilon _{2}/(2\sqrt{|\varepsilon _{1}|})</span> 이므로</p>
+<div class="eq"><span class="tx txd">1 - R = \frac{4n}{(n + 1)^{2} + k^{2}} \simeq  \frac{2\varepsilon _{2}}{\sqrt{|\varepsilon _{1}|}\,(1 + |\varepsilon _{1}|)}</span></div>
+<p>실측 <span class="tx">1 - R</span> 가 그 <span class="tx">\omega</span> 에서 필요한 <span class="tx">\varepsilon _{2}</span> 를 정한다. Drude 하나의 기여는 <span class="tx">\varepsilon _{2,j} = Z\sigma _{j}\gamma _{j}^{2}/[\omega (\omega ^{2} + \gamma _{j}^{2})]</span> — 직류를 맡는 좁은 성분은 거의 내지 못하므로 넓은 성분 <span class="tx">b</span> 가 내야 한다. edge 가 정하는 전체 무게를 <span class="tx">W = \sum _{j}\sigma _{j}\gamma _{j} = \Omega _{p}^{2}/Z</span> 라 하면</p>
+<div class="eq"><span class="tx txd">\frac{\sigma _{b}\gamma _{b}^{2}}{\omega ^{2} + \gamma _{b}^{2}} = Q \equiv  \frac{\varepsilon _{2}\omega}{Z},\qquad \sigma _{b}\gamma _{b} \le  W\quad \Rightarrow \quad \gamma _{b}^{2} - \frac{W}{Q}\gamma _{b} + \omega ^{2} \le  0</span></div>
+<div class="eq"><span class="tx txd">\gamma _{\pm} = \frac{W}{2Q}\left[1 \pm  \sqrt{1 - \frac{4Q^{2}\omega ^{2}}{W^{2}}}\right],\qquad Q \le  \sigma _{b} \le  Q\left(1 + \frac{\omega ^{2}}{\gamma _{-}^{2}}\right),\qquad f_{b} = \frac{\sigma _{b}}{\sigma _{\mathrm{DC}}}</span></div>
+<p><b>수송.</b> 두 띠 <span class="tx">a, b</span> 에 대해 <span class="tx">x_{j} = m_{j}B</span>, <span class="tx">t = f_{a}x_{b} + f_{b}x_{a}</span> 로 두면 (유도: <span class="tx">1/(\sigma _{xx} + i\sigma _{xy})</span> 의 분모를 유리화)</p>
+<div class="eq"><span class="tx txd">\mathrm{MR} = \frac{\rho _{xx}(B)}{\rho _{xx}(0)} - 1 = \frac{f_{a}f_{b}(x_{a} - x_{b})^{2}}{1 + t^{2}},\qquad \frac{\rho _{xy}}{\rho _{xx}(0)} = \frac{(x_{a} + x_{b}) - t(1 - x_{a}x_{b})}{1 + t^{2}}</span></div>
+<p>포화하지 않는 큰 MR 은 <span class="tx">t \approx  0</span> (보상, <span class="tx">n_{a} = n_{b}</span>) 을 요구하고, 그때 이동도가 소거되어</p>
+<div class="eq"><span class="tx txd">\frac{\mathrm{MR}}{[\rho _{xy}/\rho _{xx}(0)]^{2}} = \frac{f_{a}f_{b}}{(f_{a} - f_{b})^{2}} \equiv  r\quad \Rightarrow \quad f_{b} = \frac{1}{2}\left(1 - \frac{1}{\sqrt{1 + 4r}}\right)</span></div>
+<p>가장 큰 자기장의 실측 두 수에서 <span class="tx">f_{b}</span> 가 나온다. 이 값이 광학의 구간 밖이면 Drude 둘로는 양립하지 않는다. 내장 LaSb 데이터에서는 광학이 <span class="tx">f_{b} \lesssim  3 \times  10^{-3}</span>, 수송이 <span class="tx">f_{b} \approx  0.15</span> (전 구간 맞춤 0.3) 이다.</p>
+<h3>대안: 진동수에 의존하는 산란 (6 째 줄)</h3>
+<p>1 · 4 · 5 단계는 <span class="tx">\gamma</span> 가 상수인 Drude 를 가정한다. 그 가정을 풀어, 넓은 성분 없이 좁은 성분 (전자 · 정공을 하나로 묶음) 의 산란율이 진동수에 따라 커진다고 두면</p>
+<div class="eq"><span class="tx txd">\varepsilon (\omega) = \varepsilon _{b}(\omega) - \frac{\Omega _{p}^{2}}{\omega \,[\omega  + M_{1}(\omega) + i(\gamma _{0} + M_{2}(\omega))]},\qquad \gamma _{0} = \frac{\Omega _{p}^{2}}{Z\sigma _{\mathrm{DC}}}</span></div>
+<p><span class="tx">M_{2} = 1/\tau (\omega) - \gamma _{0}</span>, <span class="tx">M_{1} = \omega [m^{*}(\omega)/m - 1]</span>. 에너지 <span class="tx">\Omega _{0}</span>, 결합 <span class="tx">\lambda</span> 의 Einstein 모드 하나, <span class="tx">T = 0</span> 에서 (Allen 의 식 <span class="tx">1/\tau (\omega) = (2\pi /\omega)\int _{0}^{\omega}(\omega  - \Omega)\alpha ^{2}F(\Omega)\,d\Omega</span> 에 <span class="tx">\alpha ^{2}F = (\lambda \Omega _{0}/2)\delta (\Omega  - \Omega _{0})</span> 를 넣고, <span class="tx">M_{1}</span> 은 <span class="tx">M_{2} - M_{2}(\infty)</span> 의 Kramers–Kronig 변환)</p>
+<div class="eq"><span class="tx txd">M_{2}(\omega) = \pi \lambda \Omega _{0}\left(1 - \frac{\Omega _{0}}{\omega}\right)\theta (\omega  - \Omega _{0}),\qquad M_{1}(\omega) = \lambda \Omega _{0}\left[-\ln \left|\frac{\Omega _{0} - \omega}{\Omega _{0} + \omega}\right| + \frac{\Omega _{0}}{\omega}\ln \left|1 - \frac{\omega ^{2}}{\Omega _{0}^{2}}\right|\right]</span></div>
+<p>검산: <span class="tx">\omega  \to  0</span> 에서 <span class="tx">M_{1} \to  \lambda \omega</span> (질량 증강 <span class="tx">1 + \lambda</span>), <span class="tx">\omega  \to  \infty</span> 에서 <span class="tx">M_{2} \to  \gamma _{\infty} = \pi \lambda \Omega _{0}</span>. 맞추는 변수는 <span class="tx">\Omega _{p}, \lambda , \Omega _{0}</span> 와 <span class="tx">\varepsilon _{b}</span>. 이 모형이 「좁은 + 넓은」 만큼 맞으면 <b>반사율 하나로는 둘을 가리지 못한다</b> — 내장 LaSb (50 K) 에서 <span class="tx">\lambda  \approx  0.3</span>, <span class="tx">\Omega _{0} \approx  200 \,\mathrm{cm}^{-1}</span> 로 edge 아래를 오히려 조금 더 잘 맞춘다.</p>
+<h3>온도 대조 (7 째 줄)</h3>
+<p>둘째 온도의 반사율과 그 온도의 <span class="tx">\sigma _{\mathrm{DC}}</span> 를 넣으면 두 온도에서 ① <span class="tx">\sigma</span> 와 <span class="tx">\gamma</span> 를 모두 푼 Drude 하나 (중적외가 보는 「유효 Drude」), ② 닻을 건 「좁은 + 넓은」 을 맞춘다. 그 산란이 포논이라면 Shulga 등의 유한 온도 식의 두 극한이</p>
+<div class="eq"><span class="tx txd">\frac{1}{\tau}(\omega  \to  \infty , T) = \pi \lambda \Omega _{0}\coth \frac{\Omega _{0}}{2k_{B}T},\qquad \frac{1}{\tau}(\omega  \to  0, T) = 2\pi \lambda k_{B}T\left(\frac{x}{\sinh x}\right)^{2},\quad x = \frac{\Omega _{0}}{2k_{B}T}</span></div>
+<p>첫째는 중적외의 유효 <span class="tx">\gamma</span> 가 두 온도 사이에 변해야 하는 배수, 둘째는 둘째 온도의 직류 <span class="tx">\gamma</span> 를 준다 (닻이 주는 좁은 성분의 <span class="tx">\gamma</span> 와 견준다). 예측이 관측의 「탈락 배수」 를 넘으면 포논 해석은 탈락. <b>내장 LaSb:</b> 유효 <span class="tx">\gamma</span> 는 50 K → 300 K 에 약 1.1 배 (포논이면 2.3 배), 직류 <span class="tx">\gamma (300 \,\mathrm{K})</span> 의 예측은 닻이 주는 값의 10 배쯤 — 포논 해석은 맞지 않는다. 넓은 성분의 무게 <span class="tx">\omega _{p,b}</span> 는 두 온도에서 거의 같다: edge 아래의 흡수는 온도에 거의 무관하다.</p>
+<p><b>남는 해석.</b> 온도에 무관한 흡수는 ① 탄성 산란하는 넓은 성분 (이동도가 낮은 운반자), ② 저에너지 띠 사이 흡수, ③ 포논이 아닌 (온도에 무관한) 진동수 의존 산란, ④ 반사율 절대 수준의 계통 오차 — 이 탭의 데이터로는 넷을 가리지 못한다. 식의 출처: Allen, Phys. Rev. B 3, 305 (1971); Shulga, Dolgov, Maksimov, Physica C 178, 266 (1991) — Sharapov · Carbotte (arXiv:cond-mat/0505304) 의 식 6 · 7 에 인용된 꼴을 썼고, Einstein 모드의 닫힌 꼴과 두 극한은 거기서 이 프로그램이 유도한 것이다 (수치 KK 로 검산). 맞춤은 <span class="tx">T = 0</span> 의 꼴을 쓰므로 <span class="tx">k_{B}T \gtrsim  \Omega _{0}/4</span> 인 온도의 반사율에는 어림이다.</p>
+<h3>주의와 한계</h3>
+<ul>
+<li>판정의 배수는 약속이다 (기본 3 과 1.5). 바꿔 가며 판정이 그대로인지 볼 것.</li>
+<li><b>1 · 4 · 5 단계의 광학 쪽 근거는 edge 아래 <span class="tx">R</span> 의 절대 수준에 기댄다.</b> 내장 LaSb 에서 <span class="tx">R</span> 전체가 3 – 4 % 낮게 재어진 것이라면 1 단계가, 5 % 면 4 단계가 통과로 바뀐다 (1 단계의 줄에 그 한계를 적는다). 반사율의 절대 정확도를 따로 확인할 것.</li>
+<li><b>같은 단계들은 <span class="tx">\gamma</span> 가 진동수에 무관한 Drude 를 가정한다.</b> 산란율이 진동수에 따라 커지면 (<span class="tx">1/\tau (\omega)</span>; Extended Drude 탭) 직류에서는 좁고 중적외에서는 넓은 한 성분이 되어, 「Drude 하나 탈락」 · 「둘 탈락」 이 「운반자 종류가 더 있다」 를 뜻하지 않는다. 보상된 반금속 Bi 에서 중적외 흡수를 산란율의 급한 증가로 읽은 예가 있다 (Tediosi 등, arXiv:cond-mat/0701447).</li>
+<li>2 단계 (같은 부호) 의 근거는 MR 과 Hall 을 함께 본 것이다: 같은 부호 두 띠도 <span class="tx">\rho _{xx}(B)</span> 만은 6 % 까지 맞출 수 있으나 (내장 LaSb) 그때 <span class="tx">\rho _{xy}</span> 가 실측의 10 배가 된다. 3 단계는 맞춤과 별개로, 이동도가 같은 2-띠의 Hall 각이 <span class="tx">|\rho _{xy}/\rho _{xx}| = |f_{h} - f_{e}|\mu B</span> 로 <span class="tx">B</span> 에 비례한다는 데서도 나온다 — 실측은 중간에서 최대가 된다.</li>
+<li>5 단계의 넓은 성분이 자유 운반자 (Drude) 인지 저에너지 띠 사이 흡수인지는 가리지 못한다 — 보이는 것은 「직류에 거의 기여하지 않는 넓은 흡수가 따로 있어야 한다」 까지.</li>
+<li>수송과 반사율의 온도가 다르면 (내장: 10 K 와 50 K) 같은 닻을 쓰는 것은 가정이다. <span class="tx">\sigma _{\mathrm{DC}}</span> 칸에 다른 값을 넣어 볼 수 있다.</li>
+<li>띠 사이 흡수의 꼴에 따라 <span class="tx">\Omega _{p}^{2}</span> 와 필요한 <span class="tx">\varepsilon _{2}</span> 가 몇 배 달라진다. 두 꼴로 돌려 결론이 같은지 볼 것.</li>
+<li>수송 모형은 등방 띠다. 타원체 Fermi 면의 이방성 (면 안 이동도 둘) 은 넣지 않았으므로 2-띠 · 3-성분의 수송 잔차가 잡음보다 큰 것은 그 때문일 수 있다.</li>
+<li>맞춤은 여러 시작점에서 하지만 전역 최소를 보장하지 않는다. 띠 사이 흡수의 한계는 edge 의 위치에 비례하게 잡았다.</li>
+</ul>
+</section>
 <section id="m-X-ko">
 <h2>Extended Drude — 확장 Drude 분석</h2>
 <p>한 물질의 복소 전도도 <span class="tx">\tilde{\sigma}(\omega)</span> 에서 진동수에 따라 변하는 산란율 <span class="tx">1/\tau (\omega)</span> 와 질량 증강 <span class="tx">m^{*}(\omega)/m_{b}</span> 를 구한다. 식과 유도는 <b>Formulas &amp; Constants</b> 21절.</p>
@@ -5842,6 +5949,8 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v186</td><td>그림의 글 · 화면의 변수와 첨자를 수식 글꼴로 (글자열은 그대로); Manual 탭과 탭마다의 설명 글을 LaTeX 조판으로</td></tr>
 <tr><td>2026-12</td><td>v187</td><td>표 꼴로: 계산 결과 칸의 「이름 = 값」, 왼쪽 변수창의 줄, 모델 파라미터 표 (Magneto-Optics · Thin-Film MO 는 칸에서 고칠 수 있음, Multilayer 는 층 구조 읽기), Manual 의 「이름: 풀이」 목록</td></tr>
 <tr><td>2026-12</td><td>v188</td><td>표기: 「@」 (「…에서」 의 줄임) 를 괄호로 — <span class="ui">ωc(17.5 T)</span>, <span class="ui">R = … (ω = … cm⁻¹)</span>; 300 K 모델의 카드 이름 narrow300 · broad300 → D1 (300 K) · D2 (300 K)</td></tr>
+<tr><td>2026-12</td><td>v189</td><td>Model Screening 탭: 반사율과 수송 (ρxx, ρxy) 을 직류 전도도에 묶어, Drude 하나 → 부호 → 이동도 → Drude 둘 → 셋의 차례로 가설을 가려낸다</td></tr>
+<tr><td>2026-12</td><td>v190</td><td>Model Screening: 단계마다의 근거를 다시 따짐 — 대안 (넓은 성분 대신 진동수에 의존하는 산란) 을 맞춰 보는 6 째 줄, 둘째 온도의 반사율과 견주는 7 째 줄</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -5874,6 +5983,7 @@ It is a single HTML file that runs in the browser with no server, installation, 
 <tr><td><span class="ui">Spectra</span></td><td>Overlays many measured spectra (Bruker OPUS files as they are, or two-column text), lets you weed them and averages them — nothing assumed about the sample</td><td><a href="#m-S-en">→</a></td></tr>
 <tr><td><span class="ui">Reflectivity Merge</span></td><td>merging of spectral segments, level matching, gold-mirror correction → absolute reflectance</td><td><a href="#m-B-en">→</a></td></tr>
 <tr><td><span class="ui">KK Transform</span></td><td><span class="tx">R(\omega) \to  \theta  \to  \sigma _{1}</span>, <span class="tx">\sigma _{2}</span>; extrapolation diagnostics; temperature-series spectral weight</td><td><a href="#m-D-en">→</a></td></tr>
+<tr><td><span class="ui">Model Screening</span></td><td>Reflectance and transport anchored to the DC conductivity; rules out hypotheses (number of Drude terms, signs, mobilities) step by step</td><td><a href="#m-Q-en">→</a></td></tr>
 <tr><td><span class="ui">Extended Drude</span></td><td>Complex conductivity → scattering rate <span class="tx">1/\tau (\omega)</span> and mass enhancement <span class="tx">m^{*}(\omega)/m_{b}</span> — a Multilayer layer, the KK result, or pasted <span class="tx">\sigma</span> or <span class="tx">\varepsilon</span></td><td><a href="#m-X-en">→</a></td></tr>
 <tr><td><span class="ui">Gating</span></td><td>gate voltage → sheet charge → screening depth → change of <span class="tx">n</span>, <span class="tx">\omega _{p}</span>, <span class="tx">\sigma _{\mathrm{DC}}</span></td><td><a href="#m-G-en">→</a></td></tr>
 <tr><td><span class="ui">Formulas &amp; Constants</span></td><td>conventions, constants, derivations, convention mapping to other programs, live checks</td><td>—</td></tr>
@@ -7080,6 +7190,57 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <li>The synthetic test series and the RefFIT benchmark are described in the decision log.</li>
 </ul>
 </section>
+<section id="m-Q-en">
+<h2>Model Screening — ruling out models step by step</h2>
+<p>Takes the reflectance <span class="tx">R(\omega)</span> (normal incidence, bulk) and the transport data <span class="tx">\rho _{xx}(B)</span>, <span class="tx">\rho _{xy}(B)</span> (<span class="tx">B \parallel  z</span>, current <span class="tx">\parallel  x</span>) together, anchors them to the DC conductivity and reduces the hypotheses one by one. It is not where final parameters are fixed; it shows in numbers what does not work — fix the parameters in RefFIT.</p>
+<h3>Notation</h3>
+<p>Component <span class="tx">j</span> is written with its DC conductivity <span class="tx">\sigma _{j}</span> and width <span class="tx">\gamma _{j}</span> (<span class="tx">Z = 59.96 \,\Omega</span>):</p>
+<div class="eq"><span class="tx txd">\omega _{p,j}^{2} = Z\sigma _{j}\gamma _{j},\qquad \varepsilon (\omega) = \varepsilon _{b}(\omega) - \sum _{j}\frac{Z\sigma _{j}\gamma _{j}}{\omega ^{2} + i\omega \gamma _{j}},\qquad \sum _{j}\sigma _{j} = \sigma _{\mathrm{DC}} = \frac{1}{\rho _{xx}(0)}</span></div>
+<p><span class="tx">\varepsilon _{b}</span> is the interband absorption (Tauc–Lorentz + Lorentz, or two Lorentz terms) and <span class="tx">\varepsilon _{\infty}</span>. Transport is a sum of isotropic bands (signed mobility <span class="tx">m_{j} = s_{j}\mu _{j}</span>):</p>
+<div class="eq"><span class="tx txd">\sigma _{xx} + i\sigma _{xy} = \sum _{j}\frac{\sigma _{j}}{1 - i m_{j}B},\qquad \rho _{xx} = \operatorname{Re}\frac{1}{\sigma _{xx} + i\sigma _{xy}},\qquad \rho _{xy} = -\operatorname{Im}\frac{1}{\sigma _{xx} + i\sigma _{xy}}</span></div>
+<h3>Steps</h3>
+<table><tr><th>#</th><th>Hypothesis</th><th>Calculation</th><th>Numbers shown</th></tr>
+<tr><td>1</td><td>One Drude term</td><td><span class="tx">\gamma</span> tied to <span class="tx">\omega _{p}^{2}/(Z\sigma _{\mathrm{DC}})</span>, fit of <span class="tx">R(\omega)</span></td><td><span class="tx">1 - R</span> below the edge (model / measured); <span class="tx">\sigma _{\mathrm{DC}}</span> when <span class="tx">\gamma</span> is free</td></tr>
+<tr><td>2</td><td>Two bands of the same sign</td><td>same-sign and opposite-sign two-band fits of <span class="tx">\rho _{xx}</span>, <span class="tx">\rho _{xy}</span></td><td>residuals, MR</td></tr>
+<tr><td>3</td><td>Opposite signs, equal mobility</td><td><span class="tx">\mu</span> tied and free</td><td>residual of <span class="tx">\rho _{xy}</span></td></tr>
+<tr><td>4</td><td>Two Drude terms (anchored)</td><td>scan of the share <span class="tx">f = \sigma _{e}/\sigma _{\mathrm{DC}}</span> from <span class="tx">10^{-6}</span> to <span class="tx">1 - 10^{-6}</span>: transport fits <span class="tx">(\mu _{e}, \mu _{h})</span>, reflectance fits <span class="tx">(\gamma _{e}, \gamma _{h})</span> and <span class="tx">\varepsilon _{b}</span></td><td>the share ranges where each side fits and the number of common points; the inequalities below</td></tr>
+<tr><td>5</td><td>Narrow electrons + narrow holes + a broad component</td><td>the broad component <span class="tx">(\sigma _{b}, \gamma _{b})</span> from the best reflectance point; in transport it enters as a field-independent conductivity <span class="tx">\sigma _{b}</span> and the shares and mobilities of the narrow two are fitted</td><td>reflectance rms, transport residuals</td></tr>
+</table>
+<h3>The inequalities of step 4</h3>
+<p><b>Optics.</b> Below the edge (<span class="tx">\varepsilon _{1} < 0</span>, <span class="tx">|\varepsilon _{1}| \gg  1</span>, <span class="tx">\varepsilon _{2} \ll  |\varepsilon _{1}|</span>) <span class="tx">k \simeq  \sqrt{|\varepsilon _{1}|}</span> and <span class="tx">n \simeq  \varepsilon _{2}/(2\sqrt{|\varepsilon _{1}|})</span>, so</p>
+<div class="eq"><span class="tx txd">1 - R = \frac{4n}{(n + 1)^{2} + k^{2}} \simeq  \frac{2\varepsilon _{2}}{\sqrt{|\varepsilon _{1}|}\,(1 + |\varepsilon _{1}|)}</span></div>
+<p>The measured <span class="tx">1 - R</span> fixes the <span class="tx">\varepsilon _{2}</span> needed at that <span class="tx">\omega</span>. One Drude term contributes <span class="tx">\varepsilon _{2,j} = Z\sigma _{j}\gamma _{j}^{2}/[\omega (\omega ^{2} + \gamma _{j}^{2})]</span>; the narrow component that carries the DC conductivity gives almost nothing, so a broad component <span class="tx">b</span> must supply it. With the total weight fixed by the edge, <span class="tx">W = \sum _{j}\sigma _{j}\gamma _{j} = \Omega _{p}^{2}/Z</span>,</p>
+<div class="eq"><span class="tx txd">\frac{\sigma _{b}\gamma _{b}^{2}}{\omega ^{2} + \gamma _{b}^{2}} = Q \equiv  \frac{\varepsilon _{2}\omega}{Z},\qquad \sigma _{b}\gamma _{b} \le  W\quad \Rightarrow \quad \gamma _{b}^{2} - \frac{W}{Q}\gamma _{b} + \omega ^{2} \le  0</span></div>
+<div class="eq"><span class="tx txd">\gamma _{\pm} = \frac{W}{2Q}\left[1 \pm  \sqrt{1 - \frac{4Q^{2}\omega ^{2}}{W^{2}}}\right],\qquad Q \le  \sigma _{b} \le  Q\left(1 + \frac{\omega ^{2}}{\gamma _{-}^{2}}\right),\qquad f_{b} = \frac{\sigma _{b}}{\sigma _{\mathrm{DC}}}</span></div>
+<p><b>Transport.</b> For two bands <span class="tx">a, b</span> with <span class="tx">x_{j} = m_{j}B</span> and <span class="tx">t = f_{a}x_{b} + f_{b}x_{a}</span> (rationalise the denominator of <span class="tx">1/(\sigma _{xx} + i\sigma _{xy})</span>)</p>
+<div class="eq"><span class="tx txd">\mathrm{MR} = \frac{\rho _{xx}(B)}{\rho _{xx}(0)} - 1 = \frac{f_{a}f_{b}(x_{a} - x_{b})^{2}}{1 + t^{2}},\qquad \frac{\rho _{xy}}{\rho _{xx}(0)} = \frac{(x_{a} + x_{b}) - t(1 - x_{a}x_{b})}{1 + t^{2}}</span></div>
+<p>A large non-saturating MR requires <span class="tx">t \approx  0</span> (compensation, <span class="tx">n_{a} = n_{b}</span>); the mobilities then drop out:</p>
+<div class="eq"><span class="tx txd">\frac{\mathrm{MR}}{[\rho _{xy}/\rho _{xx}(0)]^{2}} = \frac{f_{a}f_{b}}{(f_{a} - f_{b})^{2}} \equiv  r\quad \Rightarrow \quad f_{b} = \frac{1}{2}\left(1 - \frac{1}{\sqrt{1 + 4r}}\right)</span></div>
+<p>The two measured numbers at the highest field give <span class="tx">f_{b}</span>. If it lies outside the optical range, two Drude terms cannot satisfy both. For the built-in LaSb data optics gives <span class="tx">f_{b} \lesssim  3 \times  10^{-3}</span> and transport <span class="tx">f_{b} \approx  0.15</span> (0.3 from the fit of the whole curve).</p>
+<h3>Alternative: frequency-dependent scattering (row 6)</h3>
+<p>Steps 1, 4 and 5 assume Drude terms with constant <span class="tx">\gamma</span>. Dropping that assumption, with no broad component and a scattering rate of the narrow component (electrons and holes lumped together) that grows with frequency,</p>
+<div class="eq"><span class="tx txd">\varepsilon (\omega) = \varepsilon _{b}(\omega) - \frac{\Omega _{p}^{2}}{\omega \,[\omega  + M_{1}(\omega) + i(\gamma _{0} + M_{2}(\omega))]},\qquad \gamma _{0} = \frac{\Omega _{p}^{2}}{Z\sigma _{\mathrm{DC}}}</span></div>
+<p><span class="tx">M_{2} = 1/\tau (\omega) - \gamma _{0}</span>, <span class="tx">M_{1} = \omega [m^{*}(\omega)/m - 1]</span>. For one Einstein mode of energy <span class="tx">\Omega _{0}</span> and coupling <span class="tx">\lambda</span> at <span class="tx">T = 0</span> (Allen’s formula <span class="tx">1/\tau (\omega) = (2\pi /\omega)\int _{0}^{\omega}(\omega  - \Omega)\alpha ^{2}F(\Omega)\,d\Omega</span> with <span class="tx">\alpha ^{2}F = (\lambda \Omega _{0}/2)\delta (\Omega  - \Omega _{0})</span>; <span class="tx">M_{1}</span> is the Kramers–Kronig transform of <span class="tx">M_{2} - M_{2}(\infty)</span>)</p>
+<div class="eq"><span class="tx txd">M_{2}(\omega) = \pi \lambda \Omega _{0}\left(1 - \frac{\Omega _{0}}{\omega}\right)\theta (\omega  - \Omega _{0}),\qquad M_{1}(\omega) = \lambda \Omega _{0}\left[-\ln \left|\frac{\Omega _{0} - \omega}{\Omega _{0} + \omega}\right| + \frac{\Omega _{0}}{\omega}\ln \left|1 - \frac{\omega ^{2}}{\Omega _{0}^{2}}\right|\right]</span></div>
+<p>Checks: <span class="tx">M_{1} \to  \lambda \omega</span> for <span class="tx">\omega  \to  0</span> (mass enhancement <span class="tx">1 + \lambda</span>) and <span class="tx">M_{2} \to  \gamma _{\infty} = \pi \lambda \Omega _{0}</span> for <span class="tx">\omega  \to  \infty</span>. The fitted variables are <span class="tx">\Omega _{p}, \lambda , \Omega _{0}</span> and <span class="tx">\varepsilon _{b}</span>. If this model fits as well as “narrow + broad”, <b>one reflectance spectrum cannot tell the two apart</b> — for the built-in LaSb data (50 K) it fits the range below the edge even slightly better, with <span class="tx">\lambda  \approx  0.3</span> and <span class="tx">\Omega _{0} \approx  200 \,\mathrm{cm}^{-1}</span>.</p>
+<h3>Temperature check (row 7)</h3>
+<p>With a reflectance at a second temperature and the <span class="tx">\sigma _{\mathrm{DC}}</span> at that temperature, both temperatures are fitted with (i) one Drude term with <span class="tx">\sigma</span> and <span class="tx">\gamma</span> free (the “effective Drude” seen in the mid-infrared) and (ii) the anchored “narrow + broad” model. If the scattering were due to phonons, the two limits of the finite-temperature formula of Shulga et al. give</p>
+<div class="eq"><span class="tx txd">\frac{1}{\tau}(\omega  \to  \infty , T) = \pi \lambda \Omega _{0}\coth \frac{\Omega _{0}}{2k_{B}T},\qquad \frac{1}{\tau}(\omega  \to  0, T) = 2\pi \lambda k_{B}T\left(\frac{x}{\sinh x}\right)^{2},\quad x = \frac{\Omega _{0}}{2k_{B}T}</span></div>
+<p>The first gives the factor by which the effective mid-infrared <span class="tx">\gamma</span> should change between the two temperatures, the second the DC <span class="tx">\gamma</span> at the second temperature (compared with the <span class="tx">\gamma</span> of the narrow component given by the anchor). The phonon reading is ruled out when a prediction exceeds the observation by more than the rule-out factor. <b>Built-in LaSb:</b> the effective <span class="tx">\gamma</span> changes by about 1.1 from 50 K to 300 K (phonons: 2.3), and the predicted DC <span class="tx">\gamma (300 \,\mathrm{K})</span> is about ten times the value given by the anchor — the phonon reading does not hold. The weight <span class="tx">\omega _{p,b}</span> of the broad component is almost the same at both temperatures: the absorption below the edge hardly depends on temperature.</p>
+<p><b>What remains.</b> A temperature-independent absorption can be (i) a broad component with elastic scattering (low-mobility carriers), (ii) low-energy interband absorption, (iii) frequency-dependent scattering that is not due to phonons (temperature independent), or (iv) a systematic error of the absolute reflectance — the data of this tab cannot separate the four. Sources of the formulas: Allen, Phys. Rev. B 3, 305 (1971); Shulga, Dolgov and Maksimov, Physica C 178, 266 (1991) — in the form quoted as Eqs. 6 and 7 of Sharapov and Carbotte (arXiv:cond-mat/0505304); the closed form for an Einstein mode and the two limits were derived from them here (checked by numerical KK). The fit uses the <span class="tx">T = 0</span> form, so it is approximate for a reflectance measured at <span class="tx">k_{B}T \gtrsim  \Omega _{0}/4</span>.</p>
+<h3>Cautions and limits</h3>
+<ul>
+<li>The verdict factors are conventions (defaults 3 and 1.5). Change them and see whether the verdicts stay.</li>
+<li><b>The optical evidence of steps 1, 4 and 5 rests on the absolute level of <span class="tx">R</span> below the edge.</b> For the built-in LaSb data step 1 would pass if the whole of <span class="tx">R</span> had been measured 3–4 % too low, and step 4 at 5 % (row 1 states this limit). Check the absolute accuracy of the reflectance independently.</li>
+<li><b>The same steps assume a Drude term whose <span class="tx">\gamma</span> does not depend on frequency.</b> If the scattering rate grows with frequency (<span class="tx">1/\tau (\omega)</span>; Extended Drude tab), a single component is narrow at DC and broad in the mid-infrared, and “one Drude ruled out” or “two ruled out” does not mean that there are more kinds of carriers. In the compensated semimetal Bi a mid-infrared absorption was read as a sharp upturn of the scattering rate (Tediosi et al., arXiv:cond-mat/0701447).</li>
+<li>The evidence of step 2 (same sign) combines MR and Hall: two same-sign bands can fit <span class="tx">\rho _{xx}(B)</span> alone to 6 % (built-in LaSb), but <span class="tx">\rho _{xy}</span> is then ten times the measured value. Step 3 also follows without any fit from the Hall angle of an equal-mobility two-band model, <span class="tx">|\rho _{xy}/\rho _{xx}| = |f_{h} - f_{e}|\mu B</span>, which is proportional to <span class="tx">B</span> — the measured angle has a maximum at intermediate field.</li>
+<li>Whether the broad component of step 5 is a free-carrier (Drude) term or low-energy interband absorption cannot be decided: what is shown is only that a broad absorption contributing almost nothing to the DC conductivity must exist.</li>
+<li>If transport and reflectance were measured at different temperatures (built-in: 10 K and 50 K), using the same anchor is an assumption. Another value can be entered in the <span class="tx">\sigma _{\mathrm{DC}}</span> box.</li>
+<li><span class="tx">\Omega _{p}^{2}</span> and the required <span class="tx">\varepsilon _{2}</span> change by a factor of a few with the form of the interband absorption. Run both forms and see whether the conclusion is the same.</li>
+<li>The transport model uses isotropic bands. The anisotropy of ellipsoidal Fermi surfaces (two in-plane mobilities) is not included, which may be why the transport residuals of the two-band and three-component models stay above the noise.</li>
+<li>The fits start from several points but do not guarantee the global minimum. The bounds of the interband terms scale with the position of the edge.</li>
+</ul>
+</section>
 <section id="m-X-en">
 <h2>Extended Drude — extended Drude analysis</h2>
 <p>From the complex conductivity <span class="tx">\tilde{\sigma}(\omega)</span> of one material: the frequency-dependent scattering rate <span class="tx">1/\tau (\omega)</span> and the mass enhancement <span class="tx">m^{*}(\omega)/m_{b}</span>. Formulas and derivation: Section 21 of <b>Formulas &amp; Constants</b>.</p>
@@ -7363,6 +7524,8 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v186</td><td>Figure text and on-screen variables and scripts in math fonts (text strings unchanged); Manual tab and the notes of each tab typeset with LaTeX</td></tr>
 <tr><td>2026-12</td><td>v187</td><td>Table layout: "name = value" in the result boxes, rows of the left panel, a model parameter table (editable in Magneto-Optics and Thin-Film MO; read-only layer structure in Multilayer), and the "term: explanation" lists of the Manual</td></tr>
 <tr><td>2026-12</td><td>v188</td><td>Notation: "@" (shorthand for "at") replaced by parentheses — <span class="ui">ωc(17.5 T)</span>, <span class="ui">R = … (ω = … cm⁻¹)</span>; cards of the 300 K model renamed narrow300, broad300 → D1 (300 K), D2 (300 K)</td></tr>
+<tr><td>2026-12</td><td>v189</td><td>Model Screening tab: reflectance and transport (ρxx, ρxy) anchored to the DC conductivity; hypotheses are ruled out in the order one Drude → signs → mobilities → two Drude → three</td></tr>
+<tr><td>2026-12</td><td>v190</td><td>Model Screening: the evidence of each step re-examined — row 6 fits the alternative (frequency-dependent scattering instead of a broad component), row 7 compares with a reflectance at a second temperature</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -8570,12 +8733,13 @@ function pltLeg(cv, pw, ph){ const s = PLT[cv.id]; return s && isFinite(s.dx) ? 
 // 범례 상자 (배경) — 옮긴 범례가 곡선 위에 놓여도 읽히게 한다. 반환: 상자 {x,y,w,h}
 function pltLegBox(g, x, y, w, h){ g.save(); g.fillStyle = "rgba(255,255,255,0.86)"; g.fillRect(x, y, w, h); g.restore(); return {x, y, w, h}; }
 function pltRedraw(){
-  const k = ["A","B","S","D","E","G","F","R","L","M","N","X"].find(q => $b("page"+q) && $b("page"+q).style.display !== "none");
+  const k = ["A","B","S","D","E","G","F","R","L","M","N","X","Q"].find(q => $b("page"+q) && $b("page"+q).style.display !== "none");
   if(k === "A") schedule(); else if(k === "B") updateB(); else if(k === "S") updateS();
   else if(k === "D"){ updateD(); if(typeof KKMRES !== "undefined" && KKMRES) kkMDraw(); }
   else if(k === "E") updateE(); else if(k === "G") updateG(); else if(k === "F") updateF(); else if(k === "R") updateR(); else if(k === "L") updateL();
   else if(k === "M") updateM(); else if(k === "N") efDraw();          // v147: 빠져 있던 두 탭
   else if(k === "X") updateX();
+  else if(k === "Q") updateQ();
 }
 function pltPos(cv, e){ const b = cv.getBoundingClientRect(), k = cv.width/b.width; return [(e.clientX - b.left)*k, (e.clientY - b.top)*k, k, b]; }
 function pltInLeg(cv, e){ const P = cv._plt; if(!P || !P.leg) return false; const [x, y] = pltPos(cv, e), L = P.leg;
@@ -12832,7 +12996,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v188)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v190)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13125,11 +13289,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v188)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v190)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v188)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v190)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18363,6 +18527,7 @@ function showTab(which){
   $b("pageF").style.display = which==="F" ? "" : "none";
   $b("pageH").style.display = which==="H" ? "" : "none";
   $b("pageX").style.display = which==="X" ? "" : "none"; $b("tabX").classList.toggle("on", which==="X");
+  $b("pageQ").style.display = which==="Q" ? "" : "none"; $b("tabQ").classList.toggle("on", which==="Q");          // v189
   $b("tabA").classList.toggle("on", which==="A");
   $b("tabB").classList.toggle("on", which==="B");
   $b("tabS").classList.toggle("on", which==="S");
@@ -18389,6 +18554,7 @@ function showTab(which){
   else if(which==="F") updateF();
   else if(which==="H") manApply();
   else if(which==="X") updateX();
+  else if(which==="Q") updateQ();
   else runVerify();
 }
 // 설명 링크 (v97): 사이드바 「자세히」 → Formulas 탭의 해당 항목, 「탭으로」 → 그 탭으로 돌아가기
@@ -18418,6 +18584,211 @@ $b("tabG").onclick=()=>showTab("G");
 $b("tabF").onclick=()=>showTab("F");
 $b("tabH").onclick=()=>showTab("H");
 $b("tabX").onclick=()=>showTab("X");
+$b("tabQ").onclick=()=>showTab("Q");
+// ═════════ v189: Model Screening 탭 — 가설을 단계마다 가려낸다 (D-FIT-MS) ═════════
+//   데이터: 반사율 R(ω) (수직 입사 · 벌크), 수송 ρxx(B) · ρxy(B) (B ∥ z, 전류 ∥ x).  닻: Σσ_j = σ_DC = 1/ρxx(0).
+//   성분 j 를 (σ_j, γ_j) 로 적는다: ωp_j² = Z σ_j γ_j (Z = SIGC).  수송은 (σ_j, μ_j, 부호).  둘을 잇는 것은 m_j*/m_e = 9336/(μ_j[cm²/Vs] γ_j[cm⁻¹]).
+let MS = null, MS_BUSY = false; const MS_FILE = {R:null, T:null, R2:null}, MS_E = 1.602176634e-19;
+const msNum = id => { const v = parseFloat($b(id).value); return isFinite(v) ? v : NaN; };
+function msParse(txt, nc){ const out = []; for(const ln of String(txt).split(/\r?\n/)){ const s = ln.trim(); if(!s || /^[#%;!]/.test(s)) continue; const v = s.split(/[\s,;]+/).map(Number); if(v.length >= nc && v.slice(0, nc).every(isFinite)) out.push(v.slice(0, nc)); } return out; }
+function msPick(a, n){ if(a.length <= n) return a.slice(); const o = []; for(let i = 0; i < n; i++) o.push(a[Math.round(i*(a.length - 1)/(n - 1))]); return o; }
+function msNoise(y){ const L = y.map(v => Math.log(Math.abs(v))), i0 = Math.floor(0.2*L.length); let s = 0, n = 0; for(let i = Math.max(i0, 1); i < L.length - 1; i++){ const d = L[i - 1] - 2*L[i] + L[i + 1]; if(isFinite(d)){ s += d*d; n++; } } return n ? Math.max(Math.sqrt(s/n/6), 1e-4) : 0.01; }
+function msData(){
+  const rs = $b("msRsrc").value, ts = $b("msTsrc").value; let rp, tp, rname, tname;
+  if(rs === "file"){ if(!MS_FILE.R) return {err:T("반사율 파일을 고를 것 (두 열: ω [cm⁻¹], R).", "Choose a reflectance file (two columns: ω [cm⁻¹], R).")}; rp = MS_FILE.R.pts; rname = MS_FILE.R.name; }
+  else { const e = EMBED_R.find(q => q.label.indexOf(rs + " K") >= 0); rp = e.pts; rname = e.label; }
+  if(ts === "file"){ if(!MS_FILE.T) return {err:T("수송 파일을 고를 것 (세 열: B [T], ρxx, ρxy [μΩ·cm]).", "Choose a transport file (three columns: B [T], ρxx, ρxy [μΩ·cm]).")}; tp = MS_FILE.T.pts; tname = MS_FILE.T.name; }
+  else { const xy = RAW_TRANSPORT.xy; tp = RAW_TRANSPORT.xx.map(q => { let b = xy[0]; for(const z of xy) if(Math.abs(z[0] - q[0]) < Math.abs(b[0] - q[0])) b = z; return [q[0], q[1], b[1]]; }); tname = T("내장 (10 K)", "built-in (10 K)"); }
+  const w0 = isFinite(msNum("msW0")) ? msNum("msW0") : -Infinity, w1 = isFinite(msNum("msW1")) ? msNum("msW1") : Infinity;
+  const ra = rp.filter(q => q[0] >= w0 && q[0] <= w1 && q[1] > 0 && q[1] < 1.2).sort((a, b) => a[0] - b[0]); if(ra.length < 30) return {err:T("반사율 점이 30 개보다 적다 (구간을 볼 것).", "Fewer than 30 reflectance points (check the range).")};
+  let im = 0; for(let i = 1; i < ra.length; i++) if(ra[i][1] < ra[im][1]) im = i; const wEdge = ra[im][0], Rmin = ra[im][1];
+  if(!(im > 5 && im < ra.length - 5)) return {err:T("구간 안에 반사율의 최소 (edge) 가 없다.", "No reflectance minimum (edge) inside the range.")};
+  const rr = msPick(ra, 260), w = Float64Array.from(rr, q => q[0]), R = Float64Array.from(rr, q => q[1]);
+  const t0 = tp.filter(q => q.every(isFinite)).sort((a, b) => Math.abs(a[0]) - Math.abs(b[0])); if(t0.length < 12) return {err:T("수송 점이 12 개보다 적다.", "Fewer than 12 transport points.")};
+  const r0 = t0[0][1], Bmax = Math.max(...t0.map(q => Math.abs(q[0]))); if(Math.abs(t0[0][0]) > 0.02*Bmax) return {err:T("수송 데이터에 B = 0 의 점이 없다 (닻 σ_DC = 1/ρxx(0) 에 쓴다).", "The transport data have no point at B = 0 (needed for the anchor σ_DC = 1/ρxx(0)).")};
+  const tt = msPick(t0.filter(q => q[0] > 0.003*Bmax).sort((a, b) => a[0] - b[0]), 110), B = Float64Array.from(tt, q => q[0]), rxx = Float64Array.from(tt, q => q[1]), rxy = Float64Array.from(tt, q => q[2]);
+  if(rxy.some(v => v === 0)) return {err:T("ρxy 에 0 인 점이 있다.", "ρxy has zero values.")};
+  const sAuto = 1e6/r0, sIn = msNum("msSdc"), SDC = sIn > 0 ? sIn : sAuto, wr = msNum("msWref") > 0 ? msNum("msWref") : +(wEdge/3).toPrecision(1);
+  return {w, R, B, rxx, rxy, r0, SDC, sAuto, wEdge, Rmin, wref:wr, relx:msNoise(Array.from(rxx)), rely:msNoise(Array.from(rxy)), nR:(() => { let q = 0, m = 0; for(let i = 1; i < ra.length - 1; i++){ const v = ra[i - 1][1] - 2*ra[i][1] + ra[i + 1][1]; q += v*v; m++; } return Math.max(Math.sqrt(q/m/6), 1e-3); })(), rname, tname, hs:Math.sign(rxy[rxy.length - 1]), ib:$b("msIb").value, K:msNum("msK") > 1 ? msNum("msK") : 3, K2:msNum("msK2") > 1 ? msNum("msK2") : 1.5};
+}
+// ── 수송: 등방 띠들 [{s, sig [(Ω·cm)⁻¹], mu [m²/Vs]}] + 자기장에 무관한 전도 sb → ρxx, ρxy [μΩ·cm]
+function msRho(bands, B, sb){ let xx = sb || 0, xy = 0; for(const b of bands){ const x = b.mu*B, d = 1 + x*x; xx += b.sig/d; xy += b.s*b.sig*x/d; } const D = xx*xx + xy*xy; return [1e6*xx/D, 1e6*xy/D]; }
+function msTrRes(d, mk){ return p => { const bands = mk(p), n = d.B.length, r = new Float64Array(2*n); for(let i = 0; i < n; i++){ const q = msRho(bands.b, d.B[i], bands.sb); if(!(q[0] > 0) || !isFinite(q[1])) return null; r[i] = Math.log(q[0]/d.rxx[i])/d.relx; r[n + i] = (q[1]/d.rxy[i] - 1)/d.rely; } return r; }; }
+function msTrFit(d, mk, starts, lo, hi){ const f = msTrRes(d, mk); let best = null; for(const s of starts){ const o = efLM(f, s, 80, lo, hi); if(o && (!best || o.c < best.c)) best = o; } if(!best) return null;
+  const bands = mk(best.p), n = d.B.length; let sx = 0, sy = 0; for(let i = 0; i < n; i++){ const q = msRho(bands.b, d.B[i], bands.sb); sx += Math.log(q[0]/d.rxx[i])**2; sy += (q[1]/d.rxy[i] - 1)**2; }
+  const qm = msRho(bands.b, d.B[n - 1], bands.sb), q0 = msRho(bands.b, 0, bands.sb); return {p:best.p, bands, rx:Math.sqrt(sx/n), ry:Math.sqrt(sy/n), sc:Math.sqrt((sx + sy)/n), mr:qm[0]/q0[0] - 1, r0:q0[0]}; }
+function msStarts(n, dims, seed){ const rnd = efRng(seed), out = []; for(let i = 0; i < n; i++) out.push(dims.map(([a, b]) => a + (b - a)*rnd())); return out; }
+// ── 반사율: ε = ε∞ − Σ Zσγ/(ω² + iωγ) + 띠 사이 흡수.  p = [log10 γ_a, log10 γ_b, ε∞, 띠 사이 흡수의 변수 7 개]
+function msEps(d, sa, sb, p, w){ const ga = 10**p[0], gb = 10**p[1]; let e1 = p[2] - SIGC*sa*ga/(w*w + ga*ga) - SIGC*sb*gb/(w*w + gb*gb), e2 = SIGC*sa*ga*ga/(w*(w*w + ga*ga)) + SIGC*sb*gb*gb/(w*(w*w + gb*gb));
+  if(d.ib === "tl"){ const t = tlEps(w, p[3], p[4], p[5], p[6]); e1 += t.e1; e2 += t.e2; } else { const a = p[4]*p[4] - w*w, b = w*p[5], D = a*a + b*b; e1 += p[3]*p[3]*a/D; e2 += p[3]*p[3]*b/D; }
+  const a = p[7]*p[7] - w*w, b = w*p[9], D = a*a + b*b; return [e1 + p[8]*p[8]*a/D, e2 + p[8]*p[8]*b/D]; }
+function msR(e1, e2){ const m = Math.hypot(e1, e2), n = Math.sqrt((m + e1)/2), k = Math.sqrt(Math.max(m - e1, 0)/2); return ((n - 1)**2 + k*k)/((n + 1)**2 + k*k); }
+function msOpBounds(d){ const E = d.wEdge; return d.ib === "tl" ? {lo:[-3, -3, 1, 0, 0.8*E, 0.06*E, 0.8*E, 1.9*E, 0, 0.16*E], hi:[4, 4, 40, 1700*E, 3*E, 6.5*E, 1.18*E, 20*E, 65*E, 6.5*E]} : {lo:[-3, -3, 1, 0, 1.05*E, 0.03*E, 0, 1.9*E, 0, 0.16*E], hi:[4, 4, 40, 65*E, 6*E, 6.5*E, 1, 20*E, 65*E, 6.5*E]}; }
+function msOpStarts(d){ const E = d.wEdge;          // 몫이 작은 쪽 (a) 이 넓고 큰 쪽 (b) 이 좁은 데서 시작한다 (f ≤ 0.5 만 맞추고 1 − f 는 거울상)
+  if(d.ib === "tl"){ const ib = [[98*E, 1.022*E, 0.24*E, 0.989*E], [104*E, 1.01*E, 0.2*E, 0.992*E]];
+    return [[3.2, -0.6, 1.2, ...ib[0], 2.28*E, 0.69*E, 0.81*E], [2.5, -0.5, 1.2, ...ib[1], 2.7*E, 1.75*E, 1.7*E], [1.5, 0, 1.5, ...ib[0], 2.1*E, 2.6*E, 4.9*E], [0.5, 0.5, 3, ...ib[1], 2.8*E, 2.2*E, 1.7*E]]; }
+  return [[2.7, 0.02, 12.8, 2.5*E, 1.69*E, 0.6*E, 0.5, 4*E, 0.3*E, 1*E], [3.2, -0.1, 10, 2.3*E, 1.6*E, 0.5*E, 0.5, 3*E, 1*E, 2*E], [2, 0.3, 14, 2.6*E, 1.75*E, 0.7*E, 0.5, 5*E, 2*E, 3*E], [1, 0.2, 12, 2.5*E, 1.7*E, 0.6*E, 0.5, 2.5*E, 0.5*E, 1*E]]; }
+function msOpFit(d, sa, sb, starts, fixB){          // fixB: 둘째 성분이 없다 (σ_b = 0) → γ_b 를 뺀다
+  const B = msOpBounds(d), n = d.w.length, f = p => { const r = new Float64Array(n); for(let i = 0; i < n; i++){ const e = msEps(d, sa, sb, p, d.w[i]), v = (msR(e[0], e[1]) - d.R[i])/0.005; if(!isFinite(v)) return null; r[i] = v; } return r; };
+  // 잔차에 영향이 없는 변수 (없는 둘째 성분의 γ; Lorentz 꼴에서 안 쓰는 자리) 는 맞춤에서 뺀다 — 넣어 두면 정규 행렬이 특이해져 걸음이 없다
+  const off = [fixB ? 1 : -1, d.ib === "tl" ? -1 : 6].filter(i => i >= 0), keep = Array.from({length:10}, (_, i) => i).filter(i => off.indexOf(i) < 0), cut = v => keep.map(i => v[i]), full = v => { const o = Array(10).fill(0); keep.forEach((i, k) => o[i] = v[k]); return o; }, g = q => f(full(q));
+  let best = null; for(const s of starts){ const o = efLM(g, cut(s), 70, cut(B.lo), cut(B.hi)); if(o && (!best || o.c < best.c)) best = o; } if(best) best.p = full(best.p);
+  if(!best) return null; const p = best.p; let s = 0, sl = 0, nl = 0; const Rm = new Float64Array(n); for(let i = 0; i < n; i++){ const e = msEps(d, sa, sb, p, d.w[i]); Rm[i] = msR(e[0], e[1]); const q = (Rm[i] - d.R[i])**2; s += q; if(d.w[i] < 0.85*d.wEdge){ sl += q; nl++; } }
+  return {p, Rm, rms:Math.sqrt(s/n), rmsLo:Math.sqrt(sl/Math.max(nl, 1)), ga:10**p[0], gb:10**p[1]}; }
+// ── v190: Model Screening 의 대안과 온도 대조 (D-MS-2)
+//   대안: 넓은 성분 없이, 좁은 자유 운반자의 산란율이 진동수에 따라 커진다 (기억 함수 M = M1 + iM2):
+//     ε = ε_b − Ωp²/{ω [ω + M1(ω) + i(γ0 + M2(ω))]},  γ0 = Ωp²/(Z σ_DC)
+//   Einstein 모드 (Ω0, λ), T = 0 — Allen 의 식 1/τ(ω) = (2π/ω)∫₀^ω (ω − Ω) α²F(Ω) dΩ 에 α²F = (λΩ0/2) δ(Ω − Ω0):
+//     M2 = πλΩ0 (1 − Ω0/ω) θ(ω − Ω0),   M1 = λΩ0 [−ln|(Ω0 − ω)/(Ω0 + ω)| + (Ω0/ω) ln|1 − ω²/Ω0²|]   (M2 − M2(∞) 의 KK)
+//   온도: Shulga 등의 식의 두 극한 — ω → ∞: 1/τ = πλΩ0 coth(Ω0/2k_BT);  ω → 0: 1/τ = 2πλk_BT (x/sinh x)², x = Ω0/2k_BT
+const MS_KB = 0.6950348;          // cm⁻¹/K
+function msMem(w, lam, W0){ const u = w/W0; let m1 = lam*W0*(-Math.log(Math.abs((1 - u)/(1 + u))) + Math.log(Math.abs(1 - u*u))/u); if(!isFinite(m1)) m1 = 0; return [m1, u > 1 ? Math.PI*lam*W0*(1 - 1/u) : 0]; }
+function msIb(d, q, w){ let e1 = 0, e2 = 0;          // q = 띠 사이 흡수의 변수 7 개 (msEps 의 p[3..9] 와 같은 차례)
+  if(d.ib === "tl"){ const t = tlEps(w, q[0], q[1], q[2], q[3]); e1 += t.e1; e2 += t.e2; } else { const a = q[1]*q[1] - w*w, b = w*q[2], D = a*a + b*b; e1 += q[0]*q[0]*a/D; e2 += q[0]*q[0]*b/D; }
+  const a = q[4]*q[4] - w*w, b = w*q[6], D = a*a + b*b; return [e1 + q[5]*q[5]*a/D, e2 + q[5]*q[5]*b/D]; }
+function msEpsE(d, S, p, w){          // p = [Ωp, λ, Ω0, ε∞, 띠 사이 흡수 7 개]
+  const g0 = p[0]*p[0]/(SIGC*S), m = msMem(w, p[1], p[2]), a = w + m[0], b = g0 + m[1], D = w*(a*a + b*b), ib = msIb(d, p.slice(4), w); return [p[3] - p[0]*p[0]*a/D + ib[0], p[0]*p[0]*b/D + ib[1]]; }
+function msGenFit(d, ev, starts, lo, hi, off){          // 일반 맞춤: ev(p, w) → [ε1, ε2];  off = 맞춤에서 뺄 자리
+  const n = d.w.length, m = starts[0].length, keep = Array.from({length:m}, (_, i) => i).filter(i => off.indexOf(i) < 0), cut = v => keep.map(i => v[i]), base = starts[0].slice(), full = v => { const o = base.slice(); keep.forEach((i, k) => o[i] = v[k]); return o; };
+  const f = q => { const p = full(q), r = new Float64Array(n); for(let i = 0; i < n; i++){ const e = ev(p, d.w[i]), v = (msR(e[0], e[1]) - d.R[i])/0.005; if(!isFinite(v)) return null; r[i] = v; } return r; };
+  let best = null; for(const s of starts){ const o = efLM(f, cut(s.map((v, i) => Math.min(Math.max(v, lo[i]), hi[i]))), 80, cut(lo), cut(hi)); if(o && (!best || o.c < best.c)) best = o; } if(!best) return null;
+  const p = full(best.p), Rm = new Float64Array(n); let s = 0, sl = 0, nl = 0; for(let i = 0; i < n; i++){ const e = ev(p, d.w[i]); Rm[i] = msR(e[0], e[1]); const q = (Rm[i] - d.R[i])**2; s += q; if(d.w[i] < 0.85*d.wEdge){ sl += q; nl++; } }
+  return {p, Rm, rms:Math.sqrt(s/n), rmsLo:Math.sqrt(sl/Math.max(nl, 1))}; }
+function msFitE(d, S, ibs, wp0){          // 좁은 성분 + Einstein 모드.  Ω0 는 골짜기가 평평해서, 격자로 고정해 훑고 가장 나은 것과 「거의 같이 맞는」 범위를 함께 돌려준다
+  const B = msOpBounds(d), E = d.wEdge, lo = [0.2*wp0, 0, 0.2*d.w[0], ...B.lo.slice(2)], hi = [4*wp0, 5, 0.8*E, ...B.hi.slice(2)], off = d.ib === "tl" ? [2] : [2, 7], grid = [], ev = (p, w) => msEpsE(d, S, p, w);
+  for(let k = 0; k < 12; k++) grid.push(Math.max(E/100*Math.pow(25, k/11), 1.05*lo[2])); let prev = null, best = null; const all = [];
+  for(const W0 of grid){ const starts = []; if(prev) starts.push([prev[0], prev[1], W0, ...prev.slice(3)]); for(const ib of ibs.slice(0, prev ? 1 : 3)) for(const lam of (prev ? [0.3] : [0.1, 0.3, 1])) starts.push([wp0, lam, W0, ...ib]);
+    const o = msGenFit(d, ev, starts, lo, hi, off); if(!o) continue; prev = o.p; all.push({W0, lam:o.p[1], rms:o.rms, rmsLo:o.rmsLo}); if(!best || o.rms < best.rms) best = o; }
+  if(!best) return null; const o = msGenFit(d, ev, [best.p], lo, hi, d.ib === "tl" ? [] : [7]) || best, fin = o.rms <= best.rms ? o : best, near = all.filter(q => q.rms <= 1.05*fin.rms).concat([{W0:fin.p[2], lam:fin.p[1]}]);
+  fin.wp = fin.p[0]; fin.lam = fin.p[1]; fin.W0 = fin.p[2]; fin.g0 = fin.wp*fin.wp/(SIGC*S); fin.ginf = Math.PI*fin.lam*fin.W0; fin.grid = all; fin.range = near.sort((a, b) => a.W0 - b.W0); return fin; }
+function msFit1(d, ibs, lS){          // Drude 하나, σ 와 γ 가 모두 자유 (중적외가 보는 「유효 Drude」)
+  const B = msOpBounds(d), lo = [lS - 5, -3, ...B.lo.slice(2)], hi = [lS + 1, 4, ...B.hi.slice(2)], starts = []; for(const ib of ibs) for(const a of [lS - 3, lS - 2.3, lS - 1.5]) for(const g of [1.5, 2.1]) starts.push([a, g, ...ib]);
+  const o = msGenFit(d, (p, w) => msEps(d, 10**p[0], 0, [p[1], 0, ...p.slice(2)], w), starts, lo, hi, d.ib === "tl" ? [] : [6]); if(!o) return null; o.sig = 10**o.p[0]; o.ga = 10**o.p[1]; o.wp = Math.sqrt(SIGC*o.sig*o.ga); return o; }
+function msFit2(d, S, st){          // 닻 S 에서 좁은 + 넓은: 넓은 쪽의 몫을 몇 점 훑어 가장 나은 것
+  let best = null, prev = null; for(const f of [1e-5, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 0.1]){ const o = msOpFit(d, f*S, (1 - f)*S, st.concat(prev ? [prev] : [])); if(!o) continue; prev = o.p; if(!best || o.rms < best.rms){ best = o; best.fb = f; } }
+  if(best){ best.sgB = best.fb*S; best.gB = best.ga; best.gN = best.gb; best.wpB = Math.sqrt(SIGC*best.sgB*best.gB); } return best; }
+function msData2(d){          // 둘째 반사율 (다른 온도) → {w, R, wEdge, …, S2, T2} 또는 null
+  const src = $b("msR2src").value; if(src === "none" || src === $b("msRsrc").value && src !== "file") return null; let pts, name;
+  if(src === "file"){ if(!MS_FILE.R2) return null; pts = MS_FILE.R2.pts; name = MS_FILE.R2.name; } else { const e = EMBED_R.find(q => q.label.indexOf(src + " K") >= 0); pts = e.pts; name = e.label; }
+  const w0 = isFinite(msNum("msW0")) ? msNum("msW0") : -Infinity, w1 = isFinite(msNum("msW1")) ? msNum("msW1") : Infinity, ra = pts.filter(q => q[0] >= w0 && q[0] <= w1 && q[1] > 0 && q[1] < 1.2).sort((a, b) => a[0] - b[0]); if(ra.length < 30) return null;
+  let im = 0; for(let i = 1; i < ra.length; i++) if(ra[i][1] < ra[im][1]) im = i; if(!(im > 5 && im < ra.length - 5)) return null; const rr = msPick(ra, 260), S2 = msNum("msSdc2"), T2 = msNum("msT2"); if(!(S2 > 0) || !(T2 > 0)) return null;
+  let q = 0, m = 0; for(let i = 1; i < ra.length - 1; i++){ const v = ra[i - 1][1] - 2*ra[i][1] + ra[i + 1][1]; q += v*v; m++; }
+  return {...d, w:Float64Array.from(rr, q => q[0]), R:Float64Array.from(rr, q => q[1]), wEdge:ra[im][0], Rmin:ra[im][1], nR:Math.max(Math.sqrt(q/m/6), 1e-3), rname:name, S2, T2}; }
+async function msAltRun(d, st, bO, o1a, say){          // 대안과 온도 대조.  돌려준다: {E, f1, d2, …}
+  const S = d.SDC, lS = Math.log10(S), ibs = [bO.o.p.slice(2), st[0].slice(2), st[1].slice(2)], out = {T1:msNum("msT1") > 0 ? msNum("msT1") : NaN};
+  await say(T("대안: 진동수에 의존하는 산란 …", "Alternative: frequency-dependent scattering …")); out.E = msFitE(d, S, ibs, Math.sqrt(SIGC*S*o1a.ga)); await msYield(); out.f1 = msFit1(d, ibs, lS);
+  const d2 = msData2(d); if(!d2) return out; await say(T("둘째 온도 …", "Second temperature …")); const st2 = msOpStarts(d2), ib2 = [st2[0].slice(2), st2[1].slice(2)];
+  out.d2 = d2; out.g1 = msFit1(d2, ib2, Math.log10(d2.S2)); await msYield(); out.b2 = msFit2(d2, d2.S2, st2); await msYield(); out.a2 = msOpFit(d2, d2.S2, 0, st2.map(s => [s[1], 0, ...s.slice(2)]).concat(st2.map(s => [1.4, 0, ...s.slice(2)])), true);
+  if(out.E && out.T1 > 0){ const cth = (W0, T) => 1/Math.tanh(W0/(2*MS_KB*T)), dc = (q, T) => { const x = q.W0/(2*MS_KB*T); return 2*Math.PI*q.lam*MS_KB*T*(x/Math.sinh(x))**2; }, R = out.E.range;          // 범위 안에서 포논 해석에 가장 유리한 (가장 작은) 예측을 쓴다
+    out.ph = {ratio:Math.min(...R.map(q => cth(q.W0, d2.T2)/cth(q.W0, out.T1))), ratioMax:Math.max(...R.map(q => cth(q.W0, d2.T2)/cth(q.W0, out.T1))), dc2:Math.min(...R.map(q => dc(q, d2.T2))), dc2Max:Math.max(...R.map(q => dc(q, d2.T2))), anc2:(out.b2 ? out.b2.gN : NaN)}; }
+  return out; }
+function msAltRows(M, row, pc){          // 판정 표의 6 · 7 째 줄
+  const A = M.alt; if(!A || !A.E) return ""; const d = M.d, E = A.E, fitE = E.rmsLo <= d.K2*Math.max(M.bO.o.rmsLo, d.nR), yes = `<b class="ok">${T("맞음", "fits")}</b>`, no = `<b class="warn">${T("탈락", "ruled out")}</b>`;
+  let h = row(6, T("좁은 성분 + 진동수에 의존하는 산란 (넓은 성분 없이)", "Narrow component + frequency-dependent scattering (no broad component)"), `λ ${msF(E.lam)}, Ω<sub>0</sub> ${msF(E.W0)} cm⁻¹ (${T("거의 같이 맞는 범위", "nearly as good over")} ${msF(E.range[0].W0, 2)} – ${msF(E.range[E.range.length - 1].W0, 2)}), γ<sub>∞</sub> = πλΩ<sub>0</sub> ${msF(E.ginf)} cm⁻¹, γ<sub>0</sub> ${msF(E.g0)} cm⁻¹; ${T("반사율 rms", "reflectance rms")} ${msF(E.rms, 2)} (${T("edge 아래", "below the edge")} ${msF(E.rmsLo, 2)}; ${T("좁은 + 넓은", "narrow + broad")} ${msF(M.bO.o.rms, 2)}, ${msF(M.bO.o.rmsLo, 2)})` + (fitE ? ` — ${T("반사율 하나로는 5 와 가리지 못한다", "one reflectance spectrum cannot tell this from 5")}` : ""), fitE ? yes : no);
+  if(A.d2 && A.g1 && A.f1 && A.b2){ const obs = A.g1.ga/A.f1.ga, ph = A.ph, bad = ph && (ph.dc2 > d.K*ph.anc2 || ph.ratio > d.K*obs);
+    h += row(7, T(`온도 대조 (${msF(A.T1, 3)} K ↔ ${msF(A.d2.T2, 3)} K): 그 산란이 포논이라면`, `Temperature check (${msF(A.T1, 3)} K ↔ ${msF(A.d2.T2, 3)} K): if that scattering were due to phonons`),
+      `${T("중적외의 유효 Drude (σ · γ 자유)", "effective mid-infrared Drude (σ, γ free)")}: γ ${msF(A.f1.ga)} → ${msF(A.g1.ga)} cm⁻¹ (×${msF(obs, 3)}), σ ${msF(A.f1.sig, 2)} → ${msF(A.g1.sig, 2)}` + (ph ? `; ${T("포논이면", "phonons would give")} ×${msF(ph.ratio, 3)} – ${msF(ph.ratioMax, 3)}, ${T("그리고 직류의", "and a DC")} γ(${msF(A.d2.T2, 3)} K) ${msF(ph.dc2)} – ${msF(ph.dc2Max)} cm⁻¹ — ${T("닻이 주는 값", "the anchor gives")} ${msF(ph.anc2)}` : "") + `; ${T("넓은 성분", "broad component")}: σ<sub>b</sub> ${msF(M.sgB)} → ${msF(A.b2.sgB)}, γ<sub>b</sub> ${msF(M.gB)} → ${msF(A.b2.gB)}, ω<sub>p,b</sub> ${msF(Math.sqrt(SIGC*M.sgB*M.gB))} → ${msF(A.b2.wpB)} cm⁻¹; ${T("둘째 온도에서 Drude 하나 (닻)", "one anchored Drude at the second temperature")}: ${T("edge 아래 rms", "rms below the edge")} ${msF(A.a2 ? A.a2.rmsLo : NaN, 2)} (${T("좁은 + 넓은", "narrow + broad")} ${msF(A.b2.rmsLo, 2)})`, ph ? (bad ? no : yes) : "—"); }
+  return h; }
+const msYield = () => new Promise(r => setTimeout(r, 0));
+const M0p = p => p.slice();
+async function msRun(){
+  if(MS_BUSY) return; const d = msData(), out = $b("msOut"); if(d.err){ MS = null; out.innerHTML = `<span class="warn">${d.err}</span>`; return; }
+  MS_BUSY = true; $b("msRunBtn").disabled = true; const say = async t => { $b("msProg").textContent = t; await msYield(); }, t0 = performance.now(), S = d.SDC, lS = Math.log10(S), hs = d.hs;
+  try {
+    // ── 단계 2 · 3: 수송만 (닻 없이).  부호 hs = ρxy 의 부호 (전자면 −1)
+    await say(T("수송: 띠의 수 · 부호 · 이동도 …", "Transport: number of bands, signs, mobilities …"));
+    const sgR = [lS - 2.5, lS + 0.6], muR = [-2.6, 1.4], sLo = lS - 7, sHi = lS + 1.5, band = (s, ls, lm) => ({s, sig:10**ls, mu:10**lm});
+    const c1 = msTrFit(d, p => ({b:[band(hs, p[0], p[1])]}), msStarts(12, [sgR, muR], 11), [sLo, -4], [sHi, 2.5]);
+    const cSame = msTrFit(d, p => ({b:[band(hs, p[0], p[1]), band(hs, p[2], p[3])]}), msStarts(40, [sgR, muR, sgR, muR], 12), [sLo, -4, sLo, -4], [sHi, 2.5, sHi, 2.5]); await msYield();
+    const cTie = msTrFit(d, p => ({b:[band(hs, p[0], p[2]), band(-hs, p[1], p[2])]}), msStarts(30, [sgR, sgR, muR], 13), [sLo, sLo, -4], [sHi, sHi, 2.5]);
+    const cOpp = msTrFit(d, p => ({b:[band(hs, p[0], p[1]), band(-hs, p[2], p[3])]}), msStarts(50, [sgR, muR, sgR, muR], 14), [sLo, -4, sLo, -4], [sHi, 2.5, sHi, 2.5]); await msYield();
+    // ── 단계 1: Drude 하나 — 직류에 묶은 것과 묶지 않은 것
+    await say(T("반사율: Drude 하나 …", "Reflectance: one Drude term …"));
+    const st = msOpStarts(d), o1a = msOpFit(d, S, 0, st.map(s => [s[1], 0, ...s.slice(2)]), true); let o1f = null;
+    for(const ls of [lS - 3.5, lS - 3, lS - 2.5, lS - 2, lS - 1.5, lS - 1, lS - 0.5]){ const q = msOpFit(d, 10**ls, 0, [[1.9, 0, ...st[0].slice(2)], [1.3, 0, ...st[1].slice(2)], [2.4, 0, ...st[2].slice(2)]], true); if(q && (!o1f || q.rms < o1f.rms)){ o1f = q; o1f.sig = 10**ls; } await msYield(); }
+    // ── 단계 4: 직류를 닻으로, 몫 f = σ_e/σ_DC 를 훑는다
+    const fl = []; for(let k = -6; k <= -1.001; k += 0.5) fl.push(10**k); for(let v = 0.15; v < 0.501; v += 0.05) fl.push(+v.toFixed(2)); const half = fl.length, F = fl.concat(fl.slice(0, half - 1).reverse().map(v => 1 - v));
+    const trS = [[0, 0], [0.3, -0.3], [-0.3, 0.3], [1, -1], [-1, 1], [1, -2], [-2, 1], [-1, -1], [1.3, 0.5], [0.5, 1.3], [0.5, -2], [-2, 0.5]], scan = []; let prev = null; const opt = [];
+    for(let i = 0; i < half; i++){ await say(T(`닻을 건 2-Drude: 몫을 훑는 중 ${i + 1}/${half} …`, `Anchored two-Drude: scanning the share ${i + 1}/${half} …`)); const f = fl[i], o = msOpFit(d, f*S, (1 - f)*S, st.concat(prev ? [prev] : [])); prev = o ? o.p : prev; opt.push(o); }
+    for(let i = 0; i < F.length; i++){ const f = F[i], tr = msTrFit(d, p => ({b:[band(hs, Math.log10(f*S), p[0]), band(-hs, Math.log10((1 - f)*S), p[1])]}), trS, [-4, -4], [2.5, 2.5]), j = i < half ? i : F.length - 1 - i, o = opt[j]; scan.push({f, tr, o, swap:i >= half}); if(i % 6 === 0) await msYield(); }
+    const ok = scan.filter(s => s.tr && s.o), trMin = Math.min(...ok.map(s => s.tr.sc)), opMin = Math.min(...ok.map(s => s.o.rms)), bT = ok.find(s => s.tr.sc === trMin), bO = ok.find(s => s.o.rms === opMin && !s.swap) || ok.find(s => s.o.rms === opMin);
+    const flT = Math.hypot(d.relx, d.rely), setT = ok.filter(s => s.tr.sc <= d.K2*Math.max(trMin, flT)).map(s => s.f), setO = ok.filter(s => s.o.rms <= d.K2*Math.max(opMin, d.nR)).map(s => s.f), /* 바닥: 잡음 안이면 「맞는다」 */ both = setT.filter(f => setO.indexOf(f) >= 0);
+    // ── 단계 4 의 부등식: 광학이 허용하는 넓은 성분의 몫, 수송이 요구하는 몫
+    const fb = Math.min(bO.f, 1 - bO.f), small = bO.f < 0.5, sgB = fb*S, gB = small ? bO.o.ga : bO.o.gb, gN = small ? bO.o.gb : bO.o.ga, W = sgB*gB + (S - sgB)*gN, er = msEps(d, bO.f*S, (1 - bO.f)*S, bO.o.p, d.wref), Q = er[1]*d.wref/SIGC;
+    const disc = 1 - 4*Q*Q*d.wref*d.wref/(W*W), win = disc > 0 ? {gm:W/(2*Q)*(1 - Math.sqrt(disc)), gp:W/(2*Q)*(1 + Math.sqrt(disc))} : null; if(win){ win.s0 = Q; win.s1 = Q*(1 + d.wref*d.wref/(win.gm*win.gm)); win.f0 = Q/S; win.f1 = win.s1/S; }
+    const n = d.B.length, MRm = d.rxx[n - 1]/d.r0 - 1, hall = d.rxy[n - 1]/d.r0, rr = MRm/(hall*hall), fComp = (1 - 1/Math.sqrt(1 + 4*rr))/2;
+    // 1 단계의 민감도: R 이 (1 + δ) 배여야 했다면 (절대 수준의 계통 오차) Drude 하나가 통과하는가
+    await say(T("R 수준의 민감도 …", "Sensitivity to the level of R …")); let sens = null;
+    for(const dl of [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08]){ const d2 = {...d, R:Float64Array.from(d.R, v => Math.min(v*(1 + dl), 0.9995))}, a1 = msOpFit(d2, S, 0, [[M0p(o1a.p)]].flat().concat(st.map(s => [s[1], 0, ...s.slice(2)])), true), b1 = msOpFit(d2, bO.f*S, (1 - bO.f)*S, [bO.o.p].concat(st)); if(a1 && b1 && a1.rmsLo <= d.K*Math.max(b1.rmsLo, d.nR)){ sens = dl; break; } await msYield(); }
+    // Hall 각 |ρxy/ρxx|: 처음 · 최대 · 끝 (이동도가 같은 2-띠면 B 에 비례한다)
+    const ha = Array.from(d.B).map((v, i) => Math.abs(d.rxy[i]/d.rxx[i])), hm = Math.max(...ha), hang = {a0:ha[0], B0:d.B[0], am:hm, Bm:d.B[ha.indexOf(hm)], a1:ha[n - 1], B1:d.B[n - 1]};
+    // 광학이 허용하는 가장 큰 몫에서의 수송 (그림 · 근거)
+    const fEdge = win ? Math.min(win.f1, 0.4) : fb, trE = [fEdge, 1 - fEdge].map(f => ({f, tr:msTrFit(d, p => ({b:[band(hs, Math.log10(f*S), p[0]), band(-hs, Math.log10((1 - f)*S), p[1])]}), trS.concat(msStarts(30, [[-4, 2.5], [-4, 2.5]], 15)), [-4, -4], [2.5, 2.5])})).filter(q => q.tr).sort((a, b) => a.tr.sc - b.tr.sc)[0];
+    // ── 단계 5: 좁은 전자 + 좁은 정공 + 넓은 성분 (σ_b 는 광학에서; 수송에서는 자기장에 무관)
+    await say(T("세 성분 …", "Three components …"));
+    const lgt = x => 1/(1 + Math.exp(-x)), t3 = msTrFit(d, p => { const f = lgt(p[0]); return {b:[band(hs, Math.log10(f*(S - sgB)), p[1]), band(-hs, Math.log10((1 - f)*(S - sgB)), p[2])], sb:sgB}; }, [[0.85, 0.2, -0.16], [-0.85, -0.16, 0.2], [0, 0, 0], [1.5, 0.4, -0.4], [-1.5, -0.4, 0.4]].concat(msStarts(20, [[-3, 3], [-1.5, 1.2], [-1.5, 1.2]], 16)), [-12, -4, -4], [12, 2.5, 2.5]);
+    const alt = await msAltRun(d, st, bO, o1a, say);          // v190
+    MS = {d, alt, flT, sens, hang, c1, cSame, cTie, cOpp, o1a, o1f, scan, bT, bO, trMin, opMin, setT, setO, both, win, Q, W, er, fb, sgB, gB, gN, MRm, hall, rr, fComp, trE, t3, f3:t3 ? lgt(t3.p[0]) : NaN, ms:performance.now() - t0};
+    msShow();
+  } catch(e){ MS = null; out.innerHTML = `<span class="warn">${T("계산 중 오류", "Error during the calculation")}: ${String(e && e.message || e)}</span>`; }
+  MS_BUSY = false; $b("msRunBtn").disabled = false; $b("msProg").textContent = "";
+}
+function msF(v, n){ return !isFinite(v) ? "—" : (v !== 0 && (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-2)) ? tsSci(v.toExponential((n || 3) - 1)) : String(+v.toPrecision(n || 3)); }
+function msShow(){
+  const M = MS; if(!M) return; const d = M.d, pc = v => msF(100*v, 3) + " %", S = d.SDC, out = $b("msOut");
+  const yes = `<b class="ok">${T("통과", "passes")}</b>`, no = `<b class="warn">${T("탈락", "ruled out")}</b>`, need = `<b class="ok">${T("필요", "required")}</b>`;
+  const at = w => { let k = 0; for(let i = 1; i < d.w.length; i++) if(Math.abs(d.w[i] - w) < Math.abs(d.w[k] - w)) k = i; return k; }, kr = at(d.wref);
+  const A1 = 1 - M.o1a.Rm[kr], Am = 1 - d.R[kr], v1 = M.o1a.rmsLo > d.K*Math.max(M.bO.o.rmsLo, d.nR), vS = M.cSame.sc > d.K*Math.max(M.cOpp.sc, M.flT), vT = M.cTie.sc > d.K*Math.max(M.cOpp.sc, M.flT), v4 = M.both.length === 0, v5 = M.t3 && M.t3.sc <= d.K2*Math.max(M.trMin, M.flT);
+  const rng = a => a.length ? msF(Math.min(...a), 2) + " – " + msF(Math.max(...a), 2) : "—", fbT = M.setT.map(f => Math.min(f, 1 - f)), fbO = M.setO.map(f => Math.min(f, 1 - f));
+  let h = `<div><b>${T("데이터", "Data")}</b>: R — ${d.rname}, ${d.w.length} ${T("점", "points")}, ${msF(d.w[0], 4)} – ${msF(d.w[d.w.length - 1], 4)} cm⁻¹, edge ${msF(d.wEdge, 4)} cm⁻¹ (R<sub>min</sub> ${msF(d.Rmin, 2)}); ${T("수송", "transport")} — ${d.tname}, ${d.B.length} ${T("점", "points")}, B ≤ ${msF(d.B[d.B.length - 1], 3)} T</div>`;
+  h += `<div><b>${T("닻", "Anchor")}</b>: σ<sub>DC</sub> = ${msF(S, 4)} (Ω·cm)⁻¹ ${Math.abs(S/d.sAuto - 1) < 1e-9 ? "= 1/ρ<sub>xx</sub>(0)" : T("(넣은 값)", "(entered)")}; ${T("잡음", "noise")} ρ<sub>xx</sub> ${pc(d.relx)}, ρ<sub>xy</sub> ${pc(d.rely)}; MR(${msF(d.B[d.B.length - 1], 3)} T) ${msF(M.MRm, 4)}, ρ<sub>xy</sub>/ρ<sub>xx</sub>(0) ${msF(M.hall, 3)}</div>`;
+  h += `<table style="margin-top:8px"><tr><th>#</th><th style="text-align:left">${T("가설", "Hypothesis")}</th><th style="text-align:left">${T("근거가 되는 수", "Numbers")}</th><th style="white-space:nowrap">${T("판정", "Verdict")}</th></tr>`;
+  const row = (k, a, b, c) => `<tr><td>${k}</td><td style="text-align:left;white-space:normal">${a}</td><td style="text-align:left;white-space:normal">${b}</td><td style="white-space:nowrap">${c}</td></tr>`;
+  h += row(1, T("Drude 하나 (γ 를 직류에 묶음)", "One Drude term (γ tied to the DC value)"), `γ ${msF(M.o1a.ga)} cm⁻¹; 1 − R(${msF(d.wref, 4)} cm⁻¹): ${T("모형", "model")} ${msF(A1, 2)} / ${T("실측", "measured")} ${msF(Am, 2)}; ${T("edge 아래 rms", "rms below the edge")} ${msF(M.o1a.rmsLo, 2)} (${T("가장 나은 모형", "best model")} ${msF(M.bO.o.rmsLo, 2)})` + (M.o1f ? `; ${T("γ 를 풀면", "with γ free")} γ ${msF(M.o1f.ga)} → σ<sub>DC</sub> ${msF(M.o1f.sig, 2)} (${T("닻의", "anchor ×")} 1/${msF(S/M.o1f.sig, 2)})` : "") + `; ${M.sens ? T(`R 이 ${msF(100*M.sens, 2)} % 낮게 재어진 것이라면 통과`, `passes if R was measured ${msF(100*M.sens, 2)} % too low`) : T("R 을 8 % 올려도 탈락", "still ruled out with R raised by 8 %")}`, v1 ? no : yes);
+  h += row(2, T("두 띠가 같은 부호", "Two bands of the same sign"), `${T("잔차", "residuals")} ρ<sub>xx</sub> ${pc(M.cSame.rx)}, ρ<sub>xy</sub> ${pc(M.cSame.ry)}; MR ${msF(M.cSame.mr, 3)} (${T("실측", "measured")} ${msF(M.MRm, 4)}); ${T("띠 하나", "one band")}: ${pc(M.c1.rx)}, ${pc(M.c1.ry)}`, vS ? no : yes);
+  h += row(3, T("반대 부호, 이동도 같음", "Opposite signs, equal mobility"), `${T("잔차", "residuals")} ρ<sub>xx</sub> ${pc(M.cTie.rx)}, ρ<sub>xy</sub> ${pc(M.cTie.ry)}; ${T("이동도를 풀면", "with free mobilities")} ${pc(M.cOpp.rx)}, ${pc(M.cOpp.ry)} (μ ${msF(M.cOpp.bands.b[0].mu)}, ${msF(M.cOpp.bands.b[1].mu)} m²/Vs); ${T("Hall 각", "Hall angle")} |ρ<sub>xy</sub>/ρ<sub>xx</sub>|: ${msF(M.hang.a0, 2)} (${msF(M.hang.B0, 2)} T) → ${msF(M.hang.am, 2)} (${msF(M.hang.Bm, 2)} T) → ${msF(M.hang.a1, 2)} (${msF(M.hang.B1, 3)} T) — ${T("이동도가 같으면 B 에 비례해야 한다", "with equal mobilities it would be proportional to B")}`, vT ? no : yes);
+  h += row(4, T("Drude 둘 (직류를 닻으로)", "Two Drude terms (anchored to the DC value)"), `${T("수송이 맞는 작은 쪽의 몫", "minority share where transport fits")} ${rng(fbT)}; ${T("반사율이 맞는 몫", "share where reflectance fits")} ${rng(fbO)}; ${T("겹치는 점", "common points")} ${M.both.length}` + (M.win ? `; ${T("식으로", "from the inequalities")}: ${msF(M.win.f0, 2)} ≤ f<sub>b</sub> ≤ ${msF(M.win.f1, 2)} ${T("(광학)", "(optics)")}, f<sub>b</sub> ≈ ${msF(M.fComp, 2)} ${T("(수송, 보상 근사)", "(transport, compensated)")}` : ""), v4 ? no : yes);
+  h += row(5, T("좁은 전자 + 좁은 정공 + 넓은 성분", "Narrow electrons + narrow holes + a broad component"), M.t3 ? `σ<sub>b</sub> ${msF(M.sgB)} (Ω·cm)⁻¹, γ<sub>b</sub> ${msF(M.gB)} cm⁻¹; ${T("반사율 rms", "reflectance rms")} ${msF(M.bO.o.rms, 2)}; ${T("수송 잔차", "transport residuals")} ${pc(M.t3.rx)}, ${pc(M.t3.ry)} (${T("닻을 건 2-띠의 최선", "best anchored two-band")} ${pc(M.bT.tr.rx)}, ${pc(M.bT.tr.ry)})` : "—", v4 ? (v5 ? need : no) : `<span class="g">${T("해당 없음 (둘로 충분)", "not needed (two suffice)")}</span>`);
+  h += msAltRows(M, row, pc);          // v190
+  h += `</table>`;
+  const tb = M.bT.tr.bands.b, nOf = b => b.sig/(MS_E*b.mu*1e4), f3 = M.f3, b3 = M.t3 ? M.t3.bands.b : null;
+  h += `<div style="margin-top:8px"><b>${T("닻을 건 2-띠의 수송 최적점", "Best anchored two-band transport point")}</b>: f = ${msF(M.bT.f, 3)}; μ ${msF(tb[0].mu)}, ${msF(tb[1].mu)} m²/Vs; n ${msF(nOf(tb[0]))}, ${msF(nOf(tb[1]))} cm⁻³ — ${T("이 점의 반사율 rms", "reflectance rms at this point")} ${msF(M.bT.o.rms, 2)}</div>`;
+  h += `<div><b>${T("반사율 최적점", "Best reflectance point")}</b>: f<sub>b</sub> = ${msF(M.fb, 2)}; γ ${msF(M.gN)} ${T("과", "and")} ${msF(M.gB)} cm⁻¹; ε(${msF(d.wref, 4)}) = ${msF(M.er[0])} + ${msF(M.er[1])}i; W = Σσγ = ${msF(M.W)} (Ω<sub>p</sub>² = ${msF(SIGC*M.W)} cm⁻²), Q = ε₂ω/Z = ${msF(M.Q)}` + (M.win ? `; γ<sub>b</sub> ∈ [${msF(M.win.gm)}, ${msF(M.win.gp)}] cm⁻¹, σ<sub>b</sub> ∈ [${msF(M.win.s0)}, ${msF(M.win.s1)}]` : `; ${T("W < 2Qω: 부등식에 해가 없다", "W < 2Qω: the inequality has no solution")}`) + ` — ${T("이 점의 수송 잔차", "transport residuals at this point")} ${pc((M.scan.find(s => s.f === M.bO.f) || M.bO).tr.rx)}</div>`;
+  if(M.trE) h += `<div><b>${T("광학이 허용하는 가장 큰 몫에서의 수송", "Transport at the largest share optics allows")}</b>: f<sub>b</sub> = ${msF(Math.min(M.trE.f, 1 - M.trE.f), 2)}; MR ${msF(M.trE.tr.mr, 3)} (${T("실측", "measured")} ${msF(M.MRm, 4)}); ${T("잔차", "residuals")} ${pc(M.trE.tr.rx)}, ${pc(M.trE.tr.ry)}</div>`;
+  if(b3) h += `<div><b>${T("세 성분", "Three components")}</b>: ${T("좁은 둘의 몫", "shares of the narrow two")} ${msF(f3, 3)} : ${msF(1 - f3, 3)}; μ ${msF(b3[0].mu)}, ${msF(b3[1].mu)} m²/Vs; n ${msF(nOf(b3[0]))}, ${msF(nOf(b3[1]))} cm⁻³; ${T("넓은 성분은 직류의", "the broad component carries")} ${msF(M.sgB/S, 2)} ${T("", "of the DC conductivity")}</div>`;
+  h += `<div class="g" style="margin-top:6px;white-space:normal">${T(`판정의 약속: 1 – 3 은 잔차가 견주는 모형의 ${d.K} 배를 넘으면 탈락; 4 · 5 는 최솟값의 ${d.K2} 배 안을 「맞는다」 로 본다 (견주는 값이 잡음보다 작으면 잡음을 쓴다). 1 · 4 · 5 의 광학 쪽 근거는 ① edge 아래 R 의 절대 수준 (몇 % 의 계통 오차면 판정이 바뀐다 — 1 의 줄을 볼 것) 과 ② γ 가 진동수에 무관하다는 가정에 기댄다: γ(ω) 가 진동수에 따라 커지면 좁은 성분만으로도 edge 아래의 흡수가 난다 (6 째 줄이 그 대안을 맞춰 본다; 7 째 줄은 그것이 포논 산란일 때의 온도 의존과 견준다). 5 의 넓은 성분이 자유 운반자 (Drude) 인지, 저에너지 띠 사이 흡수인지, 진동수에 의존하는 산란인지는 이 절차로 가리지 못한다. 수송과 반사율의 온도가 다르면 같은 닻을 쓰는 것은 가정이다. 최종 파라미터는 RefFIT 에서 정할 것.`, `Convention for the verdicts: in 1–3 a model is ruled out when its residual exceeds ${d.K} times that of the model it is compared with; in 4 and 5 “fits” means within ${d.K2} times the minimum (the noise level is used when the reference is below it). The optical evidence of steps 1, 4 and 5 rests on (i) the absolute level of R below the edge (a systematic error of a few per cent changes the verdict — see row 1) and (ii) the assumption that γ does not depend on frequency: if γ(ω) grows with frequency, the narrow components alone absorb below the edge (row 6 fits this alternative; row 7 compares it with the temperature dependence expected for phonon scattering). Whether the broad component of step 5 is a free-carrier (Drude) term, low-energy interband absorption or frequency-dependent scattering cannot be decided by this procedure. If transport and reflectance were measured at different temperatures, using the same anchor is an assumption. Fix the final parameters in RefFIT.`)} (${msF(M.ms/1000, 2)} s)</div>`;
+  out.innerHTML = h; msDraw();
+}
+function msDraw(){
+  const M = MS; if(!M || $b("pageQ").style.display === "none") return; const d = M.d, S = d.SDC, cv = ["cvMS1", "cvMS2", "cvMS3", "cvMS4"].map($b), hs = d.hs;
+  const lo = Array.from(d.w).map((w, i) => i).filter(i => d.w[i] < 0.88*d.wEdge), X = lo.map(i => d.w[i]);
+  kkMPlot(cv[0], [{x:X, y:lo.map(i => 1 - d.R[i]), color:"#444444", label:T("실측", "measured"), lw:0.01, mark:true}, {x:X, y:lo.map(i => 1 - M.o1a.Rm[i]), color:"#1f4fd8", label:T("Drude 하나 (닻)", "one Drude (anchored)"), lw:1.6}, {x:X, y:lo.map(i => 1 - M.bT.o.Rm[i]), color:"#2a7d4f", label:T("둘, 수송 최적", "two, transport optimum"), lw:1.4, dash:true}, {x:X, y:lo.map(i => 1 - M.bO.o.Rm[i]), color:"#d9730d", label:T("좁은 + 넓은", "narrow + broad"), lw:1.6}].concat(M.alt && M.alt.E ? [{x:X, y:lo.map(i => 1 - M.alt.E.Rm[i]), color:"#8a3ffc", label:T("좁은 + γ(ω)", "narrow + γ(ω)"), lw:1.4, dash:true}] : []),
+    {x0:X[0], x1:X[X.length - 1], title:T("(a) edge 아래의 흡수 1 − R", "(a) Absorption 1 − R below the edge"), xlab:WNX, ylab:"1 − R", leg:"lt", yclip:[0, 0.6]});
+  const sc = M.scan.filter(s => s.tr && s.o), lx = sc.map(s => Math.log10(s.f/(1 - s.f))), vl = []; if(M.win) for(const f of [M.win.f0, M.win.f1, 1 - M.win.f1, 1 - M.win.f0]) vl.push({x:Math.log10(f/(1 - f)), color:"#d9730d"});
+  kkMPlot(cv[1], [{x:lx, y:sc.map(s => 100*s.tr.rx), color:"#1f4fd8", label:T("ρxx 잔차 (%)", "ρxx residual (%)"), lw:1.5}, {x:lx, y:sc.map(s => 100*s.tr.ry), color:"#1f4fd8", label:T("ρxy 잔차 (%)", "ρxy residual (%)"), lw:1.5, dash:true}, {x:lx, y:sc.map(s => 1e4*s.o.rms), color:"#d9730d", label:T("R 의 rms (×10⁻⁴)", "rms of R (×10⁻⁴)"), lw:1.6}],
+    {x0:lx[0], x1:lx[lx.length - 1], logy:true, vlines:vl, title:T("(b) 닻을 건 2-Drude: 몫에 따른 잔차", "(b) Anchored two-Drude: residuals against the share"), xlab:"log₁₀[f/(1 − f)],  f = σ_e/σ_DC", ylab:T("잔차", "residual"), leg:"lt"});
+  const Bq = Array.from({length:160}, (_, i) => (i + 0.5)*d.B[d.B.length - 1]/160), cur = (bands, sb, k) => Bq.map(b => { const q = msRho(bands, b, sb); return k ? hs*q[1] : q[0]; }), Bd = Array.from(d.B);
+  for(const k of [0, 1]){ const C = [{x:Bd, y:Array.from(k ? d.rxy : d.rxx).map(v => k ? hs*v : v), color:"#444444", label:T("실측", "measured"), lw:0.01, mark:true}, {x:Bq, y:cur(M.bT.tr.bands.b, 0, k), color:"#1f4fd8", label:T(`둘, f = ${msF(M.bT.f, 2)}`, `two, f = ${msF(M.bT.f, 2)}`), lw:1.5}];
+    if(M.trE) C.push({x:Bq, y:cur(M.trE.tr.bands.b, 0, k), color:"#d9730d", label:T("둘, 광학이 허용하는 몫", "two, share allowed by optics"), lw:1.5}); if(M.t3) C.push({x:Bq, y:cur(M.t3.bands.b, M.t3.bands.sb, k), color:"#2a7d4f", label:T("셋", "three"), lw:1.4, dash:true});
+    const ym = Math.max(...Array.from(k ? d.rxy : d.rxx).map(Math.abs)); kkMPlot(cv[2 + k], C, {x0:0, x1:d.B[d.B.length - 1], title:k ? T("(d) Hall 비저항 |ρxy|  [μΩ·cm]", "(d) Hall resistivity |ρxy|  [μΩ·cm]") : T("(c) 자기저항 ρxx  [μΩ·cm]", "(c) Magnetoresistance ρxx  [μΩ·cm]"), xlab:"B (T)", ylab:k ? "|ρxy| (μΩ·cm)" : "ρxx (μΩ·cm)", leg:"lt", yclip:[-0.15*ym, 1.5*ym]}); }
+}
+function msSaveText(){
+  const M = MS; if(!M) return null; const d = M.d, L = ["# Model Screening (optics simulator); convention exp(-i w t); sigma in 1/(Ohm cm); omega, gamma in cm-1; mu in m2/Vs", `# reflectance: ${d.rname}; transport: ${d.tname}; anchor sigma_DC = ${d.SDC.toPrecision(6)}; interband: ${d.ib === "tl" ? "Tauc-Lorentz + Lorentz" : "Lorentz + Lorentz"}`,
+    `# one band: res_xx ${M.c1.rx.toPrecision(4)} res_xy ${M.c1.ry.toPrecision(4)}; same sign: ${M.cSame.rx.toPrecision(4)} ${M.cSame.ry.toPrecision(4)}; opposite, tied mu: ${M.cTie.rx.toPrecision(4)} ${M.cTie.ry.toPrecision(4)}; opposite, free mu: ${M.cOpp.rx.toPrecision(4)} ${M.cOpp.ry.toPrecision(4)}`,
+    `# one Drude anchored: gamma ${M.o1a.ga.toPrecision(4)} rms ${M.o1a.rms.toPrecision(4)} rms_below_edge ${M.o1a.rmsLo.toPrecision(4)}`, M.win ? `# optics window: f_b in [${M.win.f0.toPrecision(4)}, ${M.win.f1.toPrecision(4)}], gamma_b in [${M.win.gm.toPrecision(4)}, ${M.win.gp.toPrecision(4)}]; transport (compensated) f_b = ${M.fComp.toPrecision(4)}` : "# optics window: none",
+    "f\tmu_e\tmu_h\tres_xx\tres_xy\tMR\tgamma_e\tgamma_h\trms_R\trms_R_below_edge"];
+  for(const s of M.scan) if(s.tr && s.o) L.push([s.f, s.tr.bands.b[0].mu, s.tr.bands.b[1].mu, s.tr.rx, s.tr.ry, s.tr.mr, s.swap ? s.o.gb : s.o.ga, s.swap ? s.o.ga : s.o.gb, s.o.rms, s.o.rmsLo].map(v => (+v).toPrecision(6)).join("\t"));
+  return L.join("\n") + "\n";
+}
+function updateQ(){ const d = msData(); $b("msRfileRow").style.display = $b("msRsrc").value === "file" ? "" : "none"; $b("msTfileRow").style.display = $b("msTsrc").value === "file" ? "" : "none"; $b("msR2fileRow").style.display = $b("msR2src").value === "file" ? "" : "none";
+  $b("msInfo").innerHTML = d.err ? `<span class="warn">${d.err}</span>` : `σ<sub>DC</sub> = ${msF(d.SDC, 4)} (Ω·cm)⁻¹; edge ${msF(d.wEdge, 4)} cm⁻¹; ${T("흡수를 읽는 곳", "absorption read at")} ${msF(d.wref, 4)} cm⁻¹`;
+  if(MS) msDraw(); else if(!MS_BUSY) $b("msOut").innerHTML = `<span class="g">${T("「실행」 을 누르면 단계마다 맞추고 판정한다 (10 – 30 초).", "Press “Run” to fit and judge step by step (10–30 s).")}</span>`; }
+{ const file = (id, key, nc) => $b(id).addEventListener("change", e => { const f = e.target.files[0]; if(!f) return; const rd = new FileReader(); rd.onload = () => { MS_FILE[key] = {name:f.name, pts:msParse(rd.result, nc)}; MS = null; updateQ(); }; rd.readAsText(f); });
+  file("msRfile", "R", 2); file("msTfile", "T", 3); file("msR2file", "R2", 2);
+  const aside = $b("pageQ").querySelector("aside"), go = () => { MS = null; updateQ(); }; aside.addEventListener("input", e => { if(e.target.type !== "file") go(); }); aside.addEventListener("change", e => { if(e.target.type !== "file") go(); });
+  $b("msRunBtn").onclick = () => msRun();
+  $b("msSave").onclick = () => { const t = msSaveText(); if(!t) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], {type:"text/plain"})); a.download = "model_screening.txt"; a.click(); URL.revokeObjectURL(a.href); }; }
+
 // ═════════ v152: Extended Drude 탭 ═════════
 // σ̃ᶠ = σ₁ + i[σ₂ + ω(ε_H − 1)/D],  1/τ(ω) = (ω_p²/D)·Re(1/σ̃ᶠ),  m*(ω)/m_b = −(ω_p²/Dω)·Im(1/σ̃ᶠ)   (e^{−iωt}, D = SIGC; Formulas 21).  KK 탭의 kkDerived 와 같은 식.
 let XD = null;
@@ -18505,7 +18876,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v188); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v190); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -18987,7 +19358,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v188)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v190)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -19607,7 +19978,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v188); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v190); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
@@ -19819,8 +20190,8 @@ tspan.smr{font-family:KaTeX_Main, serif}
 </style>
 <style id="xdCss">
   /* v152: Extended Drude 탭의 그림 격자, 슬라이더와 범위 단추 */
-  #xdwrap{display:grid; grid-template-columns:repeat(var(--cols,2),1fr); gap:12px; max-width:var(--plotmax); width:100%}
-  @media (max-width:900px){ #xdwrap{grid-template-columns:1fr} }
+  #xdwrap, #mswrap{display:grid; grid-template-columns:repeat(var(--cols,2),1fr); gap:12px; max-width:var(--plotmax); width:100%}
+  @media (max-width:900px){ #xdwrap, #mswrap{grid-template-columns:1fr} }
   #xdOut{white-space:normal}
   .row.aslr > input[type=number]{flex:0 0 84px; width:84px}
   .rngb{flex:0 0 18px; width:18px; height:22px; padding:0; border:0; border-radius:3px; background:transparent; color:var(--dim); cursor:pointer; font-size:14px; line-height:1}
