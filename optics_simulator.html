@@ -321,7 +321,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v187</span>
+  <span class="ver" id="appVer">v188</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -670,7 +670,7 @@ document.documentElement.style.setProperty("--z", UIZ);
         <input type="number" id="TL0C" value="2468.4" step="10"></div>
       <div class="row"><label>ω_g [cm⁻¹]</label>
         <input type="number" id="TL0wg" value="3040.9" step="5"></div>
-      <div class="row"><label>ωc^μ@17.5T</label>
+      <div class="row"><label>ω<sub>c</sub><sup>μ</sup>(17.5 T)</label>
         <input type="number" id="TL0wcT" value="0" step="1"></div>
       <div class="row"><label data-en="Diamagnetic [cm⁻¹/T²]">반자성 [cm⁻¹/T²]</label>
         <input type="number" id="TL0dia" value="0" step="0.01"></div>
@@ -686,7 +686,7 @@ document.documentElement.style.setProperty("--z", UIZ);
         <input type="number" id="TL1C" value="1500" step="10"></div>
       <div class="row"><label>ω_g [cm⁻¹]</label>
         <input type="number" id="TL1wg" value="4000" step="5"></div>
-      <div class="row"><label>ωc^μ@17.5T</label>
+      <div class="row"><label>ω<sub>c</sub><sup>μ</sup>(17.5 T)</label>
         <input type="number" id="TL1wcT" value="0" step="1"></div>
       <div class="row"><label data-en="Diamagnetic [cm⁻¹/T²]">반자성 [cm⁻¹/T²]</label>
         <input type="number" id="TL1dia" value="0" step="0.01"></div>
@@ -702,7 +702,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <div class="row"><label>ω₀ [cm⁻¹]</label><input type="number" id="L0w0" value="5000" step="50"></div>
       <div class="row"><label>ωp [cm⁻¹]</label><input type="number" id="L0wp" value="4000" step="50"></div>
       <div class="row"><label>γ [cm⁻¹]</label><input type="number" id="L0g" value="1500" step="50"></div>
-      <div class="row"><label>ωc@17.5T [cm⁻¹]</label><input type="number" id="L0wc" value="0" step="5"></div>
+      <div class="row"><label>ωc(17.5 T) [cm⁻¹]</label><input type="number" id="L0wc" value="0" step="5"></div>
     </div>
     <div class="carrier">
       <div class="head"><span>IB2</span>
@@ -710,7 +710,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <div class="row"><label>ω₀ [cm⁻¹]</label><input type="number" id="L1w0" value="7000" step="50"></div>
       <div class="row"><label>ωp [cm⁻¹]</label><input type="number" id="L1wp" value="5000" step="50"></div>
       <div class="row"><label>γ [cm⁻¹]</label><input type="number" id="L1g" value="3000" step="50"></div>
-      <div class="row"><label>ωc@17.5T [cm⁻¹]</label><input type="number" id="L1wc" value="0" step="5"></div>
+      <div class="row"><label>ωc(17.5 T) [cm⁻¹]</label><input type="number" id="L1wc" value="0" step="5"></div>
     </div>
     <div class="carrier">
       <div class="head"><span data-en="IB3 (for the W fit)">IB3 (W 피팅용)</span>
@@ -718,7 +718,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <div class="row"><label>ω₀ [cm⁻¹]</label><input type="number" id="L2w0" value="1600" step="25"></div>
       <div class="row"><label>ωp [cm⁻¹]</label><input type="number" id="L2wp" value="800" step="25"></div>
       <div class="row"><label>γ [cm⁻¹]</label><input type="number" id="L2g" value="250" step="25"></div>
-      <div class="row"><label>ωc@17.5T [cm⁻¹]</label><input type="number" id="L2wc" value="60" step="5"></div>
+      <div class="row"><label>ωc(17.5 T) [cm⁻¹]</label><input type="number" id="L2wc" value="60" step="5"></div>
     </div>
     <div class="carrier">
       <div class="head"><span data-en="IB4 (for the W fit)">IB4 (W 피팅용)</span>
@@ -726,7 +726,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <div class="row"><label>ω₀ [cm⁻¹]</label><input type="number" id="L3w0" value="1950" step="25"></div>
       <div class="row"><label>ωp [cm⁻¹]</label><input type="number" id="L3wp" value="800" step="25"></div>
       <div class="row"><label>γ [cm⁻¹]</label><input type="number" id="L3g" value="250" step="25"></div>
-      <div class="row"><label>ωc@17.5T [cm⁻¹]</label><input type="number" id="L3wc" value="-60" step="5"></div>
+      <div class="row"><label>ωc(17.5 T) [cm⁻¹]</label><input type="number" id="L3wc" value="-60" step="5"></div>
     </div>
     <div class="note" data-en="<span class=&quot;tx&quot;>\varepsilon _{\pm} += \omega _{p}^{2}/(\omega _{0}^{2} - \omega ^{2} + s\cdot \omega \cdot \omega _{c} - i\omega \gamma). \omega _{c}</span> is the value at 17.5 T and scales with B (0: field independent). <a class=&quot;fxl&quot; data-fx=&quot;fxn-A17&quot;>Details</a>"><span class="tx">\varepsilon _{\pm} += \omega _{p}^{2}/(\omega _{0}^{2} - \omega ^{2} + s\cdot \omega \cdot \omega _{c} - i\omega \gamma). \omega _{c}</span> 는 17.5 T 기준값이고 <span class="tx">B</span> 에 비례한다 (0 이면 <span class="tx">B</span> 무관). <a class="fxl" data-fx="fxn-A17">자세히</a></div>
   </div>
@@ -840,10 +840,10 @@ document.documentElement.style.setProperty("--z", UIZ);
     <div class="row"><label>R(0) Mid y</label>
       <input type="number" id="axMy0" placeholder="auto" step="0.05">
       <input type="number" id="axMy1" placeholder="auto" step="0.05"></div>
-    <div class="row"><label>σ₁ Far y (10^)</label>
+    <div class="row"><label>σ₁ Far y (10<sup>n</sup>)</label>
       <input type="number" id="axSFy0" placeholder="auto" step="1">
       <input type="number" id="axSFy1" placeholder="auto" step="1"></div>
-    <div class="row"><label>σ₁ Mid y (10^)</label>
+    <div class="row"><label>σ₁ Mid y (10<sup>n</sup>)</label>
       <input type="number" id="axSMy0" placeholder="auto" step="1">
       <input type="number" id="axSMy1" placeholder="auto" step="1"></div>
     <div class="row"><label>ρ x [T]</label>
@@ -3257,7 +3257,7 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
       그대로 적용하기 어렵습니다.</div></div>
   <div class="fxn" id="fxn-A2"><div class="fxn-h" data-en="<b>Model — <span class=&quot;tx&quot;>\omega _{p}^{2}(B)</span> exponent <span class=&quot;tx&quot;>q</span></b> <a class=&quot;fxl&quot; data-back=&quot;A&quot;>Back to tab</a> · Related formulas: <a class=&quot;fxl&quot; data-fx=&quot;fx-s10&quot;>Section 10</a>"><b>Model — <span class="tx">\omega _{p}^{2}(B)</span> 지수 <span class="tx">q</span></b> <a class="fxl" data-back="A">탭으로</a> · 관련 식: <a class="fxl" data-fx="fx-s10">10절</a></div>
   <div class="fxn-b" data-en="<span class=&quot;tx&quot;>\omega p_{j}^{2}(B) = \omega p_{j}^{2}[1 + a_{j}\cdot (B/17.5)^{q}]</span>,
-      <span class=&quot;tx&quot;>a_{j}</span> is the <b>relative change of the Drude weight</b> at 17.5 T. Set it with a_ωp on the carrier cards.
+      <span class=&quot;tx&quot;>a_{j}</span> is the <b>relative change of the Drude weight</b> at 17.5 T. Set it with a<sub>ωp</sub> on the carrier cards.
       Time-reversal symmetry allows only even orders in <span class=&quot;tx&quot;>B</span>, so the lowest analytic order is <b><span class=&quot;tx&quot;>q = 2</span></b>;
       <span class=&quot;tx&quot;>|B|</span> and <span class=&quot;tx&quot;>\sqrt{|B|}</span> are non-analytic (even) alternatives.<br>
       Levy <i>et al.</i>, PRB <b>101</b>, 125102 (2020) interpreted <span class=&quot;tx&quot;>\Delta R/R_{0}</span> near the screened plasma edge of TaAs
@@ -3269,7 +3269,7 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
       (<span class=&quot;tx&quot;>\omega c</span> produces a local extremum 150–200 <span class=&quot;tx&quot;>\mathrm{cm}^{-1}</span> below the minimum).
       It enters together with <span class=&quot;tx&quot;>\varepsilon \infty (B)</span> only in the combination <span class=&quot;tx&quot;>\delta  = \tfrac{1}{2}\Delta \omega p^{2}/\omega p^{2} - \tfrac{1}{2}\Delta \varepsilon \infty /\varepsilon \infty</span> and is <b>degenerate</b> with it —
       only the far-IR level and σ_DC separate the two."><span class="tx">\omega p_{j}^{2}(B) = \omega p_{j}^{2}[1 + a_{j}\cdot (B/17.5)^{q}]</span>,
-      <span class="tx">a_{j}</span>는 17.5 T에서의 <b>상대 Drude weight 변화</b>. 캐리어 카드의 a_ωp로 설정.
+      <span class="tx">a_{j}</span>는 17.5 T에서의 <b>상대 Drude weight 변화</b>. 캐리어 카드의 a<sub>ωp</sub>로 설정.
       시간반전 대칭상 <span class="tx">B</span>의 짝수차만 허용되므로 해석적 최저차는 <b><span class="tx">q = 2</span></b>이고,
       <span class="tx">|B|\cdot \sqrt{|B|}</span>는 비해석적(짝수) 대안입니다.<br>
       Levy <i>et al.</i>, PRB <b>101</b>, 125102 (2020)은 TaAs에서 screened plasma edge
@@ -4524,8 +4524,8 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <table class="mt">
 <tr><th>컨트롤</th><th>기본값 · 범위</th><th>동작 · 부수효과</th></tr>
 <tr><td><span class="ui">ε∞</span></td><td>8.7935. 슬라이더 1–30, 숫자칸은 &gt; 0 이면 제한 없음</td><td>배경 유전상수. 0 이하·빈칸이면 마지막 유효값으로 계산을 계속하고 readout 에 "이전 값 유지"를 표시한다. 모든 패널에 들어간다.</td></tr>
-<tr><td><span class="ui">γ(B) 지수 p</span> (<span class="ui">B</span> / <span class="ui">B²ᐟ³</span> / <span class="ui">1/B</span> / <span class="ui">√B</span> / <span class="ui">B²</span>)</td><td><span class="ui">B</span> <span class="tx">(p = 1)</span></td><td>γⱼ(B) = γⱼ[1 + bⱼ·(|B|/17.5)ᵖ], <span class="tx">p \in</span> {1, <span class="tx">2/3</span>, <span class="tx">-1</span>, ½, 2}. bⱼ 는 캐리어 카드의 <span class="ui">b_γ (17.5T 상대)</span>. 결과 <span class="tx">\gamma</span> 는 <span class="tx">10^{-6} \,\mathrm{cm}^{-1}</span> 아래로 내려가지 않는다. 광학과 DC 수송<span class="tx">(\mu (B))</span> 모두에 같은 <span class="tx">\gamma (B)</span> 를 쓴다. 화면 설명에 각 지수의 문헌 근거와 "<span class="tx">B^{2}</span> 은 보고된 예가 없다", "위 기제는 양자극한 결과이고 LaSb(13 <span class="tx">T</span> 에서 l_B·k_F ≈ 17)는 반고전 영역"이라는 단서가 있다.</td></tr>
-<tr><td><span class="ui">ωp²(B) 지수 q</span> (<span class="ui">B²</span> / <span class="ui">B</span> / <span class="ui">√B</span>)</td><td><span class="ui">B²</span> <span class="tx">(q = 2)</span></td><td>ωp,ⱼ²(B) = ωp,ⱼ²[1 + aⱼ·(|B|/17.5)^q] (음수가 되면 0). aⱼ 는 카드의 <span class="ui">a_ωp (17.5T 상대)</span>. 수송의 <span class="tx">n(B) = A\cdot m^{*}\cdot \omega _{p}^{2}(B)</span> 에도 들어간다. 두 원편광에 똑같이 작용하므로 edge 를 분열시키지 않고 강체 이동시킨다.</td></tr>
+<tr><td><span class="ui">γ(B) 지수 p</span> (<span class="ui">B</span> / <span class="ui">B²ᐟ³</span> / <span class="ui">1/B</span> / <span class="ui">√B</span> / <span class="ui">B²</span>)</td><td><span class="ui">B</span> <span class="tx">(p = 1)</span></td><td>γⱼ(B) = γⱼ[1 + bⱼ·(|B|/17.5)ᵖ], <span class="tx">p \in</span> {1, <span class="tx">2/3</span>, <span class="tx">-1</span>, ½, 2}. bⱼ 는 캐리어 카드의 <span class="ui">b<sub>γ</sub> (17.5 T 상대)</span>. 결과 <span class="tx">\gamma</span> 는 <span class="tx">10^{-6} \,\mathrm{cm}^{-1}</span> 아래로 내려가지 않는다. 광학과 DC 수송<span class="tx">(\mu (B))</span> 모두에 같은 <span class="tx">\gamma (B)</span> 를 쓴다. 화면 설명에 각 지수의 문헌 근거와 "<span class="tx">B^{2}</span> 은 보고된 예가 없다", "위 기제는 양자극한 결과이고 LaSb(13 <span class="tx">T</span> 에서 l_B·k_F ≈ 17)는 반고전 영역"이라는 단서가 있다.</td></tr>
+<tr><td><span class="ui">ωp²(B) 지수 q</span> (<span class="ui">B²</span> / <span class="ui">B</span> / <span class="ui">√B</span>)</td><td><span class="ui">B²</span> <span class="tx">(q = 2)</span></td><td>ωp,ⱼ²(B) = ωp,ⱼ²[1 + aⱼ·(|B|/17.5)^q] (음수가 되면 0). aⱼ 는 카드의 <span class="ui">a<sub>ωp</sub> (17.5 T 상대)</span>. 수송의 <span class="tx">n(B) = A\cdot m^{*}\cdot \omega _{p}^{2}(B)</span> 에도 들어간다. 두 원편광에 똑같이 작용하므로 edge 를 분열시키지 않고 강체 이동시킨다.</td></tr>
 <tr><td><span class="ui">dε∞/dB² [T⁻²]</span></td><td>0. 슬라이더 <span class="tx">-0.02</span> … 0.02, 숫자칸 제한 없음</td><td><span class="tx">\varepsilon _{\infty}(B) = \varepsilon _{\infty} + a\cdot B^{2}. R(B)</span>, <span class="tx">\Delta R</span>, 타원계 <span class="tx">\Psi \cdot \Delta</span> 에 들어가고, <span class="tx">\sigma _{1}\pm</span> 패널에는 영향이 없다 (<span class="tx">\sigma _{1} = \omega \varepsilon _{2}/D</span> 에 <span class="tx">\varepsilon _{\infty}</span> 가 들어가지 않음). readout 의 <span class="tx">\varepsilon _{\infty}(B)</span> 와 <span class="ui">B [T]</span> 아래 <span class="tx">\Delta \omega ^{*}/\omega ^{*}</span> 에 반영된다.</td></tr>
 <tr><td><span class="ui">σ_DC 목표 [(Ω·cm)⁻¹]</span></td><td>2.95e6 (텍스트, 지수표기 가능)</td><td>σ_DC 잠금의 목표값이자 readout 의 "목표비" 기준. 잠금이 켜져 있을 때 값을 바꾸면 잠기지 않은 <span class="tx">\gamma</span> 를 비례 축척한다. 양수가 아니면 잠금을 건너뛰고 readout 에 알린다.</td></tr>
 <tr><td><span class="ui">σ_DC 고정</span> + <span class="ui">반대쪽 보상</span> / <span class="ui">비례 스케일</span></td><td>꺼짐, <span class="ui">반대쪽 보상</span></td><td>Σωp,ⱼ²/(59.9585·γⱼ) = 목표를 <span class="tx">\gamma</span> 로만 강제한다 (<span class="tx">m^{*}</span> 는 σ_DC 에서 소거됨). <span class="ui">반대쪽 보상</span>: <span class="tx">\gamma</span> 를 편집한 캐리어는 그대로 두고 나머지(잠기지 않은) 캐리어의 <span class="tx">\gamma</span> 를 같은 배수로 맞춘다. 편집한 캐리어 혼자 목표를 넘으면 잠기지 않은 <span class="tx">\gamma</span> 전부를 비례 축척한다. <span class="ui">비례 스케일</span>: 잠기지 않은 모든 <span class="tx">\gamma</span> 를 같은 배수로 조정한다. <span class="tx">\omega _{p}</span> 편집, 목표 변경, 잠금 켜기, Drude 개수 변경 때는 항상 비례 방식이다. 어느 경우에도 잠긴 <span class="tx">\gamma</span> (<span class="ui">γ [cm⁻¹]</span> 잠금) 는 바꾸지 않는다. 잠긴 캐리어의 몫만으로 목표 이상이면 아무것도 바꾸지 않으며, readout 의 목표비가 1 에서 벗어난 것으로 드러난다. 캐리어가 2개 미만이면 동작하지 않는다.</td></tr>
@@ -4535,7 +4535,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <h3>Magnetic field</h3>
 <table class="mt">
 <tr><th>컨트롤</th><th>기본값 · 범위</th><th>동작 · 부수효과</th></tr>
-<tr><td><span class="ui">B [T]</span></td><td>17.5. 슬라이더 0–35 (0.05 간격); 숫자칸은 ≥ 0 이면 35 를 넘는 값도 계산에 쓰인다</td><td>메인 자기장. ratio·difference 의 굵은 검은 곡선, <span class="tx">\sigma _{1}\pm</span> 패널, 타원계(자기장 반영 시), <span class="tx">\rho</span> 패널의 세로 점선, 캐리어 카드의 <span class="tx">\omega _{c}</span>, readout 이 이 값을 쓴다. <span class="tx">B = 0</span> 이면 비율 곡선이 없다. 아래 표시줄에 SW 가중 평균 <span class="tx">\langle \omega _{c}\rangle</span> 와 <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span> 가, a_ωp 나 <span class="tx">d\varepsilon _{\infty}/\mathrm{dB}^{2}</span> 가 0 이 아니면 <span class="tx">\Delta \sum \omega _{p}^{2}/\sum \omega _{p}^{2}</span>, <span class="tx">\Delta \omega ^{*}/\omega ^{*} = \tfrac{1}{2}(\Delta \sum \omega _{p}^{2}/\sum \omega _{p}^{2} - \Delta \varepsilon _{\infty}/\varepsilon _{\infty})</span>, <span class="tx">\Delta \omega ^{*}</span> 가 나온다.</td></tr>
+<tr><td><span class="ui">B [T]</span></td><td>17.5. 슬라이더 0–35 (0.05 간격); 숫자칸은 ≥ 0 이면 35 를 넘는 값도 계산에 쓰인다</td><td>메인 자기장. ratio·difference 의 굵은 검은 곡선, <span class="tx">\sigma _{1}\pm</span> 패널, 타원계(자기장 반영 시), <span class="tx">\rho</span> 패널의 세로 점선, 캐리어 카드의 <span class="tx">\omega _{c}</span>, readout 이 이 값을 쓴다. <span class="tx">B = 0</span> 이면 비율 곡선이 없다. 아래 표시줄에 SW 가중 평균 <span class="tx">\langle \omega _{c}\rangle</span> 와 <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span> 가, a<sub>ωp</sub> 나 <span class="tx">d\varepsilon _{\infty}/\mathrm{dB}^{2}</span> 가 0 이 아니면 <span class="tx">\Delta \sum \omega _{p}^{2}/\sum \omega _{p}^{2}</span>, <span class="tx">\Delta \omega ^{*}/\omega ^{*} = \tfrac{1}{2}(\Delta \sum \omega _{p}^{2}/\sum \omega _{p}^{2} - \Delta \varepsilon _{\infty}/\varepsilon _{\infty})</span>, <span class="tx">\Delta \omega ^{*}</span> 가 나온다.</td></tr>
 <tr><td><span class="ui">기하</span>: <span class="ui">Faraday (B ⊥ 면)</span> / <span class="ui">Voigt (B ∥ 면)</span></td><td>Faraday</td><td>Faraday: 원편광 고유모드 <span class="tx">\varepsilon \pm</span>, <span class="tx">R = \tfrac{1}{2}(R_{+} + R_{-})</span>. Voigt: <span class="tx">B</span> ∥ 시료면 ⊥ <span class="tx">k</span>, <span class="tx">\varepsilon \parallel</span> (<span class="tx">E \parallel  B</span>; <span class="tx">\omega _{c}</span> 항이 빠진 응답) 와 ε_V = <span class="tx">2\varepsilon _{+}\varepsilon _{-}/(\varepsilon _{+} + \varepsilon _{-}) (E \perp  B)</span>. ratio·difference, 1-Drude 비교, <span class="tx">\sigma _{1}</span> 패널, readout 머리 chip 이 이 설정을 따른다. 타원계<span class="tx">\cdot \rho \cdot R(0)</span> 패널은 영향 없다. Voigt 를 고르면 편광 행이 나타난다 (Formulas §8).</td></tr>
 <tr><td><span class="ui">편광 (Voigt)</span>: <span class="ui">비편광</span> / <span class="ui">E ∥ B</span> / <span class="ui">E ⊥ B</span></td><td>비편광</td><td><span class="tx">R = \tfrac{1}{2}(R\parallel  + R\perp)</span>, <span class="tx">R\parallel</span>, <span class="tx">R\perp</span> 중 하나를 <span class="tx">R(B)</span> 로 쓴다. <span class="tx">y</span> 축 이름이 <span class="tx">\tfrac{1}{2}[R\parallel  + R\perp](B)</span>, <span class="tx">R\parallel (B)</span>, <span class="tx">R\perp (B)</span> 로 바뀐다.</td></tr>
 <tr><td><span class="ui">다중 필드 겹치기</span></td><td>꺼짐</td><td>켜면 <span class="ui">B 리스트 [T]</span> 의 필드를 얇은 선(plasma 색표)으로 추가한다. ratio·difference·readout 표·내보내기·오버레이 필드 선택에 반영되고, 타원계 <span class="ui">변화율 /Bⁿ</span> 모드에서는 필드 겹침 검사에 쓰인다. <span class="tx">\sigma _{1}\cdot \rho</span> 패널은 메인 <span class="tx">B</span> 만 쓴다.</td></tr>
@@ -4580,17 +4580,17 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><td>프리셋 <span class="ui">1 (완전보상)</span>, <span class="ui">1.0009</span>, <span class="ui">1.005</span>, <span class="ui">1.017</span></td><td>—</td><td>비율칸에 값을 넣고 <span class="ui">n_e/n_h 고정</span>을 켠 뒤 즉시 적용한다.</td></tr>
 <tr><td><span class="ui">Drude 개수</span>: <span class="ui">2개</span> / <span class="ui">3개</span> / <span class="ui">4개</span></td><td>2개</td><td>D1–D4 중 앞의 <span class="tx">n</span> 개를 쓴다. 바꿀 때 SW·σ_DC·보상 제약을 다시 적용한다(전체 비례). 끈 캐리어의 값은 기억된다.</td></tr>
 </table>
-<p>캐리어 카드(D1–D4). 기본값: D1 전자 <span class="tx">m^{*} 0.545</span>, <span class="tx">\omega _{p} 5078.4</span>, <span class="tx">\gamma  0.14589</span>; D2 정공 0.25357, 7441.8, 540.55; D3 전자 0.300, 3000, 50; D4 정공 0.300, 2000, 20 (<span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> 는 <span class="tx">\mathrm{cm}^{-1}</span>, a_ωp = b_γ = 0). v82 에서 D1 <span class="tx">\gamma</span> 와 D2 <span class="tx">m^{*}</span> 를 기본 제약에 맞췄다: <span class="tx">D1\cdot D2</span> 의 <span class="tx">\sum \omega _{p}^{2}/(59.9585\gamma) = 2.95 \times 10^{6}</span> (<span class="ui">σ_DC 목표 [(Ω·cm)⁻¹]</span> 기본값), n_e/n_h = 1.0009 (보상 비율 기본값). 잠금은 기본으로 꺼져 있지만 기본값이 이미 두 제약을 만족한다.</p>
+<p>캐리어 카드(D1–D4). 기본값: D1 전자 <span class="tx">m^{*} 0.545</span>, <span class="tx">\omega _{p} 5078.4</span>, <span class="tx">\gamma  0.14589</span>; D2 정공 0.25357, 7441.8, 540.55; D3 전자 0.300, 3000, 50; D4 정공 0.300, 2000, 20 (<span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> 는 <span class="tx">\mathrm{cm}^{-1}</span>, a<sub>ωp</sub> = b<sub>γ</sub> = 0). v82 에서 D1 <span class="tx">\gamma</span> 와 D2 <span class="tx">m^{*}</span> 를 기본 제약에 맞췄다: <span class="tx">D1\cdot D2</span> 의 <span class="tx">\sum \omega _{p}^{2}/(59.9585\gamma) = 2.95 \times 10^{6}</span> (<span class="ui">σ_DC 목표 [(Ω·cm)⁻¹]</span> 기본값), n_e/n_h = 1.0009 (보상 비율 기본값). 잠금은 기본으로 꺼져 있지만 기본값이 이미 두 제약을 만족한다.</p>
 <table class="mt">
 <tr><th>컨트롤</th><th>범위</th><th>동작 · 부수효과</th></tr>
 <tr><td><span class="ui">e⁻</span> / <span class="ui">h⁺</span></td><td>—</td><td>부호(<span class="tx">\omega _{c}</span> 부호, 수송의 sign). 바꾸면 보상 제약을 다시 적용한다.</td></tr>
 <tr><td><span class="ui">m* / mₑ</span> (잠금 체크 + 슬라이더 + 숫자)</td><td>슬라이더 0.02–5; &gt; 0</td><td><span class="tx">\omega _{c}</span>, <span class="tx">n</span>, <span class="tx">\mu</span> 에 들어간다. 편집하면 보상 제약이 반대 부호 <span class="tx">m^{*}</span> 를 조정한다.</td></tr>
 <tr><td><span class="ui">ωp [cm⁻¹]</span> (잠금 + 슬라이더 + 숫자)</td><td>슬라이더 0–15000; ≥ 0</td><td>편집하면 SW 제약(편집 값 유지, <span class="tx">\omega _{p},1D</span> 를 넘으면 <span class="tx">\omega _{p},1D</span> 로 잘림, 나머지가 남은 SW 를 현재 비율로 나눔), σ_DC 비례, 보상 순으로 적용된다.</td></tr>
 <tr><td><span class="ui">γ [cm⁻¹]</span> (잠금 + 로그 슬라이더 + 숫자)</td><td>슬라이더 10^(−1.4) – 10^(3.5) ≈ 0.04 – 3162; &gt; 0</td><td>편집하면 σ_DC 제약(편집 값 유지 또는 비례)이 적용된다.</td></tr>
-<tr><td><span class="ui">a_ωp (17.5T 상대)</span></td><td><span class="tx">-0.05</span> … 0.05</td><td>17.5 T 에서 <span class="tx">\omega _{p}^{2}</span> 의 상대 변화 aⱼ (지수는 <span class="ui">ωp²(B) 지수 q</span>).</td></tr>
-<tr><td><span class="ui">b_γ (17.5T 상대)</span></td><td><span class="tx">-0.9</span> … 0.9</td><td>17.5 T 에서 <span class="tx">\gamma</span> 의 상대 변화 bⱼ (지수는 <span class="ui">γ(B) 지수 p</span>).</td></tr>
+<tr><td><span class="ui">a<sub>ωp</sub> (17.5 T 상대)</span></td><td><span class="tx">-0.05</span> … 0.05</td><td>17.5 T 에서 <span class="tx">\omega _{p}^{2}</span> 의 상대 변화 aⱼ (지수는 <span class="ui">ωp²(B) 지수 q</span>).</td></tr>
+<tr><td><span class="ui">b<sub>γ</sub> (17.5 T 상대)</span></td><td><span class="tx">-0.9</span> … 0.9</td><td>17.5 T 에서 <span class="tx">\gamma</span> 의 상대 변화 bⱼ (지수는 <span class="ui">γ(B) 지수 p</span>).</td></tr>
 </table>
-<p>잠금 체크(툴팁 "고정")를 켠 파라미터는 제약이 건드리지 않는다. 카드 아래 표시줄: <span class="tx">\omega _{c}(B)</span>, <span class="tx">\omega _{c}/\gamma</span>, <span class="tx">n [\mathrm{cm}^{-3}]</span>, <span class="tx">\mu  [\mathrm{cm}^{2}/Vs]</span> (<span class="tx">B = 0</span> 의 <span class="tx">\gamma</span> 기준), a_ωp ≠ 0 이면 <span class="tx">\Delta \omega _{p}^{2}/\omega _{p}^{2}(B)</span> %.</p>
+<p>잠금 체크(툴팁 "고정")를 켠 파라미터는 제약이 건드리지 않는다. 카드 아래 표시줄: <span class="tx">\omega _{c}(B)</span>, <span class="tx">\omega _{c}/\gamma</span>, <span class="tx">n [\mathrm{cm}^{-3}]</span>, <span class="tx">\mu  [\mathrm{cm}^{2}/Vs]</span> (<span class="tx">B = 0</span> 의 <span class="tx">\gamma</span> 기준), a<sub>ωp</sub> ≠ 0 이면 <span class="tx">\Delta \omega _{p}^{2}/\omega _{p}^{2}(B)</span> %.</p>
 
 <h3>1-Drude 비교 (점선)</h3>
 <table class="mt">
@@ -4612,8 +4612,8 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><td><span class="ui">σ_DC(300K)</span></td><td>1.84e4</td><td>300 K σ_DC 목표. 화면 설명: <span class="tx">RRR \approx  160</span>, <span class="tx">\rho (300 \,\mathrm{K}) = 54.3 \mu \Omega \cdot \mathrm{cm} \to  1.84 \times 10^{4}</span>, ρ_res = <span class="tx">0.339 \to  2.95 \times 10^{6}</span>.</td></tr>
 <tr><td><span class="ui">ωp,1D(300K)</span></td><td>7160.9 (슬라이더 0–20000)</td><td>300 K 세트의 SW 기준: <span class="tx">\sum \omega _{p}^{2}(300 \,\mathrm{K}) = \omega _{p},1D(300 \,\mathrm{K})^{2}</span>. 화면 설명대로 이 총 SW 는 저온 세트와 독립이다 (플라즈마 edge 가 온도에 따라 이동하므로 온도마다 따로 둔다). 기본값 7160.9 는 300 K 2-Drude 시작값의 <span class="tx">\sqrt{\sum }\omega _{p}^{2}</span> 이다 (v82). 바꾸면 SW, σ_DC 제약을 비례로 다시 적용한다.</td></tr>
 <tr><td><span class="ui">1-Drude(300K)</span> + <span class="tx">m^{*}</span>, <span class="tx">\gamma</span></td><td>꺼짐, 0.3, 46.481</td><td>300 K 단일 Drude (부호 <span class="tx">e</span>, <span class="tx">\omega _{p} = \omega _{p},1D(300K)</span>) 의 <span class="tx">R(0)</span> 을 "1-Drude (300 K)" 점선으로 겹친다. 기본 <span class="tx">\gamma</span> 는 σ_DC(300K) <span class="tx">1.84 \times 10^{4}</span> 에 맞춘 값이다 (v82).</td></tr>
-<tr><td><span class="ui">제약</span>: SW, σ_DC</td><td>둘 다 켜짐</td><td><span class="tx">\sum \omega _{p}^{2} = \omega _{p},1D(300K)^{2}</span>, <span class="tx">\sum \omega _{p}^{2}/(59.9585\gamma)</span> = σ_DC(300K). 한 캐리어를 편집하면 다른 캐리어의 <span class="tx">\omega _{p}</span> (= √(목표 − 편집값<span class="tx">{}^{2}</span>)) 또는 <span class="tx">\gamma</span> 를 정확히 푼다. 시작할 때 두 제약을 한 번 적용한다. v82 에서 <span class="tx">\omega _{p},1D(300K)</span> 기본값을 시작값(narrow300 <span class="tx">6548.3/77.7</span>, broad300 <span class="tx">2898.0/15.2</span>)의 <span class="tx">\sqrt{\sum }\omega _{p}^{2}</span> 로 맞췄으므로 카드 초기값은 이 시작값과 거의 같다 (σ_DC 제약이 두 <span class="tx">\gamma</span> 를 약 0.1 % 비례 조정한다).</td></tr>
-<tr><td>카드 narrow300 <span class="tx">(e^{-})</span>, broad300 <span class="tx">(h^{+})</span></td><td><span class="tx">m^{*} 0.545</span>, 0.163</td><td><span class="tx">m^{*}</span>, <span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> 만 있다 (잠금·자기장 계수 없음).</td></tr>
+<tr><td><span class="ui">제약</span>: SW, σ_DC</td><td>둘 다 켜짐</td><td><span class="tx">\sum \omega _{p}^{2} = \omega _{p},1D(300K)^{2}</span>, <span class="tx">\sum \omega _{p}^{2}/(59.9585\gamma)</span> = σ_DC(300K). 한 캐리어를 편집하면 다른 캐리어의 <span class="tx">\omega _{p}</span> (= √(목표 − 편집값<span class="tx">{}^{2}</span>)) 또는 <span class="tx">\gamma</span> 를 정확히 푼다. 시작할 때 두 제약을 한 번 적용한다. v82 에서 <span class="tx">\omega _{p},1D(300K)</span> 기본값을 시작값(D1 (300 K) <span class="tx">6548.3/77.7</span>, D2 (300 K) <span class="tx">2898.0/15.2</span>)의 <span class="tx">\sqrt{\sum }\omega _{p}^{2}</span> 로 맞췄으므로 카드 초기값은 이 시작값과 거의 같다 (σ_DC 제약이 두 <span class="tx">\gamma</span> 를 약 0.1 % 비례 조정한다).</td></tr>
+<tr><td>카드 D1 (300 K) <span class="tx">(e^{-})</span>, D2 (300 K) <span class="tx">(h^{+})</span></td><td><span class="tx">m^{*} 0.545</span>, 0.163</td><td><span class="tx">m^{*}</span>, <span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> 만 있다 (잠금·자기장 계수 없음).</td></tr>
 </table>
 <p>표시줄: <span class="tx">\sum \omega _{p}^{2}</span> (목표), <span class="tx">\omega ^{*}</span>, σ_DC (목표비), <span class="tx">\rho  [\mu \Omega \cdot \mathrm{cm}]</span>.</p>
 
@@ -4625,7 +4625,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><td><span class="ui">ω₀ [cm⁻¹]</span></td><td>3030.2</td><td>5000</td><td>Lorentz 중심</td></tr>
 <tr><td><span class="ui">γ (C) [cm⁻¹]</span></td><td>2468.4</td><td>1500</td><td>폭. 요구조건 <span class="tx">C &lt; 2\omega _{0}</span></td></tr>
 <tr><td><span class="ui">ω_g [cm⁻¹]</span></td><td>3040.9</td><td>4000</td><td>흡수 문턱</td></tr>
-<tr><td><span class="ui">ωc^μ@17.5T</span></td><td>0</td><td>0</td><td>17.5 T 에서의 환산질량 사이클로트론 주파수 <span class="tx">\delta c</span>, <span class="tx">B</span> 에 비례</td></tr>
+<tr><td><span class="ui">ω<sub>c</sub><sup>μ</sup>(17.5 T)</span></td><td>0</td><td>0</td><td>17.5 T 에서의 환산질량 사이클로트론 주파수 <span class="tx">\delta c</span>, <span class="tx">B</span> 에 비례</td></tr>
 <tr><td><span class="ui">반자성 [cm⁻¹/T²]</span></td><td>0</td><td>0</td><td>반자성 이동 계수 <span class="tx">d</span></td></tr>
 </table>
 <p>자기장 응답(<span class="tx">\hbar \omega _{c} \ll  \gamma</span> 극한의 강체 이동): <span class="tx">\omega _{0}</span>, ω_g → <span class="tx">\omega _{0}</span>, ω_g + <span class="tx">d\cdot B^{2} \pm  \tfrac{1}{2}\delta c(B)</span> (원편광 ±). <span class="tx">A &gt; 0</span>, <span class="tx">\omega _{0} &gt; 0</span>, <span class="tx">C &gt; 0</span>, <span class="tx">C &lt; 2\omega _{0}</span>, ω_g ≥ 0 이 아니면 그 항은 <b>경고 없이 빠진다</b>. 자기장 이동 후 <span class="tx">\omega _{0} \le  0</span> 이거나 <span class="tx">C \ge  2\omega _{0}</span> 이면 그 편광에서 0 이 된다. TL 은 <span class="tx">R</span>, <span class="tx">\sigma _{1}</span>, 타원계, 1-Drude·300 K·성분별 <span class="tx">R(0)</span> 모두에 들어간다.</p>
@@ -4633,7 +4633,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <h3>Lorentz 오실레이터 (ωc≠0 시 자기장 응답)</h3>
 <p>네 항 IB1, IB2, IB3 (<span class="tx">W</span> 피팅용), IB4 (<span class="tx">W</span> 피팅용), 체크로 켬(기본 모두 꺼짐). <span class="tx">\varepsilon \pm  += \omega _{p}^{2}/(\omega _{0}^{2} - \omega ^{2} \pm  \omega \cdot \omega _{c} - i\omega \gamma)</span>, <span class="tx">\omega _{c}(B) = \omega _{c}(17.5 \,\mathrm{T})\cdot B/17.5. \omega _{c} = 0</span> 이면 <span class="tx">B</span> 무관. </p>
 <table class="mt">
-<tr><th>항</th><th><span class="ui">ω₀ [cm⁻¹]</span></th><th><span class="ui">ωp [cm⁻¹]</span></th><th><span class="ui">γ [cm⁻¹]</span></th><th><span class="ui">ωc@17.5T [cm⁻¹]</span></th></tr>
+<tr><th>항</th><th><span class="ui">ω₀ [cm⁻¹]</span></th><th><span class="ui">ωp [cm⁻¹]</span></th><th><span class="ui">γ [cm⁻¹]</span></th><th><span class="ui">ωc(17.5 T) [cm⁻¹]</span></th></tr>
 <tr><td>IB1</td><td>5000</td><td>4000</td><td>1500</td><td>0</td></tr>
 <tr><td>IB2</td><td>7000</td><td>5000</td><td>3000</td><td>0</td></tr>
 <tr><td>IB3 (<span class="tx">W</span> 피팅용)</td><td>1600</td><td>800</td><td>250</td><td>60</td></tr>
@@ -4671,7 +4671,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><td><span class="ui">y min / max</span></td><td>0.985 / 1.003</td><td>ratio 패널의 <span class="tx">y</span> 범위 (자동 아님). difference 패널 <span class="tx">y</span> 는 <span class="tx">x</span> 창 안(마스크 제외)에서 자동.</td></tr>
 <tr><td>프리셋 <span class="ui">기본</span>, <span class="ui">Edge 확대</span>, <span class="ui">Far-IR (CR)</span>, <span class="ui">전체</span></td><td>—</td><td>(x0, x1, y0, y1) = (0, 4000, 0.985, 1.003), (2400, 3400, 0.975, 1.01), (0, 200, 0.99, 1.002), (0, 6000, 0.9, 1.1).</td></tr>
 <tr><td><span class="ui">R(0) Far y</span>, <span class="ui">R(0) Mid y</span></td><td>빈칸 = 자동</td><td><span class="tx">R(0)</span> 패널 <span class="tx">y</span> 하한/상한. 자동은 데이터 범위 <span class="tx">\pm 6</span> %, 0 – 1.02 로 자름.</td></tr>
-<tr><td><span class="ui">σ₁ Far y (10^)</span>, <span class="ui">σ₁ Mid y (10^)</span></td><td>빈칸 = 자동</td><td><span class="tx">\sigma _{1}</span> 로그축의 지수(<span class="tx">10^{n}</span> 의 <span class="tx">n</span>) 하한/상한. 자동은 최대값의 올림 지수에서 최대 8 decade 아래까지.</td></tr>
+<tr><td><span class="ui">σ₁ Far y (10<sup>n</sup>)</span>, <span class="ui">σ₁ Mid y (10<sup>n</sup>)</span></td><td>빈칸 = 자동</td><td><span class="tx">\sigma _{1}</span> 로그축의 지수(<span class="tx">10^{n}</span> 의 <span class="tx">n</span>) 하한/상한. 자동은 최대값의 올림 지수에서 최대 8 decade 아래까지.</td></tr>
 <tr><td><span class="ui">ρ x [T]</span></td><td>빈칸 = 실측 범위 <span class="tx">\pm 13 \,\mathrm{T}</span></td><td><span class="tx">\rho</span> 패널 <span class="tx">B</span> 범위. 상한만 넣으면 하한은 −상한.</td></tr>
 <tr><td><span class="ui">ρxx y</span>, <span class="ui">ρxy y</span></td><td>빈칸 = 자동</td><td><span class="tx">\mu \Omega \cdot \mathrm{cm}</span>.</td></tr>
 <tr><td><span class="ui">R(0) 마스크</span></td><td>0.10 (0–1)</td><td>계산 <span class="tx">R(0)</span> (컨볼루션 전) 이 이 값보다 작은 점들의 첫–끝 구간을 ratio·difference 패널에 회색으로 칠하고 difference 의 자동 <span class="tx">y</span> 범위에서 뺀다. 0 이면 끔.</td></tr>
@@ -4711,7 +4711,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><td><span class="tx">\Delta \Psi</span> vs <span class="tx">B / \Delta (\Delta)</span> vs <span class="tx">B</span></td><td>x: B (T), 첫 입사각에서 고정 <span class="tx">\omega</span> 별 실선, 1 T 값에서 뽑은 순수 <span class="tx">B^{2}</span> 외삽 점선. 실선이 점선에서 벌어지는 곳이 <span class="tx">B^{2}</span> 근사가 깨지는 자기장이다.</td></tr>
 <tr><td><span class="tx">\rho _{xx}(B) / \rho _{xy}(B)</span></td><td>현재 캐리어의 다중 밴드 고전 DC 모델 <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span> (Formulas §9), 701 점, 실측 원, 1-band 점선, 메인 <span class="tx">B</span> 세로 점선. <span class="tx">\rho _{xy}</span> 는 Hall 저항률(정공에서 양수).</td></tr>
 </table>
-<p><b>readout</b> (그림 아래): Voigt 면 기하 chip. 표: 곡선마다 model <span class="tx">(2D/1D)</span>, <span class="tx">B</span>, SW 가중 <span class="tx">\langle \omega _{c}\rangle</span>, <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span>, edge dip (2500–2990 <span class="tx">\mathrm{cm}^{-1}</span> 에서 ratio 최소값의 (값 − 1)<span class="tx">\times 100</span> %), 위치. chip: <span class="tx">\omega ^{*} = \sqrt{\sum \omega _{p}^{2}/\varepsilon _{\infty}}</span>, n_e/n_h (|비 − <span class="tx">1| &lt; 0.05</span> 녹색), <span class="tx">\Delta n/n</span>, <span class="tx">\sigma</span> 가중 μ_e/μ_h 와 각 값, n_e, n_h <span class="tx">[\mathrm{cm}^{-3}]</span>, ρ_DC <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span>, <span class="tx">\varepsilon _{\infty}(B)</span>, <span class="tx">R(0)</span> 최소(1500–5500 <span class="tx">\mathrm{cm}^{-1}</span>)의 R·위치<span class="tx">\cdot \varepsilon _{2}</span> (<span class="tx">\varepsilon _{2} &gt; 0.3</span> 이면 빨강; "실측 <span class="tx">R = 0.0069 \to  \varepsilon _{2} \lesssim  0.3</span> 요구"), σ_DC <span class="tx">2D/1D</span> 와 목표비 (<span class="tx">\pm 15</span> % 녹색), 메인 <span class="tx">B</span> 에서의 2-band MR [%] 와 R_H <span class="tx">[\mathrm{cm}^{3}/C]</span>, 고정 문구 "회귀 기준점 (v82 기본 파라미터, FWHM 0, <span class="tx">17.5 \,\mathrm{T}</span>): <span class="tx">dip -0.040</span> % @ <span class="tx">2863 \,\mathrm{cm}^{-1}</span> · v81 까지의 기본값에서 Python 과 맞춘 값: <span class="tx">-0.223</span> % @ 2867", 입력 보정 경고. v82 기본값에서 readout 은 17.5 T 의 <span class="tx">\langle \omega _{c}\rangle  = +34.44 \,\mathrm{cm}^{-1}</span>, n_e/n_h = 1.0009, σ_DC <span class="tx">2D\cdot 1D</span> 목표비 1.00, edge 최소 <span class="tx">R = 0.0324</span> @ <span class="tx">3280 \,\mathrm{cm}^{-1}</span> (<span class="tx">\varepsilon _{2} = 0.826</span>, 빨강) 을 보인다. 타원계 표시줄(<span class="ui">실측 ε 오버레이</span> 아래)은 교차항·범위·끊은 점 수<span class="tx">\cdot B^{2}</span> 편차를 보여 준다.</p>
+<p><b>readout</b> (그림 아래): Voigt 면 기하 chip. 표: 곡선마다 model <span class="tx">(2D/1D)</span>, <span class="tx">B</span>, SW 가중 <span class="tx">\langle \omega _{c}\rangle</span>, <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span>, edge dip (2500–2990 <span class="tx">\mathrm{cm}^{-1}</span> 에서 ratio 최소값의 (값 − 1)<span class="tx">\times 100</span> %), 위치. chip: <span class="tx">\omega ^{*} = \sqrt{\sum \omega _{p}^{2}/\varepsilon _{\infty}}</span>, n_e/n_h (|비 − <span class="tx">1| &lt; 0.05</span> 녹색), <span class="tx">\Delta n/n</span>, <span class="tx">\sigma</span> 가중 μ_e/μ_h 와 각 값, n_e, n_h <span class="tx">[\mathrm{cm}^{-3}]</span>, ρ_DC <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span>, <span class="tx">\varepsilon _{\infty}(B)</span>, <span class="tx">R(0)</span> 최소(1500–5500 <span class="tx">\mathrm{cm}^{-1}</span>)의 R·위치<span class="tx">\cdot \varepsilon _{2}</span> (<span class="tx">\varepsilon _{2} &gt; 0.3</span> 이면 빨강; "실측 <span class="tx">R = 0.0069 \to  \varepsilon _{2} \lesssim  0.3</span> 요구"), σ_DC <span class="tx">2D/1D</span> 와 목표비 (<span class="tx">\pm 15</span> % 녹색), 메인 <span class="tx">B</span> 에서의 2-band MR [%] 와 R_H <span class="tx">[\mathrm{cm}^{3}/C]</span>, 고정 문구 "회귀 기준점 (v82 기본 파라미터, FWHM 0, <span class="tx">17.5 \,\mathrm{T}</span>): <span class="tx">dip -0.040</span> % (<span class="tx">\omega  = 2863 \,\mathrm{cm}^{-1}</span>) · v81 까지의 기본값에서 Python 과 맞춘 값: <span class="tx">-0.223</span> % (<span class="tx">\omega  = 2867 \,\mathrm{cm}^{-1}</span>)", 입력 보정 경고. v82 기본값에서 readout 은 17.5 T 의 <span class="tx">\langle \omega _{c}\rangle  = +34.44 \,\mathrm{cm}^{-1}</span>, n_e/n_h = 1.0009, σ_DC <span class="tx">2D\cdot 1D</span> 목표비 1.00, edge 최소 <span class="tx">R = 0.0324</span> (<span class="tx">\omega  = 3280 \,\mathrm{cm}^{-1}</span>) (<span class="tx">\varepsilon _{2} = 0.826</span>, 빨강) 을 보인다. 타원계 표시줄(<span class="ui">실측 ε 오버레이</span> 아래)은 교차항·범위·끊은 점 수<span class="tx">\cdot B^{2}</span> 편차를 보여 준다.</p>
 <p><b>내보내기 파일</b> lasb_sim_export.dat: 첫 줄 <code># w[cm-1]  R0  R(BT)  ratio(BT) …</code>, 이후 공백 구분 행 24001 개 (<span class="tx">\omega  = 0.05</span> – <span class="tx">6000 \,\mathrm{cm}^{-1}</span>, 간격 0.25; <span class="tx">\omega</span> 는 소수 3자리, 나머지 지수표기 9자리). 열: <span class="tx">\omega</span>, <span class="tx">R(0)</span>, 그리고 그려지는 필드마다 <span class="tx">R(B)</span> (현재 기하 설정), <span class="tx">R(B)/R(0)</span>. <span class="warn">FWHM 컨볼루션 전 값이다.</span></p>
 
 <h3>사용 순서 예</h3>
@@ -4719,7 +4719,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <li><span class="ui">R(0) Far-IR</span>·<span class="ui">R(0) Mid-IR</span> 패널에서 내장 절대반사율(또는 Reflectivity Merge 탭에서 보낸 세트)을 보며 <span class="tx">\varepsilon _{\infty}</span> 와 D1, D2 의 <span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> 를 맞춘다. readout 의 edge <span class="tx">\min  \varepsilon _{2}</span> 와 <span class="tx">\omega ^{*}</span> 를 확인한다.</li>
 <li>제약을 건다: <span class="ui">ωp,1D ← 현재 2-Drude 총 SW</span> 로 SW 기준을 잡고 <span class="ui">SW 고정</span>, 수송에서 얻은 <span class="ui">σ_DC 목표 [(Ω·cm)⁻¹]</span> 로 <span class="ui">σ_DC 고정</span>, <span class="ui">n_e/n_h 고정</span> (예: 1.0009). <span class="tx">\rho _{xx}\cdot \rho _{xy}</span> 패널을 실측 원과 비교하며 <span class="tx">m^{*}</span> 를 조정한다.</li>
 <li><span class="ui">B [T]</span> 를 측정 자기장으로, <span class="ui">기하</span>를 실험 배치로 두고 <span class="ui">파일 (2열: w, ratio)</span> 로 실험 비율을 올린 뒤 <span class="ui">해당 자기장</span>을 고른다. 분해능이 있으면 <span class="ui">Resolution FWHM</span> 을 넣는다.</li>
-<li><span class="ui">다중 필드 겹치기</span>로 여러 <span class="tx">B</span> 에서 비율 모양의 <span class="tx">B</span> 의존을 본다. <span class="tx">\omega _{c}</span> 만으로 안 되면 a_ωp, b_γ, <span class="ui">dε∞/dB² [T⁻²]</span> 와 지수 <span class="tx">p</span>, <span class="tx">q</span> 를 시험한다 (edge 이동과 분열은 비율 모양으로 구별된다).</li>
+<li><span class="ui">다중 필드 겹치기</span>로 여러 <span class="tx">B</span> 에서 비율 모양의 <span class="tx">B</span> 의존을 본다. <span class="tx">\omega _{c}</span> 만으로 안 되면 a<sub>ωp</sub>, b<sub>γ</sub>, <span class="ui">dε∞/dB² [T⁻²]</span> 와 지수 <span class="tx">p</span>, <span class="tx">q</span> 를 시험한다 (edge 이동과 분열은 비율 모양으로 구별된다).</li>
 <li>필요하면 <span class="ui">자기장 반영</span>을 켜고 <span class="ui">ρ 비 (권장)</span> 또는 <span class="ui">변화율 /Bⁿ</span> 로 타원계 신호 크기를 예측한다.</li>
 <li><span class="ui">시뮬레이션 .dat 내보내기</span>로 RefFIT·Python 과 점별 비교하고, <span class="ui">파라미터 JSON 저장</span>으로 세트를 보관한다.</li>
 </ol>
@@ -4728,7 +4728,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <ul>
 <li>탐색용 모델이다. 수직입사·반무한 벌크·진공 주변 매질만 다루며 표면층은 <a href="#m-E-ko">Setup Wizard</a>, 박막은 <a href="#m-F-ko">Thin-Film MO</a> 탭의 영역이다.</li>
 <li>비편광 <span class="tx">R</span> 은 모든 <span class="tx">\omega _{c}</span> 부호를 동시에 뒤집어도 불변이라 다수 캐리어의 절대 부호는 정해지지 않고 상대 부호만 남는다. edge 분열은 비편광 비에 <span class="tx">B^{2}</span> 로 나타난다 (Formulas §7).</li>
-<li><span class="tx">\gamma (B)</span>, <span class="tx">\omega _{p}^{2}(B)</span>, <span class="tx">\varepsilon _{\infty}(B)</span> 는 두 원편광에 똑같이 작용하는 현상론 파라미터다. <span class="tx">\varepsilon _{\infty}(B)</span> 와 <span class="tx">\omega _{p}^{2}(B)</span> 는 edge 이동에서 <span class="tx">\delta  = \tfrac{1}{2}\Delta \omega _{p}^{2}/\omega _{p}^{2} - \tfrac{1}{2}\Delta \varepsilon _{\infty}/\varepsilon _{\infty}</span> 조합으로만 들어와 축퇴이고, 둘을 가르는 것은 far-IR 레벨과 σ_DC 뿐이다. 고전 Drude 에서는 <span class="tx">\omega _{c}</span> 가 이미 자기저항을 만들므로 b_γ 는 그 밖의 효과로 해석해야 한다 (Formulas §10). <span class="tx">\gamma (B)</span> 지수의 문헌 기제는 양자극한 결과라 LaSb 에 그대로 적용하기 어렵다(화면 설명).</li>
+<li><span class="tx">\gamma (B)</span>, <span class="tx">\omega _{p}^{2}(B)</span>, <span class="tx">\varepsilon _{\infty}(B)</span> 는 두 원편광에 똑같이 작용하는 현상론 파라미터다. <span class="tx">\varepsilon _{\infty}(B)</span> 와 <span class="tx">\omega _{p}^{2}(B)</span> 는 edge 이동에서 <span class="tx">\delta  = \tfrac{1}{2}\Delta \omega _{p}^{2}/\omega _{p}^{2} - \tfrac{1}{2}\Delta \varepsilon _{\infty}/\varepsilon _{\infty}</span> 조합으로만 들어와 축퇴이고, 둘을 가르는 것은 far-IR 레벨과 σ_DC 뿐이다. 고전 Drude 에서는 <span class="tx">\omega _{c}</span> 가 이미 자기저항을 만들므로 b<sub>γ</sub> 는 그 밖의 효과로 해석해야 한다 (Formulas §10). <span class="tx">\gamma (B)</span> 지수의 문헌 기제는 양자극한 결과라 LaSb 에 그대로 적용하기 어렵다(화면 설명).</li>
 <li>Tauc–Lorentz 의 자기장 응답은 강체 이동 근사이며 <span class="warn">ωc^μ ≳ γ 이면 무효</span>다.</li>
 <li>계산 격자는 0.05 – <span class="tx">6000 \,\mathrm{cm}^{-1}</span> (24001 점)이다. ratio·difference·R(0) <span class="tx">Far\cdot \sigma _{1} Far</span> 패널은 <span class="tx">6000 \,\mathrm{cm}^{-1}</span> 를 넘는 <span class="tx">x</span> 범위에 곡선이 없다. Mid-IR 패널만 성긴 격자로 확장된다.</li>
 <li>FWHM 컨볼루션은 ratio·difference 에만 들어가며 내보내기 파일과 <span class="tx">R(0)</span> 패널에는 없다.</li>
@@ -5841,6 +5841,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v185</td><td>Formulas 탭의 수식을 LaTeX 조판으로 (KaTeX 을 파일 안에 넣음; 인터넷 없이도 보인다). 글은 그대로, 수식 표기만 바뀜</td></tr>
 <tr><td>2026-12</td><td>v186</td><td>그림의 글 · 화면의 변수와 첨자를 수식 글꼴로 (글자열은 그대로); Manual 탭과 탭마다의 설명 글을 LaTeX 조판으로</td></tr>
 <tr><td>2026-12</td><td>v187</td><td>표 꼴로: 계산 결과 칸의 「이름 = 값」, 왼쪽 변수창의 줄, 모델 파라미터 표 (Magneto-Optics · Thin-Film MO 는 칸에서 고칠 수 있음, Multilayer 는 층 구조 읽기), Manual 의 「이름: 풀이」 목록</td></tr>
+<tr><td>2026-12</td><td>v188</td><td>표기: 「@」 (「…에서」 의 줄임) 를 괄호로 — <span class="ui">ωc(17.5 T)</span>, <span class="ui">R = … (ω = … cm⁻¹)</span>; 300 K 모델의 카드 이름 narrow300 · broad300 → D1 (300 K) · D2 (300 K)</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -6045,8 +6046,8 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <table class="mt">
 <tr><th>Control</th><th>Default · range</th><th>Action · side effects</th></tr>
 <tr><td><span class="ui">ε∞</span></td><td>8.7935. Slider 1–30; number box unrestricted if &gt; 0</td><td>Background dielectric constant. If ≤ 0 or blank, the last valid value is used and the readout shows "keeping previous value". Enters every panel.</td></tr>
-<tr><td><span class="ui">γ(B) exponent p</span> (<span class="tx">\gamma (B)</span> exponent <span class="tx">p</span>): <span class="ui">B</span> / <span class="ui">B²ᐟ³</span> / <span class="ui">1/B</span> / <span class="ui">√B</span> / <span class="ui">B²</span></td><td><span class="ui">B</span> <span class="tx">(p = 1)</span></td><td>γⱼ(B) = γⱼ[1 + bⱼ·(|B|/17.5)ᵖ], <span class="tx">p \in</span> {1, <span class="tx">2/3</span>, <span class="tx">-1</span>, ½, 2}; bⱼ is <span class="ui">b_γ (rel. to 17.5 T)</span> on the carrier card. The result is floored at <span class="tx">10^{-6} \,\mathrm{cm}^{-1}</span>. The same <span class="tx">\gamma (B)</span> is used for optics and for DC transport <span class="tx">(\mu (B))</span>. The on-screen note gives the literature basis of each exponent and the caveats that <span class="tx">B^{2}</span> has no reported example and that these mechanisms are quantum-limit results, whereas LaSb (l_B·k_F ≈ 17 at 13 T) is semiclassical.</td></tr>
-<tr><td><span class="ui">ωp²(B) exponent q</span> (<span class="tx">\omega _{p}^{2}(B)</span> exponent <span class="tx">q</span>): <span class="ui">B²</span> / <span class="ui">B</span> / <span class="ui">√B</span></td><td><span class="ui">B²</span> <span class="tx">(q = 2)</span></td><td>ωp,ⱼ²(B) = ωp,ⱼ²[1 + aⱼ·(|B|/17.5)^q] (clipped at 0); aⱼ is <span class="ui">a_ωp (rel. to 17.5 T)</span> on the card. Also enters the transport density <span class="tx">n(B) = A\cdot m^{*}\cdot \omega _{p}^{2}(B)</span>. Acts identically on both circular modes, so it shifts the edge rigidly rather than splitting it.</td></tr>
+<tr><td><span class="ui">γ(B) exponent p</span> (<span class="tx">\gamma (B)</span> exponent <span class="tx">p</span>): <span class="ui">B</span> / <span class="ui">B²ᐟ³</span> / <span class="ui">1/B</span> / <span class="ui">√B</span> / <span class="ui">B²</span></td><td><span class="ui">B</span> <span class="tx">(p = 1)</span></td><td>γⱼ(B) = γⱼ[1 + bⱼ·(|B|/17.5)ᵖ], <span class="tx">p \in</span> {1, <span class="tx">2/3</span>, <span class="tx">-1</span>, ½, 2}; bⱼ is <span class="ui">b<sub>γ</sub> (rel. to 17.5 T)</span> on the carrier card. The result is floored at <span class="tx">10^{-6} \,\mathrm{cm}^{-1}</span>. The same <span class="tx">\gamma (B)</span> is used for optics and for DC transport <span class="tx">(\mu (B))</span>. The on-screen note gives the literature basis of each exponent and the caveats that <span class="tx">B^{2}</span> has no reported example and that these mechanisms are quantum-limit results, whereas LaSb (l_B·k_F ≈ 17 at 13 T) is semiclassical.</td></tr>
+<tr><td><span class="ui">ωp²(B) exponent q</span> (<span class="tx">\omega _{p}^{2}(B)</span> exponent <span class="tx">q</span>): <span class="ui">B²</span> / <span class="ui">B</span> / <span class="ui">√B</span></td><td><span class="ui">B²</span> <span class="tx">(q = 2)</span></td><td>ωp,ⱼ²(B) = ωp,ⱼ²[1 + aⱼ·(|B|/17.5)^q] (clipped at 0); aⱼ is <span class="ui">a<sub>ωp</sub> (rel. to 17.5 T)</span> on the card. Also enters the transport density <span class="tx">n(B) = A\cdot m^{*}\cdot \omega _{p}^{2}(B)</span>. Acts identically on both circular modes, so it shifts the edge rigidly rather than splitting it.</td></tr>
 <tr><td><span class="ui">dε∞/dB² [T⁻²]</span></td><td>0. Slider <span class="tx">-0.02</span> … 0.02; number unrestricted</td><td><span class="tx">\varepsilon _{\infty}(B) = \varepsilon _{\infty} + a\cdot B^{2}</span>. Enters <span class="tx">R(B)</span>, <span class="tx">\Delta R</span> and ellipsometric <span class="tx">\Psi</span>, <span class="tx">\Delta</span>; has no effect on the <span class="tx">\sigma _{1}\pm</span> panels (<span class="tx">\sigma _{1} = \omega \varepsilon _{2}/D</span> does not contain <span class="tx">\varepsilon _{\infty}</span>). Shown in the readout as <span class="tx">\varepsilon _{\infty}(B)</span> and in <span class="tx">\Delta \omega ^{*}/\omega ^{*}</span> under <span class="ui">B [T]</span>.</td></tr>
 <tr><td><span class="ui">σ_DC target <span style="white-space:nowrap">[(Ω·cm)⁻¹]</span></span> (σ_DC target)</td><td>2.95e6 (text, exponent notation allowed)</td><td>Target of the σ_DC lock and reference for the readout "target ratio". With the lock on, changing it rescales all unlocked <span class="tx">\gamma</span> proportionally. A non-positive value skips the lock and is reported in the readout.</td></tr>
 <tr><td><span class="ui">Fix σ_DC</span> (σ_DC lock) + <span class="ui">Compensate other</span> (compensate others) / <span class="ui">Scale all</span> (proportional)</td><td>off, <span class="ui">Compensate other</span></td><td>Enforces Σωp,ⱼ²/(59.9585·γⱼ) = target through <span class="tx">\gamma</span> only (<span class="tx">m^{*}</span> cancels from σ_DC). Compensate others: the carrier whose <span class="tx">\gamma</span> was edited keeps it; the <span class="tx">\gamma</span> of the other (unlocked) carriers are scaled by a common factor. If the edited carrier alone exceeds the target, all unlocked <span class="tx">\gamma</span> are scaled. Proportional: all unlocked <span class="tx">\gamma</span> are scaled by one factor. Editing <span class="tx">\omega _{p}</span>, changing the target, switching the lock on, or changing the Drude count always uses the proportional rule. A locked <span class="tx">\gamma</span> (lock box of <span class="ui">γ [cm⁻¹]</span>) is never changed in any branch. If the locked carriers alone reach or exceed the target, nothing is changed and the mismatch shows in the readout target ratio. Inactive with fewer than 2 carriers.</td></tr>
@@ -6056,7 +6057,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <h3>Magnetic field</h3>
 <table class="mt">
 <tr><th>Control</th><th>Default · range</th><th>Action · side effects</th></tr>
-<tr><td><span class="ui">B [T]</span></td><td>17.5. Slider 0–35 (step 0.05); the number box accepts any value ≥ 0, including above 35</td><td>Main field. Used for the thick black curve in ratio/difference, the <span class="tx">\sigma _{1}\pm</span> panels, ellipsometry (when field is included), the vertical dashed line in the <span class="tx">\rho</span> panels, <span class="tx">\omega _{c}</span> on the carrier cards, and the readout. At <span class="tx">B = 0</span> there is no ratio curve. The line below shows the SW-weighted <span class="tx">\langle \omega _{c}\rangle</span> and <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span>, and, if a_ωp or <span class="tx">d\varepsilon _{\infty}/\mathrm{dB}^{2}</span> is nonzero, <span class="tx">\Delta \sum \omega _{p}^{2}/\sum \omega _{p}^{2}</span>, <span class="tx">\Delta \omega ^{*}/\omega ^{*} = \tfrac{1}{2}(\Delta \sum \omega _{p}^{2}/\sum \omega _{p}^{2} - \Delta \varepsilon _{\infty}/\varepsilon _{\infty})</span> and <span class="tx">\Delta \omega ^{*}</span>.</td></tr>
+<tr><td><span class="ui">B [T]</span></td><td>17.5. Slider 0–35 (step 0.05); the number box accepts any value ≥ 0, including above 35</td><td>Main field. Used for the thick black curve in ratio/difference, the <span class="tx">\sigma _{1}\pm</span> panels, ellipsometry (when field is included), the vertical dashed line in the <span class="tx">\rho</span> panels, <span class="tx">\omega _{c}</span> on the carrier cards, and the readout. At <span class="tx">B = 0</span> there is no ratio curve. The line below shows the SW-weighted <span class="tx">\langle \omega _{c}\rangle</span> and <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span>, and, if a<sub>ωp</sub> or <span class="tx">d\varepsilon _{\infty}/\mathrm{dB}^{2}</span> is nonzero, <span class="tx">\Delta \sum \omega _{p}^{2}/\sum \omega _{p}^{2}</span>, <span class="tx">\Delta \omega ^{*}/\omega ^{*} = \tfrac{1}{2}(\Delta \sum \omega _{p}^{2}/\sum \omega _{p}^{2} - \Delta \varepsilon _{\infty}/\varepsilon _{\infty})</span> and <span class="tx">\Delta \omega ^{*}</span>.</td></tr>
 <tr><td><span class="ui">Geometry</span>: <span class="ui">Faraday (B ⊥ surface)</span> / <span class="ui">Voigt (B ∥ surface)</span></td><td>Faraday</td><td>Faraday: circular eigenmodes <span class="tx">\varepsilon \pm</span>, <span class="tx">R = \tfrac{1}{2}(R_{+} + R_{-})</span>. Voigt: <span class="tx">B</span> ∥ surface ⊥ <span class="tx">k</span>, <span class="tx">\varepsilon \parallel</span> (<span class="tx">E \parallel  B</span>; the response without <span class="tx">\omega _{c}</span> terms) and ε_V = <span class="tx">2\varepsilon _{+}\varepsilon _{-}/(\varepsilon _{+} + \varepsilon _{-}) (E \perp  B)</span>. The ratio/difference panels, the 1-Drude comparison, the <span class="tx">\sigma _{1}</span> panels and the readout header chip follow this setting; ellipsometry, <span class="tx">\rho</span> and <span class="tx">R(0)</span> panels do not. Selecting Voigt reveals the polarization row (Formulas §8).</td></tr>
 <tr><td><span class="ui">Polarization (Voigt)</span>: <span class="ui">unpolarized</span> / <span class="ui">E ∥ B</span> / <span class="ui">E ⊥ B</span></td><td>unpolarized</td><td>Uses <span class="tx">R = \tfrac{1}{2}(R\parallel  + R\perp)</span>, <span class="tx">R\parallel</span> or <span class="tx">R\perp</span> as <span class="tx">R(B)</span>. The y-axis title becomes <span class="tx">\tfrac{1}{2}[R\parallel  + R\perp](B)</span>, <span class="tx">R\parallel (B)</span> or <span class="tx">R\perp (B)</span>.</td></tr>
 <tr><td><span class="ui">Multi-field overlay</span> (overlay multiple fields)</td><td>off</td><td>Adds the fields of <span class="ui">B list [T]</span> as thin lines (plasma colormap). Affects ratio/difference, the readout table, the export, and the overlay field selector; in the ellipsometry <span class="ui">Rate /Bⁿ</span> mode it drives the collapse test. The <span class="tx">\sigma _{1}</span> and <span class="tx">\rho</span> panels use the main <span class="tx">B</span> only.</td></tr>
@@ -6101,17 +6102,17 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <tr><td>Presets <span class="ui">1 (full compensation)</span> (1, exact compensation), <span class="ui">1.0009</span>, <span class="ui">1.005</span>, <span class="ui">1.017</span></td><td>—</td><td>Write the value into the ratio box, switch <span class="ui">Fix n_e/n_h</span> on, and apply immediately.</td></tr>
 <tr><td><span class="ui">Number of Drude terms</span> (number of Drude terms): <span class="ui">2</span> / <span class="ui">3</span> / <span class="ui">4</span></td><td>2</td><td>Uses the first <span class="tx">n</span> of D1–D4. On change the SW, σ_DC and compensation constraints are re-applied (proportional). Values of switched-off carriers are remembered.</td></tr>
 </table>
-<p>Carrier cards (D1–D4). Defaults: D1 electron <span class="tx">m^{*} 0.545</span>, <span class="tx">\omega _{p} 5078.4</span>, <span class="tx">\gamma  0.14589</span>; D2 hole 0.25357, 7441.8, 540.55; D3 electron 0.300, 3000, 50; D4 hole 0.300, 2000, 20 (<span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> in <span class="tx">\mathrm{cm}^{-1}</span>; a_ωp = b_γ = 0). In v82 D1 <span class="tx">\gamma</span> and D2 <span class="tx">m^{*}</span> were set to match the default constraints: <span class="tx">\sum \omega _{p}^{2}/(59.9585\gamma)</span> of D1 and D2 = <span class="tx">2.95 \times 10^{6}</span> (the default of <span class="ui">σ_DC target <span style="white-space:nowrap">[(Ω·cm)⁻¹]</span></span>) and n_e/n_h = 1.0009 (the default compensation ratio). The locks are off by default, but the defaults already satisfy both constraints.</p>
+<p>Carrier cards (D1–D4). Defaults: D1 electron <span class="tx">m^{*} 0.545</span>, <span class="tx">\omega _{p} 5078.4</span>, <span class="tx">\gamma  0.14589</span>; D2 hole 0.25357, 7441.8, 540.55; D3 electron 0.300, 3000, 50; D4 hole 0.300, 2000, 20 (<span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> in <span class="tx">\mathrm{cm}^{-1}</span>; a<sub>ωp</sub> = b<sub>γ</sub> = 0). In v82 D1 <span class="tx">\gamma</span> and D2 <span class="tx">m^{*}</span> were set to match the default constraints: <span class="tx">\sum \omega _{p}^{2}/(59.9585\gamma)</span> of D1 and D2 = <span class="tx">2.95 \times 10^{6}</span> (the default of <span class="ui">σ_DC target <span style="white-space:nowrap">[(Ω·cm)⁻¹]</span></span>) and n_e/n_h = 1.0009 (the default compensation ratio). The locks are off by default, but the defaults already satisfy both constraints.</p>
 <table class="mt">
 <tr><th>Control</th><th>Range</th><th>Action · side effects</th></tr>
 <tr><td><span class="ui">e⁻</span> / <span class="ui">h⁺</span></td><td>—</td><td>Sign (sign of <span class="tx">\omega _{c}</span> and of the transport term). Changing it re-applies the compensation constraint.</td></tr>
 <tr><td><span class="ui">m* / mₑ</span> (lock box + slider + number)</td><td>slider 0.02–5; &gt; 0</td><td>Enters <span class="tx">\omega _{c}</span>, <span class="tx">n</span>, <span class="tx">\mu</span>. Editing it lets the compensation constraint adjust the opposite-sign <span class="tx">m^{*}</span>.</td></tr>
 <tr><td><span class="ui">ωp [cm⁻¹]</span> (lock + slider + number)</td><td>slider 0–15000; ≥ 0</td><td>On edit: SW constraint (edited value kept, clipped to <span class="tx">\omega _{p},1D</span> if larger; the others share the remaining SW in proportion to their current values), then proportional σ_DC, then compensation.</td></tr>
 <tr><td><span class="ui">γ [cm⁻¹]</span> (lock + log slider + number)</td><td>slider 10^(−1.4) – 10^(3.5) ≈ 0.04 – 3162; &gt; 0</td><td>On edit: σ_DC constraint (edited value kept, or proportional).</td></tr>
-<tr><td><span class="ui">a_ωp (rel. to 17.5 T)</span> (relative at 17.5 T)</td><td><span class="tx">-0.05</span> … 0.05</td><td>Relative change aⱼ of <span class="tx">\omega _{p}^{2}</span> at 17.5 T (exponent from <span class="ui">ωp²(B) exponent q</span>).</td></tr>
-<tr><td><span class="ui">b_γ (rel. to 17.5 T)</span> (relative at 17.5 T)</td><td><span class="tx">-0.9</span> … 0.9</td><td>Relative change bⱼ of <span class="tx">\gamma</span> at 17.5 T (exponent from <span class="ui">γ(B) exponent p</span>).</td></tr>
+<tr><td><span class="ui">a<sub>ωp</sub> (rel. to 17.5 T)</span> (relative at 17.5 T)</td><td><span class="tx">-0.05</span> … 0.05</td><td>Relative change aⱼ of <span class="tx">\omega _{p}^{2}</span> at 17.5 T (exponent from <span class="ui">ωp²(B) exponent q</span>).</td></tr>
+<tr><td><span class="ui">b<sub>γ</sub> (rel. to 17.5 T)</span> (relative at 17.5 T)</td><td><span class="tx">-0.9</span> … 0.9</td><td>Relative change bⱼ of <span class="tx">\gamma</span> at 17.5 T (exponent from <span class="ui">γ(B) exponent p</span>).</td></tr>
 </table>
-<p>A parameter whose lock box (tooltip "fixed") is checked is not touched by any constraint. Card readout: <span class="tx">\omega _{c}(B)</span>, <span class="tx">\omega _{c}/\gamma</span>, <span class="tx">n [\mathrm{cm}^{-3}]</span>, <span class="tx">\mu  [\mathrm{cm}^{2}/Vs]</span> (with the <span class="tx">B = 0 \gamma</span>), and <span class="tx">\Delta \omega _{p}^{2}/\omega _{p}^{2}(B)</span> in % if a_ωp ≠ 0.</p>
+<p>A parameter whose lock box (tooltip "fixed") is checked is not touched by any constraint. Card readout: <span class="tx">\omega _{c}(B)</span>, <span class="tx">\omega _{c}/\gamma</span>, <span class="tx">n [\mathrm{cm}^{-3}]</span>, <span class="tx">\mu  [\mathrm{cm}^{2}/Vs]</span> (with the <span class="tx">B = 0 \gamma</span>), and <span class="tx">\Delta \omega _{p}^{2}/\omega _{p}^{2}(B)</span> in % if a<sub>ωp</sub> ≠ 0.</p>
 
 <h3>1-Drude comparison (dashed)</h3>
 <table class="mt">
@@ -6133,8 +6134,8 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <tr><td><span class="ui">σ_DC(300K)</span></td><td>1.84e4</td><td>300 K σ_DC target. On-screen note: <span class="tx">RRR \approx  160</span>, <span class="tx">\rho (300 \,\mathrm{K}) = 54.3 \mu \Omega \cdot \mathrm{cm} \to  1.84 \times 10^{4}</span>, ρ_res = <span class="tx">0.339 \to  2.95 \times 10^{6}</span>.</td></tr>
 <tr><td><span class="ui">ωp,1D(300K)</span></td><td>7160.9 (slider 0–20000)</td><td>SW master of the 300 K set: <span class="tx">\sum \omega _{p}^{2}(300 \,\mathrm{K}) = \omega _{p},1D(300 \,\mathrm{K})^{2}</span>. As the on-screen note says, this total SW is independent of the low-T set (the plasma edge moves with temperature, so each temperature has its own). The default 7160.9 is <span class="tx">\sqrt{\sum }\omega _{p}^{2}</span> of the 300 K 2-Drude starting set (v82). Changing it re-applies the SW and σ_DC constraints proportionally.</td></tr>
 <tr><td><span class="ui">1-Drude(300K)</span> + <span class="tx">m^{*}</span>, <span class="tx">\gamma</span></td><td>off, 0.3, 46.481</td><td>Overlays the <span class="tx">R(0)</span> of a 300 K single Drude <span class="tx">(\operatorname{sign}  e, \omega _{p} = \omega _{p},1D(300K))</span> as the dashed "1-Drude (300 K)". The default <span class="tx">\gamma</span> matches σ_DC(300K) = <span class="tx">1.84 \times 10^{4}</span> (v82).</td></tr>
-<tr><td><span class="ui">Constraint</span> (constraints): SW, σ_DC</td><td>both on</td><td><span class="tx">\sum \omega _{p}^{2} = \omega _{p},1D(300K)^{2}</span>, <span class="tx">\sum \omega _{p}^{2}/(59.9585\gamma)</span> = σ_DC(300K). Editing one carrier solves exactly for the other carrier's <span class="tx">\omega _{p} (= \sqrt{\text{target} - \text{edited}^{2}})</span> or <span class="tx">\gamma</span>. Both constraints are applied once at start-up. Since v82 the default <span class="tx">\omega _{p},1D(300K)</span> equals <span class="tx">\sqrt{\sum }\omega _{p}^{2}</span> of the starting values (narrow300 <span class="tx">6548.3/77.7</span>, broad300 <span class="tx">2898.0/15.2</span>), so the initial cards show nearly these values (the σ_DC constraint rescales both <span class="tx">\gamma</span> by about 0.1 %).</td></tr>
-<tr><td>Cards narrow300 <span class="tx">(e^{-})</span>, broad300 <span class="tx">(h^{+})</span></td><td><span class="tx">m^{*} 0.545</span>, 0.163</td><td><span class="tx">m^{*}</span>, <span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> only (no locks, no field coefficients).</td></tr>
+<tr><td><span class="ui">Constraint</span> (constraints): SW, σ_DC</td><td>both on</td><td><span class="tx">\sum \omega _{p}^{2} = \omega _{p},1D(300K)^{2}</span>, <span class="tx">\sum \omega _{p}^{2}/(59.9585\gamma)</span> = σ_DC(300K). Editing one carrier solves exactly for the other carrier's <span class="tx">\omega _{p} (= \sqrt{\text{target} - \text{edited}^{2}})</span> or <span class="tx">\gamma</span>. Both constraints are applied once at start-up. Since v82 the default <span class="tx">\omega _{p},1D(300K)</span> equals <span class="tx">\sqrt{\sum }\omega _{p}^{2}</span> of the starting values (D1 (300 K) <span class="tx">6548.3/77.7</span>, D2 (300 K) <span class="tx">2898.0/15.2</span>), so the initial cards show nearly these values (the σ_DC constraint rescales both <span class="tx">\gamma</span> by about 0.1 %).</td></tr>
+<tr><td>Cards D1 (300 K) <span class="tx">(e^{-})</span>, D2 (300 K) <span class="tx">(h^{+})</span></td><td><span class="tx">m^{*} 0.545</span>, 0.163</td><td><span class="tx">m^{*}</span>, <span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> only (no locks, no field coefficients).</td></tr>
 </table>
 <p>Readout line: <span class="tx">\sum \omega _{p}^{2}</span> (target), <span class="tx">\omega ^{*}</span>, σ_DC (target ratio), <span class="tx">\rho  [\mu \Omega \cdot \mathrm{cm}]</span>.</p>
 
@@ -6146,7 +6147,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <tr><td><span class="ui">ω₀ [cm⁻¹]</span></td><td>3030.2</td><td>5000</td><td>Lorentz centre</td></tr>
 <tr><td><span class="ui">γ (C) [cm⁻¹]</span></td><td>2468.4</td><td>1500</td><td>width; requires <span class="tx">C &lt; 2\omega _{0}</span></td></tr>
 <tr><td><span class="ui">ω_g [cm⁻¹]</span></td><td>3040.9</td><td>4000</td><td>absorption threshold</td></tr>
-<tr><td><span class="ui">ωc^μ@17.5T</span></td><td>0</td><td>0</td><td>reduced-mass cyclotron frequency <span class="tx">\delta c</span> at 17.5 T, scaled ∝ <span class="tx">B</span></td></tr>
+<tr><td><span class="ui">ω<sub>c</sub><sup>μ</sup>(17.5 T)</span></td><td>0</td><td>0</td><td>reduced-mass cyclotron frequency <span class="tx">\delta c</span> at 17.5 T, scaled ∝ <span class="tx">B</span></td></tr>
 <tr><td><span class="ui">Diamagnetic [cm⁻¹/T²]</span> (diamagnetic)</td><td>0</td><td>0</td><td>diamagnetic shift coefficient <span class="tx">d</span></td></tr>
 </table>
 <p>Field response (rigid shift in the limit <span class="tx">\hbar \omega _{c} \ll  \gamma</span>): <span class="tx">\omega _{0}</span>, ω_g → <span class="tx">\omega _{0}</span>, ω_g + <span class="tx">d\cdot B^{2} \pm  \tfrac{1}{2}\delta c(B)</span> (circular ±). A term is <b>dropped without warning</b> unless <span class="tx">A &gt; 0</span>, <span class="tx">\omega _{0} &gt; 0</span>, <span class="tx">C &gt; 0</span>, <span class="tx">C &lt; 2\omega _{0}</span> and ω_g ≥ 0. If after the field shift <span class="tx">\omega _{0} \le  0</span> or <span class="tx">C \ge  2\omega _{0}</span>, it is zero for that polarization. TL enters <span class="tx">R</span>, <span class="tx">\sigma _{1}</span>, ellipsometry, and the 1-Drude, 300 K and per-component <span class="tx">R(0)</span> curves.</p>
@@ -6154,7 +6155,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <h3>Lorentz oscillators (field response if ωc≠0)</h3>
 <p>Four terms IB1, IB2, IB3 (for the <span class="tx">W</span> fit), IB4 (for the <span class="tx">W</span> fit), enabled by checkbox (all off by default). <span class="tx">\varepsilon \pm  += \omega _{p}^{2}/(\omega _{0}^{2} - \omega ^{2} \pm  \omega \cdot \omega _{c} - i\omega \gamma)</span>, <span class="tx">\omega _{c}(B) = \omega _{c}(17.5 \,\mathrm{T})\cdot B/17.5</span>; with <span class="tx">\omega _{c} = 0</span> the term is field independent. </p>
 <table class="mt">
-<tr><th>Term</th><th><span class="ui">ω₀ [cm⁻¹]</span></th><th><span class="ui">ωp [cm⁻¹]</span></th><th><span class="ui">γ [cm⁻¹]</span></th><th><span class="ui">ωc@17.5T [cm⁻¹]</span></th></tr>
+<tr><th>Term</th><th><span class="ui">ω₀ [cm⁻¹]</span></th><th><span class="ui">ωp [cm⁻¹]</span></th><th><span class="ui">γ [cm⁻¹]</span></th><th><span class="ui">ωc(17.5 T) [cm⁻¹]</span></th></tr>
 <tr><td>IB1</td><td>5000</td><td>4000</td><td>1500</td><td>0</td></tr>
 <tr><td>IB2</td><td>7000</td><td>5000</td><td>3000</td><td>0</td></tr>
 <tr><td>IB3 (for the <span class="tx">W</span> fit)</td><td>1600</td><td>800</td><td>250</td><td>60</td></tr>
@@ -6192,7 +6193,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <tr><td><span class="ui">y min / max</span></td><td>0.985 / 1.003</td><td><span class="tx">y</span> range of the ratio panel (not automatic). The difference panel <span class="tx">y</span> is automatic within the <span class="tx">x</span> window (mask excluded).</td></tr>
 <tr><td>Presets <span class="ui">Default</span> (default), <span class="ui">Edge zoom</span> (edge zoom), <span class="ui">Far-IR (CR)</span>, <span class="ui">Full</span> (full)</td><td>—</td><td>(x0, x1, y0, y1) = (0, 4000, 0.985, 1.003), (2400, 3400, 0.975, 1.01), (0, 200, 0.99, 1.002), (0, 6000, 0.9, 1.1).</td></tr>
 <tr><td><span class="ui">R(0) Far y</span>, <span class="ui">R(0) Mid y</span></td><td>blank = auto</td><td><span class="tx">y</span> limits of the <span class="tx">R(0)</span> panels. Auto: data range <span class="tx">\pm 6</span> %, clipped to 0 – 1.02.</td></tr>
-<tr><td><span class="ui">σ₁ Far y (10^)</span>, <span class="ui">σ₁ Mid y (10^)</span></td><td>blank = auto</td><td>Decade exponents <span class="tx">n (10^{n})</span> of the <span class="tx">\sigma _{1} \log</span> axis. Auto: from the rounded-up exponent of the maximum down by at most 8 decades.</td></tr>
+<tr><td><span class="ui">σ₁ Far y (10<sup>n</sup>)</span>, <span class="ui">σ₁ Mid y (10<sup>n</sup>)</span></td><td>blank = auto</td><td>Decade exponents <span class="tx">n (10^{n})</span> of the <span class="tx">\sigma _{1} \log</span> axis. Auto: from the rounded-up exponent of the maximum down by at most 8 decades.</td></tr>
 <tr><td><span class="ui">ρ x [T]</span></td><td>blank = measured range <span class="tx">\pm 13 \,\mathrm{T}</span></td><td><span class="tx">B</span> range of the <span class="tx">\rho</span> panels; if only the upper limit is given, the lower is −upper.</td></tr>
 <tr><td><span class="ui">ρxx y</span>, <span class="ui">ρxy y</span></td><td>blank = auto</td><td><span class="tx">\mu \Omega \cdot \mathrm{cm}</span>.</td></tr>
 <tr><td><span class="ui">R(0) mask</span> (<span class="tx">R(0)</span> mask)</td><td>0.10 (0–1)</td><td>The span from the first to the last grid point where the computed <span class="tx">R(0)</span> (before convolution) is below this value is shaded grey in the ratio and difference panels and excluded from the difference auto-range. 0 disables it.</td></tr>
@@ -6232,7 +6233,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <tr><td><span class="tx">\Delta \Psi</span> vs <span class="tx">B / \Delta (\Delta)</span> vs <span class="tx">B</span></td><td>x: B (T), first angle; solid per fixed <span class="tx">\omega</span>, dashed <span class="tx">pure-B^{2}</span> extrapolation from the 1 T value. Where the solid line leaves the dashed one, the <span class="tx">B^{2}</span> approximation fails.</td></tr>
 <tr><td><span class="tx">\rho _{xx}(B) / \rho _{xy}(B)</span></td><td>Classical multi-band DC model of the current carriers <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span> (Formulas §9), 701 points, measured circles, 1-band dashed, main <span class="tx">B</span> as vertical dashed line. <span class="tx">\rho _{xy}</span> is the Hall resistivity (positive for holes).</td></tr>
 </table>
-<p><b>Readout</b> (below the plots): a geometry chip in Voigt. Table, per curve: model <span class="tx">(2D/1D)</span>, <span class="tx">B</span>, SW-weighted <span class="tx">\langle \omega _{c}\rangle</span>, <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span>, edge dip ((minimum of the ratio in 2500–2990 <span class="tx">\mathrm{cm}^{-1} - 1</span>)<span class="tx">\times 100</span> %), and its position. Chips: <span class="tx">\omega ^{*} = \sqrt{\sum \omega _{p}^{2}/\varepsilon _{\infty}}</span>; n_e/n_h (green if |ratio − <span class="tx">1| &lt; 0.05</span>); <span class="tx">\Delta n/n</span>; <span class="tx">\sigma -\text{weighted}</span> μ_e/μ_h and the values; n_e, n_h <span class="tx">[\mathrm{cm}^{-3}]</span>; ρ_DC <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span>; <span class="tx">\varepsilon _{\infty}(B)</span>; at the <span class="tx">R(0)</span> minimum in 1500–5500 <span class="tx">\mathrm{cm}^{-1}</span> the <span class="tx">R</span>, position and <span class="tx">\varepsilon _{2}</span> (red if <span class="tx">\varepsilon _{2} &gt; 0.3</span>; "measured <span class="tx">R = 0.0069</span> → requires <span class="tx">\varepsilon _{2} \lesssim  0.3</span>"); σ_DC <span class="tx">2D/1D</span> with target ratio (green within <span class="tx">\pm 15</span> %); the 2-band MR [%] and R_H <span class="tx">[\mathrm{cm}^{3}/C]</span> at the main <span class="tx">B</span>; the fixed text "Regression point (v82 defaults, FWHM 0, 17.5 T): dip <span class="tx">-0.040</span> % @ <span class="tx">2863 \,\mathrm{cm}^{-1}</span> · with the defaults up to v81, matched to Python: <span class="tx">-0.223</span> % @ 2867"; input-fallback warnings. With the v82 defaults the readout shows <span class="tx">\langle \omega _{c}\rangle  = +34.44 \,\mathrm{cm}^{-1}</span> at 17.5 T, n_e/n_h = 1.0009, σ_DC target ratio 1.00 for 2D and 1D, and the edge minimum <span class="tx">R = 0.0324</span> @ <span class="tx">3280 \,\mathrm{cm}^{-1}</span> (<span class="tx">\varepsilon _{2} = 0.826</span>, red). The ellipsometry line (below <span class="ui">Measured ε overlay</span>) shows cross terms, ranges, number of cut points and the <span class="tx">B^{2}</span> deviation.</p>
+<p><b>Readout</b> (below the plots): a geometry chip in Voigt. Table, per curve: model <span class="tx">(2D/1D)</span>, <span class="tx">B</span>, SW-weighted <span class="tx">\langle \omega _{c}\rangle</span>, <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span>, edge dip ((minimum of the ratio in 2500–2990 <span class="tx">\mathrm{cm}^{-1} - 1</span>)<span class="tx">\times 100</span> %), and its position. Chips: <span class="tx">\omega ^{*} = \sqrt{\sum \omega _{p}^{2}/\varepsilon _{\infty}}</span>; n_e/n_h (green if |ratio − <span class="tx">1| &lt; 0.05</span>); <span class="tx">\Delta n/n</span>; <span class="tx">\sigma -\text{weighted}</span> μ_e/μ_h and the values; n_e, n_h <span class="tx">[\mathrm{cm}^{-3}]</span>; ρ_DC <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span>; <span class="tx">\varepsilon _{\infty}(B)</span>; at the <span class="tx">R(0)</span> minimum in 1500–5500 <span class="tx">\mathrm{cm}^{-1}</span> the <span class="tx">R</span>, position and <span class="tx">\varepsilon _{2}</span> (red if <span class="tx">\varepsilon _{2} &gt; 0.3</span>; "measured <span class="tx">R = 0.0069</span> → requires <span class="tx">\varepsilon _{2} \lesssim  0.3</span>"); σ_DC <span class="tx">2D/1D</span> with target ratio (green within <span class="tx">\pm 15</span> %); the 2-band MR [%] and R_H <span class="tx">[\mathrm{cm}^{3}/C]</span> at the main <span class="tx">B</span>; the fixed text "Regression point (v82 defaults, FWHM 0, 17.5 T): dip <span class="tx">-0.040</span> % (<span class="tx">\omega  = 2863 \,\mathrm{cm}^{-1}</span>) · with the defaults up to v81, matched to Python: <span class="tx">-0.223</span> % (<span class="tx">\omega  = 2867 \,\mathrm{cm}^{-1}</span>)"; input-fallback warnings. With the v82 defaults the readout shows <span class="tx">\langle \omega _{c}\rangle  = +34.44 \,\mathrm{cm}^{-1}</span> at 17.5 T, n_e/n_h = 1.0009, σ_DC target ratio 1.00 for 2D and 1D, and the edge minimum <span class="tx">R = 0.0324</span> (<span class="tx">\omega  = 3280 \,\mathrm{cm}^{-1}</span>) (<span class="tx">\varepsilon _{2} = 0.826</span>, red). The ellipsometry line (below <span class="ui">Measured ε overlay</span>) shows cross terms, ranges, number of cut points and the <span class="tx">B^{2}</span> deviation.</p>
 <p><b>Export file</b> lasb_sim_export.dat: first line <code># w[cm-1]  R0  R(BT)  ratio(BT) …</code>, followed by 24001 space-separated rows (<span class="tx">\omega  = 0.05</span> – <span class="tx">6000 \,\mathrm{cm}^{-1}</span>, step 0.25; <span class="tx">\omega</span> with 3 decimals, the rest in exponent notation with 9 significant digits). Columns: <span class="tx">\omega</span>, <span class="tx">R(0)</span>, and for each drawn field <span class="tx">R(B)</span> (current geometry setting) and <span class="tx">R(B)/R(0)</span>. <span class="warn">Values are before FWHM convolution.</span></p>
 
 <h3>Typical workflow</h3>
@@ -6240,7 +6241,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <li>In the <span class="ui">R(0) Far-IR</span> and <span class="ui">R(0) Mid-IR</span> panels, match <span class="tx">\varepsilon _{\infty}</span> and the <span class="tx">\omega _{p}</span>, <span class="tx">\gamma</span> of D1 and D2 to the built-in absolute reflectivity (or a set sent from Reflectivity Merge). Check <span class="tx">\varepsilon _{2}</span> at the edge minimum and <span class="tx">\omega ^{*}</span> in the readout.</li>
 <li>Set the constraints: fix the SW master with <span class="ui">ωp,1D ← total SW of the current 2-Drude</span> and <span class="ui">Fix SW</span>; enter the transport value in <span class="ui">σ_DC target <span style="white-space:nowrap">[(Ω·cm)⁻¹]</span></span> and switch on <span class="ui">Fix σ_DC</span>; switch on <span class="ui">Fix n_e/n_h</span> (e.g. 1.0009). Adjust <span class="tx">m^{*}</span> against the measured circles in the <span class="tx">\rho _{xx}</span> and <span class="tx">\rho _{xy}</span> panels.</li>
 <li>Set <span class="ui">B [T]</span> to the measurement field and <span class="ui">Geometry</span> to the experimental configuration, load the experimental ratio with <span class="ui">File (2 columns: w, ratio)</span> and choose <span class="ui">Field of the data</span>. Enter <span class="ui">Resolution FWHM</span> if applicable.</li>
-<li>Use <span class="ui">Multi-field overlay</span> to see how the ratio shape scales with B. If <span class="tx">\omega _{c}</span> alone does not suffice, try a_ωp, b_γ, <span class="ui">dε∞/dB² [T⁻²]</span> and the exponents <span class="tx">p</span>, <span class="tx">q</span> (edge shift and edge splitting are distinguished by the shape of the ratio).</li>
+<li>Use <span class="ui">Multi-field overlay</span> to see how the ratio shape scales with B. If <span class="tx">\omega _{c}</span> alone does not suffice, try a<sub>ωp</sub>, b<sub>γ</sub>, <span class="ui">dε∞/dB² [T⁻²]</span> and the exponents <span class="tx">p</span>, <span class="tx">q</span> (edge shift and edge splitting are distinguished by the shape of the ratio).</li>
 <li>Optionally switch on <span class="ui">Include B</span> and use <span class="ui">ρ ratio (recommended)</span> or <span class="ui">Rate /Bⁿ</span> to estimate the size of the ellipsometric signal.</li>
 <li>Use <span class="ui">Export simulation .dat</span> for point-by-point comparison with RefFIT or Python, and <span class="ui">Save parameters (JSON)</span> to keep the parameter set.</li>
 </ol>
@@ -6249,7 +6250,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <ul>
 <li>Exploratory model. Only normal incidence, semi-infinite bulk and vacuum ambient; surface layers belong to the <a href="#m-E-en">Setup Wizard</a>, films to the <a href="#m-F-en">Thin-Film MO</a> tab.</li>
 <li>Unpolarized <span class="tx">R</span> is invariant under flipping all <span class="tx">\omega _{c}</span> signs together, so the absolute sign of the majority carrier is undetermined; only relative signs remain. The edge splitting enters the unpolarized ratio as <span class="tx">B^{2}</span> (Formulas §7).</li>
-<li><span class="tx">\gamma (B)</span>, <span class="tx">\omega _{p}^{2}(B)</span>, <span class="tx">\varepsilon _{\infty}(B)</span> are phenomenological parameters acting identically on both circular modes. <span class="tx">\varepsilon _{\infty}(B)</span> and <span class="tx">\omega _{p}^{2}(B)</span> enter the edge shift only through <span class="tx">\delta  = \tfrac{1}{2}\Delta \omega _{p}^{2}/\omega _{p}^{2} - \tfrac{1}{2}\Delta \varepsilon _{\infty}/\varepsilon _{\infty}</span> and are degenerate; only the far-IR level and σ_DC separate them. In the classical Drude model <span class="tx">\omega _{c}</span> already produces the magnetoresistance, so b_γ must represent other effects (Formulas §10). The literature mechanisms for the <span class="tx">\gamma (B)</span> exponents are quantum-limit results and do not transfer directly to LaSb (on-screen note).</li>
+<li><span class="tx">\gamma (B)</span>, <span class="tx">\omega _{p}^{2}(B)</span>, <span class="tx">\varepsilon _{\infty}(B)</span> are phenomenological parameters acting identically on both circular modes. <span class="tx">\varepsilon _{\infty}(B)</span> and <span class="tx">\omega _{p}^{2}(B)</span> enter the edge shift only through <span class="tx">\delta  = \tfrac{1}{2}\Delta \omega _{p}^{2}/\omega _{p}^{2} - \tfrac{1}{2}\Delta \varepsilon _{\infty}/\varepsilon _{\infty}</span> and are degenerate; only the far-IR level and σ_DC separate them. In the classical Drude model <span class="tx">\omega _{c}</span> already produces the magnetoresistance, so b<sub>γ</sub> must represent other effects (Formulas §10). The literature mechanisms for the <span class="tx">\gamma (B)</span> exponents are quantum-limit results and do not transfer directly to LaSb (on-screen note).</li>
 <li>The Tauc–Lorentz field response is a rigid-shift approximation and is <span class="warn">invalid once ωc^μ ≳ γ</span>.</li>
 <li>The computation grid is 0.05 – <span class="tx">6000 \,\mathrm{cm}^{-1}</span> (24001 points). The ratio, difference, <span class="tx">R(0)</span> Far and <span class="tx">\sigma _{1}</span> Far panels have no curve beyond <span class="tx">6000 \,\mathrm{cm}^{-1}</span>; only the Mid-IR panels extend on a coarse grid.</li>
 <li>The FWHM convolution enters only ratio and difference, not the export file or the <span class="tx">R(0)</span> panels.</li>
@@ -7361,6 +7362,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v185</td><td>Formulas tab typeset with LaTeX (KaTeX embedded in the file; works offline). Text unchanged, only the notation of the formulas</td></tr>
 <tr><td>2026-12</td><td>v186</td><td>Figure text and on-screen variables and scripts in math fonts (text strings unchanged); Manual tab and the notes of each tab typeset with LaTeX</td></tr>
 <tr><td>2026-12</td><td>v187</td><td>Table layout: "name = value" in the result boxes, rows of the left panel, a model parameter table (editable in Magneto-Optics and Thin-Film MO; read-only layer structure in Multilayer), and the "term: explanation" lists of the Manual</td></tr>
+<tr><td>2026-12</td><td>v188</td><td>Notation: "@" (shorthand for "at") replaced by parentheses — <span class="ui">ωc(17.5 T)</span>, <span class="ui">R = … (ω = … cm⁻¹)</span>; cards of the 300 K model renamed narrow300, broad300 → D1 (300 K), D2 (300 K)</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -7779,12 +7781,12 @@ function buildCarrierUI(){
                value="${Math.log10(c.g)}">
         <input type="number" data-i="${i}" data-k="g" value="${c.g}" step="0.01"
                style="flex:0 0 76px"></div>
-      <div class="row"><label>${tr_(`a_ωp (17.5T 상대)`,`a_ωp (rel. to 17.5 T)`)}</label>
+      <div class="row"><label>${tr_(`a<sub>ωp</sub> (17.5 T 상대)`,`a<sub>ωp</sub> (rel. to 17.5 T)`)}</label>
         <input type="range" data-i="${i}" data-k="wB" min="-0.05" max="0.05" step="0.00005"
                value="${c.wB||0}">
         <input type="number" data-i="${i}" data-k="wB" value="${c.wB||0}" step="0.0002"
                style="flex:0 0 76px"></div>
-      <div class="row"><label>${tr_(`b_γ (17.5T 상대)`,`b_γ (rel. to 17.5 T)`)}</label>
+      <div class="row"><label>${tr_(`b<sub>γ</sub> (17.5 T 상대)`,`b<sub>γ</sub> (rel. to 17.5 T)`)}</label>
         <input type="range" data-i="${i}" data-k="gB" min="-0.9" max="0.9" step="0.002"
                value="${c.gB||0}">
         <input type="number" data-i="${i}" data-k="gB" value="${c.gB||0}" step="0.005"
@@ -7832,7 +7834,7 @@ function build300UI(){
   carriers300.forEach((c,i)=>{
     const d=document.createElement("div"); d.className="carrier";
     d.innerHTML=`
-      <div class="head"><span>${c.name}</span>
+      <div class="head"><span>${"D" + (i + 1) + " (300 K)"}</span>
         <div class="toggle">
           <button data-j="${i}" data-t="e" class="${c.type==='e'?'on':''}">e⁻</button>
           <button data-j="${i}" data-t="h" class="${c.type==='h'?'on':''}">h⁺</button>
@@ -8333,7 +8335,7 @@ function computeR(w, B, epsinf, list, lors){
       for(const T of TLS){ const t = tlEpsB(om, T, B, s);
                            er += t.e1; ei += t.e2; }
       for(const L of lors){          // magneto-Lorentz: ε += ωp²/(ω₀²−ω²+s·ω·ωc−iωγ)
-        const wl = (B===0 ? 0 : (L.wc||0) * B / 17.5);   // ωc quoted @17.5 T, ∝B
+        const wl = (B===0 ? 0 : (L.wc||0) * B / 17.5);   // ωc quoted at 17.5 T, ∝B
         const a = L.w0*L.w0 - om*om + s*om*wl, b = om*L.g;
         const D = a*a + b*b;
         er += L.wp*L.wp * a / D;
@@ -8722,7 +8724,7 @@ const mOf   = c => Math.max(1e-4, c.m);
 const gOf   = c => Math.max(1e-6, c.g);
 const nOf   = c => NCONST * mOf(c) * c.wp*c.wp;
 const muOf  = c => MUC / (gOf(c) * mOf(c));
-// γ(B) = γ[1 + b_γ(|B|/17.5)^p] 를 반영한 이동도 — DC 수송에도 같은 γ를 써야 광학과 일관됨
+// γ(B) = γ[1 + b<sub>γ</sub>(|B|/17.5)^p] 를 반영한 이동도 — DC 수송에도 같은 γ를 써야 광학과 일관됨
 const muOfB = (c,B) => MUC / (Math.max(1e-6, gEff(c,B)) * mOf(c));
 // ωp²(B) 를 넣으면 n(B) = NCONST·m*·ωp²(B) 도 따라 움직인다.
 // 광학과 수송에 같은 Drude weight를 쓰지 않으면 f-합 규칙이 깨진다.
@@ -9837,7 +9839,7 @@ function update(){
         sDB.push({y:qD, color:COL[iw%6], dash:true, label:`${ww} ${tr_(`B² 외삽`,`B² extrap.`)}`});
         const i17 = NB-1;
         if(Math.abs(qP[i17]) > 1e-12)
-          bnote += `${ww}${tr_(`: B²편차`,`: B² deviation`)} ${(100*(yP[i17]/qP[i17]-1)).toFixed(1)}% @${Bmax}T  `;
+          bnote += `${ww}${tr_(`: B²편차`,`: B² deviation`)} ${(100*(yP[i17]/qP[i17]-1)).toFixed(1)}% (${Bmax} T)  `;
       });
       if($("pnPsiB").checked && sPB.length)
         drawR0Panel($("cvPsiB"), Bg, sPB, 0, Bmax,
@@ -9851,7 +9853,7 @@ function update(){
 
     let txt = useB
       ? `${tr_(`일반화 타원계 (B =`,`Generalized ellipsometry (B =`)} ${Bmain} T, θ = ${aoi[0]}°)\n`
-        + `max |r_ps/r_pp| = ${xmaxRps.toExponential(3)} @ ${wRps.toFixed(0)} cm⁻¹   `
+        + `max |r_ps/r_pp| = ${xmaxRps.toExponential(3)} (ω = ${wRps.toFixed(0)} cm⁻¹)   `
         + `max |r_sp/r_ss| = ${xmaxRsp.toExponential(3)}`
       : `${tr_(`B = 0 (등방 2상 Fresnel).「자기장 반영」을 켜면 p↔s 변환항이 계산됩니다.`,`B = 0 (isotropic two-phase Fresnel). Turn on “Include B” to compute the p↔s conversion terms.`)}`;
     if(mode === "rate")
@@ -9976,7 +9978,7 @@ function update(){
       `기하: <b>Voigt</b> (B ∥ 시료면), 편광 <b>${VPOL === "par" ? "E ∥ B → R∥" : VPOL === "perp" ? "E ⊥ B → R⊥" : "비편광 → ½(R∥ + R⊥)"}</b>. 아래 δ 열은 Faraday edge 분열의 참고값이다.`,
       `Geometry: <b>Voigt</b> (B ∥ surface), polarization <b>${VPOL === "par" ? "E ∥ B → R∥" : VPOL === "perp" ? "E ⊥ B → R⊥" : "unpolarized → ½(R∥ + R⊥)"}</b>. The δ column below is the Faraday edge splitting, for reference.`) + `</span><br>` : "") + `
     <table><tr><th>model</th><th>B [T]</th><th>⟨ωc⟩ [cm⁻¹]</th><th>δ [cm⁻¹]</th>
-      <th>edge dip</th><th>@ [cm⁻¹]</th></tr>${rows}</table>
+      <th>edge dip</th><th>ω<sub>dip</sub> [cm⁻¹]</th></tr>${rows}</table>
     <span class="chip">ω* = <b>${wstar.toFixed(1)}</b> cm⁻¹ &nbsp;·&nbsp;
       n_e/n_h = <b class="${Math.abs(nRatio-1)<0.05?'ok':'warn'}">${isFinite(nRatio)?nRatio.toFixed(4):"—"}</b>
       (Δn/n = ${isFinite(imb)?(imb*100).toFixed(2)+" %":"—"}) &nbsp;·&nbsp;
@@ -9985,16 +9987,16 @@ function update(){
       n_e = ${NE.toExponential(3)}, n_h = ${NH.toExponential(3)} cm⁻³ &nbsp;·&nbsp;
       ρ_DC = <b>${isFinite(rho) ? rho.toFixed(3) : "—"}</b> μΩ·cm &nbsp;·&nbsp;
       ε∞(${Bmain}T) = <b>${epsEff(epsinf,Bmain).toFixed(3)}</b> &nbsp;·&nbsp;
-      edge min: R = <b>${iMin>=0?rMin.toFixed(4):"—"}</b> @ ${iMin>=0?w[iMin].toFixed(0):"?"} cm⁻¹,
+      edge min: R = <b>${iMin>=0?rMin.toFixed(4):"—"}</b> (ω = ${iMin>=0?w[iMin].toFixed(0):"?"} cm⁻¹),
       ε₂ = <b class="${e2min>0.3?'warn':'ok'}">${e2min.toFixed(3)}</b>
       <span class="g">${tr_(`(실측 R=0.0069 → ε₂≲0.3 요구)`,`(measured R=0.0069 → requires ε₂≲0.3)`)}</span></span><br>
     <span class="chip">σ_DC: 2D = <b class="${Math.abs(sdc2D/sdcT-1)<0.15?'ok':'warn'}">${sdc2D.toExponential(3)}</b>
       ${tr_(`(목표비`,`(ratio to target`)} ${isFinite(sdc2D/sdcT) ? (sdc2D/sdcT).toFixed(2) : "—"}) &nbsp;·&nbsp;
       1D = <b class="${Math.abs(sdc1D/sdcT-1)<0.15?'ok':'warn'}">${sdc1D.toExponential(3)}</b>
       ${tr_(`(목표비`,`(ratio to target`)} ${isFinite(sdc1D/sdcT) ? (sdc1D/sdcT).toFixed(2) : "—"}) (Ω·cm)⁻¹ &nbsp;·&nbsp;
-      2-band DC @${Bmain}T: MR = <b>${mrTxt}</b>, R_H = <b>${rhTxt}</b></span><br>
-    <span class="chip g">${T("회귀 기준점 (v82 기본 파라미터, FWHM 0, 17.5 T): dip −0.040 % @ 2863 cm⁻¹ · v81 까지의 기본값에서 Python 과 맞춘 값: −0.223 % @ 2867",
-                             "Regression point (v82 defaults, FWHM 0, 17.5 T): dip −0.040 % @ 2863 cm⁻¹ · with the defaults up to v81, matched to Python: −0.223 % @ 2867")}</span><br>`
+      2-band DC (${Bmain} T): MR = <b>${mrTxt}</b>, R_H = <b>${rhTxt}</b></span><br>
+    <span class="chip g">${T("회귀 기준점 (v82 기본 파라미터, FWHM 0, 17.5 T): dip −0.040 % (ω = 2863 cm⁻¹) · v81 까지의 기본값에서 Python 과 맞춘 값: −0.223 % (ω = 2867 cm⁻¹)",
+                             "Regression point (v82 defaults, FWHM 0, 17.5 T): dip −0.040 % (ω = 2863 cm⁻¹) · with the defaults up to v81, matched to Python: −0.223 % (ω = 2867 cm⁻¹)")}</span><br>`
     + guardHTML();
   // σ₁± panels (at Bmain; gray = B=0) — Far-IR / Mid-IR, same ranges as R(0)
   const sigSeries = (wArr)=> GEO === "voigt" ? [
@@ -10229,7 +10231,7 @@ function updateExtraStats(){
     el.innerHTML = (n1
       ? `<span class="warn">R&gt;1 ${n1}${tr_(`점`,` pts`)}</span>`
       : `<span class="ok">R≤1 ok</span>`)
-      + ` · max ${rmax.toFixed(4)} @ ${wmax.toFixed(0)} cm⁻¹`;
+      + ` · max ${rmax.toFixed(4)} (ω = ${wmax.toFixed(0)} cm⁻¹)`;
   });
 }
 const PANELS = [["pnRatio","wrapRatio"],["pnDiff","wrapDiff"],
@@ -10504,8 +10506,8 @@ const cmp = {type:"e", m:0.3, wp:9009.5, g:0.45891};      // γ: 1-Drude 도 σ_
 // (independent of the low-T master, since the plasma edge shifts with T).
 const cmp300 = {type:"e", m:0.3, wp:7160.9, g:46.481};    // ω_p = √Σω_p²(300 K 2-Drude), γ: σ_DC(300 K) 1.84×10⁴ (v82)
 const carriers300 = [
-  {name:"narrow300", type:"e", m:0.545, wp:6548.3, g:77.7, gB:0},
-  {name:"broad300",  type:"h", m:0.163, wp:2898.0, g:15.2, gB:0},
+  {name:"D1 (300 K)", type:"e", m:0.545, wp:6548.3, g:77.7, gB:0},
+  {name:"D2 (300 K)", type:"h", m:0.163, wp:2898.0, g:15.2, gB:0},
 ];
 $("cmpE").onclick = ()=>{ cmp.type="e"; $("cmpE").classList.add("on");
   $("cmpH").classList.remove("on"); schedule(); };
@@ -10845,15 +10847,15 @@ function updateB(){
     }
     liveMsg = n1
       ? T(`<span class="chip warn">R&gt;1 위반 ${n1}/${ntot}점 (${(100*n1/ntot).toFixed(1)}%) · `
-        + `최대 R=${rmax.toFixed(4)} @ ${wmax.toFixed(0)} cm⁻¹ · `
+        + `최대 R=${rmax.toFixed(4)} (ω = ${wmax.toFixed(0)} cm⁻¹) · `
         + `위반 상한 ${wlast.toFixed(0)} cm⁻¹ → 해당 세그먼트 배율을 `
         + `×${(1/rmax).toFixed(4)} 이하로</span>`,
           `<span class="chip warn">R&gt;1 violated at ${n1}/${ntot} points (${(100*n1/ntot).toFixed(1)}%) · `
-        + `max R=${rmax.toFixed(4)} @ ${wmax.toFixed(0)} cm⁻¹ · `
+        + `max R=${rmax.toFixed(4)} (ω = ${wmax.toFixed(0)} cm⁻¹) · `
         + `highest violation at ${wlast.toFixed(0)} cm⁻¹ → reduce that segment's scale to `
         + `×${(1/rmax).toFixed(4)} or below</span>`)
-      : T(`<span class="chip ok">R≤1 만족 (최대 ${rmax.toFixed(4)} @ ${wmax.toFixed(0)} cm⁻¹)</span>`,
-          `<span class="chip ok">R≤1 satisfied (max ${rmax.toFixed(4)} @ ${wmax.toFixed(0)} cm⁻¹)</span>`);
+      : T(`<span class="chip ok">R≤1 만족 (최대 ${rmax.toFixed(4)}, ω = ${wmax.toFixed(0)} cm⁻¹)</span>`,
+          `<span class="chip ok">R≤1 satisfied (max ${rmax.toFixed(4)}, ω = ${wmax.toFixed(0)} cm⁻¹)</span>`);
   }
 
   const Tg = goldT();
@@ -10880,7 +10882,7 @@ function updateB(){
          + `${MERGED.w[0].toFixed(1)}–`
          + `${MERGED.w[MERGED.w.length-1].toFixed(1)} cm⁻¹`
          + (MERGED.cuts.length ? T(` · 연결점 `, ` · joins at `) + `${MERGED.cuts.map(c=>c.toFixed(0)).join(", ")} cm⁻¹` : "")
-         + T(` · 최대 R=`, ` · max R=`) + `${rmx.toFixed(4)} @ ${wmx.toFixed(0)} cm⁻¹`
+         + T(` · 최대 R=`, ` · max R=`) + `${rmx.toFixed(4)} (ω = ${wmx.toFixed(0)} cm⁻¹)`
          + (nv ? T(` · <b class="warn">R&gt;1 ${nv}점</b>`, ` · <b class="warn">R&gt;1 at ${nv} points</b>`) : ` · <b class="ok">R≤1 ok</b>`);
     if(MERGED.sig !== mergeSig())
       stat += T(` · <b class="warn">⚠ 완성 이후 설정이 바뀌었다 — 아래 그래프는 완성 당시 값이다. 다시 「완성」을 누를 것 (내보내기·보내기는 자동으로 다시 완성한다).</b>`,
@@ -12639,8 +12641,8 @@ function updateD(){
     $b("kkLowP").textContent = !E ? "" : !(E.A > 0)
       ? T(`데이터 하단 ${p.w[0].toFixed(1)}–${E.wa.toFixed(1)} cm⁻¹ (${E.n}점): 1 − R 이 양수가 아니다 — 지수를 정할 수 없다.`,
           `Low end ${p.w[0].toFixed(1)}–${E.wa.toFixed(1)} cm⁻¹ (${E.n} points): 1 − R is not positive — no exponent.`)
-      : T(`데이터 하단 ${p.w[0].toFixed(1)}–${E.wa.toFixed(1)} cm⁻¹ (${E.n}점): 1 − R ∝ ω^p, p = ${E.p.toFixed(2)} (1σ ${E.lo.toFixed(2)}–${E.hi.toFixed(2)}${E.open ? ", 범위가 열려 있다" : ""})\n   참고: HR 0.5 · two-fluid 2 · ω⁴ 4 · 평평 0`,
-          `Low end ${p.w[0].toFixed(1)}–${E.wa.toFixed(1)} cm⁻¹ (${E.n} points): 1 − R ∝ ω^p, p = ${E.p.toFixed(2)} (1σ ${E.lo.toFixed(2)}–${E.hi.toFixed(2)}${E.open ? ", open-ended" : ""})\n   for reference: HR 0.5 · two-fluid 2 · ω⁴ 4 · flat 0`);
+      : T(`데이터 하단 ${p.w[0].toFixed(1)}–${E.wa.toFixed(1)} cm⁻¹ (${E.n}점): 1 − R ∝ ω^{p}, p = ${E.p.toFixed(2)} (1σ ${E.lo.toFixed(2)}–${E.hi.toFixed(2)}${E.open ? ", 범위가 열려 있다" : ""})\n   참고: HR 0.5 · two-fluid 2 · ω⁴ 4 · 평평 0`,
+          `Low end ${p.w[0].toFixed(1)}–${E.wa.toFixed(1)} cm⁻¹ (${E.n} points): 1 − R ∝ ω^{p}, p = ${E.p.toFixed(2)} (1σ ${E.lo.toFixed(2)}–${E.hi.toFixed(2)}${E.open ? ", open-ended" : ""})\n   for reference: HR 0.5 · two-fluid 2 · ω⁴ 4 · flat 0`);
     // v126: 금속 꼴인데 상수 (또는 1 − Bωⁿ) 외삽 — σ₁ 이 ω₁ 가까이에서 크게 나온다
     if(E && E.A > 0 && E.p >= 0.3 && E.p <= 0.7 && (lowMode === "const" || lowMode === "w2" || lowMode === "w4")){ const w1 = p.w[0], nm = {const:T("상수 R₁", "constant R₁"), w2:"1 − Bω²", w4:"1 − Bω⁴"}[lowMode];
       $b("kkLowP").textContent += T(
@@ -12830,7 +12832,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v187)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v188)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13123,11 +13125,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v187)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v188)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v187)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v188)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -13458,7 +13460,7 @@ function kkMReadout(cuts){
             `→ some temperatures do not converge up to ω_hi — weight transfer extends beyond the data, or level/extrapolation differences remain.`)) : "";
   if(Rz.sens && Rz.sens.length){
     t += T(`\n\n── s 민감도 (고주파 외삽 지수만 바꿈) ──\nT[K]   `, `\n\n── s sensitivity (only the high-ω exponent changes) ──\nT[K]   `)
-       + Rz.sens.map(e => `ω_conv(s=${e.s})`.padEnd(16) + `ratio@ω_hi(s=${e.s})`.padEnd(20)).join("") + "\n";
+       + Rz.sens.map(e => `ω_conv(s=${e.s})`.padEnd(16) + `ratio(ω_hi) s=${e.s}`.padEnd(20)).join("") + "\n";
     let flip = false;
     Rz.out.forEach((q,k) => {
       if(q === Rz.ref) return;
@@ -18503,7 +18505,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v187); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v188); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -18985,7 +18987,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v187)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v188)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -19605,7 +19607,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v187); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v188); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
