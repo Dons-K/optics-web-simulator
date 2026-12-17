@@ -321,7 +321,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v194</span>
+  <span class="ver" id="appVer">v195</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1379,6 +1379,8 @@ document.documentElement.style.setProperty("--z", UIZ);
     <div class="row"><label data-en="Files (ω, R), several">파일 (ω, R), 여럿</label><input type="file" id="msCmpFile" multiple accept=".txt,.dat,.csv,.tsv"></div>
     <div class="row"><label data-en="Include the built-in spectra">내장 자료도 넣음</label><input type="checkbox" id="msCmpEmb" checked style="accent-color:var(--acc)"></div>
     <div class="row"><label data-en="Wavenumbers to read">읽는 파수</label><input type="text" id="msCmpW" value="500, 1000, 2000, 4000, 6000"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
+    <div class="row"><label data-en="Surface layer: index">표면층: 굴절률</label><input type="number" id="msCmpNL" value="1.7" min="1" step="0.05"></div>
+    <div class="row"><label data-en="Surface layer: thickness">표면층: 두께</label><input type="number" id="msCmpD" value="0" min="0" step="5"><span style="font-size:11px;color:var(--dim)">nm</span></div>
     <div class="row"><label data-en="σ₁ file (ω, σ₁) to compare">견줄 σ₁ 파일 (ω, σ₁)</label><input type="file" id="msCmpSigFile" accept=".txt,.dat,.csv,.tsv"></div>
     <div class="row"><button class="btn" id="msCmpClear" data-en="Remove the loaded files">넣은 파일 지우기</button></div>
     <div class="note" data-en="With several reflectance files (other temperatures, published curves read from a figure) the position of the edge, <span class=&quot;tx&quot;>R_{\min}</span> and <span class=&quot;tx&quot;>1 - R</span> at the chosen wavenumbers are listed side by side. The “≤” columns are upper bounds of <span class=&quot;tx&quot;>\sigma _{1}</span> that follow from <span class=&quot;tx&quot;>R</span> alone, without a model (normal incidence, bulk, isotropic; not valid with a surface layer — see the Manual). The files stay in this browser; up to eight.">반사율 파일 여럿 (다른 온도, 발표된 곡선을 그림에서 읽은 것) 을 넣으면 edge 의 자리, <span class="tx">R_{\min}</span>, 고른 파수의 <span class="tx">1 - R</span> 를 나란히 보인다. 「≤」 칸은 모형 없이 <span class="tx">R</span> 하나가 주는 <span class="tx">\sigma _{1}</span> 의 상한 (수직 입사 · 벌크 · 등방; 표면층이 있으면 성립하지 않는다 — Manual). 파일은 이 브라우저 안에만 있다; 여덟 개까지.</div>
@@ -5678,6 +5680,11 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <p><b>한계.</b> ① 상한은 <span class="tx">R</span> 의 절대 수준만큼만 믿을 수 있다 (기준 거울, 산란 손실). ② 투명한 표면층 (산화막 등) 이 있으면 edge 근처에서 반사 방지막처럼 작용해 최소를 더 깊게 하고 edge 위의 <span class="tx">R</span> 를 낮춘다 — 그때 이 상한은 벌크의 <span class="tx">\sigma _{1}</span> 에 대한 상한이 아니다. ③ 거친 표면 · 여러 상이 섞인 표면은 최소를 얕게 한다 (상한이 느슨해질 뿐 틀리지는 않는다). ④ edge 는 다섯 점 평균의 최소로 읽으므로 점 간격보다 좁은 구조는 뭉개진다.</p>
 <p><b>상한 곡선과 불러온 <span class="tx">\sigma _{1}</span>.</b> 그림 (f) 는 견주는 반사율마다 <span class="tx">\sigma _{1}^{\max}(\omega) = \omega \,\varepsilon _{2}^{\max}(R(\omega))/Z</span> 를 로그 축에 그린다 (다섯 점 평균한 <span class="tx">R</span>; <span class="tx">R \ge  0.9995</span> 인 점은 뺀다 — 거기서는 상한이 발산한다). 「견줄 <span class="tx">\sigma _{1}</span> 파일」 (두 열: <span class="tx">\omega</span> [cm⁻¹], <span class="tx">\sigma _{1}</span> [(Ω·cm)⁻¹]) 을 넣으면 점선으로 겹쳐 그리고, 반사율마다 그 값이 상한을 넘는 구간 · 점의 수 · 가장 큰 비를 적는다. 띠 계산의 띠 사이 <span class="tx">\sigma _{1}</span> 처럼 전체의 일부만 넣어도 된다: 일부가 상한을 넘으면 전체는 더 넘는다. 단위에 주의 — S/cm 는 (Ω·cm)⁻¹ 과 같다.</p>
 <p><b>온도 의존.</b> 견주는 자료의 이름에 「숫자 K」 (예: <span class="ui">R 50 K.dat</span>) 가 있으면 그 수를 온도로 읽는다. 그런 자료가 셋 이상이면 edge 의 자리 (그림 g) 와 edge 에서의 상한 (그림 h, 로그 축) 을 온도에 대해 그리고, 가장 낮은 · 높은 온도 사이의 이동을 적는다. 이름에 온도가 없는 자료는 표에만 남는다.</p>
+<p><b>표면층이 있을 때의 상한.</b> 진공 / 투명층 (굴절률 <span class="tx">n_{L}</span> 실수, 두께 <span class="tx">d</span>) / 벌크, 수직 입사에서</p>
+<div class="eq"><span class="tx txd">r = \frac{r_{01} + r_{12}\,p}{1 + r_{01}r_{12}\,p},\quad r_{01} = \frac{1 - n_{L}}{1 + n_{L}},\quad r_{12} = \frac{n_{L} - N}{n_{L} + N},\quad p = e^{2i\beta},\quad \beta  = 2\pi \omega n_{L}d</span></div>
+<p>측정은 <span class="tx">|r| = \sqrt{R}</span> 만 준다. <span class="tx">r = \sqrt{R}\,e^{i\varphi}</span> 로 두고 위 식을 거꾸로 풀면</p>
+<div class="eq"><span class="tx txd">r_{12} = \frac{r - r_{01}}{p\,(1 - r_{01}r)},\qquad N = n + ik = n_{L}\,\frac{1 - r_{12}}{1 + r_{12}}</span></div>
+<p>이므로 <span class="tx">\varphi</span> 하나마다 벌크의 굴절률 후보가 하나 정해진다 (Möbius 변환이라 후보들은 복소 <span class="tx">N</span> 평면의 원 위에 있다). 프로그램은 <span class="tx">\varphi</span> 를 0.5° 간격으로 훑고 최대 근처를 다시 좁혀, <span class="tx">n > 0,\; k \ge  0</span> 인 후보 가운데 <span class="tx">\varepsilon _{2} = 2nk</span> 의 최대를 상한으로 쓴다. 두께 0 이면 앞의 닫힌 꼴과 같다. 층은 흡수가 없고 굴절률이 파수에 무관하다고 둔다; 층 안에 포논 띠가 있는 파수에서는 맞지 않는다. 층을 넣으면 edge 근처의 상한이 크게 달라질 수 있다 (반사 방지 효과) — 표면층의 유무를 모를 때는 두 값을 함께 볼 것.</p>
 <h3>둘째 온도의 edge 아래 하락과 Drude 무게</h3>
 <p>직류에 묶은 Drude 하나에서 <span class="tx">\gamma  = \omega _{p}^{2}/(Z\sigma _{\mathrm{DC}})</span> 이고, <span class="tx">\gamma  \ll  \omega  \ll  \omega _{\mathrm{edge}}</span> 에서 <span class="tx">\varepsilon  \approx  -\omega _{p}^{2}/\omega ^{2} + i\omega _{p}^{2}\gamma /\omega ^{3}</span>, <span class="tx">\sqrt{\varepsilon} \approx  i(\omega _{p}/\omega)(1 - i\gamma /2\omega)</span> 이므로 <span class="tx">n \approx  \omega _{p}\gamma /(2\omega ^{2}),\; k \approx  \omega _{p}/\omega</span>, 그리고 <span class="tx">1 - R = 4n/[(n + 1)^{2} + k^{2}] \approx  4n/k^{2}</span> 에서</p>
 <div class="eq"><span class="tx txd">1 - R \approx  \frac{2\gamma}{\omega _{p}} = \frac{2\omega _{p}}{Z\sigma _{\mathrm{DC}}},\qquad 1 - \frac{R_{2}}{R_{1}} \approx  \frac{2\omega _{p}}{Z}\left(\frac{1}{\sigma _{\mathrm{DC},2}} - \frac{1}{\sigma _{\mathrm{DC},1}}\right)</span></div>
@@ -5984,6 +5991,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v192</td><td>Model Screening: 둘째 온도의 edge 아래 반사율 하락에서 Drude 무게를 푸는 줄 (맞춤의 Drude 무게 · 둘째 온도의 직류 전도도와 견줌)</td></tr>
 <tr><td>2026-12</td><td>v193</td><td>Model Screening: σ₁ 의 상한 곡선 그림 (f); σ₁ 파일 (띠 계산 등) 을 불러와 상한을 넘는 구간을 표시</td></tr>
 <tr><td>2026-12</td><td>v194</td><td>Model Screening: 이름에 온도 (「10 K」) 가 있는 반사율이 셋 이상이면 edge 의 자리와 σ₁(edge) 상한을 온도에 대해 그림 (g · h)</td></tr>
+<tr><td>2026-12</td><td>v195</td><td>Model Screening: 투명한 표면층 (굴절률 · 두께) 을 넣은 σ₁ 의 상한 — 표 · 그림 (f · h) · 불러온 σ₁ 과의 대조에 함께 적용</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7271,6 +7279,11 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <p><b>Limits.</b> (i) The bound is only as good as the absolute level of <span class="tx">R</span> (reference mirror, scattering losses). (ii) A transparent surface layer (an oxide film, for example) acts like an anti-reflection coating near the edge: it deepens the minimum and lowers <span class="tx">R</span> above the edge — the bound is then not a bound on the bulk <span class="tx">\sigma _{1}</span>. (iii) A rough or multi-phase surface makes the minimum shallower (the bound becomes loose, not wrong). (iv) The edge is read as the minimum of a five-point average, so structure narrower than the point spacing is smeared.</p>
 <p><b>The bound as a curve, and a loaded <span class="tx">\sigma _{1}</span>.</b> Plot (f) shows <span class="tx">\sigma _{1}^{\max}(\omega) = \omega \,\varepsilon _{2}^{\max}(R(\omega))/Z</span> on a logarithmic axis for every spectrum in the comparison (five-point mean of <span class="tx">R</span>; points with <span class="tx">R \ge  0.9995</span> are left out — the bound diverges there). A “<span class="tx">\sigma _{1}</span> file to compare” (two columns: <span class="tx">\omega</span> [cm⁻¹], <span class="tx">\sigma _{1}</span> [(Ω·cm)⁻¹]) is drawn dashed on top, and for each spectrum the range where it exceeds the bound, the number of such points and the largest ratio are listed. A part of the whole — the interband <span class="tx">\sigma _{1}</span> of a band calculation, say — may be loaded: if a part exceeds the bound the whole does so all the more. Mind the unit — S/cm is the same as (Ω·cm)⁻¹.</p>
 <p><b>Temperature dependence.</b> A “number K” in the name of a spectrum (for example <span class="ui">R 50 K.dat</span>) is read as its temperature. With three or more such spectra the position of the edge (plot g) and the bound at the edge (plot h, logarithmic axis) are drawn against temperature, and the shift between the lowest and highest temperature is stated. Spectra without a temperature in the name stay in the table only.</p>
+<p><b>The bound with a surface layer.</b> For vacuum / transparent layer (real index <span class="tx">n_{L}</span>, thickness <span class="tx">d</span>) / bulk at normal incidence,</p>
+<div class="eq"><span class="tx txd">r = \frac{r_{01} + r_{12}\,p}{1 + r_{01}r_{12}\,p},\quad r_{01} = \frac{1 - n_{L}}{1 + n_{L}},\quad r_{12} = \frac{n_{L} - N}{n_{L} + N},\quad p = e^{2i\beta},\quad \beta  = 2\pi \omega n_{L}d</span></div>
+<p>The measurement gives only <span class="tx">|r| = \sqrt{R}</span>. Writing <span class="tx">r = \sqrt{R}\,e^{i\varphi}</span> and inverting,</p>
+<div class="eq"><span class="tx txd">r_{12} = \frac{r - r_{01}}{p\,(1 - r_{01}r)},\qquad N = n + ik = n_{L}\,\frac{1 - r_{12}}{1 + r_{12}}</span></div>
+<p>so each <span class="tx">\varphi</span> fixes one candidate for the bulk index (the map is a Möbius transformation, so the candidates lie on a circle in the complex <span class="tx">N</span> plane). The program scans <span class="tx">\varphi</span> in steps of 0.5°, refines near the maximum, and takes the largest <span class="tx">\varepsilon _{2} = 2nk</span> among candidates with <span class="tx">n > 0,\; k \ge  0</span> as the bound. With zero thickness this equals the closed form above. The layer is taken as non-absorbing with an index independent of wavenumber; where the layer has phonon bands this fails. A layer can change the bound near the edge a great deal (anti-reflection effect) — when it is not known whether a layer is present, look at both values.</p>
 <h3>Drop below the edge at the second temperature and the Drude weight</h3>
 <p>For one Drude term tied to the DC value, <span class="tx">\gamma  = \omega _{p}^{2}/(Z\sigma _{\mathrm{DC}})</span>; for <span class="tx">\gamma  \ll  \omega  \ll  \omega _{\mathrm{edge}}</span>, <span class="tx">\varepsilon  \approx  -\omega _{p}^{2}/\omega ^{2} + i\omega _{p}^{2}\gamma /\omega ^{3}</span> and <span class="tx">\sqrt{\varepsilon} \approx  i(\omega _{p}/\omega)(1 - i\gamma /2\omega)</span>, so <span class="tx">n \approx  \omega _{p}\gamma /(2\omega ^{2}),\; k \approx  \omega _{p}/\omega</span>, and from <span class="tx">1 - R = 4n/[(n + 1)^{2} + k^{2}] \approx  4n/k^{2}</span>,</p>
 <div class="eq"><span class="tx txd">1 - R \approx  \frac{2\gamma}{\omega _{p}} = \frac{2\omega _{p}}{Z\sigma _{\mathrm{DC}}},\qquad 1 - \frac{R_{2}}{R_{1}} \approx  \frac{2\omega _{p}}{Z}\left(\frac{1}{\sigma _{\mathrm{DC},2}} - \frac{1}{\sigma _{\mathrm{DC},1}}\right)</span></div>
@@ -7577,6 +7590,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v192</td><td>Model Screening: a line that solves the Drude weight from the drop of the reflectance below the edge at the second temperature (compared with the fitted Drude weight and the DC conductivity at that temperature)</td></tr>
 <tr><td>2026-12</td><td>v193</td><td>Model Screening: plot (f) of the upper bound of σ₁; a σ₁ file (from a band calculation, for instance) can be loaded and the range where it exceeds the bound is reported</td></tr>
 <tr><td>2026-12</td><td>v194</td><td>Model Screening: with three or more spectra whose names carry a temperature (“10 K”), the edge position and the bound of σ₁ at the edge are plotted against temperature (g, h)</td></tr>
+<tr><td>2026-12</td><td>v195</td><td>Model Screening: the upper bound of σ₁ with a transparent surface layer (index, thickness) — applied to the table, plots (f, h) and the comparison with a loaded σ₁</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13047,7 +13061,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v194)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v195)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13340,11 +13354,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v194)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v195)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v194)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v195)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18751,14 +18765,14 @@ function msCmpStat(name, pts, ws){
   const n = a.length, sm = new Float64Array(n); for(let i = 0; i < n; i++){ let s = 0, m = 0; for(let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++){ s += a[j][1]; m++; } sm[i] = s/m; }          // 다섯 점 평균 (잡음에 걸린 한 점을 최소로 읽지 않게)
   let im = 0; for(let i = 1; i < n; i++) if(sm[i] < sm[im]) im = i; const inside = im > 4 && im < n - 5;
   const at = w => { if(w < a[0][0] || w > a[n - 1][0]) return NaN; let lo = 0, hi = n - 1; while(hi - lo > 1){ const m = (lo + hi) >> 1; if(a[m][0] <= w) lo = m; else hi = m; } const t = (w - a[lo][0])/(a[hi][0] - a[lo][0] || 1); return sm[lo] + t*(sm[hi] - sm[lo]); };
-  const o = {name, n, w0:a[0][0], w1:a[n - 1][0], x:a.map(q => q[0]), y:a.map(q => q[1]), edge:inside ? a[im][0] : NaN, Rmin:inside ? sm[im] : NaN, at:ws.map(w => { const R = at(w); return {w, R, s1:isFinite(R) && R < 1 ? w*msE2max(R).e2/SIGC : NaN}; })};
-  if(inside){ const b = msE2max(o.Rmin); o.e2 = b.e2; o.s1 = o.edge*b.e2/SIGC; } return o; }
+  const o = {name, n, w0:a[0][0], w1:a[n - 1][0], x:a.map(q => q[0]), y:a.map(q => q[1]), edge:inside ? a[im][0] : NaN, Rmin:inside ? sm[im] : NaN, at:ws.map(w => { const R = at(w); return {w, R, s1:isFinite(R) && R < 1 ? w*msE2L(R, w).e2/SIGC : NaN}; })};
+  if(inside){ const b = msE2L(o.Rmin, o.edge); o.e2 = b.e2; o.s1 = o.edge*b.e2/SIGC; } return o; }
 function msCmpSigText(){ const rows = (MS_CMP.rows || []).filter(r => !r.err); if(!rows.length) return ""; const L = ["# upper bound of sigma1 from R alone, per spectrum: omega (cm^-1), sigma1_max (Ohm cm)^-1"]; for(const r of rows){ const b = msCmpBound(r); L.push("# " + r.name); for(let k = 0; k < b.x.length; k += Math.max(1, Math.floor(b.x.length/400))) L.push(b.x[k].toPrecision(6) + "\t" + b.y[k].toPrecision(5)); } return L.join("\n") + "\n"; }
 function msCmpList(){ const v = String($b("msCmpW").value).split(/[\s,;]+/).map(Number).filter(w => w > 0 && isFinite(w)); return v.length ? v.slice(0, 8) : [500, 1000, 2000, 4000, 6000]; }
 function msCmp(){
   const ws = msCmpList(), rows = []; if($b("msCmpEmb").checked) for(const e of EMBED_R) rows.push(msCmpStat(T("내장 ", "built-in ") + e.label, e.pts, ws)); for(const f of MS_CMP.files) rows.push(msCmpStat(f.name, f.pts, ws));
   MS_CMP.rows = rows; MS_CMP.ws = ws; const out = $b("msCmpOut"), pan = $b("msCmpPanel"); if(!rows.length){ out.innerHTML = ""; pan.style.display = "none"; msCmpSig(); msCmpTemp(); return; }
-  const ok = rows.filter(r => !r.err); let h = `<div><b>${T("반사율 견주기", "Reflectance comparison")}</b> — ${T("edge 는 다섯 점 평균한 R 의 최소; 상한은 수직 입사 · 벌크 · 등방 매질에서 R 하나로 정해지는 값 (모형 없음)", "the edge is the minimum of R after a five-point average; the bounds follow from R alone for a bulk isotropic medium at normal incidence (no model)")}</div>`;
+  const ok = rows.filter(r => !r.err); let h = `<div><b>${T("반사율 견주기", "Reflectance comparison")}</b>${msLayer() ? ` <span class="warn">[${T("표면층", "surface layer")} n ${msF(msLayer().n, 3)}, ${msF(msLayer().d, 3)} nm ${T("을 넣은 상한", "included in the bounds")}]</span>` : ""} — ${T("edge 는 다섯 점 평균한 R 의 최소; 상한은 수직 입사 · 벌크 · 등방 매질에서 R 하나로 정해지는 값 (모형 없음)", "the edge is the minimum of R after a five-point average; the bounds follow from R alone for a bulk isotropic medium at normal incidence (no model)")}</div>`;
   h += `<table style="margin-top:6px"><tr><th style="text-align:left">${T("자료", "Spectrum")}</th><th>${T("구간", "Range")} (cm⁻¹)</th><th>edge (cm⁻¹)</th><th>R<sub>min</sub></th><th>ε₂(edge) ≤</th><th>σ₁(edge) ≤</th>${ws.map(w => `<th>${msF(w, 4)}</th>`).join("")}</tr>`;
   for(const r of rows){ if(r.err){ h += `<tr><td style="text-align:left">${r.name}</td><td colspan="${5 + ws.length}" style="text-align:left"><span class="warn">${T("읽을 수 있는 점이 12 개보다 적다 (두 열: ω, R)", "fewer than 12 readable points (two columns: ω, R)")}</span></td></tr>`; continue; }
     h += `<tr><td style="text-align:left;white-space:normal">${r.name}</td><td>${msF(r.w0, 3)} – ${msF(r.w1, 4)}</td><td>${msF(r.edge, 4)}</td><td>${msF(r.Rmin, 2)}</td><td>${msF(r.e2, 2)}</td><td>${msF(r.s1, 2)}</td>${r.at.map(q => `<td>${isFinite(q.R) ? msF(1 - q.R, 2) : "—"}</td>`).join("")}</tr>`;
@@ -18786,7 +18800,7 @@ function msFirDrop(M){ const A = M.alt; if(!A || !A.d2 || !(A.d2.S2 > 0)) return
 function msFirLine(M){ const o = msFirDrop(M); if(!o) return ""; const A = M.alt, pc = v => msF(100*v, 3) + " %";
   return `<div><b>${T("둘째 온도의 edge 아래 하락", "Drop below the edge at the second temperature")}</b>: ⟨1 − R₂/R₁⟩ = ${pc(o.drop)} (${msF(o.lo, 3)} – ${msF(o.hi, 3)} cm⁻¹, ${o.n} ${T("점", "points")}); ${T("직류에 묶은 Drude 하나로 풀면", "solved with one Drude term tied to the DC values")} ` + (o.wp ? `ω<sub>p</sub> ≈ ${msF(o.wp, 3)} cm⁻¹ (γ(${msF(A.d2.T2, 3)} K) ${msF(o.g2, 3)} cm⁻¹)` : `<span class="warn">${T(`해가 없다 (σ<sub>DC</sub> 둘째 = ${msF(o.S2, 3)} 로 낼 수 있는 최대 ${pc(o.dropMax)})`, `no solution (the largest drop possible with σ<sub>DC</sub> second = ${msF(o.S2, 3)} is ${pc(o.dropMax)})`)}</span>`) + `; ${T("반사율 최적점의", "at the best reflectance point")} Ω<sub>p</sub> = ${msF(o.wpFit, 3)} ${T("은", "gives")} ${pc(o.dropFit)}` + (o.S2need ? ` — ${T("이 Ω<sub>p</sub> 로 실측 하락을 내려면", "to give the measured drop with this Ω<sub>p</sub>")} σ<sub>DC</sub>(${msF(A.d2.T2, 3)} K) ≈ ${msF(o.S2need, 3)} (Ω·cm)⁻¹ (ρ ≈ ${msF(1e6/o.S2need, 3)} μΩ·cm)` : "") + `</div>`; }
 // ═════════ v193: Model Screening — σ₁ 의 상한 곡선과, 불러온 σ₁ (계산 · 다른 분석) 과의 대조 (D-MS-5) ═════════
-function msCmpBound(r){ const x = [], y = []; for(let i = 0; i < r.x.length; i++){ let s = 0, m = 0; for(let j = Math.max(0, i - 2); j <= Math.min(r.x.length - 1, i + 2); j++){ s += r.y[j]; m++; } const R = s/m; if(R > 0 && R < 0.9995){ x.push(r.x[i]); y.push(r.x[i]*msE2max(R).e2/SIGC); } } return {x, y}; }
+function msCmpBound(r){ const x = [], y = [], LY = msLayer(); for(let i = 0; i < r.x.length; i++){ let s = 0, m = 0; for(let j = Math.max(0, i - 2); j <= Math.min(r.x.length - 1, i + 2); j++){ s += r.y[j]; m++; } const R = s/m; if(R > 0 && R < 0.9995){ x.push(r.x[i]); y.push(r.x[i]*msE2L(R, r.x[i], LY).e2/SIGC); } } return {x, y}; }
 function msCmpAt(x, y, w){ if(w < x[0] || w > x[x.length - 1]) return NaN; let lo = 0, hi = x.length - 1; while(hi - lo > 1){ const m = (lo + hi) >> 1; if(x[m] <= w) lo = m; else hi = m; } return y[lo] + (w - x[lo])/(x[hi] - x[lo] || 1)*(y[hi] - y[lo]); }
 function msCmpSig(){          // 그림 (f) 와, 불러온 σ₁ 이 상한을 넘는 구간
   const rows = (MS_CMP.rows || []).filter(r => !r.err), pan = $b("msCmpPanel2"), out = $b("msCmpOut2"); if(!rows.length){ pan.style.display = "none"; out.innerHTML = ""; return; }
@@ -18807,6 +18821,17 @@ function msCmpTemp(){ const pan = $b("msCmpPanel3"), out = $b("msCmpOut3"), rows
   if($b("pageQ").style.display === "none") return;
   kkMPlot($b("cvMS7"), [{x:Ts, y:rows.map(q => q.r.edge), color:"#1f4fd8", label:"edge (cm⁻¹)", lw:1.6, marker:true}], {x0:0, x1:Math.max(...Ts)*1.07, title:T("(g) edge 의 자리", "(g) Position of the edge"), xlab:"T (K)", ylab:"cm⁻¹", leg:"rt"});
   kkMPlot($b("cvMS8"), [{x:Ts, y:rows.map(q => q.r.s1), color:"#d92b2b", label:"σ₁(edge) ≤", lw:1.6, marker:true}], {x0:0, x1:Math.max(...Ts)*1.07, title:T("(h) edge 에서 σ₁ 의 상한", "(h) Upper bound of σ₁ at the edge"), xlab:"T (K)", ylab:"(Ω·cm)⁻¹", leg:"lt", logy:true}); }
+// ═════════ v195: Model Screening — 투명한 표면층이 있을 때의 σ₁ 상한 (D-MS-7) ═════════
+//   진공 / 층 (n_L 실수, 두께 d) / 벌크, 수직 입사: r = (r₀₁ + r₁₂ p)/(1 + r₀₁ r₁₂ p), p = e^{2iβ}, β = 2πω n_L d.  |r| = √R 인 r = √R e^{iφ} 마다
+//   r₁₂ = (r − r₀₁)/[p (1 − r₀₁ r)], N = n_L (1 − r₁₂)/(1 + r₁₂) 가 벌크의 굴절률 후보.  φ 를 훑어 n > 0, k ≥ 0 인 것 가운데 ε₂ = 2nk 의 최대.
+function msLayer(){ const n = msNum("msCmpNL"), d = msNum("msCmpD"); return (n > 1 && d > 0) ? {n, d} : null; }
+function msE2L(R, w, L){ if(L === undefined) L = msLayer(); if(!L) return msE2max(R); if(!(R > 0) || !(R < 1)) return msE2max(R);
+  const nL = L.n, r01 = (1 - nL)/(1 + nL), be = 4*Math.PI*w*nL*L.d*1e-7, pc = Math.cos(be), ps = Math.sin(be), a = Math.sqrt(R); let best = {e2:0, e1:NaN, n:NaN, k:NaN};
+  const f = ph => { const rr = a*Math.cos(ph), ri = a*Math.sin(ph), nr = rr - r01, ni = ri, dr0 = 1 - r01*rr, di0 = -r01*ri, dr = pc*dr0 - ps*di0, di = pc*di0 + ps*dr0, dd = dr*dr + di*di, xr = (nr*dr + ni*di)/dd, xi = (ni*dr - nr*di)/dd,          // r₁₂ = xr + i xi
+      ar = 1 - xr, ai = -xi, br = 1 + xr, bi = xi, bb = br*br + bi*bi, n = nL*(ar*br + ai*bi)/bb, k = nL*(ai*br - ar*bi)/bb; return (n > 0 && k >= 0) ? {e2:2*n*k, e1:n*n - k*k, n, k} : null; };
+  const N = 720; let ib = -1; for(let i = 0; i < N; i++){ const v = f(2*Math.PI*i/N); if(v && v.e2 > best.e2){ best = v; ib = i; } }
+  if(ib >= 0){ let lo = 2*Math.PI*(ib - 1)/N, hi = 2*Math.PI*(ib + 1)/N; for(let it = 0; it < 40; it++){ const m1 = lo + (hi - lo)/3, m2 = hi - (hi - lo)/3, v1 = f(m1), v2 = f(m2); if((v1 ? v1.e2 : -1) < (v2 ? v2.e2 : -1)) lo = m1; else hi = m2; } const v = f((lo + hi)/2); if(v && v.e2 > best.e2) best = v; }
+  return best; }
 const msYield = () => new Promise(r => setTimeout(r, 0));
 const M0p = p => p.slice();
 async function msRun(){
@@ -18999,7 +19024,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v194); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v195); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -19481,7 +19506,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v194)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v195)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20101,7 +20126,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v194); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v195); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
