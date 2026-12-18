@@ -323,7 +323,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v209</span>
+  <span class="ver" id="appVer">v210</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1054,6 +1054,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <input type="number" id="svC1" step="50" style="flex:1" placeholder=""></div>
     <div class="note" data-en="Choose or drop several files (OPUS binary, two-column text). Points outside the data range are dropped from plots, averages and saved files. <a class=&quot;fxl&quot; data-fx=&quot;fxn-S1&quot;>Details</a>">여러 파일을 고르거나 끌어다 놓는다 (OPUS 이진, 2열 텍스트). 데이터 구간 밖의 점은 그림·평균·저장에서 모두 버린다. <a class="fxl" data-fx="fxn-S1">자세히</a></div>
     <div class="wc-out" id="svInfo" style="margin-top:6px"></div>
+    <div class="note" id="svNote" style="display:none;margin-top:6px"></div>
   </div>
 
   <div class="sec">
@@ -6035,6 +6036,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v207</td><td>로그 가로축을 나머지 두 그림 함수에도 — 이제 그림을 더블클릭하면 거의 모든 그림에 「x 축 로그 눈금」 칸이 뜬다 (Magneto-Optics 의 비 · 차, Multilayer, KK Transform, Ellipsometry, Fit 등; 뮬러 행렬 격자 같은 특수 그림은 제외); Thin-Film MO 는 로그 축일 때 ω 격자도 로그 간격; Ellipsometry 의 견줄 파일에서 N · C · S 도 셈해 겹침, 분해능을 켰을 때 범위 끝의 점이 비는 까닭을 알림</td></tr>
 <tr><td>2026-12</td><td>v208</td><td><b>결과 칸의 글이 사라지던 버그</b>: 결과 칸 (readout) 을 표로 다듬는 기능이, 쌍점이나 등호가 들어 있지만 표로 만들 것이 없는 글 (예: Fit 의 「데이터를 읽지 못했다 (열: x, Ψ, Δ …)」) 을 지워 버렸다 — Fit 탭에서 데이터 없이 단추를 누르면 아무 반응이 없어 보이던 까닭. 고침. Fit: 「모의 데이터 만들기」 가 x 범위가 비어 있으면 단위에 맞는 범위를 채우고 만듦 (처음 화면의 안내에도 적음); 소수점 쉼표 데이터, 0 – 90° 를 벗어난 Ψ, 쓸 수 없는 입사각 값을 알림; 「범위 안에 점이 없다」 에 데이터와 범위 칸의 숫자; 결과 없이 CSV 를 누르면 알림</td></tr>
 <tr><td>2026-12</td><td>v209</td><td>Model Screening: 쓸 수 없는 σ_DC, 「탈락 · 맞음 배수」, 온도를 말없이 바꿔 쓰던 것을 알림; 「흡수를 읽는 곳」 을 데이터 밖 (예: 99999 cm⁻¹) 에 두면 없는 자리의 「실측」 값을 표에 적던 것 → 데이터의 시작과 edge 사이가 아니면 edge 의 1/3 에서 읽고 알림. Grating: ω 범위의 시작이 끝보다 크면 끝을 시작의 두 배로 두어 범위 밖을 계산하다 「singular matrix」 로 실패하던 것 → 둘을 바꿔 계산하고 알림; 점 수 · 입사각 · 0 이하의 파수를 고쳐 쓸 때 알림</td></tr>
+<tr><td>2026-12</td><td>v210</td><td><b>Grating 버그</b>: 계산 점이 회절 차수가 막 열리는 파수 (수직 입사, Λ = 2 μm 이면 5000 · 10000 cm⁻¹ …) 에 정확히 놓이면 「singular matrix」 로 전체 계산이 실패하던 것 → 그 점만 파수를 상대 크기 10⁻⁷ 만큼 옮겨 계산하고 알림. <b>Spectra 버그</b>: 소수점이 쉼표인 텍스트 파일 (「400,00;0,90」) 을 y = 0 으로 읽던 것 → 쉼표를 소수점으로 읽고 알림. Spectra: 같은 ω 가 겹친 점은 평균; 데이터 · 통계 · x · y 구간의 시작이 끝보다 크면 바꿔 쓰고 알림 (종전: 통계가 말없이 사라지거나 「그릴 스펙트럼이 없다」); 통계 구간에 점이 없으면 알림; 공통 구간이 없을 때 어느 파일 때문인지; 같은 평균을 두 번 넣지 않음</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7662,6 +7664,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v207</td><td>Log x-axis in the other two plot functions — double-clicking now offers “logarithmic x axis” on almost every plot (ratio and difference in Magneto-Optics, Multilayer, KK Transform, Ellipsometry, Fit, …; special plots such as the Mueller grid excepted); Thin-Film MO samples ω logarithmically when its axis is logarithmic; the Ellipsometry comparison file is also overlaid as N, C, S; a note explains why points at the ends of the range are missing when a resolution is set</td></tr>
 <tr><td>2026-12</td><td>v208</td><td><b>Bug: text vanishing from result boxes.</b> The routine that tidies result boxes into tables erased any text that contained a colon or an equals sign but nothing to tabulate (e.g. Fit's “No data could be read (columns: x, Ψ, Δ …)”) — which is why pressing a button in the Fit tab without data seemed to do nothing. Fixed. Fit: “Make simulated data” fills a range suited to the unit when the x range is blank (also stated in the opening hint); notices for decimal-comma data, Ψ outside 0 – 90° and unusable angle values; “no points inside the range” now gives the data span and the range boxes; pressing CSV without a result says so</td></tr>
 <tr><td>2026-12</td><td>v209</td><td>Model Screening: silent replacement of an unusable σ_DC, of the “rejected” and “consistent” factors and of temperatures is now reported; putting “where absorption is read” outside the data (e.g. 99999 cm⁻¹) used to list a “measured” value at a point that does not exist → unless it lies between the start of the data and the edge, one third of the edge is used and a notice says so. Grating: with the start of the ω range above the end, the end was set to twice the start, so the calculation ran outside the intended range and failed with “singular matrix” → the two are swapped with a notice; notices when the point count, the angle or non-positive wavenumbers are corrected</td></tr>
+<tr><td>2026-12</td><td>v210</td><td><b>Grating bug</b>: a point lying exactly on the wavenumber where a diffraction order opens (5000, 10000 cm⁻¹ … at normal incidence with Λ = 2 μm) made the whole calculation fail with “singular matrix” → only that point is computed with the wavenumber shifted by a relative 10⁻⁷, with a notice. <b>Spectra bug</b>: text files with decimal commas (“400,00;0,90”) were read as y = 0 → commas are read as decimal points, with a notice. Spectra: points with a repeated ω are averaged; a data, statistics, x or y range whose start exceeds its end is swapped with a notice (before: the statistics vanished silently, or “nothing to draw”); notice when the statistics range contains no points; which files cause “no common range”; the same average is not added twice</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13174,7 +13177,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v209)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v210)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13471,11 +13474,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v209)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v210)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v209)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v210)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -16370,11 +16373,12 @@ function svRecolor(){
 // 「데이터 구간」 (svC0, svC1) 이 있으면 그 밖의 점을 버린 것을 돌려준다 — 그림·평균·통계·저장·전송이 모두 이 함수를 거치므로 한 곳에서 자른다.
 // 원본 배열은 그대로 두고 부분 보기 (subarray) 만 만든다. 남는 점이 2 개 미만이면 null.
 // raw = true 면 대기 보정을 입히지 않은 것 (보정 전 곡선을 겹쳐 그릴 때).
+function svRng(ia, ib){ let a = numB(ia), b = numB(ib), sw = false; if(isFinite(a) && isFinite(b) && a > b){ const t = a; a = b; b = t; sw = true; } return [a, b, sw]; }   // v210
 function svData(s, raw){
   let d = s.o ? opusPick(s.o, SV_BLK) : (SV_BLK === "ratio" ? s.d : null);
   if(!d) return null;
   if(!raw) d = svAtmOf(s, d);
-  const c0 = numB("svC0"), c1 = numB("svC1");
+  const [c0, c1] = svRng("svC0", "svC1");
   if(!isFinite(c0) && !isFinite(c1)) return d;
   let i0 = 0, i1 = d.x.length;
   if(isFinite(c0)) while(i0 < i1 && d.x[i0] < c0) i0++;
@@ -16384,13 +16388,15 @@ function svData(s, raw){
 }
 // 데이터 구간의 설명 문자열 (없으면 "")
 function svCropLabel(){
-  const c0 = numB("svC0"), c1 = numB("svC1");
+  const [c0, c1] = svRng("svC0", "svC1");
   if(!isFinite(c0) && !isFinite(c1)) return "";
   return (isFinite(c0) ? c0 : "") + "–" + (isFinite(c1) ? c1 : "") + " cm⁻¹";
 }
 // 2열 텍스트 → {x, y} (ω 오름차순). 숫자 줄이 5 개 미만이면 null.
 function svParseText(txt){
-  const p = [];
+  const p = [], note = [];
+  // v210: 점이 하나도 없고 숫자 사이에 쉼표가 있으며 열이 ; · 탭 · 빈칸으로 나뉘면 쉼표는 소수점이다 (종전: 「400,00;0,90」 을 ω = 400, y = 0 으로 읽었다)
+  if(/\d,\d/.test(txt) && !/\d\.\d/.test(txt) && /\d[ \t;]+[-+]?\d/.test(txt)){ txt = txt.replace(/(\d),(?=\d)/g, "$1."); note.push("decc"); }
   for(const line of txt.split(/[\r\n]+/)){
     const t = line.trim();
     if(!t || /^[#%!\/]/.test(t)) continue;
@@ -16399,7 +16405,10 @@ function svParseText(txt){
   }
   if(p.length < 5) return null;
   p.sort((a, b) => a[0] - b[0]);
-  return {x: Float64Array.from(p, q => q[0]), y: Float64Array.from(p, q => q[1]), kind: "text"};
+  { let k = 0, dup = 0;                                      // v210: 같은 ω 가 여러 번이면 평균 하나로 (보간이 0 으로 나누지 않게)
+    for(let i = 0; i < p.length; ){ let j = i, sy = 0; while(j < p.length && p[j][0] === p[i][0]){ sy += p[j][1]; j++; } p[k++] = [p[i][0], sy/(j - i)]; dup += j - i - 1; i = j; }
+    p.length = k; if(dup) note.push("dup" + dup); if(k < 5) return null; }
+  return {x: Float64Array.from(p, q => q[0]), y: Float64Array.from(p, q => q[1]), kind: "text", note};
 }
 // 오름차순 xs, ys 를 오름차순 xq 에 선형 보간 (xq 는 xs 범위 안)
 function svInterp(xs, ys, xq){
@@ -16652,7 +16661,7 @@ function svAtmLabel(ascii){
   return p.join("+");
 }
 async function svAddFiles(files){
-  let add = 0, dup = 0; const bad = [];
+  let add = 0, dup = 0; const bad = [], nts = [];
   for(const f of files){
     let buf; try{ buf = await f.arrayBuffer(); }catch(e){ bad.push(f.name); continue; }
     const o = opusParse(buf);
@@ -16664,6 +16673,8 @@ async function svAddFiles(files){
     }else{
       const d = svParseText(new TextDecoder().decode(buf));
       if(!d){ bad.push(f.name); continue; }
+      if(d.note.includes("decc")) nts.push(T(`${f.name}: 숫자의 쉼표를 소수점으로 읽었다`, `${f.name}: commas inside numbers read as decimal points`));
+      for(const q of d.note) if(q.startsWith("dup")) nts.push(T(`${f.name}: 같은 ω 가 겹친 점 ${q.slice(3)} 개를 평균했다`, `${f.name}: ${q.slice(3)} points with a repeated ω were averaged`));
       s = {name: f.name, o: null, d, sig: svSig(d)};
     }
     if(SV.some(q => q.name === s.name && q.sig === s.sig)){ dup++; continue; }
@@ -16673,7 +16684,7 @@ async function svAddFiles(files){
   // 이름순 (숫자는 수로 비교: _2 가 _10 앞). 평균 항목은 뒤에.
   SV.sort((a, b) => (a.n ? 1 : 0) - (b.n ? 1 : 0) || a.name.localeCompare(b.name, undefined, {numeric: true}));
   svMsg(T(`${add} 개 추가`, `${add} added`) + (dup ? T(`, 중복 ${dup} 개 건너뜀`, `, ${dup} duplicate(s) skipped`) : "")
-        + (bad.length ? T(" · 읽지 못함: ", " · unreadable: ") + bad.join(", ") : ""), bad.length > 0);
+        + (bad.length ? T(" · 읽지 못함: ", " · unreadable: ") + bad.join(", ") : "") + (nts.length ? " · " + nts.join("; ") : ""), bad.length > 0);
   svRender();
 }
 function svMsg(t, warn){ const e = $b("svInfo"); e.textContent = t; e.style.color = warn ? "var(--warn, #d9534f)" : ""; }
@@ -16693,7 +16704,8 @@ function svAverage(){
   else{
     const a = Math.max(...L.map(q => q.d.x[0])), b = Math.min(...L.map(q => q.d.x[q.d.x.length-1]));
     x = x0.filter(v => v >= a && v <= b);
-    if(x.length < 2) return {err: T("체크한 스펙트럼에 공통인 ω 구간이 없다.", "The checked spectra have no common ω range.")};
+    if(x.length < 2){ const qa = L.find(q => q.d.x[0] === a), qb = L.find(q => q.d.x[q.d.x.length-1] === b), f0 = v => +v.toPrecision(5);
+      return {err: T("체크한 스펙트럼에 공통인 ω 구간이 없다.", "The checked spectra have no common ω range.") + " " + T(`「${qa.s.name}」 는 ${f0(a)} cm⁻¹ 에서 시작하고 「${qb.s.name}」 는 ${f0(b)} cm⁻¹ 에서 끝난다 — 둘 중 하나의 체크를 푼다.`, `"${qa.s.name}" starts at ${f0(a)} cm⁻¹ and "${qb.s.name}" ends at ${f0(b)} cm⁻¹ — uncheck one of them.`)}; }
   }
   for(const q of L) q.y = same ? q.d.y : svInterp(q.d.x, q.d.y, x);
   const n = L.length, M = x.length, mean = new Float64Array(M), sd = new Float64Array(M), ref = new Float64Array(M), col = new Float64Array(n);
@@ -16703,7 +16715,7 @@ function svAverage(){
     mean[j] = m; sd[j] = n > 1 ? Math.sqrt(v/(n - 1)) : 0;
     col.sort(); ref[j] = n % 2 ? col[n >> 1] : 0.5*(col[n/2 - 1] + col[n/2]);
   }
-  let r0 = numB("svR0"), r1 = numB("svR1");
+  let [r0, r1] = svRng("svR0", "svR1");
   if(!isFinite(r0)) r0 = -Infinity; if(!isFinite(r1)) r1 = Infinity;
   const rms = L.map(q => { let v = 0, c = 0;
     for(let j=0;j<M;j++){ if(x[j] < r0 || x[j] > r1) continue; const e = q.y[j] - ref[j]; v += e*e; c++; }
@@ -16832,11 +16844,11 @@ function svDraw(){
     $b("svRead").innerHTML = `<span class="warn">${R && R.err ? R.err : T("그릴 스펙트럼이 없다 — 체크한 항목이 없거나, 체크한 항목에 고른 블록 (" + svBlkLabel() + ") 이 없다" + (svCropLabel() ? ", 또는 데이터 구간 " + svCropLabel() + " 안에 점이 없다." : "."), "Nothing to draw — nothing is checked, or the checked entries do not have the chosen block (" + svBlkLabel() + ")" + (svCropLabel() ? ", or have no points inside the data range " + svCropLabel() + "." : "."))}</span>`;
     SV_MAP = null; return;
   }
-  let x0 = numB("svX0"), x1 = numB("svX1");
+  let [x0, x1] = svRng("svX0", "svX1");
   let a = Infinity, b = -Infinity; for(const q of R.L){ a = Math.min(a, q.d.x[0]); b = Math.max(b, q.d.x[q.d.x.length-1]); }
   if(!isFinite(x0)) x0 = a; if(!isFinite(x1)) x1 = b; if(!(x1 > x0)){ x0 = a; x1 = b; }
   const band = $b("svSdOn").checked && R.n > 1;
-  const uy0 = numB("svY0"), uy1 = numB("svY1"), manual = isFinite(uy0) || isFinite(uy1);
+  const [uy0, uy1] = svRng("svY0", "svY1"), manual = isFinite(uy0) || isFinite(uy1);
   const mk = (q, y) => ({x: y ? R.x : q.d.x, y: y || q.d.y, color: q.s.col, lw: q.s.id === SV_HL ? 2.6 : 1, id: q.s.id});
   // 그리는 순서: 노이즈가 지나치게 큰 곡선 (흐리게) → 나머지 → 강조한 곡선 → 평균
   const order = wild => (p, q) => ((p.id === SV_HL) - (q.id === SV_HL)) || (wild.has(q.id) - wild.has(p.id));
@@ -16940,7 +16952,17 @@ function svRender(){
     if(np) $b("svAtmInfo").innerHTML += `<br><span class="warn">${T(`${np} 개는 비 블록이 단일빔의 비와 다르다 (OPUS 에서 이미 대기 보정 등을 한 파일) — 여기서 다시 보정하지 않는다.`, `In ${np} file(s) the ratio block differs from the ratio of the single beams (already processed in OPUS, e.g. atmospheric compensation) — not corrected again here.`)}</span>`; }
   svRecolor();
   SV_RES = svAverage();
-  svList(); svDraw();
+  svList(); svDraw(); svNotes();
+}
+// v210: 말없이 고쳐 쓴 범위와, 결과가 빠진 까닭
+function svNotes(){
+  const N = [], R = SV_RES, nm = {svC0:T("데이터 구간", "data range"), svR0:T("통계 구간", "statistics range"), svX0:T("x 범위", "x range"), svY0:T("y 범위", "y range")};
+  for(const [a, b] of [["svC0", "svC1"], ["svR0", "svR1"], ["svX0", "svX1"], ["svY0", "svY1"]]){ const r = svRng(a, b); if(r[2]) N.push(T(`${nm[a]}의 시작이 끝보다 커서 둘을 바꿔 ${r[0]} – ${r[1]} 로 썼다.`, `The start of the ${nm[a]} exceeds its end; they were swapped to ${r[0]} – ${r[1]}.`)); }
+  const on = SV.filter(s => s.on), [c0, c1] = svRng("svC0", "svC1");
+  if(on.length && (isFinite(c0) || isFinite(c1))){ const out = on.filter(s => svData(s, true) === null && (s.o ? opusPick(s.o, SV_BLK) : (SV_BLK === "ratio" ? s.d : null))); if(out.length) N.push(T(`데이터 구간 ${svCropLabel()} 안에 점이 2 개 미만인 스펙트럼 ${out.length} 개는 빠졌다: ${out.slice(0, 3).map(s => s.name).join(", ")}${out.length > 3 ? " …" : ""}`, `${out.length} spectrum/spectra with fewer than 2 points inside the data range ${svCropLabel()} were left out: ${out.slice(0, 3).map(s => s.name).join(", ")}${out.length > 3 ? " …" : ""}`)); }
+  if(R && !R.err && R.n > 1 && (isFinite(R.r0) || isFinite(R.r1))){ let c = 0; for(let j = 0; j < R.x.length; j++) if(R.x[j] >= R.r0 && R.x[j] <= R.r1) c++;
+    if(!c) N.push(T(`통계 구간 ${isFinite(R.r0) ? R.r0 : ""} – ${isFinite(R.r1) ? R.r1 : ""} cm⁻¹ 안에 점이 없다 (데이터는 ${R.x[0].toFixed(0)} – ${R.x[R.x.length - 1].toFixed(0)} cm⁻¹) — 통계와 ΔRMS 를 계산하지 않았다.`, `No points inside the statistics range ${isFinite(R.r0) ? R.r0 : ""} – ${isFinite(R.r1) ? R.r1 : ""} cm⁻¹ (the data cover ${R.x[0].toFixed(0)} – ${R.x[R.x.length - 1].toFixed(0)} cm⁻¹) — statistics and ΔRMS were not computed.`)); }
+  const e = $b("svNote"); e.style.display = N.length ? "" : "none"; e.innerHTML = N.map(t => `<span class="warn">⚠ ${t}</span>`).join("<br>");
 }
 function updateS(){ svRender(); }
 function svSetHL(id, at){
@@ -17022,7 +17044,7 @@ $b("svFiltGo").onclick = () => {
 // 노이즈가 지나치게 큰 항목 (svAutoY 가 고른 것 — 그림의 x 범위 안에서 점-대-점 요동이 다른 것들의 10 배 초과) 의 체크를 푼다.
 // ΔRMS 가 빨간 것을 기준으로 삼지 않는 까닭: ΔRMS 는 「다른 것들과 다르다」 를 재므로, 조건이 다른 시료를 함께 넣으면 멀쩡한 측정도 빨갛게 된다.
 $b("svOffNoisy").onclick = () => {
-  const R = SV_RES; if(!R || R.err) return;
+  const R = SV_RES; if(!R || R.err){ svMsg(T("체크한 스펙트럼이 없다.", "No spectrum is checked."), true); return; }
   const W = R.noisy || new Set(); let k = 0;
   for(const q of R.L) if(W.has(q.s.id)){ q.s.on = false; k++; }
   svMsg(k ? T(`노이즈 큰 것 ${k} 개 체크 해제`, `${k} noisy spectra unchecked`) : T("노이즈가 두드러지게 큰 것이 없다", "No spectrum stands out as noisy")); if(k) svRender();
@@ -17038,6 +17060,7 @@ function svWithAvg(f){
   if(R.cut) svMsg(T(`주의: 이 평균에는 노이즈가 지나치게 큰 곡선 ${R.cut} 개가 들어 있다.`, `Caution: this average includes ${R.cut} curve(s) with excessive noise.`), true);
 }
 $b("svAvgAdd").onclick = () => svWithAvg(R => {
+  if(SV.some(s => s.avg && s.name === svAvgName(R) && s.d.x.length === R.x.length && s.d.y.every((v, i) => v === R.mean[i]))){ svMsg(T(`같은 평균 「${svAvgName(R)}」 이 이미 목록에 있다 — 다시 넣지 않았다.`, `The same average "${svAvgName(R)}" is already in the list — not added again.`), true); return; }   // v210
   const id = SV_UID++;
   SV.push({id, name: svAvgName(R), o: null, d: {x: Float64Array.from(R.x), y: Float64Array.from(R.mean), kind: "average of " + R.L[0].d.kind}, avg: true,
            sig: "", n: R.n, on: false, col: svCol(id)});
@@ -17542,7 +17565,15 @@ function rcBareCall(p, om, B){
   if(p.du > 0) L.push({d:p.du, kind:"homog", eps:rcEpsMat(p, "u", om, B)});
   return {wn:om, Lx:p.Lx, Ly:p.Ly, layers:L, epsSub:rcEpsMat(p, "s", om, B), theta:p.th, phi:p.phi, Mx:0, My:0};
 }
-function rcDo(c, cache){ return rcwa(c.wn, c.Lx, c.Ly, c.layers, c.epsSub, c.theta, c.phi, c.Mx, c.My, null, cache); }
+function rcDo(c, cache){                                  // v210: 회절 차수가 막 열리는 파수 (q = 0) 에 정확히 놓이면 행렬이 특이해진다 → 상대 10⁻⁷ 만큼 옮겨 계산하고 표시한다
+  const go = wn => rcwa(wn, c.Lx, c.Ly, c.layers, c.epsSub, c.theta, c.phi, c.Mx, c.My, null, cache);
+  try { return go(c.wn); }
+  catch(e){
+    if(!/singular/.test(String(e && e.message || e))) throw e;
+    let o; try { o = go(c.wn*(1 + 1e-7)); } catch(e2){ o = go(c.wn*(1 - 1e-7)); }
+    o.nudge = true; return o;
+  }
+}
 function rcPoint(p, om, Mx, My, fact, B){ return rcDo(rcCall(p, om, Mx, My, fact, B === undefined ? p.B : B), RC.cache); }
 // 한 주파수의 작업: 본 계산 (B), 무늬 없음, [B = 0], [차수 M − 1]
 function rcJob(p, om){
@@ -17673,6 +17704,7 @@ async function rcRun(){
       j._done = true;
       if(j.i < 0){ const R = {}; j.roles.forEach((r, k) => R[r] = out[k]); res.star = {ws:p.ws, o:R.main, b:R.bare, o0:R.b0 || null, oc:R.cmp || null, es:rcEpsMat(p, "s", p.ws, 0)}; }
       else { rcStore(res, j.i, j, out); res.n++; }
+      if(out.some(o => o && o.nudge)) (res.nud = res.nud || []).push(j.i < 0 ? p.ws : w[j.i]);
       const now = performance.now();
       if(now - last > 300){ last = now; const el = (now - t0)/1000, k = res.n;
         $b("rcProg").textContent = T(`${k} / ${N} 점, ${el.toFixed(1)} s` + (k < N && k ? ` (남은 시간 약 ${(el/k*(N - k)).toFixed(0)} s)` : ""),
@@ -17791,6 +17823,7 @@ function rcDraw(){
     + `;  θ = ${p.thDeg}°, φ = ${p.phiDeg}°` + (p.B ? `, B = ${p.B} T` : "") + `;  M = ${p.M} (${p.Nh} ${T("차수", "orders")}), ${p.fact === "li" ? T("Li 규칙", "Li's rule") : "Laurent"}`
     + ` <span class="g">— ${r.n} ${T("점", "points")}, ${r.t.toFixed(1)} s` + (r.nw ? T(`, 작업자 ${r.nw} 개`, `, ${r.nw} workers`) : "") + `</span><br>`;
   const oV = rcOnset(p, 1), s = r.star, warns = [...p.warn];
+  if(r.nud && r.nud.length) warns.push(T(`ω = ${r.nud.slice(0, 4).map(v => +v.toPrecision(6)).join(", ")}${r.nud.length > 4 ? " …" : ""} cm⁻¹ 은 회절 차수가 막 열리는 파수와 정확히 겹쳐 행렬이 특이하다 — 그 점은 파수를 상대 크기 10⁻⁷ 만큼 옮겨 계산했다`, `ω = ${r.nud.slice(0, 4).map(v => +v.toPrecision(6)).join(", ")}${r.nud.length > 4 ? " …" : ""} cm⁻¹ coincides exactly with the opening of a diffraction order, where the matrix is singular — those points were computed with the wavenumber shifted by a relative 10⁻⁷`));
   if(s){
     const o = s.o, b = s.b, row = (nm, q, bq) => `<tr><td class="g">${nm}</td><td>${f4(q.R0)}</td><td>${f4(q.Rsum)}</td><td>${f4(q.T0)}</td><td>${f4(q.Tsum)}</td><td>${f4(1 - q.Rsum - q.Tsum)}</td><td>${f4(bq.R0)}</td></tr>`;
     html += `<table><tr><th>ω* = ${s.ws} cm⁻¹ (λ = ${(1e4/s.ws).toPrecision(4)} μm)</th><th>R₀</th><th>ΣR</th><th>T₀</th><th>ΣT</th><th>A</th><th>${T("무늬 없음 R", "no pattern R")}</th></tr>`
@@ -19470,7 +19503,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v209); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v210); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -19980,7 +20013,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v209)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v210)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20613,7 +20646,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v209); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v210); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
