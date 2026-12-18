@@ -323,7 +323,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v208</span>
+  <span class="ver" id="appVer">v209</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -6034,6 +6034,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v206</td><td>가로축 로그 눈금을 고를 수 있게: 공용 그림 함수에 로그 축 (눈금 1 · 2 · 5 × 10ⁿ), 그림을 더블클릭해 여는 축 범위 상자에 「x 축 로그 눈금」, Thin-Film MO 에 「가로축: 선형 | 로그」 단추 (네 그림 함께). Ellipsometry: 범위 · 점 수 · 입사각 · 읽을 곳 · 탈편광 값을 말없이 고쳐 쓰던 것을 알림; 견줄 파일에 읽은 점 수 · 범위, 읽지 못했을 때의 글, 그림 범위와 겹치지 않을 때 · 둘째 열이 Ψ 로 보이지 않을 때 · 머리말에 Psi 가 없을 때의 주의</td></tr>
 <tr><td>2026-12</td><td>v207</td><td>로그 가로축을 나머지 두 그림 함수에도 — 이제 그림을 더블클릭하면 거의 모든 그림에 「x 축 로그 눈금」 칸이 뜬다 (Magneto-Optics 의 비 · 차, Multilayer, KK Transform, Ellipsometry, Fit 등; 뮬러 행렬 격자 같은 특수 그림은 제외); Thin-Film MO 는 로그 축일 때 ω 격자도 로그 간격; Ellipsometry 의 견줄 파일에서 N · C · S 도 셈해 겹침, 분해능을 켰을 때 범위 끝의 점이 비는 까닭을 알림</td></tr>
 <tr><td>2026-12</td><td>v208</td><td><b>결과 칸의 글이 사라지던 버그</b>: 결과 칸 (readout) 을 표로 다듬는 기능이, 쌍점이나 등호가 들어 있지만 표로 만들 것이 없는 글 (예: Fit 의 「데이터를 읽지 못했다 (열: x, Ψ, Δ …)」) 을 지워 버렸다 — Fit 탭에서 데이터 없이 단추를 누르면 아무 반응이 없어 보이던 까닭. 고침. Fit: 「모의 데이터 만들기」 가 x 범위가 비어 있으면 단위에 맞는 범위를 채우고 만듦 (처음 화면의 안내에도 적음); 소수점 쉼표 데이터, 0 – 90° 를 벗어난 Ψ, 쓸 수 없는 입사각 값을 알림; 「범위 안에 점이 없다」 에 데이터와 범위 칸의 숫자; 결과 없이 CSV 를 누르면 알림</td></tr>
+<tr><td>2026-12</td><td>v209</td><td>Model Screening: 쓸 수 없는 σ_DC, 「탈락 · 맞음 배수」, 온도를 말없이 바꿔 쓰던 것을 알림; 「흡수를 읽는 곳」 을 데이터 밖 (예: 99999 cm⁻¹) 에 두면 없는 자리의 「실측」 값을 표에 적던 것 → 데이터의 시작과 edge 사이가 아니면 edge 의 1/3 에서 읽고 알림. Grating: ω 범위의 시작이 끝보다 크면 끝을 시작의 두 배로 두어 범위 밖을 계산하다 「singular matrix」 로 실패하던 것 → 둘을 바꿔 계산하고 알림; 점 수 · 입사각 · 0 이하의 파수를 고쳐 쓸 때 알림</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7660,6 +7661,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v206</td><td>Selectable logarithmic x-axis: a log axis in the shared plot function (ticks 1, 2, 5 × 10ⁿ), a “logarithmic x axis” checkbox in the axis-range box opened by double-clicking a plot, and an “x axis: linear | log” switch in Thin-Film MO (all four plots together). Ellipsometry: silent corrections of range, point count, angle, read-out position and depolarisation values are now reported; the comparison file shows the points and range read, says when nothing could be read, and warns when it does not overlap the plotted range, when the second column does not look like Ψ, or when the header does not mention Psi</td></tr>
 <tr><td>2026-12</td><td>v207</td><td>Log x-axis in the other two plot functions — double-clicking now offers “logarithmic x axis” on almost every plot (ratio and difference in Magneto-Optics, Multilayer, KK Transform, Ellipsometry, Fit, …; special plots such as the Mueller grid excepted); Thin-Film MO samples ω logarithmically when its axis is logarithmic; the Ellipsometry comparison file is also overlaid as N, C, S; a note explains why points at the ends of the range are missing when a resolution is set</td></tr>
 <tr><td>2026-12</td><td>v208</td><td><b>Bug: text vanishing from result boxes.</b> The routine that tidies result boxes into tables erased any text that contained a colon or an equals sign but nothing to tabulate (e.g. Fit's “No data could be read (columns: x, Ψ, Δ …)”) — which is why pressing a button in the Fit tab without data seemed to do nothing. Fixed. Fit: “Make simulated data” fills a range suited to the unit when the x range is blank (also stated in the opening hint); notices for decimal-comma data, Ψ outside 0 – 90° and unusable angle values; “no points inside the range” now gives the data span and the range boxes; pressing CSV without a result says so</td></tr>
+<tr><td>2026-12</td><td>v209</td><td>Model Screening: silent replacement of an unusable σ_DC, of the “rejected” and “consistent” factors and of temperatures is now reported; putting “where absorption is read” outside the data (e.g. 99999 cm⁻¹) used to list a “measured” value at a point that does not exist → unless it lies between the start of the data and the edge, one third of the edge is used and a notice says so. Grating: with the start of the ω range above the end, the end was set to twice the start, so the calculation ran outside the intended range and failed with “singular matrix” → the two are swapped with a notice; notices when the point count, the angle or non-positive wavenumbers are corrected</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13172,7 +13174,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v208)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v209)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13469,11 +13471,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v208)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v209)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v208)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v209)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -17482,7 +17484,13 @@ function rcParams(){
   p.h = rcNum("rcH", 0.5, 0); p.du = rcNum("rcDu", 0, 0); p.ds = p.h > 0 ? rcNum("rcDs", 0, 0) : 0;
   p.dtot = p.ds > 0 ? 2*p.h + p.ds : p.h;
   p.thDeg = rcNum("rcTh", 0, 0, 89); p.phiDeg = rcNum("rcPhi", 0); p.th = p.thDeg*Math.PI/180; p.phi = p.phiDeg*Math.PI/180;
-  let w0 = rcNum("rcW0", 200, 1e-3), w1 = rcNum("rcW1", 6000, 1e-3); if(!(w1 > w0)) w1 = 2*w0;
+  let w0 = rcNum("rcW0", 200, 1e-3), w1 = rcNum("rcW1", 6000, 1e-3);
+  if(w0 > w1){ const t = w0; w0 = w1; w1 = t; p.warn.push(T(`ω 범위의 시작이 끝보다 커서 둘을 바꿔 ${w0} – ${w1} cm⁻¹ 로 계산했다`, `the start of the ω range exceeds the end; they were swapped to ${w0} – ${w1} cm⁻¹`)); }          // v209: 종전에는 끝을 시작의 두 배로 두어 범위 밖 (예: 6000 – 12000) 을 계산했다
+  else if(!(w1 > w0)){ w1 = 2*w0; p.warn.push(T(`ω 범위의 시작과 끝이 같아 ${w0} – ${w1} cm⁻¹ 로 계산했다`, `the start and end of the ω range are equal; ${w0} – ${w1} cm⁻¹ was used`)); }
+  { const rw = id => $b(id) ? $b(id).value.trim() : "", fv = id => parseFloat(rw(id));
+    if(rw("rcN") !== "" && (!(fv("rcN") >= 2) || fv("rcN") > 2000)) p.warn.push(T(`점 수 ${rw("rcN")} → ${Math.round(rcNum("rcN", 40, 2, 2000))} 로 계산했다 (2 – 2000)`, `number of points ${rw("rcN")} → ${Math.round(rcNum("rcN", 40, 2, 2000))} was used (2 – 2000)`));
+    if(rw("rcTh") !== "" && (fv("rcTh") < 0 || fv("rcTh") > 89)) p.warn.push(T(`입사각 ${rw("rcTh")}° → ${rcNum("rcTh", 0, 0, 89)}° 로 계산했다 (0 – 89°)`, `angle of incidence ${rw("rcTh")}° → ${rcNum("rcTh", 0, 0, 89)}° was used (0 – 89°)`));
+    for(const [id, nm] of [["rcW0", "ω 범위의 시작"], ["rcW1", "ω 범위의 끝"], ["rcWs", "ω*"]]) if(rw(id) !== "" && !(fv(id) > 0)) p.warn.push(T(`${nm} ${rw(id)} 는 0 보다 커야 한다 — 다른 값으로 계산했다`, `${id === "rcW0" ? "the start of the ω range" : id === "rcW1" ? "the end of the ω range" : "ω*"}, ${rw(id)}, must be positive — another value was used`)); }
   p.w0 = w0; p.w1 = w1; p.N = Math.round(rcNum("rcN", 40, 2, 2000));
   const uy = p.shape === "rect" && p.wy >= p.Ly, ux = p.shape === "rect" && p.wx >= p.Lx;   // 그 방향으로 균일
   p.M = Math.round(rcNum("rcMh", 4, 0, (ux || uy) ? 60 : 8));
@@ -19102,7 +19110,15 @@ function msData(){
   const r0 = t0[0][1], Bmax = Math.max(...t0.map(q => Math.abs(q[0]))); if(Math.abs(t0[0][0]) > 0.02*Bmax) return {err:T("수송 데이터에 B = 0 의 점이 없다 (닻 σ_DC = 1/ρxx(0) 에 쓴다).", "The transport data have no point at B = 0 (needed for the anchor σ_DC = 1/ρxx(0)).")};
   const tt = msPick(t0.filter(q => q[0] > 0.003*Bmax).sort((a, b) => a[0] - b[0]), 110), B = Float64Array.from(tt, q => q[0]), rxx = Float64Array.from(tt, q => q[1]), rxy = Float64Array.from(tt, q => q[2]);
   if(rxy.some(v => v === 0)) return {err:T("ρxy 에 0 인 점이 있다.", "ρxy has zero values.")};
-  const sAuto = 1e6/r0, sIn = msNum("msSdc"), SDC = sIn > 0 ? sIn : sAuto, wr = msNum("msWref") > 0 ? msNum("msWref") : +(wEdge/3).toPrecision(1);
+  const sAuto = 1e6/r0, sIn = msNum("msSdc"), SDC = sIn > 0 ? sIn : sAuto, wrAuto = +(wEdge/3).toPrecision(1), wrIn = msNum("msWref"), wrOK = wrIn > 0 && wrIn >= w[0] && wrIn < wEdge, wr = wrOK ? wrIn : wrAuto;
+  { const raw = id => $b(id) ? $b(id).value.trim() : "", N0 = [], note = (ko, en) => N0.push(T(ko, en));          // v209: 말없이 바꿔 쓰던 값
+    if(raw("msSdc") !== "" && !(sIn > 0)) note(`σ_DC = ${raw("msSdc")} 은 쓸 수 없다 — 수송의 1/ρ_xx(0) = ${sAuto.toExponential(3)} 을 닻으로 썼다.`, `σ_DC = ${raw("msSdc")} cannot be used — 1/ρ_xx(0) = ${sAuto.toExponential(3)} from transport was used as the anchor.`);
+    if(raw("msWref") !== "" && !wrOK) note(`「흡수를 읽는 곳」 ${raw("msWref")} cm⁻¹ 은 반사율 데이터 (${+w[0].toPrecision(4)} cm⁻¹ 부터) 와 edge (${wEdge.toFixed(0)} cm⁻¹) 사이에 있어야 한다 — ${wrAuto} cm⁻¹ (edge 의 1/3) 에서 읽었다.`, `“Where absorption is read”, ${raw("msWref")} cm⁻¹, must lie between the start of the reflectance data (${+w[0].toPrecision(4)} cm⁻¹) and the edge (${wEdge.toFixed(0)} cm⁻¹) — ${wrAuto} cm⁻¹ (one third of the edge) was used.`);
+    if(raw("msK") !== "" && !(msNum("msK") > 1)) note(`「탈락 배수」 ${raw("msK")} 은 1 보다 커야 한다 — 3 을 썼다.`, `The “rejected” factor ${raw("msK")} must exceed 1 — 3 was used.`);
+    if(raw("msK2") !== "" && !(msNum("msK2") > 1)) note(`「맞음 배수」 ${raw("msK2")} 은 1 보다 커야 한다 — 1.5 를 썼다.`, `The “consistent” factor ${raw("msK2")} must exceed 1 — 1.5 was used.`);
+    for(const id of ["msT1", "msT2"]) if(raw(id) !== "" && !(msNum(id) > 0)) note(`온도 ${raw(id)} K 는 0 보다 커야 한다 — 온도 대조는 건너뛴다.`, `Temperature ${raw(id)} K must be positive — the temperature comparison is skipped.`);
+    let e = $b("msNote"); if(!e && $b("msRunBtn")){ e = document.createElement("div"); e.id = "msNote"; e.className = "note"; e.style.color = "#b7791f"; const host = $b("msRunBtn").closest(".row") || $b("msRunBtn").parentElement; host.after(e); }
+    if(e){ e.style.display = N0.length ? "" : "none"; e.innerHTML = N0.join("<br>"); } }
   return {w, R, B, rxx, rxy, r0, SDC, sAuto, wEdge, Rmin, wref:wr, relx:msNoise(Array.from(rxx)), rely:msNoise(Array.from(rxy)), nR:(() => { let q = 0, m = 0; for(let i = 1; i < ra.length - 1; i++){ const v = ra[i - 1][1] - 2*ra[i][1] + ra[i + 1][1]; q += v*v; m++; } return Math.max(Math.sqrt(q/m/6), 1e-3); })(), rname, tname, hs:Math.sign(rxy[rxy.length - 1]), ib:$b("msIb").value, K:msNum("msK") > 1 ? msNum("msK") : 3, K2:msNum("msK2") > 1 ? msNum("msK2") : 1.5};
 }
 // ── 수송: 등방 띠들 [{s, sig [(Ω·cm)⁻¹], mu [m²/Vs]}] + 자기장에 무관한 전도 sb → ρxx, ρxy [μΩ·cm]
@@ -19454,7 +19470,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v208); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v209); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -19964,7 +19980,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v208)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v209)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20597,7 +20613,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v208); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v209); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
