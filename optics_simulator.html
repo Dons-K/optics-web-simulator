@@ -322,7 +322,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v197</span>
+  <span class="ver" id="appVer">v198</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -5997,6 +5997,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v195</td><td>Model Screening: 투명한 표면층 (굴절률 · 두께) 을 넣은 σ₁ 의 상한 — 표 · 그림 (f · h) · 불러온 σ₁ 과의 대조에 함께 적용</td></tr>
 <tr><td>2026-12</td><td>v196</td><td>전 탭 점검에서 고친 것: 실행 전 · 오류일 때의 빈 그림을 숨김 (Model Screening, Extended Drude, Reflectivity Merge); 빈 결과 칸을 숨김; Fit · Merge 탭에 처음 할 일을 적음; KK Transform 의 σ₂ 세로축을 저주파 발산이 지배하지 않게 함</td></tr>
 <tr><td>2026-12</td><td>v197</td><td>Setup Wizard: 「지금까지의 답」 을 화면의 말로; 답하지 않은 ★ 질문과 「대기 노출인데 산화막 0 nm」 를 요약에서 알림; 권하는 탭을 시료 형태 · 목표에 따라 하나 이상 (박막 → Fit · Multilayer · Thin-Film MO, 벌크 맞춤 → Model Screening) 까닭과 함께; 글 속의 「탭 D」 같은 내부 글자를 탭 이름으로</td></tr>
+<tr><td>2026-12</td><td>v198</td><td>Setup Wizard: 말이 안 되는 숫자 (음수 두께 · 0 이하 σ_DC 등) 와 서로 어긋나는 답 (자기장 기하와 B, 목표와 기하, Voigt 의 편광) 을 요약에서 알림; 파장의 1/10 을 넘는 거칠기 · 산화막은 편향 수치를 믿지 말라는 주의; 박막은 「중지」 대신 층 모형 탭을 권하는 까닭으로; 상대반사율 + 「절대반사율 만들기」 는 중지가 아님; 요약에 7 · 8 번의 답</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7598,6 +7599,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v195</td><td>Model Screening: the upper bound of σ₁ with a transparent surface layer (index, thickness) — applied to the table, plots (f, h) and the comparison with a loaded σ₁</td></tr>
 <tr><td>2026-12</td><td>v196</td><td>Fixes from a sweep of every tab: empty plots are hidden before a run or on an error (Model Screening, Extended Drude, Reflectivity Merge); empty read-out boxes are hidden; first steps are stated on the Fit and Merge tabs; the vertical axis of σ₂ in KK Transform is no longer dominated by the low-frequency divergence</td></tr>
 <tr><td>2026-12</td><td>v197</td><td>Setup Wizard: “Answers so far” in the words of the screen; unanswered gate questions and “exposed to air but 0 nm oxide” are flagged in the summary; one or more suggested tabs chosen by sample form and goal (film → Fit, Multilayer, Thin-Film MO; bulk fitting → Model Screening), each with its reason; internal tab letters in the texts replaced by tab names</td></tr>
+<tr><td>2026-12</td><td>v198</td><td>Setup Wizard: numbers that make no sense (negative thickness, non-positive σ_DC, …) and answers that contradict each other (field geometry vs B, goal vs geometry, Voigt polariser) are flagged in the summary; roughness or oxide beyond 1/10 of the wavelength carries a caution not to rely on the bias figures; a film is no longer a “Stop” but the reason for the layer-model tabs; relative reflectance with the goal “build absolute R” is not a stop; the summary also lists the answers to questions 7 and 8</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13070,7 +13072,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v197)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v198)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13363,11 +13365,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v197)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v198)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v197)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v198)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -14314,11 +14316,11 @@ function wzRender(){
   else if(s === 5) h = `<h3>` + T("6. 무엇을 얻고 싶은가?","6. What do you want to obtain?") + `</h3>
     <div class="q">` + T("여기서 최종 경로가 정해진다.","This sets the final route.") + `</div>`
     + wzOpt("goal","sigma", T("반사율에서 σ₁, σ₂ 뽑기","Extract σ₁, σ₂ from reflectivity"),
-            T("→ KK Transform 탭 (KK 변환)","→ KK Transform tab"))
+            T("→ KK Transform 탭 (박막이면 Fit 탭)","→ KK Transform tab (Fit tab for a film)"))
     + wzOpt("goal","fit", T("Drude–Lorentz 모델로 피팅","Fit a Drude–Lorentz model"),
-            T("→ Magneto-Optics 탭, 정량 피팅은 RefFIT","→ Magneto-Optics tab; quantitative fitting in RefFIT"))
+            T("→ Model Screening · Fit 탭 (박막이면 Fit · Multilayer); 정량 피팅은 RefFIT","→ Model Screening and Fit tabs (Fit and Multilayer for a film); quantitative fitting in RefFIT"))
     + wzOpt("goal","mag", T("자기장 효과 보기 (R 비, Ψ/Δ)","Look at field effects (R ratio, Ψ/Δ)"),
-            T("→ Magneto-Optics 탭 + Ψ/Δ 패널","→ Magneto-Optics tab + Ψ/Δ panels"))
+            T("→ Magneto-Optics 탭 + Ψ/Δ 패널 (박막이면 Thin-Film MO 탭)","→ Magneto-Optics tab + Ψ/Δ panels (Thin-Film MO tab for a film)"))
     + wzOpt("goal","merge", T("구간 이어 붙이고 절대반사율 만들기","Stitch segments and build absolute reflectivity"),
             T("→ Reflectivity Merge 탭","→ Reflectivity Merge tab"));
 
@@ -14393,9 +14395,29 @@ function wzWarnings(){
   { const miss = []; if(P(WZ.sample)) miss.push(T("1 시료 형태", "1 sample form")); if(P(WZ.aniso)) miss.push(T("2 결정 대칭", "2 crystal symmetry")); if(P(WZ.abs)) miss.push(T("4 데이터 종류", "4 kind of data"));
     if(miss.length) L.push(["warn", T(`★ 질문에 답하지 않았다: ${miss.join(", ")}. 이 질문들은 잘못 두면 결과가 조용히 틀어지는 항목이라, 답이 없으면 아래의 판단도 믿을 수 없다.`, `Gate questions (★) left unanswered: ${miss.join(", ")}. A wrong setting here makes results silently wrong, so without an answer the assessment below cannot be relied on.`)]); }
   if((WZ.surf === "polished" || WZ.surf === "asgrown") && !(+WZ.oxide > 0)) L.push(["warn", T("대기에 노출된 표면 (연마 후 · as-grown) 인데 산화막 두께가 0 nm 다. 3 번에서 두께를 넣거나, 모르면 Model Screening 탭의 「반사율 견주기」 에서 표면층을 넣은 상한과 넣지 않은 상한을 함께 볼 것.", "The surface has been exposed to air (polished, as-grown) but the oxide thickness is 0 nm. Enter a thickness in question 3 or, if it is unknown, compare the bounds with and without a surface layer in “Reflectance comparison” on the Model Screening tab.")]);
-  if(WZ.sample === "film") L.push(["stop", T(
-    "박막이다 — 2상 KK(KK Transform 탭)와 벌크 Ψ/Δ 를 그대로 쓰면 안 된다. 두께와 기판 광학상수를 넣은 다층 모델이 필요하다.",
-    "This is a thin film — two-phase KK and bulk Ψ/Δ cannot be used as they stand. A multilayer model with the thickness and substrate optical constants is required.")]);
+  { const bad = [], N = v => !P(v) && isFinite(+v), add = (ko, en) => bad.push(T(ko, en));
+    if(N(WZ.oxide) && +WZ.oxide < 0) add(`산화막 두께 ${WZ.oxide} nm (음수 → 0 으로 계산)`, `oxide thickness ${WZ.oxide} nm (negative → taken as 0)`);
+    if(N(WZ.rough) && +WZ.rough < 0) add(`거칠기 ${WZ.rough} nm (음수 → 0 으로 계산)`, `roughness ${WZ.rough} nm (negative → taken as 0)`);
+    if(WZ.oxMode !== "cauchy" && N(WZ.oxEps) && +WZ.oxEps <= 0 && +WZ.oxide > 0) add(`ε_ox = ${WZ.oxEps} (0 이하 → 4 로 계산)`, `ε_ox = ${WZ.oxEps} (not positive → taken as 4)`);
+    if(N(WZ.metF) && (+WZ.metF < 0 || +WZ.metF > 1)) add(`금속 부피분율 ${WZ.metF} (0 – 1 밖 → 계산에는 ${Math.min(1, Math.max(0, +WZ.metF))})`, `metallic volume fraction ${WZ.metF} (outside 0 – 1 → taken as ${Math.min(1, Math.max(0, +WZ.metF))})`);
+    if(!P(WZ.segs) && (!(+WZ.segs >= 1) || Math.round(+WZ.segs) !== +WZ.segs)) add(`구간 수 ${WZ.segs} (1 이상의 정수여야 한다)`, `number of segments ${WZ.segs} (must be an integer ≥ 1)`);
+    if(N(WZ.T) && +WZ.T < 0) add(`온도 ${WZ.T} K (음수)`, `temperature ${WZ.T} K (negative)`);
+    if(N(WZ.sdc) && +WZ.sdc <= 0) add(`σ_DC = ${WZ.sdc} (0 이하 → 쓰지 않음)`, `σ_DC = ${WZ.sdc} (not positive → ignored)`);
+    if(N(WZ.ne) && +WZ.ne <= 0) add(`n = ${WZ.ne} (0 이하 → 쓰지 않음)`, `n = ${WZ.ne} (not positive → ignored)`);
+    if(N(WZ.mue) && +WZ.mue <= 0) add(`μ = ${WZ.mue} (0 이하 → 쓰지 않음)`, `μ = ${WZ.mue} (not positive → ignored)`);
+    if(N(WZ.einf) && +WZ.einf <= 0) add(`ε∞ = ${WZ.einf} (0 이하 → 쓰지 않음)`, `ε∞ = ${WZ.einf} (not positive → ignored)`);
+    if(N(WZ.ibW) && +WZ.ibW <= 0) add(`interband 시작 ${WZ.ibW} cm⁻¹ (0 이하 → 쓰지 않음)`, `interband onset ${WZ.ibW} cm⁻¹ (not positive → ignored)`);
+    if(bad.length) L.push(["warn", T(`넣은 숫자가 맞지 않는다: ${bad.join("; ")}.`, `Some entered numbers do not make sense: ${bad.join("; ")}.`)]); }
+  { const fld = WZ.geom === "faraday" || WZ.geom === "voigt", Bv = +WZ.B || 0;
+    if(fld && Bv === 0) L.push(["warn", T("5 번에서 자기장 기하를 골랐는데 B = 0 T 다. 자기장 값을 넣을 것 (부호는 방향).", "A field geometry is chosen in question 5 but B = 0 T. Enter the field (the sign gives its direction).")]);
+    if(WZ.geom === "none" && Bv !== 0) L.push(["warn", T(`5 번에서 「자기장 없음」 을 골랐는데 B = ${WZ.B} T 다. 기하 (Faraday · Voigt) 를 고르거나 B 를 0 으로 둘 것.`, `“No magnetic field” is chosen in question 5 but B = ${WZ.B} T. Choose a geometry (Faraday, Voigt) or set B to 0.`)]);
+    if(WZ.goal === "mag" && !fld) L.push(["warn", T("목표가 「자기장 효과 보기」 인데 5 번의 기하가 Faraday 도 Voigt 도 아니다. 기하에 따라 고유모드와 식이 달라지므로 먼저 정할 것.", "The goal is “field effects” but question 5 has neither Faraday nor Voigt. The eigenmodes and formulas depend on the geometry, so settle it first.")]);
+    if(WZ.geom === "voigt" && P(WZ.pol)) L.push(["warn", T("Voigt 기하인데 편광자 방향 (5 번) 에 답하지 않았다. R⊥ 와 R∥ 는 다른 양이다 — R∥ 는 ωc 에 무관하다.", "Voigt geometry but the polariser direction (question 5) is unanswered. R⊥ and R∥ are different quantities — R∥ does not depend on ωc.")]);
+    if(WZ.abs === "abs" && WZ.goal === "merge") L.push(["info", T("이미 절대반사율이라고 답했다 — Reflectivity Merge 탭은 구간을 잇는 데만 쓰면 되고, 금 기준을 다시 곱하면 안 된다.", "The data is already absolute — use the Reflectivity Merge tab only to join segments; do not multiply by the gold reference again.")]);
+    if((!P(WZ.ne) && +WZ.ne > 0) !== (!P(WZ.mue) && +WZ.mue > 0)) L.push(["info", T("n 과 μ 가운데 하나만 있다 — n·e·μ 를 σ_DC 와 견주려면 둘 다 넣을 것.", "Only one of n and μ is given — enter both to compare n·e·μ with σ_DC.")]); }
+  if(WZ.sample === "film") L.push(["warn", T(
+    "박막이다 — 2상 KK (KK Transform 탭) 와 벌크 식의 Ψ/Δ (Magneto-Optics 탭) 는 쓸 수 없다. 두께와 기판 광학상수를 넣은 층 모형이 필요하므로 아래에는 층 모형을 다루는 탭을 권한다.",
+    "This is a thin film — two-phase KK (KK Transform tab) and the bulk Ψ/Δ formulas (Magneto-Optics tab) do not apply. A layer model with the thickness and substrate optical constants is required, so the tabs suggested below are the ones that handle layers.")]);
   if(WZ.sample === "unknown") L.push(["warn", T(
     "시료 형태가 미정이다. αd ≫ 1 인지부터 확인할 것.",
     "The sample geometry is undecided. Start by checking whether αd ≫ 1.")]);
@@ -14405,9 +14427,12 @@ function wzWarnings(){
   if(WZ.aniso === "poly") L.push(["warn", T(
     "다결정/방위 불명 — 얻은 ε 는 면내 평균으로만 해석할 것.",
     "Polycrystal or unknown orientation — interpret the extracted ε only as an in-plane average.")]);
-  const ox = +WZ.oxide || 0, rg = +WZ.rough || 0;
+  const ox = Math.max(0, +WZ.oxide || 0), rg = Math.max(0, +WZ.rough || 0);
   if(ox > 0 || rg > 0){
     const E = modelEdgeEps();
+    { const lam = E ? 1e7/E.w : 3000;      // nm — edge 최소점의 진공 파장
+      if(rg > lam/10) L.push(["warn", T(`거칠기 ${rg} nm 는 edge 의 파장 ${lam.toFixed(0)} nm 의 1/10 을 넘는다 — 거칠기를 유효매질 층으로 바꿔 넣는 근사는 요철이 파장보다 훨씬 작을 때만 성립하고, 이 크기에서는 산란 손실이 들어온다. 아래의 편향 수치는 믿지 말 것.`, `A roughness of ${rg} nm exceeds 1/10 of the wavelength at the edge (${lam.toFixed(0)} nm) — replacing roughness by an effective-medium layer holds only for features much smaller than the wavelength; at this size scattering loss sets in. Do not rely on the bias figures below.`)]);
+      if(ox > lam/10) L.push(["warn", T(`산화막 ${ox} nm 는 edge 의 파장 ${lam.toFixed(0)} nm 의 1/10 을 넘는다 — 이 두께는 「표면층에 의한 작은 편향」 이 아니라 간섭을 내는 별도의 층이다. Multilayer 탭에서 층으로 넣어 볼 것; 아래의 편향 수치는 한 파수에서의 값이라 간섭 위상에 따라 크게 달라진다.`, `An oxide of ${ox} nm exceeds 1/10 of the wavelength at the edge (${lam.toFixed(0)} nm) — at this thickness it is a separate layer with interference, not a small surface bias. Model it as a layer in the Multilayer tab; the bias figures below are for a single wavenumber and swing with the interference phase.`)]); }
     const oeC = E ? wzOxEpsC(E.w) : {re:4, im:0}, oe = oeC.re;
     const b70 = E ? surfaceBias(E.e, E.w, 70, ox, oeC, rg).bias : NaN;
     const b2  = E ? surfaceBias(E.e, E.w, 70, ox, 2,  rg).bias : NaN;
@@ -14442,7 +14467,8 @@ function wzWarnings(){
       + "that KK consumes by −2 to −9 %; if metallic Sb exceeds a volume fraction of about 0.35 the <b>sign flips</b>. "
       + "Since LaSb decomposes into a La oxide plus elemental Sb even under vacuum storage (Oku 1994), that spread "
       + "must be carried as an uncertainty until XPS settles it.")]);
-  if(WZ.abs === "rel") L.push(["stop", T(
+  if(WZ.abs === "rel" && WZ.goal === "merge") L.push(["info", T("상대반사율이고 목표가 절대반사율 만들기다 — Reflectivity Merge 탭에서 금 기준을 곱해 절대보정을 한다. 레벨 2 % 오차가 σ₁ 을 30–95 % 움직이므로 보정 뒤의 레벨을 확인할 것.", "Relative reflectivity, and the goal is to build the absolute reflectance — do the absolute correction with the gold reference in the Reflectivity Merge tab. A 2 % level error moves σ₁ by 30–95 %, so check the level afterwards.")]);
+  else if(WZ.abs === "rel") L.push(["stop", T(
     "상대반사율이다 — Reflectivity Merge 탭에서 절대보정을 먼저 할 것. 레벨 2 % 오차가 σ₁ 을 30–95 % 움직인다.",
     "Relative reflectivity — do the absolute correction in the Reflectivity Merge tab first. A 2 % level error moves σ₁ by 30–95 %.")]);
   if(WZ.abs === "unsure") L.push(["warn", T(
@@ -14531,21 +14557,28 @@ function wzTabs(){ const film = WZ.sample === "film", g = WZ.goal, L = [];
   else if(g === "sigma"){ if(film){ add("N", "Fit", "박막은 층 모형을 맞춰 n, k 를 얻는다 (점별 맞춤 포함)", "for a film, n and k come from fitting a layer model (point-by-point included)"); add("L", "Multilayer", "두께와 기판을 넣은 다층 모형의 R · T", "R and T of a multilayer model with thickness and substrate"); } else { add("D", "KK Transform", "벌크의 수직입사 반사율에서 σ₁, σ₂ 를 얻는다", "obtains σ₁, σ₂ from the normal-incidence reflectance of a bulk sample"); add("X", "Extended Drude", "얻은 σ 에서 1/τ(ω), m*(ω)", "1/τ(ω) and m*(ω) from the resulting σ"); } }
   else if(g === "fit"){ if(film){ add("N", "Fit", "Ψ · Δ 나 R · T 에 층 모형을 맞춘다", "fits a layer model to Ψ, Δ or R, T"); add("L", "Multilayer", "맞추기 전에 모형의 스펙트럼을 본다", "shows the spectrum of the model before fitting"); } else { add("Q", "Model Screening", "반사율과 수송을 함께 놓고 Drude 구성을 가른다", "screens Drude combinations against reflectance and transport together"); add("N", "Fit", "Ψ · Δ 나 R · T 에 모형을 맞춘다", "fits a model to Ψ, Δ or R, T"); } }
   else if(g === "mag"){ if(film) add("F", "Thin-Film MO", "기판 위 박막의 자기광학 (Faraday · Kerr)", "magneto-optics of a film on a substrate (Faraday, Kerr)"); else add("A", "Magneto-Optics", "벌크의 R(B)/R(0) 와 Ψ · Δ", "R(B)/R(0) and Ψ, Δ of a bulk sample"); }
+  if(WZ.abs === "rel" && g && g !== "merge") L.unshift(["B", "Reflectivity Merge", T("먼저 여기서 금 기준으로 절대보정을 한다 — 위의 「중지」 를 푸는 길", "first do the absolute correction with the gold reference here — this resolves the “Stop” above"), true]);
   return L; }
 function wzSummary(){
   const g = wzName;
   const W = wzWarnings();
   const stop = W.some(x => x[0] === "stop");
   const tabs = wzTabs();
+  const P8 = v => v === "" || v === null || v === undefined;
+  const known8 = [["sdc", "σ_DC", "(Ω·cm)⁻¹"], ["ne", "n", "cm⁻³"], ["mue", "μ", "cm²/Vs"], ["einf", "ε∞", ""]].filter(x => !P8(WZ[x[0]])).map(x => `${x[1]} = ${WZ[x[0]]}${x[2] ? " " + x[2] : ""}`).join(", ");
   const body = T(
     `시료 ${g("sample")} · ${g("aniso")} · ${g("surf")} (산화막 ${WZ.oxide||0} nm, 거칠기 ${WZ.rough||0} nm)<br>
      데이터 ${g("abs")}, 참조 ${g("ref")}, 구간 ${WZ.segs} 개<br>
      측정 ${WZ.T||"—"} K, ${WZ.B||0} T, ${g("geom")}${WZ.geom==="voigt"?" / 편광 "+g("pol"):""}<br>
-     목표 ${g("goal")}`,
+     목표 ${g("goal")}<br>
+     위쪽 타원계 ${g("ellip")}${!P8(WZ.ibW) ? ", interband 시작 " + WZ.ibW + " cm⁻¹" : ""}<br>
+     아는 값 ${known8 || "—"}`,
     `Sample ${g("sample")} · ${g("aniso")} · ${g("surf")} (oxide ${WZ.oxide||0} nm, roughness ${WZ.rough||0} nm)<br>
      Data ${g("abs")}, reference ${g("ref")}, ${WZ.segs} segment(s)<br>
      Measurement ${WZ.T||"—"} K, ${WZ.B||0} T, ${g("geom")}${WZ.geom==="voigt"?" / polariser "+g("pol"):""}<br>
-     Goal ${g("goal")}`);
+     Goal ${g("goal")}<br>
+     Above the data: ellipsometry ${g("ellip")}${!P8(WZ.ibW) ? ", interband onset " + WZ.ibW + " cm⁻¹" : ""}<br>
+     Known values ${known8 || "—"}`);
   return `<h3>` + T("요약","Summary") + `</h3><div class="q">${body}</div>`
     + W.map(([lv,tx])=>`<div class="wzmsg ${lv}">${
         lv==="stop" ? T("<b>중지</b> ","<b>Stop</b> ")
@@ -14553,7 +14586,7 @@ function wzSummary(){
       : lv==="ok"   ? T("<b>확인</b> ","<b>OK</b> ")
       :               T("<b>참고</b> ","<b>Note</b> ")}${tx}</div>`).join("")
     + (tabs.length ? `<div class="q" style="margin-top:14px"><b>${T("다음에 열 탭", "Where to go next")}</b>${stop ? ` — <span class="warn">${T("「중지」 가 남아 있다. 먼저 그것을 풀 것", "a “Stop” remains; resolve it first")}</span>` : ""}</div>`
-        + tabs.map(([t, nm, why], i) => `<div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn ${!stop && i === 0 ? "pri" : ""}" ${i === 0 ? 'id="wzGo"' : ""} data-wztab="${t}">${T(`${stop && i === 0 ? "경고를 무시하고 " : ""}${nm} 탭 열기`, `${stop && i === 0 ? "Proceed anyway — " : ""}Open ${nm}`)}</button><span style="color:var(--dim);font-size:12px">${why}</span></div>`).join("")
+        + tabs.map(([t, nm, why, fix], i) => `<div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn ${(!stop || fix) && i === 0 ? "pri" : ""}" ${i === 0 ? 'id="wzGo"' : ""} data-wztab="${t}">${T(`${stop && !fix && i === (tabs[0][3] ? 1 : 0) ? "경고를 무시하고 " : ""}${nm} 탭 열기`, `${stop && !fix && i === (tabs[0][3] ? 1 : 0) ? "Proceed anyway — " : ""}Open ${nm}`)}</button><span style="color:var(--dim);font-size:12px">${why}</span></div>`).join("")
       : `<div class="wzmsg warn">${T("<b>주의</b> 6 번 (무엇을 얻고 싶은가) 에 답하지 않아 탭을 권할 수 없다.", "<b>Caution</b> Question 6 (what you want to obtain) is unanswered, so no tab can be suggested.")}</div>`);
 }
 
@@ -19040,7 +19073,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v197); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v198); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -19522,7 +19555,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v197)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v198)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20142,7 +20175,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v197); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v198); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
