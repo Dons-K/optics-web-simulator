@@ -323,7 +323,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v205</span>
+  <span class="ver" id="appVer">v206</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -358,6 +358,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <div id="pltDlg">
   <div class="pltrow"><span>x</span><input type="text" id="pltX0"><i>–</i><input type="text" id="pltX1"></div>
   <div class="pltrow"><span>y</span><input type="text" id="pltY0"><i>–</i><input type="text" id="pltY1"></div>
+  <div class="pltrow" id="pltLogXRow" style="display:none"><label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input type="checkbox" id="pltLogX" style="accent-color:var(--acc)"><span data-en="logarithmic x axis">x 축 로그 눈금</span></label></div>
   <div class="pltnote" id="pltLogN" data-en="log axis: rounded outwards to powers of ten">로그축: 10 의 거듭제곱으로 넓혀 맞춘다</div>
   <div class="pltnote" style="margin-left:0" data-en="Auto: every data point in view. Default: as set in the tab.">자동: 모든 데이터가 보이게. 기본: 탭의 설정대로.</div>
   <div class="pltrow">
@@ -1550,6 +1551,10 @@ document.documentElement.style.setProperty("--z", UIZ);
     <div class="row" style="flex-wrap:wrap"><label></label>
       <button class="btn" id="tfRngLo" style="padding:3px 8px" data-en="Low frequency (1 – 300)" title="사이클로트론 공명 근처">저주파 (1 – 300)</button>
       <button class="btn" id="tfRngAll" style="padding:3px 8px" data-en="Default (10 – 4000)">기본 (10 – 4000)</button></div>
+    <div class="row"><label data-en="x axis">가로축</label>
+      <div class="toggle">
+        <button id="tfXlin" class="on" data-en="linear">선형</button>
+        <button id="tfXlog" data-en="log">로그</button></div></div>
     <div class="row"><label data-en="Points">점 수</label>
       <input type="number" id="tfN" value="4000" step="100"></div>
     <div class="row"><label data-en="Angle unit">각도 단위</label>
@@ -6025,6 +6030,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v203</td><td>Thin-Film MO: 정규화 · Kerr · Faraday 그림의 자동 세로축이 좁은 봉우리 하나 (사이클로트론 공명 근처) 에 눌려 나머지가 직선으로 보이던 것 → 값의 1 – 99 % 구간을 보이고 축 밖의 값과 파수를 제목에 적음 (세로축 칸에 값을 넣으면 종전대로); ω 범위 · 점 수를 말없이 바꾸던 것을 알림; ω* 가 그림 범위 밖이면 표시; σ 의 숫자 꼴을 a×10ⁿ 하나로; 「탭 A 값」 → 「Magneto-Optics 값」; CSV 머리말의 이름</td></tr>
 <tr><td>2026-12</td><td>v204</td><td>Multilayer: 두껍고 흡수하는 코히런트 층 (예: 0.5 mm, k = 0.5, 가시광) 에서 cosh · sinh 가 넘쳐 스펙트럼 전체가 빈 그림이 되던 것을 고침 — 층 행렬에서 e^{|k₀ d Im q|} 를 떼어 따로 모음 (r 은 그대로, t 에 e^{−Σ} 를 곱함; 그 지수가 300 이하인 층은 종전 식 그대로); 기판 두께만 적고 incoh · coh 를 빼면 말없이 반무한으로 계산하던 것, 두께 0 인 층, 범위 · 입사각 · 점 수 · ω* 를 말없이 고쳐 쓰던 것을 알림; 「모르는 줄 「n」」 에 바른 문법 (nk n k) 을 덧붙임</td></tr>
 <tr><td>2026-12</td><td>v205</td><td>앞의 두 판에서 남긴 것: Thin-Film MO 의 Voigt 그림에도 자동 세로축과 「축 밖」 표시, ω 범위 단추 둘 (저주파 1 – 300 / 기본 10 – 4000); Multilayer 에서 간섭 무늬의 주기가 격자 간격의 두 배보다 촘촘한 층을 알림 (점 수를 늘리거나 incoh 로), ω* 가 그림 범위 밖이면 알림, ε∞ ≤ 0 알림. Berreman 4×4 쪽은 두꺼운 흡수층에서도 넘치지 않음을 확인 (고칠 것 없음)</td></tr>
+<tr><td>2026-12</td><td>v206</td><td>가로축 로그 눈금을 고를 수 있게: 공용 그림 함수에 로그 축 (눈금 1 · 2 · 5 × 10ⁿ), 그림을 더블클릭해 여는 축 범위 상자에 「x 축 로그 눈금」, Thin-Film MO 에 「가로축: 선형 | 로그」 단추 (네 그림 함께). Ellipsometry: 범위 · 점 수 · 입사각 · 읽을 곳 · 탈편광 값을 말없이 고쳐 쓰던 것을 알림; 견줄 파일에 읽은 점 수 · 범위, 읽지 못했을 때의 글, 그림 범위와 겹치지 않을 때 · 둘째 열이 Ψ 로 보이지 않을 때 · 머리말에 Psi 가 없을 때의 주의</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7648,6 +7654,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v203</td><td>Thin-Film MO: the automatic y-axis of the normalised, Kerr and Faraday plots was dominated by one narrow peak (near the cyclotron resonance), leaving the rest a flat line → the 1 – 99 % range of the values is shown and off-scale values with their wavenumbers are written in the title (entering y limits restores the old behaviour); silent changes of the ω range and number of points are now reported; ω* outside the plotted range is flagged; σ uses one number format a×10ⁿ; “from tab A” → “from Magneto-Optics”; name in the CSV headers</td></tr>
 <tr><td>2026-12</td><td>v204</td><td>Multilayer: a thick absorbing coherent layer (e.g. 0.5 mm, k = 0.5, visible) overflowed cosh and sinh and left every plot blank — fixed by factoring e^{|k₀ d Im q|} out of the layer matrix (r unchanged, t multiplied by e^{−Σ}; layers whose exponent is at most 300 use the previous formula unchanged); notices for a substrate thickness given without incoh or coh (silently semi-infinite before), zero-thickness layers, and silently corrected range, angle, point count and ω*; “unknown line “n”” now adds the correct syntax (nk n k)</td></tr>
 <tr><td>2026-12</td><td>v205</td><td>Left over from the last two versions: automatic y-axis with the “off scale” note for the Voigt plots of Thin-Film MO, and two ω-range buttons (low frequency 1 – 300 / default 10 – 4000); Multilayer flags layers whose fringe period is finer than twice the grid step (raise the point count or use incoh), ω* outside the plotted range, and ε∞ ≤ 0. The Berreman 4×4 path was checked not to overflow for thick absorbing layers (nothing to fix)</td></tr>
+<tr><td>2026-12</td><td>v206</td><td>Selectable logarithmic x-axis: a log axis in the shared plot function (ticks 1, 2, 5 × 10ⁿ), a “logarithmic x axis” checkbox in the axis-range box opened by double-clicking a plot, and an “x axis: linear | log” switch in Thin-Film MO (all four plots together). Ellipsometry: silent corrections of range, point count, angle, read-out position and depolarisation values are now reported; the comparison file shows the points and range read, says when nothing could be read, and warns when it does not overlap the plotted range, when the second column does not look like Ψ, or when the header does not mention Psi</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -8898,6 +8905,7 @@ document.addEventListener("dblclick", e => {
   $b("pltX0").value = pltNum(P.x0); $b("pltX1").value = pltNum(P.x1); $b("pltY0").value = pltNum(P.y0); $b("pltY1").value = pltNum(P.y1);
   PLT_PRE = ["pltX0","pltX1","pltY0","pltY1"].map(id => $b(id).value);          // 고치지 않은 축은 건드리지 않는다
   $b("pltLogN").style.display = P.logy ? "" : "none";
+  $b("pltLogXRow").style.display = P.canLogX ? "" : "none"; $b("pltLogX").checked = !!(PLT[cv.id] && PLT[cv.id].logx);
   $b("pltLegR").style.display = PLT[cv.id] && isFinite(PLT[cv.id].dx) ? "" : "none";          // v147: 범례를 옮긴 그림에서만
   dl.style.display = "block";
   dl.style.left = Math.max(8, Math.min(window.innerWidth - dl.offsetWidth - 8, e.clientX + 12)) + "px";
@@ -8905,6 +8913,9 @@ document.addEventListener("dblclick", e => {
   const f = $b(x < P.M.l ? "pltY0" : "pltX0"); f.focus(); f.select(); e.preventDefault();
 });
 function pltClose(){ $b("pltDlg").style.display = "none"; PLT_CV = null; }
+// v206: 로그 가로축을 켜고 끈다 (그림 하나, 또는 여러 그림을 함께)
+function pltSetLogX(ids, on){ for(const id of ids){ const s = PLT[id] || (PLT[id] = {}); if(on) s.logx = true; else delete s.logx; } pltRedraw(); if(typeof autoSave === "function") autoSave(); }
+document.addEventListener("DOMContentLoaded", () => { const c = $b("pltLogX"); if(c) c.onchange = () => { if(PLT_CV) pltSetLogX([PLT_CV.id], c.checked); }; });
 function pltApply(auto){
   const cv = PLT_CV; if(!cv) return;
   const s = PLT[cv.id] || (PLT[cv.id] = {}), B = PLT_BIND[cv.id] || {}, P = cv._plt;
@@ -9558,10 +9569,16 @@ function drawAxisTitles(g, F, M, W, H, pw, ph, xlab, ylab){
             pltText(g, ylab, 0, 0); g.restore(); }
 }
 
+// 로그 가로축의 눈금: 1 · 2 · 5 × 10ⁿ (네 자리수를 넘는 범위에서는 10ⁿ 만)
+function pltLogTicks(x0, x1){ const out = [], k0 = Math.floor(Math.log10(x0)), k1 = Math.ceil(Math.log10(x1)), ms = (k1 - k0) > 4 ? [1] : [1, 2, 5];
+  for(let k = k0; k <= k1; k++) for(const m of ms){ const v = m*10**k; if(v >= x0*(1 - 1e-9) && v <= x1*(1 + 1e-9)) out.push(v); } return out; }
 function drawR0Panel(cv2, wArr, series, x0, x1, title, ycap=1.02, yfloor=0,
                      vline=null, xstep=null, yov=null, xlab, ylab){
   const pls = PLT[cv2.id] || {}; if(pls.x){ x0 = pls.x[0]; x1 = pls.x[1]; }
   else if(pls.fit){ const b = pltBox(series.filter(s => !s.pts).map(s => [wArr, [s.y]]), series.filter(s => s.pts).flatMap(s => s.pts)); if(b.ok){ x0 = b.x0; x1 = b.x1; } }      // v148
+  let xlog = !!pls.logx;          // v206: 로그 가로축 (축 범위 상자나 탭의 단추로 켠다).  x0 ≤ 0 이면 데이터의 가장 작은 양수에서 시작한다
+  if(xlog && !(x0 > 0)){ let mn = Infinity; for(let i = 0; i < wArr.length; i++) if(wArr[i] > 0 && wArr[i] < mn) mn = wArr[i]; for(const s of series) if(s.pts) for(const q of s.pts) if(q[0] > 0 && q[0] < mn) mn = q[0]; if(isFinite(mn) && mn < x1) x0 = mn; else xlog = false; }
+  if(xlog && !(x1 > x0)) xlog = false;
   const wrap = cv2.parentElement;
   const cssw = Math.max(240, wrap.clientWidth - 12);
   const r = window.devicePixelRatio || 1;
@@ -9595,18 +9612,21 @@ function drawR0Panel(cv2, wArr, series, x0, x1, title, ycap=1.02, yfloor=0,
   const [XL, YL] = axLab(cv2, xlab, ylab);
   const M = {l:Math.max(4.4*F, lw+1.1*F) + (YL?1.7*F:0), r:0.9*F, t:2.0*F,
              b:3.2*F + (XL?1.3*F:0)};
-  pltRPad(g, M, cv2.width, F, x0, x1, xstep ? [] : ticks(x0,x1,7));
+  pltRPad(g, M, cv2.width, F, x0, x1, xlog ? [] : xstep ? [] : ticks(x0,x1,7));
   const W = cv2.width, H = cv2.height, pw = W-M.l-M.r, ph = H-M.t-M.b;
-  const X = v => M.l + (v-x0)/(x1-x0)*pw, Y = v => M.t + (y1-v)/(y1-y0)*ph;
+  const LX = xlog ? Math.log(x1/x0) : 1;
+  const X = xlog ? (v => M.l + Math.log(v/x0)/LX*pw) : (v => M.l + (v-x0)/(x1-x0)*pw), Y = v => M.t + (y1-v)/(y1-y0)*ph;
   g.clearRect(0,0,W,H);
   const yd = Math.min(6, Math.max(1, 2-Math.floor(Math.log10(Math.max(y1-y0,1e-9)))));
   g.font = `${F}px system-ui`; g.strokeStyle="#e6e9ed"; g.fillStyle="#555";
   g.lineWidth = 1*r; g.textAlign="center";
-  const xt = ticks(x0,x1,5,xstep);
+  const xt = xlog ? pltLogTicks(x0, x1) : ticks(x0,x1,5,xstep);
   const xsp = xt.length > 1 ? Math.abs(xt[1]-xt[0]) : 1; let xdec = 0; while(xdec < 6 && Math.abs(xsp*10**xdec - Math.round(xsp*10**xdec)) > 1e-6*xsp*10**xdec) xdec++;
+  { let lastR = -1e9;
   for(const t of xt){ const x=X(t);
     g.beginPath(); g.moveTo(x,M.t); g.lineTo(x,M.t+ph); g.stroke();
-    pltText(g, t.toFixed(xdec), x, H-M.b+1.3*F); }
+    if(xlog){ const lb = String(+t.toPrecision(3)), hw = pltMeasure(g, lb).width/2; if(x - hw < lastR + 0.4*F) continue; lastR = x + hw; pltText(g, lb, x, H-M.b+1.3*F); }          // 겹치는 눈금 글은 건너뛴다
+    else pltText(g, t.toFixed(xdec), x, H-M.b+1.3*F); } }
   g.textAlign="right";
   for(const t of ticks(y0,y1,5)){ const y=Y(t);
     g.beginPath(); g.moveTo(M.l,y); g.lineTo(W-M.r,y); g.stroke();
@@ -9614,7 +9634,7 @@ function drawR0Panel(cv2, wArr, series, x0, x1, title, ycap=1.02, yfloor=0,
   g.strokeStyle="#333"; g.strokeRect(M.l,M.t,pw,ph);
   if(0>y0 && 0<y1){ g.strokeStyle="#bbb";
     g.beginPath(); g.moveTo(M.l,Y(0)); g.lineTo(W-M.r,Y(0)); g.stroke(); }
-  if(0>x0 && 0<x1){ g.strokeStyle="#bbb";
+  if(!xlog && 0>x0 && 0<x1){ g.strokeStyle="#bbb";
     g.beginPath(); g.moveTo(X(0),M.t); g.lineTo(X(0),M.t+ph); g.stroke(); }
   if(vline!==null && vline>x0 && vline<x1){
     g.strokeStyle="#999"; g.setLineDash([4*r,3*r]);
@@ -9648,7 +9668,7 @@ function drawR0Panel(cv2, wArr, series, x0, x1, title, ycap=1.02, yfloor=0,
   g.font = `${0.92*F}px system-ui`;
   const [ldx, ldy] = pltLeg(cv2, pw, ph), labs = series.filter(s => s.label);
   let lx = M.l + pw - 9.5*F + ldx;
-  cv2._plt = {M, pw, ph, r, x0, x1, y0, y1,
+  cv2._plt = {M, pw, ph, r, x0, x1, y0, y1, logx: xlog, canLogX: true,
               leg: labs.length ? pltLegBox(g, lx - 0.4*F, 1.3*F + 0.35*F + ldy, Math.max(...labs.map(s => pltMeasure(g, s.label).width)) + 2.8*F, labs.length*1.25*F + 0.5*F) : null};
   g.fillStyle="#333";
   let kk = 0;                                   // 라벨이 빈 계열(띠의 아래쪽 선 등)은 범례에서 뺀다
@@ -13141,7 +13161,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v205)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v206)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13434,11 +13454,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v205)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v206)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v205)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v206)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -15621,7 +15641,10 @@ function tfSetU(id){ for(const t of ["tfUdeg","tfUmrad","tfUrad"]) $b(t).classLi
   TFU = id === "tfUdeg" ? "deg" : (id === "tfUmrad" ? "mrad" : "rad"); tfMaybe(); }
 document.addEventListener("DOMContentLoaded", () => { const set = (a, b) => () => { $b("tfW0").value = a; $b("tfW1").value = b; tfSchedule(); if(typeof autoSave === "function") autoSave(); };
   if($b("tfRngLo")) $b("tfRngLo").onclick = set(1, 300); if($b("tfRngAll")) $b("tfRngAll").onclick = set(10, 4000); });
-function tfMaybe(){ if($b("pageF") && $b("pageF").style.display !== "none") tfSchedule(); }
+const TF_CVS = ["cvTF1", "cvTF2", "cvTF3", "cvTF4"];
+function tfXSync(){ const on = TF_CVS.every(id => PLT[id] && PLT[id].logx); if($b("tfXlin")){ $b("tfXlin").classList.toggle("on", !on); $b("tfXlog").classList.toggle("on", on); } }
+document.addEventListener("DOMContentLoaded", () => { if($b("tfXlin")){ $b("tfXlin").onclick = () => { pltSetLogX(TF_CVS, false); tfXSync(); tfSchedule(); }; $b("tfXlog").onclick = () => { pltSetLogX(TF_CVS, true); tfXSync(); tfSchedule(); }; } });
+function tfMaybe(){ tfXSync(); if($b("pageF") && $b("pageF").style.display !== "none") tfSchedule(); }
 $b("tfGeoF").onclick = ()=>tfSetGeo("tfGeoF"); $b("tfGeoB").onclick = ()=>tfSetGeo("tfGeoB");
 $b("tfInc").onclick = ()=>tfSetCoh("tfInc");   $b("tfCoh").onclick = ()=>tfSetCoh("tfCoh");
 $b("tfUdeg").onclick = ()=>tfSetU("tfUdeg"); $b("tfUmrad").onclick = ()=>tfSetU("tfUmrad");
@@ -19414,7 +19437,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v205); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v206); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -19842,8 +19865,34 @@ function emGrid(cv, x, cols, o){
   }
   g.fillStyle = dim; g.textAlign = "center"; g.fillText(o.xlab, W/2, H - 0.5*F);
 }
+function emNotes(){
+  const raw = id => $b(id) ? $b(id).value.trim() : "", f = id => parseFloat(raw(id)), N0 = [], note = (ko, en) => N0.push(T(ko, en));
+  const x0 = f("emX0"), x1 = f("emX1"), n = f("emN"), th = f("emTh"), xs = f("emXs"), np = f("emNp"), as = f("emAs"), bw = f("emBw");
+  if(isFinite(x0) && isFinite(x1) && x0 > x1) note(`범위의 시작 ${raw("emX0")} 이 끝 ${raw("emX1")} 보다 크다 — 둘을 바꿔 계산했다.`, `The start of the range, ${raw("emX0")}, is above the end, ${raw("emX1")} — they were swapped.`);
+  if(!(Math.min(x0, x1) > 0)) note(`범위의 시작은 0 보다 커야 한다 — 다른 값으로 계산했다.`, `The start of the range must be positive — another value was used.`);
+  else if(x0 === x1) note(`범위의 시작과 끝이 같다 — ${x0} – ${2*x0} 으로 계산했다.`, `The start and end of the range are equal — ${x0} – ${2*x0} was used.`);
+  if(!(n >= 2)) note(`점 수 ${raw("emN") || "(빈칸)"} → ${isFinite(n) ? 2 : 400} 로 계산했다.`, `Number of points ${raw("emN") || "(blank)"} → ${isFinite(n) ? 2 : 400} was used.`); else if(n > 5000) note(`점 수 ${raw("emN")} → 5000 으로 제한했다.`, `Number of points ${raw("emN")} → limited to 5000.`);
+  if(raw("emTh") !== "" && (th < 0 || th > 89.9)) note(`입사각 ${raw("emTh")}° → ${th < 0 ? 0 : 89.9}° 로 계산했다 (0 – 89.9°).`, `Angle of incidence ${raw("emTh")}° → ${th < 0 ? 0 : 89.9}° was used (0 – 89.9°).`);
+  if(isFinite(xs) && isFinite(x0) && isFinite(x1) && (xs < Math.min(x0, x1) || xs > Math.max(x0, x1))) note(`「읽을 곳」 ${raw("emXs")} 이 범위 밖에 있다 (표의 값은 그 자리에서 계산한 것).`, `“Read at” ${raw("emXs")} lies outside the range (the table values are computed there).`);
+  if(bw < 0) note(`분해능 ${raw("emBw")} → 0 으로 계산했다.`, `Resolution ${raw("emBw")} → 0 was used.`);
+  if(as < 0) note(`각 퍼짐 ${raw("emAs")}° → 0 으로 계산했다.`, `Angular spread ${raw("emAs")}° → 0 was used.`); else if(as > 20) note(`각 퍼짐 ${raw("emAs")}° 는 매우 크다 — 평균은 θ ± 2a (a = 0.415 × 값) 에 걸치므로 0 – 90° 밖으로 나가는 각이 생긴다. 값을 확인할 것.`, `An angular spread of ${raw("emAs")}° is very large — the average spans θ ± 2a (a = 0.415 × value), reaching angles outside 0 – 90°. Check the value.`);
+  if(raw("emNp") !== "" && isFinite(np) && (np < 5 || np > 41 || Math.round(np) % 2 === 0)) note(`평균의 점 수 ${raw("emNp")} → ${Math.max(5, Math.min(41, Math.round(np) | 1))} 로 계산했다 (5 – 41 의 홀수).`, `Averaging points ${raw("emNp")} → ${Math.max(5, Math.min(41, Math.round(np) | 1))} was used (an odd number from 5 to 41).`);
+  let e = $b("emNote"); if(!e && $b("emX0")){ const sec = $b("emX0").closest(".sec"); if(sec){ e = document.createElement("div"); e.id = "emNote"; e.className = "note"; e.style.color = "#b7791f"; sec.appendChild(e); } }
+  if(e){ e.style.display = N0.length ? "" : "none"; e.innerHTML = N0.join("<br>"); } }
+// 견줄 파일: 무엇을 읽었는지, 그림의 범위와 겹치는지
+let EM_FMSG = "";
+function emFileInfo(){ const e = $b("emFInfo"); if(!e) return; const base = T("숫자 열 셋: 위에서 고른 단위의 x, Ψ (°), Δ (°). Ψ, Δ 그림에 파선으로 겹친다.", "Three numeric columns: x in the unit chosen above, Ψ (°), Δ (°). Overlaid as dashed lines on the Ψ and Δ plots.");
+  if(EM_FMSG){ e.innerHTML = base + `<br><span class="warn">${EM_FMSG}</span>`; return; }
+  if(!EM_FILE){ e.textContent = base; return; }
+  const R = EM_FILE.rows, xa = R[0][0], xb = R[R.length - 1][0]; let p0 = Infinity, p1 = -Infinity; for(const q of R){ if(q[1] < p0) p0 = q[1]; if(q[1] > p1) p1 = q[1]; }
+  const W = [];
+  if(EM && (xb < EM.p.x0 || xa > EM.p.x1)) W.push(T(`파일의 x (${+xa.toPrecision(4)} – ${+xb.toPrecision(4)}) 가 그림의 범위 (${EM.p.x0} – ${EM.p.x1}) 와 겹치지 않아 보이지 않는다 — 단위가 같은지 확인할 것.`, `The file's x (${+xa.toPrecision(4)} – ${+xb.toPrecision(4)}) does not overlap the plotted range (${EM.p.x0} – ${EM.p.x1}), so nothing shows — check that the units match.`));
+  if(p0 < 0 || p1 > 90) W.push(T(`둘째 열의 값 (${+p0.toPrecision(3)} – ${+p1.toPrecision(3)}) 이 Ψ 의 범위 0 – 90° 를 벗어난다 — 열의 순서가 x, Ψ, Δ 인지 확인할 것.`, `The second column (${+p0.toPrecision(3)} – ${+p1.toPrecision(3)}) leaves the range of Ψ, 0 – 90° — check that the columns are x, Ψ, Δ.`));
+  if(EM_FILE.hdr && !/psi|Ψ/i.test(EM_FILE.hdr)) W.push(T(`머리말 「${EM_FILE.hdr.slice(0, 40)}」 에 Psi 가 없다 — Ψ, Δ 파일이 맞는지 확인할 것 (뮬러 행렬 파일은 Fit 탭에서 읽는다).`, `The header “${EM_FILE.hdr.slice(0, 40)}” does not mention Psi — check that this is a Ψ, Δ file (Mueller-matrix files are read in the Fit tab).`));
+  e.innerHTML = base + "<br>" + T(`<b>${EM_FILE.name}</b>: ${R.length} 점, x ${+xa.toPrecision(4)} – ${+xb.toPrecision(4)}`, `<b>${EM_FILE.name}</b>: ${R.length} points, x ${+xa.toPrecision(4)} – ${+xb.toPrecision(4)}`) + (W.length ? `<br><span class="warn">${W.join("<br>")}</span>` : ""); }
 function updateM(){
   if(!$b("pageM") || $b("pageM").style.display === "none") return;
+  emNotes();
   $b("emConv").value = DCONV > 0 ? "m" : DCONV < 0 ? "p" : "r";
   const p = emInputs(), ctx = emContext(p.src), out = $b("emOut"); $b("emBRow").style.display = p.src === "A" ? "" : "none";
   if(ctx.err){ out.innerHTML = `<span class="warn">${ctx.err}</span>`; $b("emwrap").style.display = "none"; EM = null; return; }
@@ -19853,7 +19902,7 @@ function updateM(){
   const x = new Float64Array(p.N), w = new Float64Array(p.N), MM = Array.from({length:16}, () => new Float64Array(p.N).fill(NaN)), JJ = []; let mix = false, avg = false;
   for(let i = 0; i < p.N; i++){ x[i] = p.x0 + (p.x1 - p.x0)*i/(p.N - 1); w[i] = emToW(x[i], p.u); const o = emPoint(ctx, x[i], p.u, p); JJ.push(o ? o.J : null); if(!o) continue;
     for(const k of K) if(o[k] !== undefined) y[k][i] = o[k]; if(o.mix) mix = true; if(o.avg) avg = true; MM[0][i] = o.M[0]; for(let k = 1; k < 16; k++) MM[k][i] = o.M[k]/o.M[0]; }
-  EM = {p, x, w, y, MM, JJ, mix, B, avg, incoh};
+  EM = {p, x, w, y, MM, JJ, mix, B, avg, incoh}; emFileInfo();
   const XL = p.u === "cm" ? T("파수 (cm^{−1})", "Wavenumber (cm^{−1})") : p.u === "eV" ? T("광자 에너지 (eV)", "Photon energy (eV)") : T("파장 (nm)", "Wavelength (nm)"), x0 = p.x0, x1 = p.x1, CK = "#111111", CS = "#1f4fd8", CP = "#d92b2b", CF = "#12a150";
   const cvn = DCONV > 0 ? "e^(−iωt)" : DCONV < 0 ? "e^(+iωt)" : "RefFIT", F = EM_FILE;
   const fx = F ? Float64Array.from(F.rows, q => q[0]) : null, over = (k, lab) => F ? [{x:fx, y:Float64Array.from(F.rows, q => q[k]), color:CF, dash:true, label:lab}] : [];
@@ -19896,7 +19945,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v205)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v206)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -19916,8 +19965,10 @@ $b("emU").addEventListener("change", () => {      // 단위를 바꾸면 범위�
 $b("emConv").addEventListener("change", () => { const v = $b("emConv").value; setDConv(v === "m" ? +1 : v === "p" ? -1 : 0, v === "m" ? "ecM" : v === "p" ? "ecP" : "ecR"); updateM(); });
 $b("emF").addEventListener("change", e => { const f = e.target.files[0]; if(!f) return;
   fileAsText(f).then(t => { const rows = []; for(const line of t.split(/[\r\n]+/)){ const q = line.trim().split(/[\s,;\t]+/).map(Number); if(q.length >= 3 && q[0] > 0 && isFinite(q[1]) && isFinite(q[2])) rows.push([q[0], q[1], ((q[2] % 360) + 360) % 360]); }      // Δ 는 0–360° 로 (CompleteEASE 는 −90…270° 로 낸다)
-    rows.sort((a, b) => a[0] - b[0]); EM_FILE = rows.length ? {rows, name:f.name} : null; updateM(); }); });
-$b("emFClr").onclick = () => { EM_FILE = null; $b("emF").value = ""; updateM(); };
+    const hdr = (t.split(/[\r\n]+/).find(l => l.trim() && !/^[\s\d.,;eE+\-]+$/.test(l.trim())) || "").replace(/^#\s*/, "").trim();
+    rows.sort((a, b) => a[0] - b[0]); EM_FILE = rows.length ? {rows, name:f.name, hdr} : null;
+    EM_FMSG = rows.length ? "" : T(`${f.name}: 읽을 수 있는 줄이 없다 — 한 줄에 숫자가 셋 이상 (x > 0, Ψ, Δ) 있어야 한다.`, `${f.name}: no readable lines — each line needs at least three numbers (x > 0, Ψ, Δ).`); updateM(); emFileInfo(); }); });
+$b("emFClr").onclick = () => { EM_FILE = null; EM_FMSG = ""; $b("emF").value = ""; updateM(); emFileInfo(); };
 $b("emCsv").onclick = emCsv;
 window.addEventListener("resize", () => { if($b("pageM").style.display !== "none") updateM(); });
 
@@ -20516,7 +20567,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v205); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v206); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
