@@ -322,7 +322,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v201</span>
+  <span class="ver" id="appVer">v202</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -368,7 +368,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <div class="app" id="pageA">
 <!-- ═════════════ CONTROLS ═════════════ -->
 <aside>
-  <h1>LaSb R(B)/R(0) simulator</h1>
+  <h1>Magneto-Optics — R(B)/R(0)</h1>
   <div class="sub" data-en="Normal incidence, semi-infinite bulk. Choose the geometry in the Magnetic field section: Faraday <span class=&quot;tx&quot;>(B \parallel  z \parallel  k)</span> or Voigt (B ∥ surface).
     Convention: <span class=&quot;tx&quot;>e^{-i\omega t}</span>, Gaussian.  ε±(ω)=ε∞ − Σ ωp²∕[ω(ω∓ωc+iγ)],
     ωc = q B∕m*c (<span class=&quot;tx&quot;>\omega _{c}&amp;lt;0</span> for electrons). For exploration — do quantitative fitting in Python.">수직입사·반무한 벌크. 기하는 Magnetic field 절에서 Faraday <span class="tx">(B \parallel  z \parallel  k)</span> / Voigt (<span class="tx">B</span> ∥ 면) 를 고른다.
@@ -4766,7 +4766,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><td><span class="ui">ρ x [T]</span></td><td>빈칸 = 실측 범위 <span class="tx">\pm 13 \,\mathrm{T}</span></td><td><span class="tx">\rho</span> 패널 <span class="tx">B</span> 범위. 상한만 넣으면 하한은 −상한.</td></tr>
 <tr><td><span class="ui">ρxx y</span>, <span class="ui">ρxy y</span></td><td>빈칸 = 자동</td><td><span class="tx">\mu \Omega \cdot \mathrm{cm}</span>.</td></tr>
 <tr><td><span class="ui">R(0) 마스크</span></td><td>0.10 (0–1)</td><td>계산 <span class="tx">R(0)</span> (컨볼루션 전) 이 이 값보다 작은 점들의 첫–끝 구간을 ratio·difference 패널에 회색으로 칠하고 difference 의 자동 <span class="tx">y</span> 범위에서 뺀다. 0 이면 끔.</td></tr>
-<tr><td><span class="ui">시뮬레이션 .dat 내보내기</span></td><td>—</td><td>lasb_sim_export.dat 저장 (아래 출력 참조).</td></tr>
+<tr><td><span class="ui">시뮬레이션 .dat 내보내기</span></td><td>—</td><td>optics_sim_export.dat 저장 (아래 출력 참조).</td></tr>
 </table>
 
 <h3>실험 데이터 오버레이</h3>
@@ -4779,7 +4779,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <h3>세션</h3>
 <table class="mt">
 <tr><th>컨트롤</th><th>동작</th></tr>
-<tr><td><span class="ui">파라미터 JSON 저장</span></td><td>lasb_sim_params.json 을 내려받는다.</td></tr>
+<tr><td><span class="ui">파라미터 JSON 저장</span></td><td>optics_sim_params.json 을 내려받는다.</td></tr>
 <tr><td><span class="ui">JSON 불러오기</span></td><td>.json 을 읽어 적용하고 자동 저장한다. 파싱 실패 시 경고창.</td></tr>
 <tr><td><span class="ui">저장 상태 초기화</span></td><td>localStorage 의 자동 저장 항목만 지운다. 화면 값은 그대로이며 새로고침하면 기본값. 초기화 뒤에는 새로고침할 때까지 자동 저장이 멈춘다.</td></tr>
 <tr><td><span class="ui">자동 저장</span></td><td>기본 켜짐. 아무 입력이나 버튼 클릭 0.7 s 뒤 localStorage 키 <code>lasb_sim_state_v1</code> 에 저장하고, 페이지를 열 때 복원한다. 같은 브라우저·같은 파일 경로에서만 복원된다.</td></tr>
@@ -4803,7 +4803,8 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><td><span class="tx">\rho _{xx}(B) / \rho _{xy}(B)</span></td><td>현재 캐리어의 다중 밴드 고전 DC 모델 <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span> (Formulas §9), 701 점, 실측 원, 1-band 점선, 메인 <span class="tx">B</span> 세로 점선. <span class="tx">\rho _{xy}</span> 는 Hall 저항률(정공에서 양수).</td></tr>
 </table>
 <p><b>readout</b> (그림 아래): Voigt 면 기하 chip. 표: 곡선마다 model <span class="tx">(2D/1D)</span>, <span class="tx">B</span>, SW 가중 <span class="tx">\langle \omega _{c}\rangle</span>, <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span>, edge dip (2500–2990 <span class="tx">\mathrm{cm}^{-1}</span> 에서 ratio 최소값의 (값 − 1)<span class="tx">\times 100</span> %), 위치. chip: <span class="tx">\omega ^{*} = \sqrt{\sum \omega _{p}^{2}/\varepsilon _{\infty}}</span>, n_e/n_h (|비 − <span class="tx">1| &lt; 0.05</span> 녹색), <span class="tx">\Delta n/n</span>, <span class="tx">\sigma</span> 가중 μ_e/μ_h 와 각 값, n_e, n_h <span class="tx">[\mathrm{cm}^{-3}]</span>, ρ_DC <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span>, <span class="tx">\varepsilon _{\infty}(B)</span>, <span class="tx">R(0)</span> 최소(1500–5500 <span class="tx">\mathrm{cm}^{-1}</span>)의 R·위치<span class="tx">\cdot \varepsilon _{2}</span> (<span class="tx">\varepsilon _{2} &gt; 0.3</span> 이면 빨강; "실측 <span class="tx">R = 0.0069 \to  \varepsilon _{2} \lesssim  0.3</span> 요구"), σ_DC <span class="tx">2D/1D</span> 와 목표비 (<span class="tx">\pm 15</span> % 녹색), 메인 <span class="tx">B</span> 에서의 2-band MR [%] 와 R_H <span class="tx">[\mathrm{cm}^{3}/C]</span>, 고정 문구 "회귀 기준점 (v82 기본 파라미터, FWHM 0, <span class="tx">17.5 \,\mathrm{T}</span>): <span class="tx">dip -0.040</span> % (<span class="tx">\omega  = 2863 \,\mathrm{cm}^{-1}</span>) · v81 까지의 기본값에서 Python 과 맞춘 값: <span class="tx">-0.223</span> % (<span class="tx">\omega  = 2867 \,\mathrm{cm}^{-1}</span>)", 입력 보정 경고. v82 기본값에서 readout 은 17.5 T 의 <span class="tx">\langle \omega _{c}\rangle  = +34.44 \,\mathrm{cm}^{-1}</span>, n_e/n_h = 1.0009, σ_DC <span class="tx">2D\cdot 1D</span> 목표비 1.00, edge 최소 <span class="tx">R = 0.0324</span> (<span class="tx">\omega  = 3280 \,\mathrm{cm}^{-1}</span>) (<span class="tx">\varepsilon _{2} = 0.826</span>, 빨강) 을 보인다. 타원계 표시줄(<span class="ui">실측 ε 오버레이</span> 아래)은 교차항·범위·끊은 점 수<span class="tx">\cdot B^{2}</span> 편차를 보여 준다.</p>
-<p><b>내보내기 파일</b> lasb_sim_export.dat: 첫 줄 <code># w[cm-1]  R0  R(BT)  ratio(BT) …</code>, 이후 공백 구분 행 24001 개 (<span class="tx">\omega  = 0.05</span> – <span class="tx">6000 \,\mathrm{cm}^{-1}</span>, 간격 0.25; <span class="tx">\omega</span> 는 소수 3자리, 나머지 지수표기 9자리). 열: <span class="tx">\omega</span>, <span class="tx">R(0)</span>, 그리고 그려지는 필드마다 <span class="tx">R(B)</span> (현재 기하 설정), <span class="tx">R(B)/R(0)</span>. <span class="warn">FWHM 컨볼루션 전 값이다.</span></p>
+<p><b>회귀 기준점</b> (v201 까지 readout 맨 아래에 있던 줄; v202 에서 화면에서 빼고 여기에 적는다): 기본 파라미터 (v82), 분해능 FWHM 0, 17.5 T 에서 R(B)/R(0) 의 edge dip 은 −0.040 % (ω = 2863 cm⁻¹) 이다. v81 까지의 기본값에서 Python 과 맞춘 값은 −0.223 % (ω = 2867 cm⁻¹) 였다. 기본값 그대로인지 확인하려면 readout 표의 <span class="ui">edge dip</span> · <span class="ui">ω_dip</span> 칸을 이 값과 견준다.</p>
+<p><b>내보내기 파일</b> optics_sim_export.dat: 첫 줄 <code># w[cm-1]  R0  R(BT)  ratio(BT) …</code>, 이후 공백 구분 행 24001 개 (<span class="tx">\omega  = 0.05</span> – <span class="tx">6000 \,\mathrm{cm}^{-1}</span>, 간격 0.25; <span class="tx">\omega</span> 는 소수 3자리, 나머지 지수표기 9자리). 열: <span class="tx">\omega</span>, <span class="tx">R(0)</span>, 그리고 그려지는 필드마다 <span class="tx">R(B)</span> (현재 기하 설정), <span class="tx">R(B)/R(0)</span>. <span class="warn">FWHM 컨볼루션 전 값이다.</span></p>
 
 <h3>사용 순서 예</h3>
 <ol>
@@ -4827,7 +4828,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <li>타원계는 항상 polar (<span class="tx">B</span> ∥ 법선) 기하다. <span class="tx">\Psi \cdot \Delta</span> 비는 잘 정의된 양이 아니며(화면 경고), 규약 무관한 비교에는 <span class="tx">\rho</span> 비를 쓴다. 변화율 /B² 이 2–17.5 <span class="tx">T</span> 에서 2 % 이내로 일정하다는 것은 이 모델에서의 결과다 (화면 설명; 35 T 에서 7 %). <span class="ui">실측 ε 오버레이</span>는 raw 측정값이 아니다.</li>
 <li>DC 수송은 고전 다중 밴드 모델(Formulas §9)이고, <span class="tx">B</span> 축 기본 범위는 실측 범위<span class="tx">(\pm 13 \,\mathrm{T})</span>로 고정된다.</li>
 <li>잘못된 입력: <span class="tx">\varepsilon _{\infty}</span>, 1-Drude <span class="tx">\omega _{p}\cdot m^{*}</span>, <span class="tx">300 \,\mathrm{K} \omega _{p}\cdot m^{*}\cdot \gamma</span> 는 이전 값 유지 + readout "입력값 보정" 경고. 캐리어 카드의 음수/0 입력, 조건을 어긴 TL·Lorentz 항은 경고 없이 무시된다.</li>
-<li>자동 저장(localStorage)은 이전 세션을 복원한다. 이전 버전을 쓰던 브라우저에서는 v82 기본 파라미터가 아니라 마지막에 저장된 옛 값이 보인다 (readout 의 회귀 기준점과 맞지 않는다). 기본값으로 돌아가려면 <span class="ui">세션</span> 의 <span class="ui">저장 상태 초기화</span> 를 누른 뒤 새로고침한다. 초기화하면 새로고침할 때까지 자동 저장이 멈춘다 (v82).</li>
+<li>자동 저장(localStorage)은 이전 세션을 복원한다. 이전 버전을 쓰던 브라우저에서는 v82 기본 파라미터가 아니라 마지막에 저장된 옛 값이 보인다 (Manual 의 회귀 기준점과 맞지 않는다). 기본값으로 돌아가려면 <span class="ui">세션</span> 의 <span class="ui">저장 상태 초기화</span> 를 누른 뒤 새로고침한다. 초기화하면 새로고침할 때까지 자동 저장이 멈춘다 (v82).</li>
 <li>현재 캐리어로 <span class="tx">\varepsilon \pm</span> 식과 <span class="tx">\sigma</span> 텐서 합 경로를 비교하는 검산은 Formulas §17 (탭을 열 때 실행). 규약 대응(RefFIT·CompleteEASE)은 Formulas §16.</li>
 </ul>
 </section>
@@ -6016,6 +6017,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v199</td><td>Setup Wizard 를 LaSb 벌크 반사율 밖의 시료로: 1 번에 물질의 종류 (금속 · 투명 유전체 · 반도체 · 초전도체) 와 박막의 층 수 · 두께 · 기판, 4 번에 잰 것 (R / R · T / 타원계 Ψ, Δ) 과 입사각 수, 6 번에 목표 둘 (두께 · n, k / 초전도 응답); 그에 따른 주의 (뒷면 반사, 층 사이 상관, 입사각 하나, 아주 얇은 막, 금속 박막의 면저항 · 표피 깊이, 초전도 박막의 기판 온도 의존) 와 권하는 탭; 해당하지 않는 반사율 · KK · LaSb 주의는 감춤</td></tr>
 <tr><td>2026-12</td><td>v200</td><td>Setup Wizard 의 놓친 경우: 측정 범위 (원적외 · 중적외 · 근적외–자외, 여럿) 와 그에 따른 포논 · 기판 안내 (v199 의 투명 유전체 글이 적외에서 틀리던 것을 고침); 데이터 종류에 Mueller · 경사 입사 R · 투과율만 · Kerr/Faraday 회전 · 「아직 데이터 없음」, 값의 꼴 (자기장 · 온도 · 게이트 비), 함께 잰 다른 데이터; 시료에 자립한 판 · 주기 무늬 · 자성 물질; 이방성의 광축 방향과 편광; 박막의 미지수 · 두께 시리즈; 온도 시리즈; 시료와 빔 크기; 수송 데이터; 목표 일곱 추가와 여럿 고르기 — 탭은 고른 목표들의 합</td></tr>
 <tr><td>2026-12</td><td>v201</td><td>Magneto-Optics: B ≤ 0 이면 곡선이 말없이 사라지던 것 → B &lt; 0 은 |B| 로 그리고 까닭을 적음, B = 0 은 안내; 비 · 차 그림의 회색 띠에 「R(0) &lt; 0.10」 표시; 내보낸 .dat 의 머리말에 기하 · 모형 값과 「분해능을 켰어도 열은 넓히기 전」; 실험 데이터 겹치기에 읽은 점 수 · 범위, 읽지 못했을 때의 글, 지우기 단추; 음수 분해능 알림</td></tr>
+<tr><td>2026-12</td><td>v202</td><td>Magneto-Optics: 탭 제목 「LaSb R(B)/R(0) simulator」 → 「Magneto-Optics — R(B)/R(0)」; 내려받는 파일 이름 lasb_sim_… → optics_sim_export.dat · optics_sim_params.json (브라우저 저장 키는 그대로 — 저장해 둔 상태를 잃지 않게); readout 의 개발용 줄 (회귀 기준점) 을 Manual 로 옮김</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -6385,7 +6387,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <tr><td><span class="ui">ρ x [T]</span></td><td>blank = measured range <span class="tx">\pm 13 \,\mathrm{T}</span></td><td><span class="tx">B</span> range of the <span class="tx">\rho</span> panels; if only the upper limit is given, the lower is −upper.</td></tr>
 <tr><td><span class="ui">ρxx y</span>, <span class="ui">ρxy y</span></td><td>blank = auto</td><td><span class="tx">\mu \Omega \cdot \mathrm{cm}</span>.</td></tr>
 <tr><td><span class="ui">R(0) mask</span> (<span class="tx">R(0)</span> mask)</td><td>0.10 (0–1)</td><td>The span from the first to the last grid point where the computed <span class="tx">R(0)</span> (before convolution) is below this value is shaded grey in the ratio and difference panels and excluded from the difference auto-range. 0 disables it.</td></tr>
-<tr><td><span class="ui">Export simulation .dat</span> (export simulation .dat)</td><td>—</td><td>Saves lasb_sim_export.dat (see Outputs).</td></tr>
+<tr><td><span class="ui">Export simulation .dat</span> (export simulation .dat)</td><td>—</td><td>Saves optics_sim_export.dat (see Outputs).</td></tr>
 </table>
 
 <h3>Experimental data overlay</h3>
@@ -6398,7 +6400,7 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <h3>Session</h3>
 <table class="mt">
 <tr><th>Control</th><th>Action</th></tr>
-<tr><td><span class="ui">Save parameters (JSON)</span> (save parameters JSON)</td><td>Downloads lasb_sim_params.json.</td></tr>
+<tr><td><span class="ui">Save parameters (JSON)</span> (save parameters JSON)</td><td>Downloads optics_sim_params.json.</td></tr>
 <tr><td><span class="ui">Load JSON</span> (load JSON)</td><td>Reads a .json, applies it and auto-saves. An alert reports parse failure.</td></tr>
 <tr><td><span class="ui">Reset saved state</span> (reset saved state)</td><td>Removes only the auto-save entry from localStorage. On-screen values stay; a reload gives the defaults. After a reset, auto-save is suspended until reload.</td></tr>
 <tr><td><span class="ui">Autosave</span> (auto-save)</td><td>On by default. 0.7 s after any input or button click the state is written to localStorage key <code>lasb_sim_state_v1</code>, and restored when the page opens. Restores only in the same browser and file path.</td></tr>
@@ -6422,7 +6424,8 @@ Steps marked ★ (1 sample geometry, 2 crystal symmetry, 4 data type) are <b>gat
 <tr><td><span class="tx">\rho _{xx}(B) / \rho _{xy}(B)</span></td><td>Classical multi-band DC model of the current carriers <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span> (Formulas §9), 701 points, measured circles, 1-band dashed, main <span class="tx">B</span> as vertical dashed line. <span class="tx">\rho _{xy}</span> is the Hall resistivity (positive for holes).</td></tr>
 </table>
 <p><b>Readout</b> (below the plots): a geometry chip in Voigt. Table, per curve: model <span class="tx">(2D/1D)</span>, <span class="tx">B</span>, SW-weighted <span class="tx">\langle \omega _{c}\rangle</span>, <span class="tx">\delta  = |\langle \omega _{c}\rangle |/2</span>, edge dip ((minimum of the ratio in 2500–2990 <span class="tx">\mathrm{cm}^{-1} - 1</span>)<span class="tx">\times 100</span> %), and its position. Chips: <span class="tx">\omega ^{*} = \sqrt{\sum \omega _{p}^{2}/\varepsilon _{\infty}}</span>; n_e/n_h (green if |ratio − <span class="tx">1| &lt; 0.05</span>); <span class="tx">\Delta n/n</span>; <span class="tx">\sigma -\text{weighted}</span> μ_e/μ_h and the values; n_e, n_h <span class="tx">[\mathrm{cm}^{-3}]</span>; ρ_DC <span class="tx">[\mu \Omega \cdot \mathrm{cm}]</span>; <span class="tx">\varepsilon _{\infty}(B)</span>; at the <span class="tx">R(0)</span> minimum in 1500–5500 <span class="tx">\mathrm{cm}^{-1}</span> the <span class="tx">R</span>, position and <span class="tx">\varepsilon _{2}</span> (red if <span class="tx">\varepsilon _{2} &gt; 0.3</span>; "measured <span class="tx">R = 0.0069</span> → requires <span class="tx">\varepsilon _{2} \lesssim  0.3</span>"); σ_DC <span class="tx">2D/1D</span> with target ratio (green within <span class="tx">\pm 15</span> %); the 2-band MR [%] and R_H <span class="tx">[\mathrm{cm}^{3}/C]</span> at the main <span class="tx">B</span>; the fixed text "Regression point (v82 defaults, FWHM 0, 17.5 T): dip <span class="tx">-0.040</span> % (<span class="tx">\omega  = 2863 \,\mathrm{cm}^{-1}</span>) · with the defaults up to v81, matched to Python: <span class="tx">-0.223</span> % (<span class="tx">\omega  = 2867 \,\mathrm{cm}^{-1}</span>)"; input-fallback warnings. With the v82 defaults the readout shows <span class="tx">\langle \omega _{c}\rangle  = +34.44 \,\mathrm{cm}^{-1}</span> at 17.5 T, n_e/n_h = 1.0009, σ_DC target ratio 1.00 for 2D and 1D, and the edge minimum <span class="tx">R = 0.0324</span> (<span class="tx">\omega  = 3280 \,\mathrm{cm}^{-1}</span>) (<span class="tx">\varepsilon _{2} = 0.826</span>, red). The ellipsometry line (below <span class="ui">Measured ε overlay</span>) shows cross terms, ranges, number of cut points and the <span class="tx">B^{2}</span> deviation.</p>
-<p><b>Export file</b> lasb_sim_export.dat: first line <code># w[cm-1]  R0  R(BT)  ratio(BT) …</code>, followed by 24001 space-separated rows (<span class="tx">\omega  = 0.05</span> – <span class="tx">6000 \,\mathrm{cm}^{-1}</span>, step 0.25; <span class="tx">\omega</span> with 3 decimals, the rest in exponent notation with 9 significant digits). Columns: <span class="tx">\omega</span>, <span class="tx">R(0)</span>, and for each drawn field <span class="tx">R(B)</span> (current geometry setting) and <span class="tx">R(B)/R(0)</span>. <span class="warn">Values are before FWHM convolution.</span></p>
+<p><b>Regression point</b> (the last readout line up to v201; removed from the screen in v202 and recorded here): with the default parameters (v82), resolution FWHM 0 and 17.5 T, the edge dip of R(B)/R(0) is −0.040 % (ω = 2863 cm⁻¹). With the defaults up to v81, matched to Python, it was −0.223 % (ω = 2867 cm⁻¹). To check that the defaults are in place, compare the <span class="ui">edge dip</span> and <span class="ui">ω_dip</span> cells of the readout table with these values.</p>
+<p><b>Export file</b> optics_sim_export.dat: first line <code># w[cm-1]  R0  R(BT)  ratio(BT) …</code>, followed by 24001 space-separated rows (<span class="tx">\omega  = 0.05</span> – <span class="tx">6000 \,\mathrm{cm}^{-1}</span>, step 0.25; <span class="tx">\omega</span> with 3 decimals, the rest in exponent notation with 9 significant digits). Columns: <span class="tx">\omega</span>, <span class="tx">R(0)</span>, and for each drawn field <span class="tx">R(B)</span> (current geometry setting) and <span class="tx">R(B)/R(0)</span>. <span class="warn">Values are before FWHM convolution.</span></p>
 
 <h3>Typical workflow</h3>
 <ol>
@@ -7634,6 +7637,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v199</td><td>Setup Wizard beyond bulk LaSb reflectance: question 1 asks the kind of material (metal, transparent dielectric, semiconductor, superconductor) and, for a film, the number of layers, thickness and substrate; question 4 asks what was measured (R / R and T / ellipsometry Ψ, Δ) and the number of angles; question 6 has two more goals (thickness and n, k / superconducting response); matching cautions (back-face reflection, inter-layer correlation, single angle, very thin films, sheet resistance and skin depth of metal films, substrate temperature dependence under superconducting films) and suggested tabs; reflectance, KK and LaSb cautions that do not apply are hidden</td></tr>
 <tr><td>2026-12</td><td>v200</td><td>Setup Wizard, missed cases: measured range (far-IR, mid-IR, near-IR–UV; several) with matching phonon and substrate guidance (fixes the v199 transparent-dielectric text, which was wrong in the infrared); data kinds Mueller, oblique-incidence R, transmittance only, Kerr/Faraday rotation and “no data yet”, the form of the values (field, temperature, gate ratios) and other data on the same sample; free-standing slab, periodic pattern and magnetic material as samples; optic-axis direction and polariser for anisotropic crystals; what is unknown in a film and thickness series; temperature series; sample versus beam size; transport data; seven more goals and multiple goals — the tabs are the union over the chosen goals</td></tr>
 <tr><td>2026-12</td><td>v201</td><td>Magneto-Optics: with B ≤ 0 the curve used to vanish silently → B &lt; 0 is plotted at |B| with the reason stated, B = 0 gives a hint; the grey band of the ratio and difference plots is labelled “R(0) &lt; 0.10”; the exported .dat has a header with geometry and model values and the note that columns are unbroadened even when a resolution is set; the experimental overlay reports the points and range read, says when nothing could be read, and has a Remove button; a negative resolution is reported</td></tr>
+<tr><td>2026-12</td><td>v202</td><td>Magneto-Optics: tab title “LaSb R(B)/R(0) simulator” → “Magneto-Optics — R(B)/R(0)”; downloaded file names lasb_sim_… → optics_sim_export.dat and optics_sim_params.json (the browser storage key is unchanged so that saved state is not lost); the developer line of the readout (regression point) moved to the Manual</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -10281,9 +10285,7 @@ function update(){
       ${tr_(`(목표비`,`(ratio to target`)} ${isFinite(sdc2D/sdcT) ? (sdc2D/sdcT).toFixed(2) : "—"}) &nbsp;·&nbsp;
       1D = <b class="${Math.abs(sdc1D/sdcT-1)<0.15?'ok':'warn'}">${sdc1D.toExponential(3)}</b>
       ${tr_(`(목표비`,`(ratio to target`)} ${isFinite(sdc1D/sdcT) ? (sdc1D/sdcT).toFixed(2) : "—"}) (Ω·cm)⁻¹ &nbsp;·&nbsp;
-      2-band DC (${Bmain} T): MR = <b>${mrTxt}</b>, R_H = <b>${rhTxt}</b></span><br>
-    <span class="chip g">${T("회귀 기준점 (v82 기본 파라미터, FWHM 0, 17.5 T): dip −0.040 % (ω = 2863 cm⁻¹) · v81 까지의 기본값에서 Python 과 맞춘 값: −0.223 % (ω = 2867 cm⁻¹)",
-                             "Regression point (v82 defaults, FWHM 0, 17.5 T): dip −0.040 % (ω = 2863 cm⁻¹) · with the defaults up to v81, matched to Python: −0.223 % (ω = 2867 cm⁻¹)")}</span><br>`
+      2-band DC (${Bmain} T): MR = <b>${mrTxt}</b>, R_H = <b>${rhTxt}</b></span><br>`
     + guardHTML();
   // σ₁± panels (at Bmain; gray = B=0) — Far-IR / Mid-IR, same ranges as R(0)
   const sigSeries = (wArr)=> GEO === "voigt" ? [
@@ -10744,7 +10746,7 @@ function restoreSaved(){
 $("saveBtn").onclick = ()=>{
   const blob = new Blob([JSON.stringify(collectState(),null,1)],{type:"application/json"});
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "lasb_sim_params.json";
+  a.href = URL.createObjectURL(blob); a.download = "optics_sim_params.json";
   a.click(); URL.revokeObjectURL(a.href);
 };
 $("loadFile").onchange = ev=>{
@@ -10786,7 +10788,7 @@ document.getElementById("exportBtn").onclick = ()=>{
   }
   const blob = new Blob([lines.join("\n")], {type:"text/plain"});
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "lasb_sim_export.dat";
+  a.href = URL.createObjectURL(blob); a.download = "optics_sim_export.dat";
   a.click(); URL.revokeObjectURL(a.href);
 };
 for(const k of [0,1,2,3]) for(const f of ["on","w0","wp","g","wc"])
@@ -13129,7 +13131,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v201)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v202)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13422,11 +13424,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v201)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v202)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v201)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v202)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19356,7 +19358,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v201); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v202); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -19838,7 +19840,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v201)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v202)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20458,7 +20460,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v201); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v202); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
