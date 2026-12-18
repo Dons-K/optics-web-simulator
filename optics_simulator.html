@@ -323,7 +323,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v206</span>
+  <span class="ver" id="appVer">v207</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1555,6 +1555,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <div class="toggle">
         <button id="tfXlin" class="on" data-en="linear">선형</button>
         <button id="tfXlog" data-en="log">로그</button></div></div>
+    <div class="note" data-en="With “log”, the ω grid is also spaced logarithmically (the CSV follows the same grid).">「로그」 에서는 ω 격자도 로그 간격으로 뽑는다 (CSV 도 같은 격자).</div>
     <div class="row"><label data-en="Points">점 수</label>
       <input type="number" id="tfN" value="4000" step="100"></div>
     <div class="row"><label data-en="Angle unit">각도 단위</label>
@@ -6031,6 +6032,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v204</td><td>Multilayer: 두껍고 흡수하는 코히런트 층 (예: 0.5 mm, k = 0.5, 가시광) 에서 cosh · sinh 가 넘쳐 스펙트럼 전체가 빈 그림이 되던 것을 고침 — 층 행렬에서 e^{|k₀ d Im q|} 를 떼어 따로 모음 (r 은 그대로, t 에 e^{−Σ} 를 곱함; 그 지수가 300 이하인 층은 종전 식 그대로); 기판 두께만 적고 incoh · coh 를 빼면 말없이 반무한으로 계산하던 것, 두께 0 인 층, 범위 · 입사각 · 점 수 · ω* 를 말없이 고쳐 쓰던 것을 알림; 「모르는 줄 「n」」 에 바른 문법 (nk n k) 을 덧붙임</td></tr>
 <tr><td>2026-12</td><td>v205</td><td>앞의 두 판에서 남긴 것: Thin-Film MO 의 Voigt 그림에도 자동 세로축과 「축 밖」 표시, ω 범위 단추 둘 (저주파 1 – 300 / 기본 10 – 4000); Multilayer 에서 간섭 무늬의 주기가 격자 간격의 두 배보다 촘촘한 층을 알림 (점 수를 늘리거나 incoh 로), ω* 가 그림 범위 밖이면 알림, ε∞ ≤ 0 알림. Berreman 4×4 쪽은 두꺼운 흡수층에서도 넘치지 않음을 확인 (고칠 것 없음)</td></tr>
 <tr><td>2026-12</td><td>v206</td><td>가로축 로그 눈금을 고를 수 있게: 공용 그림 함수에 로그 축 (눈금 1 · 2 · 5 × 10ⁿ), 그림을 더블클릭해 여는 축 범위 상자에 「x 축 로그 눈금」, Thin-Film MO 에 「가로축: 선형 | 로그」 단추 (네 그림 함께). Ellipsometry: 범위 · 점 수 · 입사각 · 읽을 곳 · 탈편광 값을 말없이 고쳐 쓰던 것을 알림; 견줄 파일에 읽은 점 수 · 범위, 읽지 못했을 때의 글, 그림 범위와 겹치지 않을 때 · 둘째 열이 Ψ 로 보이지 않을 때 · 머리말에 Psi 가 없을 때의 주의</td></tr>
+<tr><td>2026-12</td><td>v207</td><td>로그 가로축을 나머지 두 그림 함수에도 — 이제 그림을 더블클릭하면 거의 모든 그림에 「x 축 로그 눈금」 칸이 뜬다 (Magneto-Optics 의 비 · 차, Multilayer, KK Transform, Ellipsometry, Fit 등; 뮬러 행렬 격자 같은 특수 그림은 제외); Thin-Film MO 는 로그 축일 때 ω 격자도 로그 간격; Ellipsometry 의 견줄 파일에서 N · C · S 도 셈해 겹침, 분해능을 켰을 때 범위 끝의 점이 비는 까닭을 알림</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7655,6 +7657,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v204</td><td>Multilayer: a thick absorbing coherent layer (e.g. 0.5 mm, k = 0.5, visible) overflowed cosh and sinh and left every plot blank — fixed by factoring e^{|k₀ d Im q|} out of the layer matrix (r unchanged, t multiplied by e^{−Σ}; layers whose exponent is at most 300 use the previous formula unchanged); notices for a substrate thickness given without incoh or coh (silently semi-infinite before), zero-thickness layers, and silently corrected range, angle, point count and ω*; “unknown line “n”” now adds the correct syntax (nk n k)</td></tr>
 <tr><td>2026-12</td><td>v205</td><td>Left over from the last two versions: automatic y-axis with the “off scale” note for the Voigt plots of Thin-Film MO, and two ω-range buttons (low frequency 1 – 300 / default 10 – 4000); Multilayer flags layers whose fringe period is finer than twice the grid step (raise the point count or use incoh), ω* outside the plotted range, and ε∞ ≤ 0. The Berreman 4×4 path was checked not to overflow for thick absorbing layers (nothing to fix)</td></tr>
 <tr><td>2026-12</td><td>v206</td><td>Selectable logarithmic x-axis: a log axis in the shared plot function (ticks 1, 2, 5 × 10ⁿ), a “logarithmic x axis” checkbox in the axis-range box opened by double-clicking a plot, and an “x axis: linear | log” switch in Thin-Film MO (all four plots together). Ellipsometry: silent corrections of range, point count, angle, read-out position and depolarisation values are now reported; the comparison file shows the points and range read, says when nothing could be read, and warns when it does not overlap the plotted range, when the second column does not look like Ψ, or when the header does not mention Psi</td></tr>
+<tr><td>2026-12</td><td>v207</td><td>Log x-axis in the other two plot functions — double-clicking now offers “logarithmic x axis” on almost every plot (ratio and difference in Magneto-Optics, Multilayer, KK Transform, Ellipsometry, Fit, …; special plots such as the Mueller grid excepted); Thin-Film MO samples ω logarithmically when its axis is logarithmic; the Ellipsometry comparison file is also overlaid as N, C, S; a note explains why points at the ends of the range are missing when a resolution is set</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -8937,6 +8940,9 @@ document.addEventListener("mousedown", e => { const dl = $b("pltDlg"); if(dl.sty
 
 function draw(cvEl, w, curves, exp, mask, ax, ylabel, yref){
   ax = pltAx(cvEl, ax);
+  let xlogD = !!(PLT[cvEl.id] && PLT[cvEl.id].logx);          // v207: 로그 가로축
+  if(xlogD && !(ax.x0 > 0)){ let mn = Infinity; for(let i = 0; i < w.length; i++) if(w[i] > 0 && w[i] < mn){ mn = w[i]; break; } if(isFinite(mn) && mn < ax.x1) ax = {...ax, x0:mn}; else xlogD = false; }
+  if(xlogD && !(ax.x1 > ax.x0)) xlogD = false;
   { const pf = PLT[cvEl.id]; if(pf && pf.fit){ const bx = pltBox([[w, curves.map(c => c.y)]], exp ? exp.pts : null), b = pltBox([[w, curves.map(c => c.y)]], exp ? exp.pts : null, pf.x || (bx.ok ? [bx.x0, bx.x1] : null));      // v148: 자동 범위
       if(b.ok){ ax = {...ax}; if(!pf.x){ ax.x0 = b.x0; ax.x1 = b.x1; } if(!pf.y && b.y1 > b.y0){ ax.y0 = b.y0; ax.y1 = b.y1; } } } }
   const wrap = cvEl.parentElement;
@@ -8951,7 +8957,8 @@ function draw(cvEl, w, curves, exp, mask, ax, ylabel, yref){
   const W=cvEl.width, H=cvEl.height, pw=W-M.l-M.r, ph=H-M.t-M.b;
   const yspan = ax.y1-ax.y0;
   const ydec = Math.min(4, Math.max(0, 2-Math.floor(Math.log10(yspan))));
-  const X=v=>M.l+(v-ax.x0)/(ax.x1-ax.x0)*pw, Y=v=>M.t+(ax.y1-v)/(ax.y1-ax.y0)*ph;
+  const LXd = xlogD ? Math.log(ax.x1/ax.x0) : 1;
+  const X = xlogD ? (v => M.l + Math.log(Math.max(v, 1e-300)/ax.x0)/LXd*pw) : (v=>M.l+(v-ax.x0)/(ax.x1-ax.x0)*pw), Y=v=>M.t+(ax.y1-v)/(ax.y1-ax.y0)*ph;
   ctx.clearRect(0,0,W,H);
   // mask region
   if(mask){ ctx.fillStyle="rgba(0,0,0,.07)";
@@ -8963,9 +8970,10 @@ function draw(cvEl, w, curves, exp, mask, ax, ylabel, yref){
   // grid + ticks
   ctx.font=`${F}px system-ui`; ctx.fillStyle="#555"; ctx.strokeStyle="#e6e9ed";
   ctx.lineWidth=1*PR; ctx.textAlign="center";
-  for(const t of ticks(ax.x0,ax.x1, CSSW<600?5:8)){ const x=X(t);
+  { let lastR = -1e9; for(const t of (xlogD ? pltLogTicks(ax.x0, ax.x1) : ticks(ax.x0,ax.x1, CSSW<600?5:8))){ const x=X(t);
     ctx.beginPath(); ctx.moveTo(x,M.t); ctx.lineTo(x,M.t+ph); ctx.stroke();
-    pltText(ctx, t, x, H-M.b+1.4*F); }
+    if(xlogD){ const lb = String(+t.toPrecision(3)), hw = pltMeasure(ctx, lb).width/2; if(x - hw < lastR + 0.4*F) continue; lastR = x + hw; pltText(ctx, lb, x, H-M.b+1.4*F); }
+    else pltText(ctx, t, x, H-M.b+1.4*F); } }
   ctx.textAlign="right";
   for(const t of ticks(ax.y0,ax.y1, CSSW<600?5:7)){ const y=Y(t);
     ctx.beginPath(); ctx.moveTo(M.l,y); ctx.lineTo(W-M.r,y); ctx.stroke();
@@ -8998,7 +9006,7 @@ function draw(cvEl, w, curves, exp, mask, ax, ylabel, yref){
   ctx.font=`${F}px system-ui`; ctx.textAlign="left";
   const lh = 1.4*F, lw = Math.max(...curves.map(c=>pltMeasure(ctx, c.label).width)) + 4.2*F;
   const [ldx, ldy] = pltLeg(cvEl, pw, ph), lx = M.l+1.0*F + ldx, lyTop = M.t+0.8*F + ldy;
-  cvEl._plt = {M, pw, ph, r:PR, x0:ax.x0, x1:ax.x1, y0:ax.y0, y1:ax.y1, leg:{x:lx-0.5*F, y:lyTop-0.4*F, w:lw, h:curves.length*lh + 0.6*F}};
+  cvEl._plt = {M, pw, ph, r:PR, x0:ax.x0, x1:ax.x1, y0:ax.y0, y1:ax.y1, logx: xlogD, canLogX: true, leg:{x:lx-0.5*F, y:lyTop-0.4*F, w:lw, h:curves.length*lh + 0.6*F}};
   ctx.fillStyle="rgba(255,255,255,0.88)";
   ctx.fillRect(lx-0.5*F, lyTop-0.4*F, lw, curves.length*lh + 0.6*F);
   ctx.strokeStyle="#ddd"; ctx.lineWidth=1*PR;
@@ -13161,7 +13169,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v206)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v207)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13364,6 +13372,9 @@ function kkMRender(){
 function kkMPlot(cv, curves, o){
   const pls = PLT[cv.id] || {}; if(pls.x) o = {...o, x0:pls.x[0], x1:pls.x[1]};
   else if(pls.fit){ const b = pltBox(curves.map(c => [c.x, [c.y]])); if(b.ok) o = {...o, x0:b.x0, x1:b.x1}; }      // v148
+  let xlog = !!pls.logx;          // v207: 로그 가로축 (drawR0Panel 과 같은 약속)
+  if(xlog && !(o.x0 > 0)){ let mn = Infinity; for(const c of curves) for(let i = 0; i < c.x.length; i++) if(c.x[i] > 0 && c.x[i] < mn) mn = c.x[i]; if(isFinite(mn) && mn < o.x1) o = {...o, x0:mn}; else xlog = false; }
+  if(xlog && !(o.x1 > o.x0)) xlog = false;
   const wrap = cv.parentElement, cssw = Math.max(240, wrap.clientWidth - 12), r = window.devicePixelRatio || 1;
   cv.style.width = cssw+"px"; cv.style.height = Math.round(cssw*ASPECT)+"px";
   cv.width = Math.round(cssw*r); cv.height = Math.round(cssw*ASPECT*r);
@@ -13390,12 +13401,13 @@ function kkMPlot(cv, curves, o){
   const yt = o.logy ? Array.from({length:y1-y0+1}, (_,k) => y0+k) : ticks(y0, y1, 5);
   let lw = 0; for(const t of yt) lw = Math.max(lw, pltMeasure(g, o.logy ? "1e"+t : fmt(t)).width);
   const M = {l: lw + 1.1*F + (o.ylab ? 1.7*F : 0), r: 0.9*F, t: 2.0*F, b: 3.2*F + (o.xlab ? 1.3*F : 0)};
-  pltRPad(g, M, W, F, o.x0, o.x1, ticks(o.x0, o.x1, 5).map(t => +t.toPrecision(6)));
-  const pw = W-M.l-M.r, ph = H-M.t-M.b;
-  const X = v => M.l + (v-o.x0)/(o.x1-o.x0)*pw, Y = v => M.t + (y1-v)/(y1-y0)*ph;
+  pltRPad(g, M, W, F, o.x0, o.x1, xlog ? [] : ticks(o.x0, o.x1, 5).map(t => +t.toPrecision(6)));
+  const pw = W-M.l-M.r, ph = H-M.t-M.b, LXk = xlog ? Math.log(o.x1/o.x0) : 1;
+  const X = xlog ? (v => M.l + Math.log(v/o.x0)/LXk*pw) : (v => M.l + (v-o.x0)/(o.x1-o.x0)*pw), Y = v => M.t + (y1-v)/(y1-y0)*ph;
   g.clearRect(0,0,W,H); g.strokeStyle = "#e6e9ed"; g.fillStyle = "#555"; g.lineWidth = r; g.textAlign = "center";
-  for(const t of ticks(o.x0, o.x1, 5)){ g.beginPath(); g.moveTo(X(t),M.t); g.lineTo(X(t),M.t+ph); g.stroke();
-    pltText(g, (+t.toPrecision(6)).toString(), X(t), H-M.b+1.3*F); }
+  { let lastR = -1e9; for(const t of (xlog ? pltLogTicks(o.x0, o.x1) : ticks(o.x0, o.x1, 5))){ g.beginPath(); g.moveTo(X(t),M.t); g.lineTo(X(t),M.t+ph); g.stroke();
+    const lb = xlog ? String(+t.toPrecision(3)) : (+t.toPrecision(6)).toString(); if(xlog){ const hw = pltMeasure(g, lb).width/2; if(X(t) - hw < lastR + 0.4*F) continue; lastR = X(t) + hw; }
+    pltText(g, lb, X(t), H-M.b+1.3*F); } }
   g.textAlign = "right";
   for(const t of yt){ g.beginPath(); g.moveTo(M.l,Y(t)); g.lineTo(W-M.r,Y(t)); g.stroke();
     pltText(g, o.logy ? "1e"+t : fmt(t), M.l-0.5*F, Y(t)+0.35*F); }
@@ -13423,7 +13435,7 @@ function kkMPlot(cv, curves, o){
   const n = curves.filter(c => c.label).length, fs = n > 8 ? 0.78 : 0.9, dy = (n > 8 ? 1.0 : 1.2)*F;
   g.font = `${fs*F}px system-ui`;
   const [ldx, ldy] = pltLeg(cv, pw, ph);
-  cv._plt = {M, pw, ph, r, x0:o.x0, x1:o.x1, y0: o.logy ? 10**y0 : y0, y1: o.logy ? 10**y1 : y1, logy: !!o.logy, leg: null};
+  cv._plt = {M, pw, ph, r, x0:o.x0, x1:o.x1, y0: o.logy ? 10**y0 : y0, y1: o.logy ? 10**y1 : y1, logy: !!o.logy, logx: xlog, canLogX: true, leg: null};
   if(n){ const nc = n > 8 ? 2 : 1, nr = n > 8 ? Math.ceil(n/2) : n, lw0 = Math.max(...curves.filter(c => c.label).map(c => pltTextW(g, c.label))) + 2.2*F;
     const bw = nc === 2 ? 6.2*F + lw0 : lw0, bx = (o.leg === "lt" ? M.l + 0.8*F : M.l + pw - (n > 8 ? 2*6.2*F : 7.5*F)) - 0.3*F + ldx;
     cv._plt.leg = pltLegBox(g, bx, M.t + 0.9*F - 0.95*F + ldy, bw + 0.3*F, nr*dy + 0.35*F); }
@@ -13454,11 +13466,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v206)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v207)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v206)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v207)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -15436,7 +15448,8 @@ function tfCompute(){
   GUARD_HITS = [];
   const p = tfParams(), N = p.N;
   const w = new Float64Array(N);
-  for(let i=0;i<N;i++) w[i] = p.w0 + (p.w1 - p.w0)*i/(N-1);
+  const LG = TF_CVS.every(id => PLT[id] && PLT[id].logx) && p.w0 > 0;          // v207: 네 그림이 모두 로그 가로축이면 표본도 로그 간격
+  for(let i=0;i<N;i++) w[i] = LG ? p.w0*Math.pow(p.w1/p.w0, i/(N-1)) : p.w0 + (p.w1 - p.w0)*i/(N-1);
   const K = ["R","R0","thK","etaK","xiK","s3K","PK","bthK","bs3K",
              "T","T0","Rs","Ts","thF","etaF","xiF","s3F","PF"];
   const y = {}; for(const k of K) y[k] = new Float64Array(N);
@@ -16068,7 +16081,8 @@ function tfComputeV(){
   GUARD_HITS = [];
   const p = tfParams(), N = p.N;
   const w = new Float64Array(N);
-  for(let i=0;i<N;i++) w[i] = p.w0 + (p.w1 - p.w0)*i/(N-1);
+  const LG = TF_CVS.every(id => PLT[id] && PLT[id].logx) && p.w0 > 0;          // v207: 네 그림이 모두 로그 가로축이면 표본도 로그 간격
+  for(let i=0;i<N;i++) w[i] = LG ? p.w0*Math.pow(p.w1/p.w0, i/(N-1)) : p.w0 + (p.w1 - p.w0)*i/(N-1);
   const K = ["Rpar","Rperp","R0","Tpar","Tperp","T0","Rs","Ts","rotR","chiR","PR","rotT","chiT","PT",
              "bRpar","bRperp","bR0","brot","bchi","eVre","eVim","eParRe","eParIm"];
   const y = {}; for(const k of K) y[k] = new Float64Array(N);
@@ -19437,7 +19451,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v206); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v207); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -19875,13 +19889,14 @@ function emNotes(){
   if(raw("emTh") !== "" && (th < 0 || th > 89.9)) note(`입사각 ${raw("emTh")}° → ${th < 0 ? 0 : 89.9}° 로 계산했다 (0 – 89.9°).`, `Angle of incidence ${raw("emTh")}° → ${th < 0 ? 0 : 89.9}° was used (0 – 89.9°).`);
   if(isFinite(xs) && isFinite(x0) && isFinite(x1) && (xs < Math.min(x0, x1) || xs > Math.max(x0, x1))) note(`「읽을 곳」 ${raw("emXs")} 이 범위 밖에 있다 (표의 값은 그 자리에서 계산한 것).`, `“Read at” ${raw("emXs")} lies outside the range (the table values are computed there).`);
   if(bw < 0) note(`분해능 ${raw("emBw")} → 0 으로 계산했다.`, `Resolution ${raw("emBw")} → 0 was used.`);
+  else if(bw > 0 && isFinite(x0) && isFinite(x1)) note(`분해능을 켰다 — 범위의 양 끝에서 약 ${+(0.5*bw).toPrecision(3)} (= 2a, a = 0.5 × 값) 안쪽의 점은 평균 구간이 범위 밖으로 나가 그려지지 않는다. 끝까지 보려면 범위를 그만큼 넓게 잡을 것.`, `Resolution is on — points within about ${+(0.5*bw).toPrecision(3)} (= 2a, a = 0.5 × value) of either end of the range are not drawn, because the averaging window leaves the range. Widen the range by that amount to see them.`);
   if(as < 0) note(`각 퍼짐 ${raw("emAs")}° → 0 으로 계산했다.`, `Angular spread ${raw("emAs")}° → 0 was used.`); else if(as > 20) note(`각 퍼짐 ${raw("emAs")}° 는 매우 크다 — 평균은 θ ± 2a (a = 0.415 × 값) 에 걸치므로 0 – 90° 밖으로 나가는 각이 생긴다. 값을 확인할 것.`, `An angular spread of ${raw("emAs")}° is very large — the average spans θ ± 2a (a = 0.415 × value), reaching angles outside 0 – 90°. Check the value.`);
   if(raw("emNp") !== "" && isFinite(np) && (np < 5 || np > 41 || Math.round(np) % 2 === 0)) note(`평균의 점 수 ${raw("emNp")} → ${Math.max(5, Math.min(41, Math.round(np) | 1))} 로 계산했다 (5 – 41 의 홀수).`, `Averaging points ${raw("emNp")} → ${Math.max(5, Math.min(41, Math.round(np) | 1))} was used (an odd number from 5 to 41).`);
   let e = $b("emNote"); if(!e && $b("emX0")){ const sec = $b("emX0").closest(".sec"); if(sec){ e = document.createElement("div"); e.id = "emNote"; e.className = "note"; e.style.color = "#b7791f"; sec.appendChild(e); } }
   if(e){ e.style.display = N0.length ? "" : "none"; e.innerHTML = N0.join("<br>"); } }
 // 견줄 파일: 무엇을 읽었는지, 그림의 범위와 겹치는지
 let EM_FMSG = "";
-function emFileInfo(){ const e = $b("emFInfo"); if(!e) return; const base = T("숫자 열 셋: 위에서 고른 단위의 x, Ψ (°), Δ (°). Ψ, Δ 그림에 파선으로 겹친다.", "Three numeric columns: x in the unit chosen above, Ψ (°), Δ (°). Overlaid as dashed lines on the Ψ and Δ plots.");
+function emFileInfo(){ const e = $b("emFInfo"); if(!e) return; const base = T("숫자 열 셋: 위에서 고른 단위의 x, Ψ (°), Δ (°). Ψ, Δ 그림에 파선으로 겹친다.", "Three numeric columns: x in the unit chosen above, Ψ (°), Δ (°). Overlaid as dashed lines on the Ψ and Δ plots.") + T(" 탈편광 평균을 쓰지 않을 때는 그 Ψ, Δ 로 셈한 N · C · S 도 셋째 그림에 겹친다 (Δ 는 지금 고른 규약의 값으로 읽는다).", " Without depolarisation averaging, N, C, S computed from those Ψ, Δ are also overlaid on the third plot (Δ is read in the convention currently chosen).");
   if(EM_FMSG){ e.innerHTML = base + `<br><span class="warn">${EM_FMSG}</span>`; return; }
   if(!EM_FILE){ e.textContent = base; return; }
   const R = EM_FILE.rows, xa = R[0][0], xb = R[R.length - 1][0]; let p0 = Infinity, p1 = -Infinity; for(const q of R){ if(q[1] < p0) p0 = q[1]; if(q[1] > p1) p1 = q[1]; }
@@ -19908,7 +19923,8 @@ function updateM(){
   const fx = F ? Float64Array.from(F.rows, q => q[0]) : null, over = (k, lab) => F ? [{x:fx, y:Float64Array.from(F.rows, q => q[k]), color:CF, dash:true, label:lab}] : [];
   mlPlot($b("cvEM1"), [{x, y:y.psi, color:CK, label:"Ψ"}, ...over(1, T("Ψ 파일", "Ψ file"))], {x0, x1, title:avg ? T(`Ψ (°) — 평균한 N 에서: cos 2Ψ = N (CompleteEASE),  θ = ${p.thDeg}°`, `Ψ (°) — from the averaged N: cos 2Ψ = N (CompleteEASE),  θ = ${p.thDeg}°`) : `Ψ (°),  ρ = r_pp/r_ss = tan Ψ · e^(iΔ),  θ = ${p.thDeg}°`, xlab:XL, ylab:"Ψ (°)"});
   mlPlot($b("cvEM2"), [{x, y:y.del, color:CK, label:"Δ"}, ...over(2, T("Δ 파일", "Δ file"))], {x0, x1, title:`Δ (°) — ${cvn}`, xlab:XL, ylab:"Δ (°)"});
-  mlPlot($b("cvEM3"), [{x, y:y.N, color:CK, label:"N"}, {x, y:y.C, color:CS, label:avg ? T("C (측정)", "C (measured)") : "C"}, {x, y:y.S, color:CP, label:avg ? T("S (측정)", "S (measured)") : "S"}, ...(avg ? [{x, y:y.Cb, color:CS, dash:true, label:T("C (CompleteEASE 표시)", "C (CompleteEASE display)")}, {x, y:y.Sb, color:CP, dash:true, label:T("S (CompleteEASE 표시)", "S (CompleteEASE display)")}] : [])],
+  const ncsF = F ? (() => { const d2r = Math.PI/180, f = fn => Float64Array.from(F.rows, q => fn(2*q[1]*d2r, q[2]*d2r)); return [{x:fx, y:f((a, d) => Math.cos(a)), color:CK, dash:true, lw:1.1, label:T("N 파일", "N file")}, {x:fx, y:f((a, d) => Math.sin(a)*Math.cos(d)), color:CS, dash:true, lw:1.1, label:T("C 파일", "C file")}, {x:fx, y:f((a, d) => Math.sin(a)*Math.sin(d)), color:CP, dash:true, lw:1.1, label:T("S 파일", "S file")}]; })() : [];
+  mlPlot($b("cvEM3"), [{x, y:y.N, color:CK, label:"N"}, {x, y:y.C, color:CS, label:avg ? T("C (측정)", "C (measured)") : "C"}, {x, y:y.S, color:CP, label:avg ? T("S (측정)", "S (measured)") : "S"}, ...(avg ? [] : ncsF), ...(avg ? [{x, y:y.Cb, color:CS, dash:true, label:T("C (CompleteEASE 표시)", "C (CompleteEASE display)")}, {x, y:y.Sb, color:CP, dash:true, label:T("S (CompleteEASE 표시)", "S (CompleteEASE display)")}] : [])],
     {x0, x1, title:avg ? T("N, C, S — 실선: 측정 (평균한 뮬러 원소 −m12, m33, m34; 길이 √(1 − D)),  파선: CompleteEASE 표시 (cos 2Ψ, sin 2Ψ cos Δ, sin 2Ψ sin Δ; 길이 1)", "N, C, S — solid: measured (averaged Mueller elements −m12, m33, m34; length √(1 − D)),  dashed: CompleteEASE display (cos 2Ψ, sin 2Ψ cos Δ, sin 2Ψ sin Δ; length 1)") : "N = cos 2Ψ,  C = sin 2Ψ cos Δ,  S = sin 2Ψ sin Δ", xlab:XL, ylab:"N, C, S", hl:[0]});
   $b("emP6").style.display = avg ? "" : "none";
   if(avg) mlPlot($b("cvEM6"), [{x, y:Float64Array.from(y.dep, v => 100*v), color:CK, label:"1 − N² − C² − S²"}, ...(mix ? [{x, y:Float64Array.from(y.pidx, v => 100*(1 - v*v)), color:CS, label:"1 − P_Δ²"}] : [])], {x0, x1, title:T("탈편광 (%):  1 − (N² + C² + S²)", "Depolarisation (%):  1 − (N² + C² + S²)"), xlab:XL, ylab:"%", hl:[0]});
@@ -19945,7 +19961,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v206)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v207)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20567,7 +20583,7 @@ function efDraw(){
 }
 function efCsv(){
   if(!EF) return; const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v206); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v207); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
