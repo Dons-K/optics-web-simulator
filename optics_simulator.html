@@ -323,7 +323,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v210</span>
+  <span class="ver" id="appVer">v211</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -934,15 +934,16 @@ document.documentElement.style.setProperty("--z", UIZ);
 <div class="app" id="pageB" style="display:none">
 <aside>
   <h1 data-en="Reflectivity Merge &amp;amp; Absolute Reflectance">반사율 병합 &amp; 절대반사율</h1>
-  <div class="sub" data-en="Stitches several measurement ranges (<span class=&quot;tx&quot;>1.6 \,\mathrm{K} / 4.5 \,\mathrm{K}</span> bolometer FIR, MIR …) together with level scale factors, then multiplies by the absolute reflectance <span class=&quot;tx&quot;>R_{\mathrm{Au}}(\omega)</span> of the gold reference mirror to obtain the absolute reflectance of LaSb.">여러 측정 영역(<span class="tx">1.6 \,\mathrm{K} / 4.5 \,\mathrm{K}</span> 볼로미터 FIR, MIR …)을
+  <div class="sub" data-en="Stitches several measurement ranges (<span class=&quot;tx&quot;>1.6 \,\mathrm{K} / 4.5 \,\mathrm{K}</span> bolometer FIR, MIR …) together with level scale factors, then multiplies by the absolute reflectance <span class=&quot;tx&quot;>R_{\mathrm{Au}}(\omega)</span> of the gold reference mirror to obtain the absolute reflectance of the sample.">여러 측정 영역(<span class="tx">1.6 \,\mathrm{K} / 4.5 \,\mathrm{K}</span> 볼로미터 FIR, MIR …)을
     레벨 배율로 이어 붙이고, 금 기준거울의 절대반사율 <span class="tx">R_{\mathrm{Au}}(\omega)</span>를 곱해
-    LaSb 절대반사율을 얻습니다.</div>
+    시료의 절대반사율을 얻습니다.</div>
 
   <div class="sec">
     <h2 data-en="Segments">세그먼트</h2>
     <div class="row"><label data-en="Add files">파일 추가</label>
       <input type="file" id="segFiles" multiple
              style="flex:1;font-size:11px;color:var(--dim)"></div>
+    <div class="note" id="segMsg" style="display:none"></div>
     <div class="note" data-en=".dpt, two-column text or Bruker OPUS files. Temperature and band are read from the file name and a usable range is proposed. <a class=&quot;fxl&quot; data-fx=&quot;fxn-B1&quot;>Details</a>">.<span class="tx">dpt \cdot  2</span>열 텍스트 · Bruker OPUS 파일. 파일명에서 온도·대역을 읽고 사용구간을 제안한다. <a class="fxl" data-fx="fxn-B1">자세히</a></div>
     <div class="row" style="margin-top:8px"><label data-en="Temperature">온도</label>
       <select id="tempSel"></select></div>
@@ -6037,6 +6038,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v208</td><td><b>결과 칸의 글이 사라지던 버그</b>: 결과 칸 (readout) 을 표로 다듬는 기능이, 쌍점이나 등호가 들어 있지만 표로 만들 것이 없는 글 (예: Fit 의 「데이터를 읽지 못했다 (열: x, Ψ, Δ …)」) 을 지워 버렸다 — Fit 탭에서 데이터 없이 단추를 누르면 아무 반응이 없어 보이던 까닭. 고침. Fit: 「모의 데이터 만들기」 가 x 범위가 비어 있으면 단위에 맞는 범위를 채우고 만듦 (처음 화면의 안내에도 적음); 소수점 쉼표 데이터, 0 – 90° 를 벗어난 Ψ, 쓸 수 없는 입사각 값을 알림; 「범위 안에 점이 없다」 에 데이터와 범위 칸의 숫자; 결과 없이 CSV 를 누르면 알림</td></tr>
 <tr><td>2026-12</td><td>v209</td><td>Model Screening: 쓸 수 없는 σ_DC, 「탈락 · 맞음 배수」, 온도를 말없이 바꿔 쓰던 것을 알림; 「흡수를 읽는 곳」 을 데이터 밖 (예: 99999 cm⁻¹) 에 두면 없는 자리의 「실측」 값을 표에 적던 것 → 데이터의 시작과 edge 사이가 아니면 edge 의 1/3 에서 읽고 알림. Grating: ω 범위의 시작이 끝보다 크면 끝을 시작의 두 배로 두어 범위 밖을 계산하다 「singular matrix」 로 실패하던 것 → 둘을 바꿔 계산하고 알림; 점 수 · 입사각 · 0 이하의 파수를 고쳐 쓸 때 알림</td></tr>
 <tr><td>2026-12</td><td>v210</td><td><b>Grating 버그</b>: 계산 점이 회절 차수가 막 열리는 파수 (수직 입사, Λ = 2 μm 이면 5000 · 10000 cm⁻¹ …) 에 정확히 놓이면 「singular matrix」 로 전체 계산이 실패하던 것 → 그 점만 파수를 상대 크기 10⁻⁷ 만큼 옮겨 계산하고 알림. <b>Spectra 버그</b>: 소수점이 쉼표인 텍스트 파일 (「400,00;0,90」) 을 y = 0 으로 읽던 것 → 쉼표를 소수점으로 읽고 알림. Spectra: 같은 ω 가 겹친 점은 평균; 데이터 · 통계 · x · y 구간의 시작이 끝보다 크면 바꿔 쓰고 알림 (종전: 통계가 말없이 사라지거나 「그릴 스펙트럼이 없다」); 통계 구간에 점이 없으면 알림; 공통 구간이 없을 때 어느 파일 때문인지; 같은 평균을 두 번 넣지 않음</td></tr>
+<tr><td>2026-12</td><td>v211</td><td>Reflectivity Merge 를 써 보고 — <b>버그</b>: 소수점이 쉼표인 파일을 R = 0 으로 읽던 것 (Spectra 와 같은 원인). 읽지 못한 파일 · 이미 있는 파일 · % 단위로 보이는 파일을 알림 (종전: 말없이 무시하거나 두 번 넣음). 대역 이름에 NIR · VIS · UV (종전: 1000 cm⁻¹ 를 넘으면 모두 MIR 이라 기준 세그먼트 목록에서 구별되지 않았다); 같은 대역이 둘이면 파일 이름을 붙임; 카드에 파일 이름. 겹침이 없는 두 구간을 「자동 레벨 정합」 하면 어느 둘인지, 빈 구간의 폭, 정해진 배율과 그 가정을 적음; 완성한 데이터에 빈 구간이 있으면 알림. 「사용 구간」 의 두 값이 뒤바뀌면 그 사이를 씀 (종전: 구간이 말없이 사라짐). 파일 없이 단추를 누르면 알림; 「저장」 · 「보내기」 는 완성하지 않았으면 스스로 완성. 금 거울의 빈 칸 · 0 이하 값은 기본값으로 계산하고 알림 (종전: 숫자가 아닌 값이 화면에 나옴). 그림 제목과 저장 머리말의 「LaSb」 를 뺌 (머리말에 구간 파일과 배율을 적음)</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7665,6 +7667,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v208</td><td><b>Bug: text vanishing from result boxes.</b> The routine that tidies result boxes into tables erased any text that contained a colon or an equals sign but nothing to tabulate (e.g. Fit's “No data could be read (columns: x, Ψ, Δ …)”) — which is why pressing a button in the Fit tab without data seemed to do nothing. Fixed. Fit: “Make simulated data” fills a range suited to the unit when the x range is blank (also stated in the opening hint); notices for decimal-comma data, Ψ outside 0 – 90° and unusable angle values; “no points inside the range” now gives the data span and the range boxes; pressing CSV without a result says so</td></tr>
 <tr><td>2026-12</td><td>v209</td><td>Model Screening: silent replacement of an unusable σ_DC, of the “rejected” and “consistent” factors and of temperatures is now reported; putting “where absorption is read” outside the data (e.g. 99999 cm⁻¹) used to list a “measured” value at a point that does not exist → unless it lies between the start of the data and the edge, one third of the edge is used and a notice says so. Grating: with the start of the ω range above the end, the end was set to twice the start, so the calculation ran outside the intended range and failed with “singular matrix” → the two are swapped with a notice; notices when the point count, the angle or non-positive wavenumbers are corrected</td></tr>
 <tr><td>2026-12</td><td>v210</td><td><b>Grating bug</b>: a point lying exactly on the wavenumber where a diffraction order opens (5000, 10000 cm⁻¹ … at normal incidence with Λ = 2 μm) made the whole calculation fail with “singular matrix” → only that point is computed with the wavenumber shifted by a relative 10⁻⁷, with a notice. <b>Spectra bug</b>: text files with decimal commas (“400,00;0,90”) were read as y = 0 → commas are read as decimal points, with a notice. Spectra: points with a repeated ω are averaged; a data, statistics, x or y range whose start exceeds its end is swapped with a notice (before: the statistics vanished silently, or “nothing to draw”); notice when the statistics range contains no points; which files cause “no common range”; the same average is not added twice</td></tr>
+<tr><td>2026-12</td><td>v211</td><td>After using Reflectivity Merge — <b>bug</b>: files with decimal commas were read as R = 0 (same cause as in Spectra). Notices for unreadable files, files already in the list and files that look like % (before: ignored silently or added twice). Band names now include NIR, VIS, UV (before: everything above 1000 cm⁻¹ was MIR and could not be told apart in the anchor list); the file name is appended when two segments share a band; file name on each card. Auto level matching across a gap now says which two segments, the width of the gap, the resulting scale and its assumption; a gap in the finalized data is reported. Reversed usable-range values use the interval between them (before: the segment vanished silently). Buttons pressed without files give a notice; Save and Send finalize by themselves if needed. Blank or non-positive gold-mirror inputs fall back to defaults with a notice (before: not-a-number values on screen). “LaSb” removed from the plot title and file header (the header lists the segment files and scales)</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -10933,11 +10936,16 @@ function rhoAu(T, mode, RRR){
   if(mode==="rrr") v += 2.249/Math.max(1.0001, RRR);   // ρ_i(300K)/RRR
   return v;
 }
+// v211: 빈 칸이나 0 이하의 값은 기본값으로 계산하고 무엇을 바꿨는지 돌려준다 (종전: NaN 이 화면에 나왔다)
+function auPar(){
+  const fix = [], get = (id, def, ok, nm) => { const v = numB(id); if(ok(v)) return v; fix.push(`${nm} → ${def}`); return def; };
+  return {wp:get("auWp", 8.45, v => v > 0, "ħωp"), tau:get("auTau", 14, v => v > 0, "τ"), eps:get("auEps", 1, v => isFinite(v), "ε∞"), rrr:get("auRRR", 2.2, v => v > 1, "RRR"), fix};
+}
 function goldR(wArr, T){
-  const wp = numB("auWp")*EV2CM, g300 = TAU2G/Math.max(0.1, numB("auTau"));
-  const eps = numB("auEps");
+  const P = auPar(), wp = P.wp*EV2CM, g300 = TAU2G/Math.max(0.1, P.tau);
+  const eps = P.eps;
   const mode = $b("rhoRRR").classList.contains("on") ? "rrr" : "tot";
-  const RRR = numB("auRRR");
+  const RRR = P.rrr; T = isFinite(T) && T >= 0 ? T : 300;
   const r300 = rhoAu(300, mode, RRR), rT = rhoAu(T, mode, RRR);
   const g = g300 * rT / r300;
   const out = new Float64Array(wArr.length);
@@ -10954,7 +10962,8 @@ function goldR(wArr, T){
 
 // ---------- file parsing: .dpt (tab or comma, CRLF) and 2-column text ------
 function parseDPT(txt, name){
-  const w=[], r=[];
+  const w=[], r=[]; let decc = false;
+  if(/\d,\d/.test(txt) && !/\d\.\d/.test(txt) && /\d[ \t;]+[-+]?\d/.test(txt)){ txt = txt.replace(/(\d),(?=\d)/g, "$1."); decc = true; }   // v211: 소수점 쉼표 (Spectra 와 같은 규칙)
   for(const line of txt.split(/\r?\n/)){
     const s=line.trim();
     if(!s || s.startsWith("#") || s.startsWith("//")) continue;
@@ -10969,13 +10978,20 @@ function parseDPT(txt, name){
   const m = name.match(/(?<![\d.])(\d{1,3}(?:\.\d+)?)\s*_?\s*[kK](?![a-zA-Z])/);
   if(m) T = parseFloat(m[1]);
   const wmaxF = W[W.length-1];
-  const band = (/MIR/i.test(name) || wmaxF > 1000) ? "MIR"
+  // v211: 이름에 NIR · VIS · UV 가 있으면 그것을, 이름에 대역이 없고 데이터가 4000 cm⁻¹ 위에서 시작하면 범위로 정한다 (종전: 1000 cm⁻¹ 를 넘으면 모두 MIR)
+  const nmB = (name.match(/(?<![A-Za-z])(FIR|MIR|NIR|VIS|UV)(?![A-Za-z])/i) || [])[1];
+  const band = nmB && !/^(FIR|MIR)$/i.test(nmB) ? nmB.toUpperCase()
+             : !nmB && W.length && W[0] >= 9000 ? "VIS" : !nmB && W.length && W[0] >= 4000 ? "NIR"
+             : (/MIR/i.test(name) || wmaxF > 1000) ? "MIR"
              : (wmaxF > 200) ? "FIR" : "FIR-lo";
   // usable window: files start at 0 cm⁻¹ with out-of-band noise, so detect the
   // first/last stretch where R is physical AND point-to-point scatter is small
   const [wmin, wmax] = autoEdges(W, R);
-  return {name, T, band, w:W, r:R, scale:1, wmin, wmax, on:true};
+  return {name, T, band, w:W, r:R, scale:1, wmin, wmax, on:true, decc};
 }
+// v211: 같은 대역 이름이 둘 이상 켜져 있으면 파일 이름을 붙여 구별한다
+function segLab(s, act){ return (act || activeSegs()).filter(q => q.band === s.band).length > 1 ? `${s.band} (${s.name.replace(/\.[^.]*$/, "").slice(-18)})` : s.band; }
+function segMsg(L){ const e = $b("segMsg"); if(!e) return; e.style.display = L.length ? "" : "none"; e.innerHTML = L.map(t => `<span class="warn">⚠ ${t}</span>`).join("<br>"); }
 
 function autoEdges(W, R, win=12, k=6.0){
   const n=W.length; if(n<3*win) return [W[0], W[n-1]];
@@ -10991,10 +11007,17 @@ function autoEdges(W, R, win=12, k=6.0){
 }
 
 $b("segFiles").onchange = async ev=>{
+  const M = [], esc = t => String(t).replace(/[&<>]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;"}[c]));
   for(const f of ev.target.files){
-    const s = parseDPT(await fileAsText(f), f.name);       // OPUS 파일이면 비 스펙트럼을 2열 텍스트로 바꿔 넘긴다
-    if(s.w.length) SEGS.push(s);
+    const s = parseDPT(await fileAsText(f), f.name), nm = esc(f.name);       // OPUS 파일이면 비 스펙트럼을 2열 텍스트로 바꿔 넘긴다
+    if(s.w.length < 2){ M.push(T(`「${nm}」 에서 숫자 두 열을 읽지 못했다 — 넣지 않았다.`, `No two numeric columns could be read from "${nm}" — not added.`)); continue; }
+    if(SEGS.some(q => q.name === s.name && q.w.length === s.w.length && q.w[0] === s.w[0] && q.r[0] === s.r[0] && q.r[q.r.length - 1] === s.r[s.r.length - 1])){ M.push(T(`「${nm}」 은 이미 목록에 있다 — 다시 넣지 않았다.`, `"${nm}" is already in the list — not added again.`)); continue; }
+    if(s.decc) M.push(T(`「${nm}」: 숫자의 쉼표를 소수점으로 읽었다.`, `"${nm}": commas inside numbers were read as decimal points.`));
+    { const q = s.r.filter(isFinite).sort((a, b) => a - b), med = q.length ? q[q.length >> 1] : NaN;
+      if(med > 1.5) M.push(T(`「${nm}」: R 의 중앙값이 ${+med.toPrecision(3)} 이다 — 반사율이 % 단위로 저장된 파일이면 이 구간의 배율을 0.01 로 둔다 (「사용 구간」 의 자동 제안도 R &lt; 1.5 를 가정하므로 손으로 고친다).`, `"${nm}": the median of R is ${+med.toPrecision(3)} — if the reflectance was saved in %, set this segment's scale to 0.01 (the proposed usable range also assumes R &lt; 1.5, so correct it by hand).`)); }
+    SEGS.push(s);
   }
+  segMsg(M); window.__lvlWarn = (window.__lvlWarn || []).filter(w => typeof w !== "string");
   SEGS.sort((a,b)=>(a.T??0)-(b.T??0) || a.wmin-b.wmin);
   buildTempUI(); buildSegUI(); updateB();
 };
@@ -11003,7 +11026,7 @@ $b("segFiles").onchange = async ev=>{
 function temps(){ return [...new Set(SEGS.map(s=>s.T).filter(t=>t!==null))].sort((a,b)=>a-b); }
 function curT(){ const v=parseFloat($b("tempSel").value); return isFinite(v)?v:null; }
 // 금 기준거울 온도: 「온도 자동」이 켜져 있고 세그먼트 온도가 있으면 그 온도, 아니면 입력칸 값.
-function goldT(){ const t=curT(); return ($b("auAutoT").checked && t!==null) ? t : numB("auT"); }
+function goldT(){ const t=curT(), v = ($b("auAutoT").checked && t!==null) ? t : numB("auT"); return isFinite(v) && v >= 0 ? v : 300; }
 // 완성 결과가 지금 설정과 같은지 판정하는 서명
 function mergeSig(){
   return JSON.stringify([activeSegs().map(s=>[s.name,s.scale,s.wmin,s.wmax]), goldT(), $b("auOn").checked,
@@ -11047,6 +11070,7 @@ function buildSegUI(){
       <div class="row"><label>${T("사용 구간","Usable range")}</label>
         <input type="number" data-i="${i}" data-k="wmin" value="${s.wmin}" step="5">
         <input type="number" data-i="${i}" data-k="wmax" value="${s.wmax}" step="5"></div>
+      <div class="wc-out" style="word-break:break-all">${String(s.name).replace(/[&<>]/g, "")}</div>
       <div class="wc-out">${T("파일","File")} ${s.w[0].toFixed(0)}–${s.w[s.w.length-1].toFixed(0)} cm⁻¹,
         Δω=${((s.w[s.w.length-1]-s.w[0])/(s.w.length-1)).toFixed(3)}
         <span id="segViol${i}"></span>
@@ -11072,9 +11096,9 @@ function buildSegUI(){
 
 // trimmed view of a segment
 function trimmed(s){
-  const w=[], r=[];
+  const w=[], r=[], lo = Math.min(s.wmin, s.wmax), hi = Math.max(s.wmin, s.wmax);     // v211: 두 칸이 뒤바뀌어도 그 사이를 쓴다
   for(let i=0;i<s.w.length;i++)
-    if(s.w[i]>=s.wmin && s.w[i]<=s.wmax){ w.push(s.w[i]); r.push(s.r[i]*s.scale); }
+    if(s.w[i]>=lo && s.w[i]<=hi){ w.push(s.w[i]); r.push(s.r[i]*s.scale); }
   return {w,r};
 }
 function segAt(s,x){
@@ -11088,7 +11112,8 @@ function segAt(s,x){
 
 // ---------- auto level ----------
 $b("autoLevel").onclick = ()=>{
-  const act=activeSegs(); if(act.length<2) return;
+  const act=activeSegs().filter(s => trimmed(s).w.length);
+  if(act.length<2){ window.__lvlWarn = [T(act.length ? "켜진 구간이 하나뿐이라 맞출 것이 없다." : "구간 파일을 먼저 넣는다.", act.length ? "Only one segment is switched on — nothing to match." : "Add segment files first.")]; updateB(); return; }
   const sel=+$b("anchorSel").value;
   let anchor = act.findIndex(s=>s===SEGS[sel]);
   if(anchor<0) anchor=0;
@@ -11110,7 +11135,7 @@ $b("autoLevel").onclick = ()=>{
     const tgtEdge=(b.w[0]>a.w[0]) ? b.w[0] : b.w[b.w.length-1];
     const p=segAt(ref,refEdge), q=segAt(tgt,tgtEdge)/tgt.scale;
     if(isFinite(p)&&isFinite(q)&&q>1e-9) tgt.scale=p/q;
-    if(!edgeMode) warn.push({band:tgt.band, ov:hi-lo});
+    if(!edgeMode || hi < lo) warn.push({band:tgt.band, ov:hi-lo, a:segLab(ref, act), b:segLab(tgt, act), sc:tgt.scale});
   };
   // 기준 세그먼트는 c = 1 (Formulas §15). 같은 입력이면 이전 배율과 무관하게 같은 결과가 나온다.
   act.forEach(s=>{ s.scale = 1; });
@@ -11154,7 +11179,8 @@ function finalize(){
   MERGED={w:W, r:R, rau:au.R, rabs, T, cuts, useAu, sig:mergeSig()};
   return MERGED;
 }
-$b("finalizeBtn").onclick = ()=>{ finalize(); updateB(); };
+function mrgNeed(){ window.__lvlWarn = [T(SEGS.length ? "켜진 구간 가운데 「사용 구간」 안에 점이 둘 이상인 것이 없다." : "구간 파일을 먼저 넣는다.", SEGS.length ? "No switched-on segment has two or more points inside its usable range." : "Add segment files first.")]; updateB(); }   // v211
+$b("finalizeBtn").onclick = ()=>{ if(!finalize()){ MERGED = null; mrgNeed(); return; } updateB(); };
 
 // ---------- rendering ----------
 function updateB(){
@@ -11165,7 +11191,7 @@ function updateB(){
   const segSeries=act.map((s,i)=>{
     const t=trimmed(s);
     return {pts:t.w.map((x,k)=>[x,t.r[k]]), radius:1.2, color:cols[i%6],
-            label:`${s.band} ×${s.scale.toFixed(4)}`};
+            label:`${segLab(s, act)} ×${s.scale.toFixed(4)}`};
   });
   const dummy=new Float64Array([ax.x0,ax.x1]);
   $b("bHint").style.display = segSeries.length ? "none" : ""; $b("wrapSeg").style.display = segSeries.length ? "" : "none"; $b("wrapAbs").style.display = segSeries.length ? "" : "none";          // v196
@@ -11216,7 +11242,7 @@ function updateB(){
        color:"#999999", label:T("병합(배율만)","merged (scale only)")},
       {pts:Array.from(MERGED.w).map((x,i)=>[x,MERGED.rabs[i]]), radius:1.2,
        color:"#111111", label:MERGED.useAu?T("절대 R","absolute R"):T("= 병합","= merged")}],
-      ax.x0, ax.x1, T(`LaSb 절대반사율 (${MERGED.T} K)`, `LaSb absolute reflectance (${MERGED.T} K)`), ax.y1, ax.y0);
+      ax.x0, ax.x1, T(`절대반사율 (${MERGED.T} K)`, `Absolute reflectance (${MERGED.T} K)`), ax.y1, ax.y0);
     let nv=0, rmx=-1, wmx=0;
     for(let i=0;i<MERGED.rabs.length;i++){
       if(MERGED.rabs[i]>1) nv++;
@@ -11226,21 +11252,24 @@ function updateB(){
          + `${MERGED.w[0].toFixed(1)}–`
          + `${MERGED.w[MERGED.w.length-1].toFixed(1)} cm⁻¹`
          + (MERGED.cuts.length ? T(` · 연결점 `, ` · joins at `) + `${MERGED.cuts.map(c=>c.toFixed(0)).join(", ")} cm⁻¹` : "")
+         + (() => { let g = 0, at = 0, md = []; for(let i = 1; i < MERGED.w.length; i++) md.push(MERGED.w[i] - MERGED.w[i-1]); const m = md.slice().sort((a, b) => a - b)[md.length >> 1] || 0; md.forEach((d, i) => { if(d > g){ g = d; at = i; } });
+              return g > 20*m && g > 50 ? T(` · <b class="warn">${MERGED.w[at].toFixed(0)} – ${MERGED.w[at+1].toFixed(0)} cm⁻¹ 에는 데이터가 없다 (빈 구간)</b>`, ` · <b class="warn">no data between ${MERGED.w[at].toFixed(0)} and ${MERGED.w[at+1].toFixed(0)} cm⁻¹ (gap)</b>`) : ""; })()
          + T(` · 최대 R=`, ` · max R=`) + `${rmx.toFixed(4)} (ω = ${wmx.toFixed(0)} cm⁻¹)`
          + (nv ? T(` · <b class="warn">R&gt;1 ${nv}점</b>`, ` · <b class="warn">R&gt;1 at ${nv} points</b>`) : ` · <b class="ok">R≤1 ok</b>`);
     if(MERGED.sig !== mergeSig())
       stat += T(` · <b class="warn">⚠ 완성 이후 설정이 바뀌었다 — 아래 그래프는 완성 당시 값이다. 다시 「완성」을 누를 것 (내보내기·보내기는 자동으로 다시 완성한다).</b>`,
                 ` · <b class="warn">⚠ Settings changed after finalizing — the plot below shows the values at the time of finalizing. Press “Finalize” again (Save and Send finalize again automatically).</b>`);
   }
-  $b("auOut").textContent =
-    `ωp = ${au.wp.toFixed(0)} cm⁻¹ (${numB("auWp")} eV)\n`+
+  $b("auOut").textContent = (auPar().fix.length || !(numB("auT") >= 0) && !($b("auAutoT").checked && curT() !== null) ? T("⚠ 쓸 수 없는 값을 바꿔 계산했다: ", "⚠ unusable values replaced: ") + [...auPar().fix, ...(!(numB("auT") >= 0) && !($b("auAutoT").checked && curT() !== null) ? ["T → 300 K"] : [])].join(", ") + "\n" : "") +
+    `ωp = ${au.wp.toFixed(0)} cm⁻¹ (${auPar().wp} eV)\n`+
     `γ(300K) = ${au.g300.toFixed(1)} → γ(${Tg}K) = ${au.gamma.toFixed(3)} cm⁻¹\n`+
     `ρ(300K)=${au.r300.toFixed(3)}, ρ(T)=${au.rT.toFixed(4)} μΩ·cm\n`+
     T(`R_Au 평탄값 ≈ `, `R_Au plateau ≈ `) + `${(1-2*au.gamma/au.wp).toFixed(5)}`;
   const warn=(window.__lvlWarn||[]).map(w => typeof w === "string" ? w
-              : `${w.band}: ${T("겹침","overlap")} ${w.ov.toFixed(0)} cm⁻¹`);
+              : w.ov < 0 ? T(`${w.a} 와 ${w.b} 사이에 겹침이 없다 (빈 구간 ${(-w.ov).toFixed(0)} cm⁻¹) — 두 끝값이 같다고 놓고 배율 ×${w.sc.toFixed(4)} 을 정했다. 빈 구간에서 R 이 변하면 이 배율은 틀린다: 배율을 손으로 정하거나 1 로 되돌린다`, `no overlap between ${w.a} and ${w.b} (gap of ${(-w.ov).toFixed(0)} cm⁻¹) — the scale ×${w.sc.toFixed(4)} assumes the two end values are equal. If R changes across the gap this scale is wrong: set it by hand or return it to 1`)
+              : `${w.a || w.band} – ${w.b || ""}: ${T("겹침","overlap")} ${w.ov.toFixed(0)} cm⁻¹ (${T("최소폭", "minimum")} ${numB("ovMin")}) — ${T("끝값의 비로 맞췄다", "matched by the ratio of the end values")}`);
   // per-card badges
-  activeSegs().forEach(s=>{
+  SEGS.filter(s => s.on && (curT() === null || s.T === curT())).forEach(s=>{
     const el=$b("segViol"+SEGS.indexOf(s)); if(!el) return;
     const t=trimmed(s), au=goldR(Float64Array.from(t.w), goldT());
     let n1=0, rmax=-1;
@@ -11248,18 +11277,19 @@ function updateB(){
       const v = $b("auOn").checked ? t.r[i]*au.R[i] : t.r[i];
       if(v>1) n1++; if(v>rmax) rmax=v;
     }
-    el.innerHTML = n1
+    el.innerHTML = !t.w.length ? ` <span class="warn">${T("사용 구간 안에 점이 없다 — 이 구간은 빠진다", "no points inside the usable range — this segment is left out")}</span>`
+      : (s.wmin > s.wmax ? ` <span class="warn">${T("사용 구간의 두 값이 뒤바뀌었다 — 그 사이를 썼다", "the two usable-range values are reversed — the interval between them is used")}</span>` : "") + (n1
       ? ` <span class="warn">R&gt;1 ${n1}${T("점"," pts")}, max ${rmax.toFixed(4)}</span>`
-      : ` <span class="ok">R≤1 ok</span>`;
+      : ` <span class="ok">R≤1 ok</span>`);
   });
 
   $b("bReadout").innerHTML = liveMsg + `<br><span class="chip">${stat}</span>`
-    + (warn.length?`<br><span class="chip warn">${T("겹침 부족","Insufficient overlap")}: ${warn.join(", ")}</span>`:"")
+    + (warn.length?`<br><span class="chip warn">${warn.some(w => /겹침|overlap/.test(w)) ? T("겹침 부족","Insufficient overlap") + ": " : ""}${warn.join("; ")}</span>`:"")
     + `<br><span class="chip g">${T("γ만 온도 스케일(n 고정)","only γ scaled with temperature (n fixed)")} · Olmon PRB 86, 235147 (2012)`
     + ` + Matula JPCRD 8, 1147 (1979) Table 5</span>`;
 
   const sel=$b("anchorSel"), prev=sel.value;
-  sel.innerHTML=act.map(s=>`<option value="${SEGS.indexOf(s)}">${s.band} ${s.T??""}K</option>`).join("");
+  sel.innerHTML=act.map(s=>`<option value="${SEGS.indexOf(s)}">${segLab(s, act)} ${s.T??""}K</option>`).join("");
   if([...sel.options].some(o=>o.value===prev)) sel.value=prev;
 }
 
@@ -11286,11 +11316,11 @@ linkPair("auWpS","auWp"); linkPair("auTauS","auTau");
 linkPair("auTS","auT");   linkPair("auRRRS","auRRR");
 
 $b("bExport").onclick=()=>{
-  if(!MERGED) return;
+  if(!MERGED && !finalize()){ mrgNeed(); return; }             // v211: 완성하지 않았으면 여기서 완성한다 (종전: 아무 일도 일어나지 않았다)
   if(MERGED.sig !== mergeSig()){                              // 지금 설정과 다르면 다시 완성한 뒤 내보낸다
     if(!finalize()){ MERGED = null; updateB(); return; }       // 다시 완성할 수 없으면(켜진 세그먼트 없음) 옛 결과를 내보내지 않는다
     updateB(); }
-  const L=[`# LaSb absolute reflectivity, T = ${MERGED.T} K`,
+  const L=[`# optics_simulator Reflectivity Merge: absolute reflectivity, T = ${MERGED.T} K; segments: ${activeSegs().map(s => s.name + " x" + s.scale.toFixed(4)).join(", ")}`,
            `# gold: hbar*wp=${numB("auWp")} eV, tau300=${numB("auTau")} fs, ` +
            `eps_inf(Au)=${numB("auEps")}, T_gold=${MERGED.T} K, ` +
            `mode=${$b("rhoRRR").classList.contains("on")?"intrinsic+RRR="+numB("auRRR")+" (RRR = rho_i(300K)/rho_0)":"Matula total"}`,
@@ -11303,7 +11333,7 @@ $b("bExport").onclick=()=>{
   a.download=`LaSb_R_absolute_${MERGED.T}K.dat`; a.click(); URL.revokeObjectURL(a.href);
 };
 $b("bToMain").onclick=()=>{
-  if(!MERGED) return;
+  if(!MERGED && !finalize()){ mrgNeed(); return; }
   if(MERGED.sig !== mergeSig()){
     if(!finalize()){ MERGED = null; updateB(); return; }
     updateB(); }
@@ -13177,7 +13207,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v210)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v211)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13474,11 +13504,11 @@ function kkMRun(){
     const base = numB("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v210)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v211)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numB("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v210)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numB("kkSex")} up to wG = ${numB("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v211)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19503,7 +19533,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v210); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v211); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20013,7 +20043,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v210)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v211)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20646,7 +20676,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v210); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v211); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
