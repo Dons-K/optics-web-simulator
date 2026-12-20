@@ -329,7 +329,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v224</span>
+  <span class="ver" id="appVer">v225</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1411,6 +1411,7 @@ document.documentElement.style.setProperty("--z", UIZ);
   </div>
 </aside>
 <main>
+  <div id="msTopBar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="msRunTop" data-en="▶ Run" style="font-weight:600;padding:6px 16px">▶ 실행</button><span id="msProgTop" style="font-size:12px;color:var(--dim)"></span></div>
   <div class="readout" id="msOut"></div>
   <div id="mswrap">
     <div class="r0panel"><canvas id="cvMS1"></canvas></div>
@@ -6061,6 +6062,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v222</td><td>Model Screening (대기 목록의 E4): 판정 표 아래에 전체 Drude 무게의 줄 — 반사율이 가장 잘 맞는 닻을 건 두 성분의 √(Σω<sub>p</sub>²); 새 칸 「시험할 전체 Drude ω<sub>p</sub>」 에 값 (여섯 개까지) 을 넣으면 무게를 그 값에 묶은 맞춤의 rms · edge 아래 rms · 모형의 R 최소를 자유 맞춤과 견줌</td></tr>
 <tr><td>2026-12</td><td>v223</td><td>Model Screening (대기 목록의 E5): 판정 표 아래에 직류에 묶지 않은 맞춤 (좁은 Drude + 넓은 Drude) 의 줄 — 좁은 성분의 σ · γ · ω<sub>p</sub> 와 광학 비저항 ρ = Zγ/ω<sub>p</sub>² 를 수송의 ρ<sub>xx</sub>(0) 과 견줌 (둘째 온도가 있으면 그것도); 세 배 넘게 다르면 가능한 까닭 셋을 적음</td></tr>
 <tr><td>2026-12</td><td>v224</td><td>Model Screening 의 결과를 읽기 쉽게 다시 짬 (계산과 글의 내용은 그대로): 맨 위에 「한눈에 보기」 한 줄 (어느 가설이 탈락 · 필요 · 맞음) 과, 반사율의 수준이 수송과 맞지 않을 때의 주의; 판정 표는 가설마다 쉬운 말의 한 줄 이유를 먼저 보이고 수는 「근거가 되는 수 보기」 로 펼침; 표 아래의 줄들은 제목과 한 줄 요지를 단 접이식 (수준이 맞는가 · 전체 Drude 무게 · ρ<sub>xy</sub> 만 믿는다면 · 정공이 다수라면 · 한 점만 맞추는 해 · 범위 끝에 걸린 값 · 맞춤값 모음 · 판정의 약속); 「모두 펼치기 · 접기」 단추</td></tr>
+<tr><td>2026-12</td><td>v225</td><td>Model Screening: 「▶ 실행」 단추를 결과 칸 위에도 둠 (종전: 왼쪽 칸을 맨 아래까지 내려야 단추가 보였다); 진행 상황과 입력에 대한 알림 (온도가 다른 자료, 바꿔 쓴 값) 도 그 아래에</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7703,6 +7705,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v222</td><td>Model Screening (queue item E4): a line on the total Drude weight below the verdict table — √(Σω<sub>p</sub>²) of the anchored two-component fit that matches the reflectance best; values (up to six) entered in the new field “Total Drude ω<sub>p</sub> to test” give fits with the weight fixed there, with rms, rms below the edge and the model R minimum compared with the free fit</td></tr>
 <tr><td>2026-12</td><td>v223</td><td>Model Screening (queue item E5): below the verdict table, a fit not tied to dc (narrow + broad Drude) — σ, γ, ω<sub>p</sub> of the narrow component and the optical resistivity ρ = Zγ/ω<sub>p</sub>² compared with ρ<sub>xx</sub>(0) from transport (also for the second temperature when present); when they differ by more than a factor of three, the three possible reasons are listed</td></tr>
 <tr><td>2026-12</td><td>v224</td><td>The Model Screening result is rearranged for readability (calculations and wording unchanged): an “At a glance” line on top (which hypotheses are ruled out, required or fit) with a caution when the level of the reflectance disagrees with the transport; the verdict table shows a plain one-line reason per hypothesis first, with the numbers under “Show the numbers”; the lines below the table become titled collapsible sections with a one-line gist (level agreement, total Drude weight, trusting ρ<sub>xy</sub> alone, hole majority, one-point solution, values at range limits, collected fit values, conventions); “Expand all / Collapse all” buttons</td></tr>
+<tr><td>2026-12</td><td>v225</td><td>Model Screening: a “▶ Run” button above the result as well (before: the button was only at the very bottom of the left panel); progress and the notices about the inputs (data at different temperatures, replaced values) appear below it</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13268,7 +13271,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v224)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v225)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13565,11 +13568,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v224)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v225)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v224)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v225)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19242,6 +19245,7 @@ function msData(){
     if(raw("msK2") !== "" && !(msNum("msK2") > 1)) note(`「맞음 배수」 ${raw("msK2")} 은 1 보다 커야 한다 — 1.5 를 썼다.`, `The “consistent” factor ${raw("msK2")} must exceed 1 — 1.5 was used.`);
     if(rs !== "file" && ts === "emb") note(`내장 반사율은 ${rs} K, 내장 수송은 10 K 의 것이다 — 닻 σ_DC = 1/ρ_xx(0) 은 10 K 의 값인데 edge 아래의 1 − R 은 ${rs} K 의 것과 견준다. 같은 닻을 쓰는 것은 가정이다 (1 − R 은 온도에 따라 달라진다). 수송과 같은 온도의 반사율 파일이 있으면 「반사율」 을 「파일」 로 바꿔 넣는다.`, `The built-in reflectance is at ${rs} K and the built-in transport at 10 K — the anchor σ_DC = 1/ρ_xx(0) is a 10 K value, while 1 − R below the edge is compared with ${rs} K data. Using the same anchor is an assumption (1 − R depends on temperature). If a reflectance file at the transport temperature is available, switch “Reflectance” to “File”.`);
     for(const id of ["msT1", "msT2"]) if(raw(id) !== "" && !(msNum(id) > 0)) note(`온도 ${raw(id)} K 는 0 보다 커야 한다 — 온도 대조는 건너뛴다.`, `Temperature ${raw(id)} K must be positive — the temperature comparison is skipped.`);
+    if(!$b("msNote") && $b("msTopBar")){ const q = document.createElement("div"); q.id = "msNote"; q.className = "note"; q.style.color = "#b7791f"; q.style.margin = "0 0 8px"; $b("msTopBar").after(q); }   // v225: 알림은 위의 실행 단추 아래에
     let e = $b("msNote"); if(!e && $b("msRunBtn")){ e = document.createElement("div"); e.id = "msNote"; e.className = "note"; e.style.color = "#b7791f"; const host = $b("msRunBtn").closest(".row") || $b("msRunBtn").parentElement; host.after(e); }
     if(e){ e.style.display = N0.length ? "" : "none"; e.innerHTML = N0.join("<br>"); } }
   // v216 (B7): ±B 의 ρxx 가 같고 ρxy 가 부호만 반대이면 대칭화 (ρxx 는 짝, ρxy 는 홀로 만든) 자료이다
@@ -19409,7 +19413,7 @@ const msYield = () => new Promise(r => setTimeout(r, 0));
 const M0p = p => p.slice();
 async function msRun(){
   if(MS_BUSY) return; const d = msData(), out = $b("msOut"); if(d.err){ MS = null; out.innerHTML = `<span class="warn">${d.err}</span>`; return; }
-  MS_BUSY = true; $b("msRunBtn").disabled = true; const say = async t => { $b("msProg").textContent = t; await msYield(); }, t0 = performance.now(), S = d.SDC, lS = Math.log10(S), hs = d.hs;
+  MS_BUSY = true; $b("msRunBtn").disabled = true; if($b("msRunTop")) $b("msRunTop").disabled = true; const say = async t => { $b("msProg").textContent = t; if($b("msProgTop")) $b("msProgTop").textContent = t; await msYield(); }, t0 = performance.now(), S = d.SDC, lS = Math.log10(S), hs = d.hs;
   try {
     // ── 단계 2 · 3: 수송만 (닻 없이).  부호 hs = ρxy 의 부호 (전자면 −1)
     await say(T("수송: 띠의 수 · 부호 · 이동도 …", "Transport: number of bands, signs, mobilities …"));
@@ -19449,7 +19453,7 @@ async function msRun(){
     MS = {d, alt, flT, sens, hang, c1, cSame, cTie, cOpp, o1a, o1f, scan, bT, bO, trMin, opMin, setT, setO, both, win, Q, W, er, fb, sgB, gB, gN, MRm, hall, rr, fComp, trE, t3, f3:t3 ? lgt(t3.p[0]) : NaN, ms:performance.now() - t0};
     msShow();
   } catch(e){ MS = null; out.innerHTML = `<span class="warn">${T("계산 중 오류", "Error during the calculation")}: ${String(e && e.message || e)}</span>`; }
-  MS_BUSY = false; $b("msRunBtn").disabled = false; $b("msProg").textContent = "";
+  MS_BUSY = false; $b("msRunBtn").disabled = false; $b("msProg").textContent = ""; if($b("msRunTop")){ $b("msRunTop").disabled = false; $b("msProgTop").textContent = MS ? T("입력을 바꿨으면 다시 누른다.", "Press again after changing the inputs.") : ""; }
 }
 // v217 (A3): 광학 맞춤의 값 가운데 범위의 끝에 걸린 것.  p 의 자리: [0, 1] = 좁은 · 넓은 성분의 log₁₀ γ (또는 Drude 하나의 자유 맞춤에서 log₁₀ σ, log₁₀ γ), 2 = ε∞, 3 – 9 = 띠 사이 흡수
 function msAtBound(d, o, kind){
@@ -19651,11 +19655,11 @@ function msSaveText(){
 }
 function updateQ(){ if(!MS) $b("mswrap").style.display = "none"; msCmp(); const d = msData(); $b("msRfileRow").style.display = $b("msRsrc").value === "file" ? "" : "none"; $b("msTfileRow").style.display = $b("msTsrc").value === "file" ? "" : "none"; $b("msR2fileRow").style.display = $b("msR2src").value === "file" ? "" : "none";
   $b("msInfo").innerHTML = d.err ? `<span class="warn">${d.err}</span>` : `σ<sub>DC</sub> = ${msF(d.SDC, 4)} (Ω·cm)⁻¹; edge ${msF(d.wEdge, 4)} cm⁻¹; ${T("흡수를 읽는 곳", "absorption read at")} ${msF(d.wref, 4)} cm⁻¹` + (d.sym === "yes" ? T(`; 수송: 대칭화된 자료 (±B ${d.symP} 쌍 모두에서 ρ<sub>xx</sub> 가 같고 ρ<sub>xy</sub> 가 부호만 반대 — 접촉 어긋남은 이미 빠져 있고, ±B 의 차이로 잡음을 볼 수는 없다)`, `; transport: symmetrized data (in all ${d.symP} ±B pairs ρ<sub>xx</sub> is equal and ρ<sub>xy</sub> only changes sign — contact misalignment is already removed, and the ±B difference cannot be used to judge noise)`) : d.sym === "no" || d.sym === "part" ? T(`; 수송: 대칭화되지 않은 자료 (±B ${d.symP} 쌍 가운데 ${d.symN} 쌍만 대칭) — 맞춤에는 B &gt; 0 의 점만 쓴다`, `; transport: not symmetrized (${d.symN} of ${d.symP} ±B pairs are symmetric) — only points with B &gt; 0 enter the fits`) : "");
-  if(MS) msDraw(); else if(!MS_BUSY) $b("msOut").innerHTML = `<span class="g">${T("「실행」 을 누르면 단계마다 맞추고 판정한다 (10 – 30 초).", "Press “Run” to fit and judge step by step (10–30 s).")}</span>`; }
+  if(MS) msDraw(); else if(!MS_BUSY) $b("msOut").innerHTML = `<span class="g">${T("위의 「▶ 실행」 을 누르면 단계마다 맞추고 판정한다 (10 – 30 초). 데이터와 닻은 왼쪽에서 고른다 — 처음에는 내장 자료가 들어 있다.", "Press “▶ Run” above to fit and judge step by step (10 – 30 s). Choose the data and the anchor on the left — the built-in data are loaded at first.")}</span>`; }
 { const file = (id, key, nc) => $b(id).addEventListener("change", e => { const f = e.target.files[0]; if(!f) return; const rd = new FileReader(); rd.onload = () => { MS_FILE[key] = {name:f.name, pts:msParse(rd.result, nc)}; MS = null; updateQ(); }; rd.readAsText(f); });
   file("msRfile", "R", 2); file("msTfile", "T", 3); file("msR2file", "R2", 2);
   const aside = $b("pageQ").querySelector("aside"), go = () => { MS = null; updateQ(); }; aside.addEventListener("input", e => { if(e.target.type !== "file") go(); }); aside.addEventListener("change", e => { if(e.target.type !== "file") go(); });
-  $b("msRunBtn").onclick = () => msRun();
+  $b("msRunBtn").onclick = () => msRun(); if($b("msRunTop")) $b("msRunTop").onclick = () => msRun();
   { const sec = $b("msCmpSec"), stop = e => { e.stopPropagation(); if(e.target.type !== "file") msCmp(); }; sec.addEventListener("input", stop); sec.addEventListener("change", stop);          // 이 칸은 맞춤 결과 (MS) 를 지우지 않는다
     $b("msCmpFile").addEventListener("change", e => { const fs = Array.from(e.target.files || []); let left = fs.length; if(!left) return; for(const f of fs){ const rd = new FileReader(); rd.onload = () => { MS_CMP.files = MS_CMP.files.filter(x => x.name !== f.name).concat([{name:f.name, pts:msParse(rd.result, 2)}]).slice(-8); if(--left === 0){ e.target.value = ""; msCmp(); } }; rd.readAsText(f); } });
     $b("msCmpClear").onclick = () => { MS_CMP.files = []; MS_CMP.sig = null; msCmp(); };
@@ -19755,7 +19759,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v224); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v225); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20265,7 +20269,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v224)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v225)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20914,7 +20918,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v224); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v225); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
