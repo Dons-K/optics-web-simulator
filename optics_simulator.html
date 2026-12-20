@@ -323,7 +323,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v220</span>
+  <span class="ver" id="appVer">v221</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -6050,6 +6050,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v218</td><td>Model Screening (대기 목록의 B1 · B9 의 닫힌 식): 그림 (e) Hall 기울기 |ρ<sub>xy</sub>|/B — 실측, 같은 부호의 최선 (등방), e + h; 2 째 줄에 실측 기울기의 처음 · 끝 값과 「등방인 같은 부호의 두 띠에서는 |기울기| 가 커질 수 없다」 는 근거, 그리고 <b>단서</b>: 이 논리는 등방 띠의 것이고 타원체 주머니에서는 성립하지 않는다 — 전자 타원체 셋만일 때의 MR 포화값 2(1 − k)²/(9k) 를 「이동도 이방성」 칸 (기본 16.8, Han 2017) 의 값으로 보이고, 실측 MR 에 필요한 이방성을 적는다. 판정의 계산은 바꾸지 않았다</td></tr>
 <tr><td>2026-12</td><td>v219</td><td>Model Screening (대기 목록의 B3 · B4) — 1 째 줄에 닻의 견고성: 근사 1 − R ≈ 2ω<sub>p</sub>/(Zσ<sub>DC</sub>) 로 본 닻에서의 흡수, σ<sub>DC</sub> 가 1/5 일 때의 값, 실측 흡수를 Drude 하나로 내는 데 필요한 ρ (내장 자료: 약 260 μΩ·cm, 닻의 약 550 배). 판정 표 아래에 「한 점만 맞는 해」 의 점검: 가장 높은 자기장의 MR · ρ<sub>xy</sub> 만 맞추는 해 (이동도가 아주 높은 다수 + 자기장에 무반응인 소수) 의 f<sub>b</sub> · μ 와, 그 해가 B<sub>max</sub>/u 에서 내는 MR 을 실측과 견줌</td></tr>
 <tr><td>2026-12</td><td>v220</td><td>Model Screening (대기 목록의 B6 · B2) — 판정 표 아래에 두 줄: 이동도를 ρ<sub>xy</sub> 에만 맞추고 ρ<sub>xx</sub> 는 예측으로 본 값 (몫 0.997 · 0.9 · 0.7 · 0.5), 정공이 다수인 쪽 (f &lt; 0.5) 의 ρ<sub>xy</sub> 잔차와 MR. 판정의 계산은 바꾸지 않았다</td></tr>
+<tr><td>2026-12</td><td>v221</td><td>Model Screening (대기 목록의 B5): 5 째 줄 (세 성분) 에 맞지 않는 곳 — edge 아래의 1 − R 과 반사율 최소의 모형값 / 실측값 — 과, 넓은 성분의 부호는 이 맞춤이 정하지 못한다는 것, 데이터가 말하는 것은 흡수가 더 있다는 것이지 셋째 운반자가 아니라는 것을 적음</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7688,6 +7689,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v218</td><td>Model Screening (queue items B1 and the closed form of B9): panel (e) Hall slope |ρ<sub>xy</sub>|/B — measured, best same-sign fit (isotropic), e + h; row 2 now gives the first and last measured slopes and the argument that for two isotropic bands of the same sign the magnitude of the slope cannot grow, together with a <b>caveat</b>: the argument holds for isotropic bands only, not for ellipsoidal pockets — the saturation MR of three electron ellipsoids alone, 2(1 − k)²/(9k), is shown for the value in the new “mobility anisotropy” field (default 16.8, Han 2017), with the anisotropy the measured MR would need. The verdict calculations are unchanged</td></tr>
 <tr><td>2026-12</td><td>v219</td><td>Model Screening (queue items B3, B4) — row 1 now states the robustness of the anchor: the absorption at the anchor from the approximation 1 − R ≈ 2ω<sub>p</sub>/(Zσ<sub>DC</sub>), its value with σ<sub>DC</sub> five times smaller, and the ρ a single Drude term would need to give the measured absorption (built-in data: about 260 μΩ·cm, about 550 times the anchor). Below the verdict table, a check of the “one-point solution”: f<sub>b</sub> and μ of the solution that matches only MR and ρ<sub>xy</sub> at the highest field (very mobile majority plus field-independent minority), and the MR it gives at B<sub>max</sub>/u compared with the measurement</td></tr>
 <tr><td>2026-12</td><td>v220</td><td>Model Screening (queue items B6, B2) — two lines below the verdict table: mobilities fitted to ρ<sub>xy</sub> alone with ρ<sub>xx</sub> as a prediction (shares 0.997, 0.9, 0.7, 0.5), and the ρ<sub>xy</sub> residual and MR on the hole-majority side (f &lt; 0.5). The verdict calculations are unchanged</td></tr>
+<tr><td>2026-12</td><td>v221</td><td>Model Screening (queue item B5): row 5 (three components) now states where the model still fails — model / measured values of 1 − R below the edge and of the reflectance minimum — that the sign of the broad component is not determined by this fit, and that the data indicate extra absorption, not a third carrier</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13253,7 +13255,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v220)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v221)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13550,11 +13552,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v220)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v221)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v220)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v221)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19496,6 +19498,11 @@ function msHoleLine(M){ const sc = M.scan.filter(s => s.tr && s.f < 0.5); if(!sc
   return T(`정공이 다수인 쪽 (f = σ<sub>e</sub>/σ<sub>DC</sub> &lt; 0.5; 닻을 건 e + h, ρ<sub>xx</sub> · ρ<sub>xy</sub> 함께 맞춤): `, `Hole-majority side (f = σ<sub>e</sub>/σ<sub>DC</sub> &lt; 0.5; anchored e + h, ρ<sub>xx</sub> and ρ<sub>xy</sub> fitted together): `)
     + P.map(s => T(`f = ${msF(s.f, 2)} → ρ<sub>xy</sub> 잔차 ${pc(s.tr.ry)}, MR ${msF(s.tr.mr, 3)}`, `f = ${msF(s.f, 2)} → ρ<sub>xy</sub> residual ${pc(s.tr.ry)}, MR ${msF(s.tr.mr, 3)}`)).join("; ")
     + T(`; 이 쪽의 최선은 f = ${msF(best.f, 2)} 에서 ${pc(best.tr.ry)} (전자가 다수인 쪽의 최선: f = ${msF(M.bT.f, 2)}, ${pc(M.bT.tr.ry)}).`, `; the best on this side is ${pc(best.tr.ry)} at f = ${msF(best.f, 2)} (best on the electron-majority side: f = ${msF(M.bT.f, 2)}, ${pc(M.bT.tr.ry)}).`); }
+// v221 (B5): 세 성분 (좁은 둘 + 넓은 하나) 으로도 맞지 않는 곳과, 이 모형이 정하지 못하는 것
+function msThreeCalc(M){ const d = M.d, Rm = M.bO.o.Rm, w5 = Math.min(500, 0.5*d.wEdge), mod = Array.from(Rm); let k = 0; for(let i = 1; i < mod.length; i++) if(mod[i] < mod[k]) k = i;
+  return {w5, a5m:1 - msInterp(d.w, mod, w5), a5:1 - msInterp(d.w, d.R, w5), rminM:mod[k], wminM:d.w[k], rmin:d.Rmin, wEdge:d.wEdge}; }
+function msThreeLine(M){ if(!M.t3 || !M.bO || !M.bO.o || !M.bO.o.Rm) return ""; const c = msThreeCalc(M);
+  return `<br>${T(`세 성분으로도 맞지 않는 곳: 1 − R(${msF(c.w5, 3)} cm⁻¹) 모형 ${msF(c.a5m, 2)} / 실측 ${msF(c.a5, 2)}; 반사율의 최소 모형 ${msF(c.rminM, 2)} (${msF(c.wminM, 4)} cm⁻¹) / 실측 ${msF(c.rmin, 2)} (${msF(c.wEdge, 4)} cm⁻¹). 넓은 성분은 자기장에 반응하지 않는 전도도로 넣었으므로 <b>그 부호 (전자인지 정공인지) 는 이 맞춤이 정하지 못한다</b>. 데이터가 말하는 것은 edge 아래에 흡수가 더 있다는 것이지 셋째 운반자가 있다는 것이 아니다.`, `Where even three components fail: 1 − R(${msF(c.w5, 3)} cm⁻¹) model ${msF(c.a5m, 2)} / measured ${msF(c.a5, 2)}; reflectance minimum model ${msF(c.rminM, 2)} (${msF(c.wminM, 4)} cm⁻¹) / measured ${msF(c.rmin, 2)} (${msF(c.wEdge, 4)} cm⁻¹). The broad component enters as a conductivity that does not respond to the field, so <b>its sign (electrons or holes) is not determined by this fit</b>. What the data say is that there is extra absorption below the edge, not that a third carrier exists.`)}`; }
 function msF(v, n){ return !isFinite(v) ? "—" : (v !== 0 && (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-2)) ? tsSci(v.toExponential((n || 3) - 1)) : String(+v.toPrecision(n || 3)); }
 function msShow(){
   const M = MS; if(!M) return; const d = M.d, pc = v => msF(100*v, 3) + " %", S = d.SDC, out = $b("msOut");
@@ -19511,7 +19518,7 @@ function msShow(){
   h += row(2, T("두 띠가 같은 부호", "Two bands of the same sign"), `${T("잔차", "residuals")} ρ<sub>xx</sub> ${pc(M.cSame.rx)}, ρ<sub>xy</sub> ${pc(M.cSame.ry)}; MR ${msF(M.cSame.mr, 3)} (${T("실측", "measured")} ${msF(M.MRm, 4)}); ${T("띠 하나", "one band")}: ${pc(M.c1.rx)}, ${pc(M.c1.ry)}` + msHallLine(M), vS ? no : yes);
   h += row(3, T("반대 부호, 이동도 같음", "Opposite signs, equal mobility"), `${T("잔차", "residuals")} ρ<sub>xx</sub> ${pc(M.cTie.rx)}, ρ<sub>xy</sub> ${pc(M.cTie.ry)}; ${T("이동도를 풀면", "with free mobilities")} ${pc(M.cOpp.rx)}, ${pc(M.cOpp.ry)} (μ ${msF(M.cOpp.bands.b[0].mu)}, ${msF(M.cOpp.bands.b[1].mu)} m²/Vs); ${T("Hall 각", "Hall angle")} |ρ<sub>xy</sub>/ρ<sub>xx</sub>|: ${msF(M.hang.a0, 2)} (${msF(M.hang.B0, 2)} T) → ${msF(M.hang.am, 2)} (${msF(M.hang.Bm, 2)} T) → ${msF(M.hang.a1, 2)} (${msF(M.hang.B1, 3)} T) — ${T("이동도가 같으면 B 에 비례해야 한다", "with equal mobilities it would be proportional to B")}`, vT ? no : yes);
   h += row(4, T("Drude 둘 (직류를 닻으로)", "Two Drude terms (anchored to the DC value)"), `${T("수송이 맞는 작은 쪽의 몫", "minority share where transport fits")} ${rng(fbT)}; ${T("반사율이 맞는 몫", "share where reflectance fits")} ${rng(fbO)}; ${T("겹치는 점", "common points")} ${M.both.length}` + (M.win ? `; ${T("식으로", "from the inequalities")}: ${msF(M.win.f0, 2)} ≤ f<sub>b</sub> ≤ ${msF(M.win.f1, 2)} ${T("(광학)", "(optics)")}, f<sub>b</sub> ≈ ${msF(M.fComp, 2)} ${T("(수송, 보상 근사)", "(transport, compensated)")}` : ""), v4 ? no : yes);
-  h += row(5, T("좁은 전자 + 좁은 정공 + 넓은 성분", "Narrow electrons + narrow holes + a broad component"), M.t3 ? `σ<sub>b</sub> ${msF(M.sgB)} (Ω·cm)⁻¹, γ<sub>b</sub> ${msF(M.gB)} cm⁻¹; ${T("반사율 rms", "reflectance rms")} ${msF(M.bO.o.rms, 2)}; ${T("수송 잔차", "transport residuals")} ${pc(M.t3.rx)}, ${pc(M.t3.ry)} (${T("닻을 건 2-띠의 최선", "best anchored two-band")} ${pc(M.bT.tr.rx)}, ${pc(M.bT.tr.ry)})` : "—", v4 ? (v5 ? need : no) : `<span class="g">${T("해당 없음 (둘로 충분)", "not needed (two suffice)")}</span>`);
+  h += row(5, T("좁은 전자 + 좁은 정공 + 넓은 성분", "Narrow electrons + narrow holes + a broad component"), M.t3 ? `σ<sub>b</sub> ${msF(M.sgB)} (Ω·cm)⁻¹, γ<sub>b</sub> ${msF(M.gB)} cm⁻¹; ${T("반사율 rms", "reflectance rms")} ${msF(M.bO.o.rms, 2)}; ${T("수송 잔차", "transport residuals")} ${pc(M.t3.rx)}, ${pc(M.t3.ry)} (${T("닻을 건 2-띠의 최선", "best anchored two-band")} ${pc(M.bT.tr.rx)}, ${pc(M.bT.tr.ry)})` + msThreeLine(M) : "—", v4 ? (v5 ? need : no) : `<span class="g">${T("해당 없음 (둘로 충분)", "not needed (two suffice)")}</span>`);
   h += msAltRows(M, row, pc);          // v190
   h += `</table>`;
   const tb = M.bT.tr.bands.b, nOf = b => b.sig/(MS_E*b.mu*1e4), f3 = M.f3, b3 = M.t3 ? M.t3.bands.b : null;
@@ -19657,7 +19664,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v220); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v221); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20167,7 +20174,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v220)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v221)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20816,7 +20823,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v220); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v221); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
