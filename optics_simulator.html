@@ -343,7 +343,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v228</span>
+  <span class="ver" id="appVer">v229</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1034,6 +1034,8 @@ document.documentElement.style.setProperty("--z", UIZ);
     <div class="row"><label data-en="y axis">y축</label>
       <input type="number" id="bYmin" value="0" step="0.05">
       <input type="number" id="bYmax" value="1.05" step="0.05"></div>
+    <div class="row"><label data-en="Sample name (file name)">시료 이름 (파일 이름)</label>
+      <input type="text" id="mrgName" placeholder="예: LaSb — 비우면 R_absolute_…K.dat" data-en-ph="e.g. LaSb — empty: R_absolute_…K.dat" style="flex:1 1 120px;min-width:0"></div>
     <div class="presets">
       <button id="bExport" data-en="Save merged result (.dat)">병합 결과 .dat 저장</button>
       <button id="bToMain" data-en="Send to Magneto-Optics R(0) overlay">메인 탭 R(0) 오버레이로 보내기</button>
@@ -5348,7 +5350,7 @@ readout 에 몇 개인지 나오고, <span class="ui">노이즈 큰 것 해제</
 <tr><th>항목</th><th>기능</th><th>기본</th></tr>
 <tr><td><span class="ui">x축 [cm⁻¹]</span></td><td>세 그래프 공통 <span class="tx">x</span> 범위. <span class="tx">R_{\mathrm{Au}}</span> 그래프는 이 범위에서 1200점으로 계산</td><td>0 – 8000</td></tr>
 <tr><td><span class="ui">y축</span></td><td>세그먼트·절대반사율 그래프의 <span class="tx">y</span> 범위 (<span class="tx">R_{\mathrm{Au}}</span> 그래프는 0–1.0005 고정)</td><td>0 – 1.05</td></tr>
-<tr><td><span class="ui">병합 결과 .dat 저장</span></td><td>완성된 결과를 <code>LaSb_R_absolute_&lt;T&gt;K.dat</code> 로 저장. 완성 전에는 아무 일도 하지 않는다. 완성 이후 설정이 바뀌었으면 먼저 자동으로 다시 완성한다 (켜진 세그먼트가 없어 다시 완성할 수 없으면 결과를 지우고 저장하지 않는다)</td><td>—</td></tr>
+<tr><td><span class="ui">병합 결과 .dat 저장</span></td><td>완성된 결과를 <code>R_absolute_&lt;T&gt;K.dat</code> 로 저장 (<span class="ui">시료 이름</span> 칸에 적으면 그 이름이 앞에 붙는다: <code>LaSb_R_absolute_10K.dat</code>; 파일 머리에도 <code># sample:</code> 줄로 적힌다). 완성 전에는 아무 일도 하지 않는다. 완성 이후 설정이 바뀌었으면 먼저 자동으로 다시 완성한다 (켜진 세그먼트가 없어 다시 완성할 수 없으면 결과를 지우고 저장하지 않는다)</td><td>—</td></tr>
 <tr><td><span class="ui">메인 탭 R(0) 오버레이로 보내기</span></td><td><span class="tx">(\omega , R_{\mathrm{abs}})</span> 를 라벨 <code>R_abs &lt;T&gt; K</code> 로 Magneto-Optics 탭 <span class="tx">R(0)</span> 오버레이 목록에 넣고 그 탭으로 이동한다. 같은 라벨이 있으면 교체한다 (내장 <code>R_abs 50 K</code>, <code>R_abs 300 K</code> 도 이 방식으로 갱신된다). 완성 이후 설정이 바뀌었으면 먼저 자동으로 다시 완성한다. 보낸 세트는 점 데이터와 함께 세션에 저장된다</td><td>—</td></tr>
 </table>
 <p>내보내기 파일: 머리줄 3개 (<code>#</code> 주석: 온도; 금 <code>hbar*wp</code>, <code>tau300</code>, <code>eps_inf(Au)</code>, <code>T_gold</code>, <span class="tx">\rho</span> 소스 <code>mode</code> (<span class="tx">\text{intrinsic}+RRR</span> 이면 RRR 값과 정의 <code>RRR = rho_i(300K)/rho_0</code>); 열 이름) 다음에 공백 구분 4열 <code>w[cm-1]  R_merged  R_Au  R_absolute</code>. <span class="tx">\omega</span> 는 소수 4자리, 나머지는 유효숫자 9자리 지수표기. R_merged 는 배율 정합만 한 시료/금 비다.</p>
@@ -6080,6 +6082,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v226</td><td>Fit · Grating: 주요 단추를 결과 칸 위에도 둠 — Fit 은 「① 모의 데이터 만들기」 · 「② ▶ 맞춤」 · 「점별 n, k」, Grating 은 「▶ 계산」 (종전: 왼쪽 칸을 화면 한두 장 내려야 단추가 보였다). 위의 단추는 원래 단추와 같은 일을 하고 잠김 상태를 따라간다</td></tr>
 <tr><td>2026-12</td><td>v227</td><td><b>버그</b>: 페이지를 처음 열면 첫 탭 (Magneto-Optics) 의 수식 40 개가 조판되지 않고 TeX 원문 (\\gamma, \\varepsilon …) 으로 보였다 — 다른 탭에 다녀와야 조판되었다 → 처음 열 때 조판. 단위를 한 가지 꼴로: 이름표 끝의 [단위] 를 떼어 입력 칸 뒤에 흐린 글씨로 (모든 탭). 빠져 있던 단위를 채움 (Magneto-Optics 의 ω<sub>c</sub><sup>μ</sup>, 저주파 줌, ω<sub>p,1D</sub>(300 K), 축 범위들: cm⁻¹; ρ<sub>xx</sub> · ρ<sub>xy</sub> 축: μΩ·cm; KK Transform 의 x 범위: cm⁻¹)</td></tr>
 <tr><td>2026-12</td><td>v228</td><td>모든 탭의 설정 칸: 선택 단추의 글자가 두 줄로 접히면 그 줄을 「이름표 위 · 단추 아래」 로 쌓음 (예: KK Transform 의 소스 · 외삽, Magneto-Optics 의 표시 방식); 입력 칸 옆에 끼어 여러 줄로 접히던 도움말은 제 줄로 내림; 한 줄에 다 들어가지 못해 슬라이더가 찌그러지던 줄은 뒤쪽 단추를 다음 줄로. <b>버그 (v227)</b>: 영어 화면에서 수식이 든 단위를 40 ms 마다 다시 써 넣던 것 수정. 계산은 바뀌지 않음</td></tr>
+<tr><td>2026-12</td><td>v229</td><td>Reflectivity Merge — <b>자동 레벨 맞춤이 바뀜</b>: 두 구간 사이에 겹침이 없으면 (빈 구간) 「겹침 평균비」 에서는 배율을 정하지 않고 ×1 로 둔다 (종전: 두 끝값이 같다고 놓고 배율을 정함). 끝값을 같게 놓으려면 「경계값」 을 고른다. 겹침이 있는 구간의 결과는 그대로. 저장 파일 이름: <code>LaSb_R_absolute_…</code> → <code>[시료 이름_]R_absolute_…K.dat</code> (새 「시료 이름」 칸). KK Transform: 내장 50 K · 300 K 를 고르면 「예시용」 알림</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -6993,7 +6996,7 @@ Math: Formulas §15.</p>
 <tr><th>Control</th><th>Function</th><th>Default</th></tr>
 <tr><td><span class="ui">x axis [cm⁻¹]</span></td><td>Common <span class="tx">x</span> range for the three plots; <span class="tx">R_{\mathrm{Au}}</span> is evaluated on 1200 points across it</td><td>0 – 8000</td></tr>
 <tr><td><span class="ui">y axis</span></td><td><span class="tx">y</span> range of the segment and absolute-R plots (the <span class="tx">R_{\mathrm{Au}}</span> plot is fixed at 0–1.0005)</td><td>0 – 1.05</td></tr>
-<tr><td><span class="ui">Save merged result (.dat)</span></td><td>Saves the finalized result as <code>LaSb_R_absolute_&lt;T&gt;K.dat</code>; does nothing before finalizing. If settings changed since finalizing, re-finalizes first (if that is impossible, e.g. no enabled segment, the result is cleared and nothing is saved)</td><td>—</td></tr>
+<tr><td><span class="ui">Save merged result (.dat)</span></td><td>Saves the finalized result as <code>R_absolute_&lt;T&gt;K.dat</code> (a name typed into <span class="ui">Sample name</span> is put in front, e.g. <code>LaSb_R_absolute_10K.dat</code>, and written as a <code># sample:</code> header line); does nothing before finalizing. If settings changed since finalizing, re-finalizes first (if that is impossible, e.g. no enabled segment, the result is cleared and nothing is saved)</td><td>—</td></tr>
 <tr><td><span class="ui">Send to Magneto-Optics R(0) overlay</span></td><td>Adds <span class="tx">(\omega , R_{\mathrm{abs}})</span> under the label <code>R_abs &lt;T&gt; K</code> to the <span class="tx">R(0)</span> overlay list of the Magneto-Optics tab and switches to that tab. An entry with the same label is replaced (the built-in <code>R_abs 50 K</code> and <code>R_abs 300 K</code> are updated this way). If settings changed since finalizing, re-finalizes first. Sent sets are saved in the session together with their points</td><td>—</td></tr>
 </table>
 <p>Export file: three <code>#</code> header lines (temperature; gold <code>hbar*wp</code>, <code>tau300</code>, <code>eps_inf(Au)</code>, <code>T_gold</code> and the <span class="tx">\rho</span> source <code>mode</code>, with the RRR value and its definition <code>RRR = rho_i(300K)/rho_0</code> for <span class="tx">\text{intrinsic}+RRR</span>; column names) followed by four space-separated columns <code>w[cm-1]  R_merged  R_Au  R_absolute</code>. <span class="tx">\omega</span> has 4 decimals; the others are exponentials with 9 significant digits. R_merged is the scaled sample/gold ratio only.</p>
@@ -7726,6 +7729,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v226</td><td>Fit and Grating: the main buttons are now also above the result — “① Make simulated data”, “② ▶ Fit” and “Point by point” in Fit, “▶ Calculate” in Grating (before: they were one or two screens down the left panel). The top buttons do the same as the original ones and follow their disabled state</td></tr>
 <tr><td>2026-12</td><td>v227</td><td><b>Bug</b>: on first load the 40 formulas of the first tab (Magneto-Optics) were not typeset and showed raw TeX (\\gamma, \\varepsilon …) until another tab had been visited → they are typeset on load. Units in one form: a trailing [unit] in a label is moved behind the input field in muted type (all tabs). Missing units added (Magneto-Optics: ω<sub>c</sub><sup>μ</sup>, low-ω zoom, ω<sub>p,1D</sub>(300 K), axis ranges: cm⁻¹; ρ<sub>xx</sub>, ρ<sub>xy</sub> axes: μΩ·cm; KK Transform x range: cm⁻¹)</td></tr>
 <tr><td>2026-12</td><td>v228</td><td>Side panels of all tabs: a row whose option buttons wrapped onto two lines is stacked (label above, buttons below at full width), e.g. source and extrapolation in KK Transform, display mode in Magneto-Optics; a hint squeezed beside an input field and broken over several lines moves to a line of its own; a row too full for one line (slider squeezed to nothing) puts its trailing buttons on the next line. <b>Bug (v227)</b>: in English a unit containing a formula was rewritten every 40 ms; fixed. No calculation changed</td></tr>
+<tr><td>2026-12</td><td>v229</td><td>Reflectivity Merge — <b>auto level matching changed</b>: with no overlap between two segments (a gap), “Overlap mean ratio” no longer sets a scale and leaves ×1 (before: the two end values were assumed equal). Choose “Edge value” to set the end values equal. Results for overlapping segments are unchanged. Saved file name: <code>LaSb_R_absolute_…</code> → <code>[sample name_]R_absolute_…K.dat</code> (new “Sample name” field). KK Transform: a notice that the built-in 50 K and 300 K spectra are examples only</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -7765,6 +7769,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
         <button id="kkSmg" data-en="Merge tab">탭 B 병합</button>
         <button id="kkSpa" data-en="Paste">붙여넣기</button>
       </div></div>
+    <div class="note" id="kkDemoNote" style="margin:2px 0 4px" data-en="<b class=&quot;warn&quot;>The built-in 50 K and 300 K spectra are examples only.</b> A Drude fit to them gives an optical resistivity of about 109 and 120 μΩ·cm (Model Screening, “narrow Drude free”), far above transport: their far-infrared level is not settled. For numbers you will use, load your measured file (or the Merge-tab result)."><b class="warn">내장 50 K · 300 K 는 예시용이다.</b> 이 자료에 Drude 를 맞추면 광학 비저항이 약 109 · 120 μΩ·cm 로 (Model Screening 의 「좁은 Drude 를 풀면」) 수송값보다 훨씬 크다 — 원적외 수준이 확정되지 않은 자료다. 쓸 숫자는 측정 파일 (또는 탭 B 병합 결과) 을 불러서 얻을 것.</div>
     <div class="row"><label data-en="File">파일</label>
       <input type="file" id="kkFile"></div>
     <textarea id="kkPaste" rows="4" placeholder="ω[cm⁻¹]  R   (공백/탭/쉼표 구분, # 주석 허용)"
@@ -11205,6 +11210,7 @@ $b("autoLevel").onclick = ()=>{
       }
       if(n>5&&den>0){ tgt.scale=num/den; return; }
     }
+    if(!edgeMode && hi < lo){ tgt.scale = 1; warn.push({band:tgt.band, ov:hi-lo, a:segLab(ref, act), b:segLab(tgt, act), sc:1, kept:true}); return; }      // v229: 겹치는 데이터가 없으면 배율의 근거가 없다
     const refEdge=(b.w[0]>a.w[0]) ? a.w[a.w.length-1] : a.w[0];
     const tgtEdge=(b.w[0]>a.w[0]) ? b.w[0] : b.w[b.w.length-1];
     const p=segAt(ref,refEdge), q=segAt(tgt,tgtEdge)/tgt.scale;
@@ -11340,6 +11346,7 @@ function updateB(){
     `ρ(300K)=${au.r300.toFixed(3)}, ρ(T)=${au.rT.toFixed(4)} μΩ·cm\n`+
     T(`R_Au 평탄값 ≈ `, `R_Au plateau ≈ `) + `${(1-2*au.gamma/au.wp).toFixed(5)}`;
   const warn=(window.__lvlWarn||[]).map(w => typeof w === "string" ? w
+              : w.kept ? T(`${w.a} 와 ${w.b} 사이에 겹침이 없다 (빈 구간 ${(-w.ov).toFixed(0)} cm⁻¹) — 배율을 정할 근거가 없어 ${w.b} 는 ×1 로 두었다. 두 끝값을 같게 놓으려면 맞춤 방식을 「경계값」 으로 바꾸고 다시 누른다 (빈 구간에서 R 이 변하면 그 배율은 틀린다)`, `no overlap between ${w.a} and ${w.b} (gap of ${(-w.ov).toFixed(0)} cm⁻¹) — nothing fixes the scale, so ${w.b} is left at ×1. To set the two end values equal, switch the matching mode to “Edge value” and press again (that scale is wrong if R changes across the gap)`)
               : w.ov < 0 ? T(`${w.a} 와 ${w.b} 사이에 겹침이 없다 (빈 구간 ${(-w.ov).toFixed(0)} cm⁻¹) — 두 끝값이 같다고 놓고 배율 ×${w.sc.toFixed(4)} 을 정했다. 빈 구간에서 R 이 변하면 이 배율은 틀린다: 배율을 손으로 정하거나 1 로 되돌린다`, `no overlap between ${w.a} and ${w.b} (gap of ${(-w.ov).toFixed(0)} cm⁻¹) — the scale ×${w.sc.toFixed(4)} assumes the two end values are equal. If R changes across the gap this scale is wrong: set it by hand or return it to 1`)
               : `${w.a || w.band} – ${w.b || ""}: ${T("겹침","overlap")} ${w.ov.toFixed(0)} cm⁻¹ (${T("최소폭", "minimum")} ${numB("ovMin")}) — ${T("끝값의 비로 맞췄다", "matched by the ratio of the end values")}`);
   // per-card badges
@@ -11389,6 +11396,9 @@ function linkPair(sl,nu){
 linkPair("auWpS","auWp"); linkPair("auTauS","auTau");
 linkPair("auTS","auT");   linkPair("auRRRS","auRRR");
 
+// v229: 저장 파일 이름 = [시료 이름_]R_absolute_<T>K.dat.  파일 이름에 쓸 수 없는 글자와 빈칸은 _ 로
+function mrgSample(){ return ($b("mrgName").value || "").trim().replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60); }
+function mrgFileName(){ const s = mrgSample(); return (s ? s + "_" : "") + `R_absolute_${MERGED.T}K.dat`; }
 $b("bExport").onclick=()=>{
   if(!MERGED && !finalize()){ mrgNeed(); return; }             // v211: 완성하지 않았으면 여기서 완성한다 (종전: 아무 일도 일어나지 않았다)
   if(MERGED.sig !== mergeSig()){                              // 지금 설정과 다르면 다시 완성한 뒤 내보낸다
@@ -11398,13 +11408,14 @@ $b("bExport").onclick=()=>{
            `# gold: hbar*wp=${numB("auWp")} eV, tau300=${numB("auTau")} fs, ` +
            `eps_inf(Au)=${numB("auEps")}, T_gold=${MERGED.T} K, ` +
            `mode=${$b("rhoRRR").classList.contains("on")?"intrinsic+RRR="+numB("auRRR")+" (RRR = rho_i(300K)/rho_0)":"Matula total"}`,
+           ...(mrgSample() ? ["# sample: " + mrgSample()] : []),
            "# w[cm-1]  R_merged  R_Au  R_absolute"];
   for(let i=0;i<MERGED.w.length;i++)
     L.push(`${MERGED.w[i].toFixed(4)} ${MERGED.r[i].toExponential(8)} `
          + `${MERGED.rau[i].toExponential(8)} ${MERGED.rabs[i].toExponential(8)}`);
   const bl=new Blob([L.join("\n")],{type:"text/plain"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(bl);
-  a.download=`LaSb_R_absolute_${MERGED.T}K.dat`; a.click(); URL.revokeObjectURL(a.href);
+  a.download = mrgFileName(); a.click(); URL.revokeObjectURL(a.href);
 };
 $b("bToMain").onclick=()=>{
   if(!MERGED && !finalize()){ mrgNeed(); return; }
@@ -13291,7 +13302,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v228)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v229)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13319,7 +13330,7 @@ function updateD(){
 
 // ---------- 배선 ----------
 function kkSetSrc(s, id){
-  KKSRC = s;
+  KKSRC = s; $b("kkDemoNote").style.display = (s === "50" || s === "300") ? "" : "none";
   for(const t of ["kkS50","kkS300","kkSmg","kkSpa"]) $b(t).classList.toggle("on", t===id);
   kkSchedule();
 }
@@ -13588,11 +13599,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v228)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v229)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v228)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v229)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19150,6 +19161,7 @@ function fxTexOne(el){
 }
 // v227: 페이지를 처음 열었을 때 보이는 탭의 수식을 조판한다.  종전에는 탭을 바꿀 때 (showTab) 와 언어를 바꿀 때만 조판해서,
 //   처음 화면 (Magneto-Optics) 의 수식 40 개가 다른 탭에 다녀오기 전까지 TeX 원문으로 보였다.  KaTeX 가 아직 없으면 잠시 뒤 다시 본다
+function phLang(){ for(const e of document.querySelectorAll("[data-en-ph]")){ if(e.dataset.koPh === undefined) e.dataset.koPh = e.placeholder; const p = LANG === "en" ? e.dataset.enPh : e.dataset.koPh; if(e.placeholder !== p) e.placeholder = p; } }
 function fxTexVisible(tries){ if(typeof katex === "undefined"){ if((tries || 0) < 40) setTimeout(() => fxTexVisible((tries || 0) + 1), 150); return; }
   for(const pg of document.querySelectorAll("[id^=page]")) if(/^page[A-Z]$/.test(pg.id) && pg.style.display !== "none") fxTex(pg); }
 if(document.readyState === "complete") setTimeout(fxTexVisible, 0); else window.addEventListener("load", () => setTimeout(fxTexVisible, 0));
@@ -19167,7 +19179,7 @@ function unitize(root){
     if(!sp){ sp = document.createElement("span"); sp.className = "unit uz"; if(ins) ins.after(sp); else lab.appendChild(sp); }       // 칸이 이 줄의 직계가 아니면 (여러 칸을 묶은 줄) 이름표 끝에 괄호로
     const html = sp.parentElement === lab ? " (" + u + ")" : u; if(sp.dataset.u !== html){ sp.dataset.u = html; sp.innerHTML = html; } });
 }
-{ let uzT = null; const kick = () => { clearTimeout(uzT); uzT = setTimeout(() => { try { unitize(); } catch(e){} }, 40); };
+{ let uzT = null; const kick = () => { clearTimeout(uzT); uzT = setTimeout(() => { try { unitize(); phLang(); } catch(e){} }, 40); };
   const start = () => { unitize(); new MutationObserver(ms => { if(ms.some(m => !(m.target.classList && m.target.classList.contains("uz")))) kick(); }).observe(document.body, {childList:true, subtree:true}); };
   if(document.readyState === "complete") setTimeout(start, 0); else window.addEventListener("load", () => setTimeout(start, 0)); }
 // v228: 줄 맞춤.  선택 단추 (.toggle) 의 글자가 접히면 그 줄을 「이름표 위 · 단추 아래 (칸 너비 전체)」 로 쌓는다; 칸 옆에 끼어 여러 줄로 접힌 도움말은 제 줄로 내린다.
@@ -19822,7 +19834,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v228); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v229); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20332,7 +20344,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v228)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v229)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20981,7 +20993,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v228); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v229); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
