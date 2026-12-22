@@ -351,7 +351,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v231</span>
+  <span class="ver" id="appVer">v232</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -995,7 +995,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <button id="resetLevel" data-en="Reset scales to 1.0">배율 1.0 초기화</button>
       <button id="finalizeBtn" style="color:var(--acc);border-color:var(--acc)" data-en="Finalize">완성</button>
     </div>
-    <div class="note" data-en="The anchor segment is held fixed (×1) and its neighbours are matched one after another over the overlap. With no overlap, “Overlap mean ratio” leaves the scale at ×1 and says so; “Edge value” sets the two end values equal.">기준 세그먼트를 고정하고 (×1) 이웃 세그먼트를 겹치는 구간에서 차례로 맞춘다.
+    <div class="note" data-en="The anchor segment is held fixed (×1) and its neighbours are matched one after another over the overlap. &lt;b&gt;The absolute level follows the anchor&lt;/b&gt; — choose the segment whose absolute value you trust most. With no overlap, “Overlap mean ratio” leaves the scale at ×1 and says so; “Edge value” sets the two end values equal.">기준 세그먼트를 고정하고 (×1) 이웃 세그먼트를 겹치는 구간에서 차례로 맞춘다. <b>절대 수준은 기준 세그먼트의 것을 따른다</b> — 절대값을 가장 믿는 구간을 기준으로 고를 것.
       겹침이 없으면 「겹침 평균비」 는 배율을 ×1 로 두고 알린다; 「경계값」 은 두 끝값을 같게 놓는다.</div>
   </div>
 
@@ -6099,6 +6099,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v229</td><td>Reflectivity Merge — <b>자동 레벨 맞춤이 바뀜</b>: 두 구간 사이에 겹침이 없으면 (빈 구간) 「겹침 평균비」 에서는 배율을 정하지 않고 ×1 로 둔다 (종전: 두 끝값이 같다고 놓고 배율을 정함). 끝값을 같게 놓으려면 「경계값」 을 고른다. 겹침이 있는 구간의 결과는 그대로. 저장 파일 이름: <code>LaSb_R_absolute_…</code> → <code>[시료 이름_]R_absolute_…K.dat</code> (새 「시료 이름」 칸). KK Transform: 내장 50 K · 300 K 를 고르면 「예시용」 알림</td></tr>
 <tr><td>2026-12</td><td>v230</td><td>Reflectivity Merge — 금 기준 거울: 새 선택 「금의 γ 와 온도」 (<span class="ui">ρ(T) 에 비례</span> = 종전 · 기본, <span class="ui">상온 값 고정</span>), 새 단추 <span class="ui">Ordal 1985</span> (ω<sub>p</sub> 7.28×10⁴ cm⁻¹, γ 215 cm⁻¹); 두 선택의 1 − R<sub>Au</sub> 와 절대반사율의 차를 readout 에 보임; 저장 파일 머리에 선택을 적음. 기본 결과는 바뀌지 않음. 자동 레벨 맞춤의 안내문을 v229 의 동작에 맞춤. Magneto-Optics 의 내장 겹침 세트에 「예시」 표시; KK Transform 의 여러 온도 세트에 내장 세트가 있으면 알림</td></tr>
 <tr><td>2026-12</td><td>v231</td><td>Model Screening (대기 목록 B9 의 맞춤 부분): 같은 부호의 두 성분에 성분마다 이방성 인자 r (σ<sub>xy</sub> 에 곱함) 을 r<sub>min</sub> = 2√A/(1 + A) 와 1 사이에서 풀어 맞춘 표 (A = 「이동도 이방성」 칸의 값, 50, 200, 1000): ρ<sub>xy</sub> · ρ<sub>xx</sub> 잔차와 모형의 MR. 2 째 줄의 「탈락」 이 이방성을 허용해도 서는지를 그 표로 판단해 적는다. 판정 표 자체는 바뀌지 않음</td></tr>
+<tr><td>2026-12</td><td>v232</td><td>Reflectivity Merge — <b>버그</b>: 「사용 구간」 의 자동 제안이 R 이 큰 쪽 (예: 0.99) 의 신호에 비례하는 잡음을 「나쁜 점」 으로 보고 구간의 앞부분을 잘랐다 (잡음 0.15 % 인 500 – 8000 cm⁻¹ 구간이 790 부터로 제안됨 → 앞 구간과의 겹침이 사라짐). R 의 2 % 까지의 흔들림은 받아들이게 고침. <b>사용 구간의 제안이 달라질 수 있다.</b> 겹침이 없다는 알림에, 원 데이터가 겹치는 경우 그 범위와 「사용 구간을 넓히면 맞출 수 있다」 를 적음</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7748,6 +7749,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v229</td><td>Reflectivity Merge — <b>auto level matching changed</b>: with no overlap between two segments (a gap), “Overlap mean ratio” no longer sets a scale and leaves ×1 (before: the two end values were assumed equal). Choose “Edge value” to set the end values equal. Results for overlapping segments are unchanged. Saved file name: <code>LaSb_R_absolute_…</code> → <code>[sample name_]R_absolute_…K.dat</code> (new “Sample name” field). KK Transform: a notice that the built-in 50 K and 300 K spectra are examples only</td></tr>
 <tr><td>2026-12</td><td>v230</td><td>Reflectivity Merge — gold reference mirror: new choice “γ of gold vs T” (<span class="ui">∝ ρ(T)</span> = as before, default; <span class="ui">Fixed at 300 K value</span>), new button <span class="ui">Ordal 1985</span> (ω<sub>p</sub> 7.28×10⁴ cm⁻¹, γ 215 cm⁻¹); the readout shows 1 − R<sub>Au</sub> for both choices and the resulting difference in absolute reflectance; the choice is written into the saved file header. Default results unchanged. Note on auto level matching brought in line with v229. “example” tag on the built-in overlay sets in Magneto-Optics; notice in the multi-temperature list of KK Transform when built-in sets are present</td></tr>
 <tr><td>2026-12</td><td>v231</td><td>Model Screening (queue item B9, fit part): a table of fits with two same-sign components, each with an anisotropy factor r (multiplying σ<sub>xy</sub>) free between r<sub>min</sub> = 2√A/(1 + A) and 1 (A = the “Mobility anisotropy” field, 50, 200, 1000): ρ<sub>xy</sub> and ρ<sub>xx</sub> residuals and the model MR. Whether the “ruled out” of row 2 survives when anisotropy is allowed is stated from that table. The verdict table itself is unchanged</td></tr>
+<tr><td>2026-12</td><td>v232</td><td>Reflectivity Merge — <b>bug</b>: the automatic “usable range” treated signal-proportional noise where R is high (e.g. 0.99) as bad points and cut the start of a segment (a 500 – 8000 cm⁻¹ segment with 0.15 % noise was offered from 790 → its overlap with the previous segment vanished). Fluctuations up to 2 % of R are now accepted. <b>Suggested usable ranges can change.</b> The no-overlap notice now states the range over which the raw data do overlap and that widening the usable range allows matching</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -11097,7 +11099,7 @@ function autoEdges(W, R, win=12, k=6.0){
   const half=d.slice(n>>1).sort((a,b)=>a-b);
   const thr=Math.max(k*(half[half.length>>1]||0), 0.003);
   const g=new Array(n);
-  for(let i=0;i<n;i++) g[i] = isFinite(R[i]) && R[i]>-0.05 && R[i]<1.5 && d[i]<thr;
+  for(let i=0;i<n;i++) g[i] = isFinite(R[i]) && R[i]>-0.05 && R[i]<1.5 && d[i] < Math.max(thr, 0.02*Math.abs(R[i]));      // v232: 문턱은 위쪽 절반의 잡음에서 정하므로, R 이 0.99 → 0.1 로 내려가는 구간에서는 R 이 큰 쪽의 (신호에 비례하는) 잡음이 「나쁜 점」 으로 잘렸다 → R 의 2 % 까지는 받아들인다
   const runOK=(a,b)=>{ for(let i=a;i<b;i++) if(!g[i]) return false; return true; };
   let lo=0; while(lo+win<n && !runOK(lo,lo+win)) lo++;
   let hi=n-1; while(hi-win>lo && !runOK(hi-win,hi)) hi--;
@@ -11229,7 +11231,8 @@ $b("autoLevel").onclick = ()=>{
       }
       if(n>5&&den>0){ tgt.scale=num/den; return; }
     }
-    if(!edgeMode && hi < lo){ tgt.scale = 1; warn.push({band:tgt.band, ov:hi-lo, a:segLab(ref, act), b:segLab(tgt, act), sc:1, kept:true}); return; }      // v229: 겹치는 데이터가 없으면 배율의 근거가 없다
+    if(!edgeMode && hi < lo){ tgt.scale = 1; const rl = Math.max(Math.min(ref.w[0], ref.w[ref.w.length - 1]), Math.min(tgt.w[0], tgt.w[tgt.w.length - 1])), rh = Math.min(Math.max(ref.w[0], ref.w[ref.w.length - 1]), Math.max(tgt.w[0], tgt.w[tgt.w.length - 1]));
+      warn.push({band:tgt.band, ov:hi-lo, a:segLab(ref, act), b:segLab(tgt, act), sc:1, kept:true, raw:rh > rl ? [rl, rh] : null}); return; }      // v229: 겹치는 데이터가 없으면 배율의 근거가 없다
     const refEdge=(b.w[0]>a.w[0]) ? a.w[a.w.length-1] : a.w[0];
     const tgtEdge=(b.w[0]>a.w[0]) ? b.w[0] : b.w[b.w.length-1];
     const p=segAt(ref,refEdge), q=segAt(tgt,tgtEdge)/tgt.scale;
@@ -11368,7 +11371,7 @@ function updateB(){
     T(`R_Au 평탄값 ≈ `, `R_Au plateau ≈ `) + `${(1-2*au.gamma/au.wp).toFixed(5)}` + (au.gFix ? T(` (γ 를 상온 값으로 고정)`, ` (γ fixed at its 300 K value)`) : "") +
     (Math.abs(au.gScaled - au.g300) > 1e-9*au.g300 ? "\n" + T(`두 선택의 차 (1 − R_Au): ρ(T) 비례 ${(2*au.gScaled/au.wp).toExponential(2)} ↔ 상온 고정 ${(2*au.g300/au.wp).toExponential(2)} → 절대반사율이 ${(200*Math.abs(au.g300 - au.gScaled)/au.wp).toFixed(2)} % 만큼 달라진다`, `Difference between the two choices (1 − R_Au): ∝ ρ(T) ${(2*au.gScaled/au.wp).toExponential(2)} ↔ fixed ${(2*au.g300/au.wp).toExponential(2)} → the absolute reflectance differs by ${(200*Math.abs(au.g300 - au.gScaled)/au.wp).toFixed(2)} %`) : "");
   const warn=(window.__lvlWarn||[]).map(w => typeof w === "string" ? w
-              : w.kept ? T(`${w.a} 와 ${w.b} 사이에 겹침이 없다 (빈 구간 ${(-w.ov).toFixed(0)} cm⁻¹) — 배율을 정할 근거가 없어 ${w.b} 는 ×1 로 두었다. 두 끝값을 같게 놓으려면 맞춤 방식을 「경계값」 으로 바꾸고 다시 누른다 (빈 구간에서 R 이 변하면 그 배율은 틀린다)`, `no overlap between ${w.a} and ${w.b} (gap of ${(-w.ov).toFixed(0)} cm⁻¹) — nothing fixes the scale, so ${w.b} is left at ×1. To set the two end values equal, switch the matching mode to “Edge value” and press again (that scale is wrong if R changes across the gap)`)
+              : w.kept ? T(`${w.a} 와 ${w.b} 사이에 겹침이 없다 (빈 구간 ${(-w.ov).toFixed(0)} cm⁻¹) — 배율을 정할 근거가 없어 ${w.b} 는 ×1 로 두었다. 두 끝값을 같게 놓으려면 맞춤 방식을 「경계값」 으로 바꾸고 다시 누른다 (빈 구간에서 R 이 변하면 그 배율은 틀린다)${w.raw ? `. <b>원 데이터는 ${w.raw[0].toFixed(0)} – ${w.raw[1].toFixed(0)} cm⁻¹ 에서 겹친다</b> — 두 구간의 「사용 구간」 을 그 범위까지 넓히면 겹침으로 맞출 수 있다` : ""}`, `no overlap between ${w.a} and ${w.b} (gap of ${(-w.ov).toFixed(0)} cm⁻¹) — nothing fixes the scale, so ${w.b} is left at ×1. To set the two end values equal, switch the matching mode to “Edge value” and press again (that scale is wrong if R changes across the gap)${w.raw ? `. <b>The raw data do overlap over ${w.raw[0].toFixed(0)} – ${w.raw[1].toFixed(0)} cm⁻¹</b> — widen the “usable range” of the two segments to that range and they can be matched over the overlap` : ""}`)
               : w.ov < 0 ? T(`${w.a} 와 ${w.b} 사이에 겹침이 없다 (빈 구간 ${(-w.ov).toFixed(0)} cm⁻¹) — 두 끝값이 같다고 놓고 배율 ×${w.sc.toFixed(4)} 을 정했다. 빈 구간에서 R 이 변하면 이 배율은 틀린다: 배율을 손으로 정하거나 1 로 되돌린다`, `no overlap between ${w.a} and ${w.b} (gap of ${(-w.ov).toFixed(0)} cm⁻¹) — the scale ×${w.sc.toFixed(4)} assumes the two end values are equal. If R changes across the gap this scale is wrong: set it by hand or return it to 1`)
               : `${w.a || w.band} – ${w.b || ""}: ${T("겹침","overlap")} ${w.ov.toFixed(0)} cm⁻¹ (${T("최소폭", "minimum")} ${numB("ovMin")}) — ${T("끝값의 비로 맞췄다", "matched by the ratio of the end values")}`);
   // per-card badges
@@ -13325,7 +13328,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v231)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v232)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13622,11 +13625,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v231)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v232)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v231)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v232)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19873,7 +19876,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v231); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v232); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20383,7 +20386,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v231)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v232)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21032,7 +21035,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v231); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v232); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
