@@ -351,7 +351,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v233</span>
+  <span class="ver" id="appVer">v234</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -6101,6 +6101,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v231</td><td>Model Screening (대기 목록 B9 의 맞춤 부분): 같은 부호의 두 성분에 성분마다 이방성 인자 r (σ<sub>xy</sub> 에 곱함) 을 r<sub>min</sub> = 2√A/(1 + A) 와 1 사이에서 풀어 맞춘 표 (A = 「이동도 이방성」 칸의 값, 50, 200, 1000): ρ<sub>xy</sub> · ρ<sub>xx</sub> 잔차와 모형의 MR. 2 째 줄의 「탈락」 이 이방성을 허용해도 서는지를 그 표로 판단해 적는다. 판정 표 자체는 바뀌지 않음</td></tr>
 <tr><td>2026-12</td><td>v232</td><td>Reflectivity Merge — <b>버그</b>: 「사용 구간」 의 자동 제안이 R 이 큰 쪽 (예: 0.99) 의 신호에 비례하는 잡음을 「나쁜 점」 으로 보고 구간의 앞부분을 잘랐다 (잡음 0.15 % 인 500 – 8000 cm⁻¹ 구간이 790 부터로 제안됨 → 앞 구간과의 겹침이 사라짐). R 의 2 % 까지의 흔들림은 받아들이게 고침. <b>사용 구간의 제안이 달라질 수 있다.</b> 겹침이 없다는 알림에, 원 데이터가 겹치는 경우 그 범위와 「사용 구간을 넓히면 맞출 수 있다」 를 적음</td></tr>
 <tr><td>2026-12</td><td>v233</td><td>Magneto-Optics — 실험 데이터 오버레이: R(B)/R(0) 파일의 자기장을 파일 이름 (예: <code>ratio_9T.dat</code>, <code>…17p5T…</code>, <code>B9</code>) 이나 머리글 (<code># B = 9 T</code>) 에서 읽어 「해당 자기장」 을 맞춘다. 목록에 없는 값이면 B 리스트에 넣고 「다중 필드 겹치기」 를 켠다 (종전: 목록에 슬라이더의 값뿐이라 다른 자기장의 파일을 견줄 길이 안내되지 않았다). 읽지 못하면 고르는 법을 알린다. 비 패널의 y 범위가 불러온 데이터를 자르면 데이터에 맞춰 넓힌다. Reflectivity Merge 의 「Magneto-Optics 로 보내기」 는 내장 예시 세트를 끈다 (자기 데이터에 예시 곡선이 섞이지 않게; 카드에서 다시 켤 수 있다)</td></tr>
+<tr><td>2026-12</td><td>v234</td><td>Fit — <b>버그</b>: Reflectivity Merge 가 저장한 파일 (ω, R_merged, R_Au, R_absolute) 을 넣으면 둘째 열을 R, 셋째 열 (금의 반사율) 을 σ 로 읽었다 → 넷째 열 R_absolute 를 R 로 가져오고 단위 (cm⁻¹) · 종류 (R) 를 맞춘다 (데이터 칸의 첫 줄에 그렇게 했다고 적는다). 기본 방법 (Levenberg–Marquardt) 에서 변수 하나가 한계나 0 쪽으로 달아나면 시작값에서 Nelder–Mead 로 다시 찾아 더 좋은 쪽을 쓴다 (종전: 두 Drude + Lorentz 를 벌크 R 에 맞출 때 잔차 2 % 의 얕은 극소에 멈춤). 맞춘 변수의 이름을 뜻으로: <code>D1 ω_p</code>, <code>D1 γ</code>, <code>L1 ω₀</code>, <code>ε∞</code> (종전: <code>D #1</code>, <code>D #2</code> — 어느 Drude 인지 알 수 없었다). 두 Drude 의 γ 가 같은 값으로 모이면 「가르지 못한다」 고 알린다</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7752,6 +7753,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v231</td><td>Model Screening (queue item B9, fit part): a table of fits with two same-sign components, each with an anisotropy factor r (multiplying σ<sub>xy</sub>) free between r<sub>min</sub> = 2√A/(1 + A) and 1 (A = the “Mobility anisotropy” field, 50, 200, 1000): ρ<sub>xy</sub> and ρ<sub>xx</sub> residuals and the model MR. Whether the “ruled out” of row 2 survives when anisotropy is allowed is stated from that table. The verdict table itself is unchanged</td></tr>
 <tr><td>2026-12</td><td>v232</td><td>Reflectivity Merge — <b>bug</b>: the automatic “usable range” treated signal-proportional noise where R is high (e.g. 0.99) as bad points and cut the start of a segment (a 500 – 8000 cm⁻¹ segment with 0.15 % noise was offered from 790 → its overlap with the previous segment vanished). Fluctuations up to 2 % of R are now accepted. <b>Suggested usable ranges can change.</b> The no-overlap notice now states the range over which the raw data do overlap and that widening the usable range allows matching</td></tr>
 <tr><td>2026-12</td><td>v233</td><td>Magneto-Optics — experimental overlay: the field of an R(B)/R(0) file is read from its name (e.g. <code>ratio_9T.dat</code>, <code>…17p5T…</code>, <code>B9</code>) or header (<code># B = 9 T</code>) and “Field of the data” is set to it. A value not in the list is added to the B list and “Overlay several fields” is switched on (before: the list held only the slider value and nothing said how to compare a file taken at another field). If the field cannot be read, the status line says how to choose it. If the y range of the ratio panel would clip the loaded data it is widened to the data. Sending a merge to Magneto-Optics switches the built-in example sets off (they can be switched on again on their cards)</td></tr>
+<tr><td>2026-12</td><td>v234</td><td>Fit — <b>bug</b>: a file saved by Reflectivity Merge (ω, R_merged, R_Au, R_absolute) was read with column 2 as R and column 3 (the gold reflectance) as σ → column 4 (R_absolute) is now taken as R and the unit (cm⁻¹) and kind (R) are set (the first line of the data box says so). With the default method (Levenberg–Marquardt), if a parameter runs off to a limit or towards 0 the fit is searched again from the start with Nelder–Mead and the better result kept (before: two Drude terms + a Lorentzian on bulk R stopped in a shallow minimum with a 2 % residual). Fitted parameters are named by meaning: <code>D1 ω_p</code>, <code>D1 γ</code>, <code>L1 ω₀</code>, <code>ε∞</code> (before: <code>D #1</code>, <code>D #2</code>, which did not say which Drude term). When the γ of two Drude terms merge, a warning says the data do not separate them</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13352,7 +13354,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v233)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v234)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13649,11 +13651,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v233)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v234)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v233)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v234)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19900,7 +19902,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v233); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v234); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20410,7 +20412,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v233)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v234)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20510,7 +20512,16 @@ function efWvase(text){
   return {pts, unit:unit || "nm", kind:"WVASE Ψ, Δ", angs:[...new Set(pts.map(p => p.th))], dp, bad:!unit ? bad : null, method};
 }
 // 데이터 → 점 {x, w (cm⁻¹), th (°), N, C, S}
+function efMergeAdopt(){      // v234: 병합 파일이면 (ω, R_absolute) 두 열로 바꿔 적고 단위 · 종류를 맞춘다.  바꿨으면 true
+  const ta = $b("efData"), t = ta.value; if(!/^\s*#.*\bR_merged\s+R_Au\s+R_absolute\b/m.test(t)) return false;
+  const rows = []; for(const ln of t.split(/\r?\n/)){ const s = ln.trim(); if(!s || s[0] === "#") continue; const c = s.split(/[\s,;]+/).map(Number); if(c.length >= 4 && c.slice(0, 4).every(isFinite)) rows.push(c[0] + " " + c[3]); }
+  if(!rows.length) return false;
+  ta.value = "# " + T("Reflectivity Merge 파일: 넷째 열 R_absolute 를 R 로 가져왔다 (둘째 열 R_merged 는 금 보정 전, 셋째 열 R_Au 는 금의 반사율 — σ 가 아니다). x 는 cm⁻¹", "Reflectivity Merge file: column 4 (R_absolute) taken as R (column 2, R_merged, is before the gold correction; column 3, R_Au, is the gold reflectance — not an uncertainty). x in cm⁻¹") + "\nx R\n" + rows.join("\n");
+  for(const [id, v] of [["efU", "cm"], ["efKind", "r"]]){ const e = $b(id); if(e.value !== v){ e.value = v; e.dispatchEvent(new Event("change", {bubbles:true})); } }
+  return true;
+}
 function efReadData0(){
+  efMergeAdopt();
   if($b("efData").value.indexOf("VASEmethod[") >= 0) return efWvase($b("efData").value);
   const kd = $b("efKind").value, T0 = efTable($b("efData").value, $b("efU").value, 2), ths = efAngles(), pts = [], D = Math.PI/180, c = (T0.cols || []).map(s => { const m = /^(ane|aps|asp)[\s_.]*(psi|delta)$/.exec(s); return m ? m[2] + (m[1] === "ane" ? "" : "_" + m[1].slice(1)) : s; }), warn = [];          // v176: CompleteEASE 의 「AnE Psi … Asp Delta」
   const ix = n => c.findIndex(s => s === n), isX = s => /^(psi|delta)[\s_.]*(ps|sp)/.test(s), iP = c.findIndex(s => s.startsWith("psi") && !isX(s)), iD = c.findIndex(s => s.startsWith("delta") && !isX(s)), iM = [ix("m12"), ix("m33"), ix("m34")], iN = [ix("n"), ix("c"), ix("s")], iDp = c.findIndex(s => s.startsWith("depol"));
@@ -20555,15 +20566,16 @@ function efReadData0(){
 // 맞출 변수: 「?」 로 끝나는 숫자 토막.  [{ln, a, b, pre, val, unit, label}]
 const EF_RE = /^((?:[A-Za-z]+=)?)([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)([A-Za-zμµ]*)\?(\[[^\]]*\])?$/;
 const efBnd = (s, d) => { const v = parseFloat(s); return isFinite(v) ? v : d; };
-function efFree(text){
+function efFree(text){ const efOrd = {};
   const P = []; let blk = "";
   text.split("\n").forEach((raw, ln) => { const ci = raw.indexOf("#"), body = ci >= 0 ? raw.slice(0, ci) : raw, re = /[^\s,;]+/g, tk = []; let m;
     while((m = re.exec(body))) tk.push([m[0], m.index]);
     if(!tk.length) return; const key = tk[0][0].toLowerCase();
     if(key === "layer") blk = tk.length > 2 ? tk.slice(1, -1).map(t => t[0]).join(" ") : "layer"; else if(key === "substrate") blk = tk.length > 1 ? tk[1][0] : "substrate";
+    const nmK = {d:["ω_p", "γ"], l:["ω₀", "ω_p", "γ"], einf:["ε∞"]}[key], ord = nmK && key !== "einf" ? (efOrd[blk + "|" + key] = (efOrd[blk + "|" + key] || 0) + 1) : 0;      // v234
     tk.forEach(([s, i], k) => { const q = EF_RE.exec(s); if(!q) return;
       const bq = q[4] ? q[4].slice(1, -1).split(":") : [];
-      P.push({ln, a:i, b:i + s.length, pre:q[1], val:parseFloat(q[2]), unit:q[3], bnd:q[4] || "", lo:efBnd(bq[0], key === "layer" ? 0 : -Infinity), hi:efBnd(bq[1], Infinity), label:`${blk || "?"} · ${key === "layer" ? "d" + (q[3] ? " (" + q[3] + ")" : " (nm)") : tk[0][0] + (q[1] ? " " + q[1].slice(0, -1) : " #" + k)}`}); });
+      P.push({ln, a:i, b:i + s.length, pre:q[1], val:parseFloat(q[2]), unit:q[3], bnd:q[4] || "", lo:efBnd(bq[0], key === "layer" ? 0 : -Infinity), hi:efBnd(bq[1], Infinity), label:`${blk || "?"} · ${key === "layer" ? "d" + (q[3] ? " (" + q[3] + ")" : " (nm)") : (nmK && !q[1] && nmK[k - 1] ? (key === "einf" ? nmK[0] : tk[0][0].toUpperCase() + ord + " " + nmK[k - 1]) : tk[0][0] + (q[1] ? " " + q[1].slice(0, -1) : " #" + k))}`}); });
   });
   return P;
 }
@@ -20951,9 +20963,15 @@ function efRun(mode){
           mK += `신경망 (입력 ${nn.F} → ${nn.H} → ${nn.H} → ${m}; ${nn.nTr} 점으로 ${nn.epochs} 번 돌려 학습${fresh ? " " + (nn.ms/1000).toFixed(1) + " s" : " — 앞서 학습한 것을 다시 씀"}; ${nn.nVa ? "학습에 쓰지 않은 " + nn.nVa + " 점" : "학습 점"}에 잡음 σ 를 더해 본 rms 오차: ${er}) 의 예측 ${pt} → `;
           mE += `neural network (inputs ${nn.F} → ${nn.H} → ${nn.H} → ${m}; trained on ${nn.nTr} points for ${nn.epochs} epochs${fresh ? " in " + (nn.ms/1000).toFixed(1) + " s" : " — reused"}; rms error on ${nn.nVa ? nn.nVa + " held-out points" : "the training points"} with noise σ added: ${er}) predicts ${pt} → `; }
         for(const s of st){ const t = efLM(f, s, 300, lo, hi); if(t) all.push(t); if(t && (!q || t.c < q.c)) q = t; } }
-      else for(const s of starts){ const t = efLM(f, s, 300, lo, hi); if(t && (!q || t.c < q.c)) q = t; }
+      else { for(const s of starts){ const t = efLM(f, s, 300, lo, hi); if(t && (!q || t.c < q.c)) q = t; }
+        if(q && meth === "lm"){ const s0 = starts[0], sus = q.p.some((v, a) => (isFinite(lo[a]) && v <= lo[a]) || (isFinite(hi[a]) && v >= hi[a]) || (s0[a] !== 0 && (Math.abs(v) < 1e-3*Math.abs(s0[a]) || Math.abs(v) > 1e3*Math.abs(s0[a]))));
+          if(sus){ const g = efNM(cost, s0, lo, hi, 120*P.length + 200), t = isFinite(g.c) ? efLM(f, g.p, 300, lo, hi) : null;
+            if(t && t.c < q.c*(1 - 1e-6)){ const c0 = q.c; q = t; mK = `Levenberg–Marquardt 만으로는 변수 하나가 한계나 0 쪽으로 달아나 얕은 극소에 멈췄다 (제곱합 ${c0.toPrecision(3)} ↔ 지금 ${t.c.toPrecision(3)}) → 시작값에서 Nelder–Mead simplex 로 다시 찾은 뒤 `; mE = `Levenberg–Marquardt alone stopped in a shallow minimum with one parameter run off to a limit or towards 0 (sum of squares ${c0.toPrecision(3)} ↔ now ${t.c.toPrecision(3)}) → searched again from the start with Nelder–Mead simplex, then `; } } } }
       if(!q) return T("시작값에서 모형을 계산할 수 없다.", "The model cannot be evaluated at the starting values.");
-      R.vals = q.p; R.atb = q.atb; R.info = T((meth === "nm" ? `Nelder–Mead simplex, 모형 계산 ${q.it} 번` : mK + `Levenberg–Marquardt ${q.it} 번 되풀이`) + (q.stop === "maxit" ? " (되풀이 한도에서 멈춤 — 수렴하지 않았을 수 있다)" : "") + grid, (meth === "nm" ? `Nelder–Mead simplex, ${q.it} model evaluations` : mE + `Levenberg–Marquardt, ${q.it} iteration(s)`) + (q.stop === "maxit" ? " (stopped at the iteration limit — may not have converged)" : "") + gridE);
+      R.vals = q.p; R.atb = q.atb;
+      { const gs = P.map((p, a) => ({m:/^(.*) · D(\d+) γ$/.exec(p.label), v:q.p[a]})).filter(o => o.m);
+        for(let a = 0; a < gs.length; a++) for(let c = a + 1; c < gs.length; c++) if(gs[a].m[1] === gs[c].m[1] && Math.abs(gs[a].v - gs[c].v) <= 1e-3*Math.max(Math.abs(gs[a].v), Math.abs(gs[c].v)))
+          R.warn.push(T(`${gs[a].m[1]}: D${gs[a].m[2]} 과 D${gs[c].m[2]} 의 γ 가 같은 값 (${(+gs[a].v.toPrecision(4))}) 으로 모였다 — 이 데이터로는 두 Drude 를 가르지 못한다 (ω_p 는 제곱의 합만 정해진다). Drude 를 하나로 줄이거나, 한쪽의 γ 를 다른 근거 (예: 직류 전도도) 로 고정할 것.`, `${gs[a].m[1]}: the γ of D${gs[a].m[2]} and D${gs[c].m[2]} have merged to the same value (${(+gs[a].v.toPrecision(4))}) — these data do not separate the two Drude terms (only the sum of ω_p² is determined). Use one Drude term, or fix one γ from other evidence (e.g. the DC conductivity).`)); } R.info = T((meth === "nm" ? `Nelder–Mead simplex, 모형 계산 ${q.it} 번` : mK + `Levenberg–Marquardt ${q.it} 번 되풀이`) + (q.stop === "maxit" ? " (되풀이 한도에서 멈춤 — 수렴하지 않았을 수 있다)" : "") + grid, (meth === "nm" ? `Nelder–Mead simplex, ${q.it} model evaluations` : mE + `Levenberg–Marquardt, ${q.it} iteration(s)`) + (q.stop === "maxit" ? " (stopped at the iteration limit — may not have converged)" : "") + gridE);
       const J = efJac(f, q.p, q.r, true);
       // v157: 전역 탐색이 닿은 다른 최솟값 (가장 좋은 것과 어느 변수든 한계 폭의 1 % 넘게 다른 것; 서로 겹치는 것은 하나로), MSE 가 작은 순으로 4 개까지
       { const far = (a, c) => a.some((x, k) => Math.abs(x - c[k]) > 0.01*(isFinite(hi[k] - lo[k]) ? hi[k] - lo[k] : Math.max(Math.abs(x), Math.abs(c[k]), 1e-300))), alts = [];
@@ -21059,7 +21077,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v233); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v234); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
