@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v237</span>
+  <span class="ver" id="appVer">v238</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -6108,6 +6108,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v235</td><td>Fit — 새 단추 <span class="ui">모형을 Magneto-Optics 로 보내기</span>: <code>substrate … semi</code> 블록 하나에 <code>einf</code> · <code>D</code> · <code>L</code> 줄만 있는 벌크 모형의 ε∞, Drude (1 – 4), Lorentz (0 – 4) 를 Magneto-Optics 탭의 칸으로 옮긴다. 유효질량과 전하의 부호는 옮기지 않으며 (영자기장 반사율로 정해지지 않음) 그 사실을 알린다. <span class="ui">맞춤</span> 을 누르면 먼저 「맞추는 중」 을 보인 뒤 시작한다 (종전: 수십 초 동안 아무 표시 없이 화면이 멈춤)</td></tr>
 <tr><td>2026-12</td><td>v236</td><td>Magneto-Optics — 실험 데이터 오버레이: R(B)/R(0) 파일을 <b>여러 개 한꺼번에</b> 고를 수 있다 (자기장은 파일마다 이름 · 머리글에서 읽음; 같은 자기장을 다시 넣으면 바꿔 넣음). 세트마다 그 자기장의 모형 곡선과 같은 색으로 그리고, 「해당 자기장」 은 기준 세트를 고른다. 그릴 때 x 범위 안의 점이 500 개를 넘으면 이웃한 점을 묶어 평균해 그린다 (약 400 점; 데이터 자체는 그대로). 읽은 자기장은 오름차순인 B 리스트의 제자리에 끼워 넣는다. R(B)/R(0) · ΔR 그림의 범례는 손으로 옮긴 적이 없으면 네 모서리 가운데 곡선과 실측 점을 가장 덜 가리는 곳에 놓인다 (끌어 옮기면 그 자리가 우선). Manual — 전화 화면 (영문) 에서 넓은 표가 쪽을 옆으로 넓히던 것을 표 안에서 밀도록 고침</td></tr>
 <tr><td>2026-12</td><td>v237</td><td>Magneto-Optics — 실험 데이터 오버레이 아래에 <b>실측 − 모형</b> 표: 세트 (자기장) 마다 x 범위 안의 점 수, rms, 평균, 최대 |차이| 와 그 위치. 모형은 그 자기장의 실선 곡선을 실측 ω 에 선형 보간한 값이고, R(0) 가 작아 가린 구간은 뺀다. 파라미터 · x 범위를 바꾸면 바로 다시 계산. 상태 줄의 파일 이름이 수식처럼 기울어지던 것 (예: r_5T.dat) 을 고침</td></tr>
+<tr><td>2026-12</td><td>v238</td><td>모든 탭 — 화면에 찍히는 파일 이름 (.dat · .txt · .csv · .json 등) 은 기호처럼 꾸미지 않는다. Reflectivity Merge · Model Screening · Ellipsometry 의 파일 목록에서 이름 속 한 글자 (r, T 등) 가 기울어지던 것을 고침</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7763,6 +7764,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v235</td><td>Fit — new button <span class="ui">Send model to Magneto-Optics</span>: for a bulk model with a single <code>substrate … semi</code> block holding only <code>einf</code>, <code>D</code> and <code>L</code> lines, ε∞, the Drude terms (1 – 4) and the Lorentzians (0 – 4) are copied into the Magneto-Optics tab. Effective masses and carrier signs are not transferred (zero-field reflectance does not determine them), and a notice says so. Pressing <span class="ui">Fit</span> first shows “Fitting…” and then starts (before: the page froze for tens of seconds with no indication)</td></tr>
 <tr><td>2026-12</td><td>v236</td><td>Magneto-Optics — experimental overlay: <b>several</b> R(B)/R(0) files can be chosen at once (the field of each is read from its name or header; loading the same field again replaces the set). Each set is drawn in the colour of the model curve at that field, and “Field of the data” picks the reference set. When more than 500 points fall in the x window, neighbouring points are averaged for drawing (about 400 points; the data themselves are unchanged). A field read from a file is inserted in place when the B list is ascending. The legend of the main panels, unless moved by hand, sits in the corner that hides the fewest curve and data points (dragging it still takes precedence). Manual — on a phone (English) wide tables no longer widen the page; they scroll inside the table</td></tr>
 <tr><td>2026-12</td><td>v237</td><td>Magneto-Optics — a <b>measured − model</b> table under the experimental overlay: for each set (field) the number of points inside the x range, rms, mean, largest |difference| and where it occurs. The model is the solid curve at that field interpolated linearly to the measured ω; the interval masked for small R(0) is excluded. Recomputed whenever a parameter or the x range changes. File names in the status line are no longer styled like symbols (e.g. r_5T.dat)</td></tr>
+<tr><td>2026-12</td><td>v238</td><td>All tabs — file names shown on screen (.dat, .txt, .csv, .json, …) are no longer styled like symbols. Fixes single letters (r, T, …) inside names being italicised in the file lists of Reflectivity Merge, Model Screening and Ellipsometry</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -9404,7 +9406,12 @@ if(!TS_OFF && !/[?&]nomath\b/.test(location.search) && document.fonts && documen
 // 화면 (HTML · SVG)
 const TS_DONE = new WeakSet();          // tsNode 가 만든 글 노드 — 되돌린 이름 (f_1) 이 다시 조판되지 않게 건너뛴다
 const TS_SKIP = "script,style,textarea,select,option,code,pre,kbd,.ts,.tx,.katex,[data-raw],[contenteditable]";          // v185: LaTeX 원문 · 조판된 수식은 건너뛴다
+const TS_FN = /[^\s,;:()\[\]{}「」"'<>=]+\.(?:dat|txt|csv|tsv|json|rfm|asc|dpt|xy|mat|html|py)(?![A-Za-z0-9])/i;      // v238: 파일 이름
 function tsNode(n, force){
+  { const p0 = n.parentNode, s0 = n.nodeValue;      // v238: 파일 이름은 data-raw 로 떼어 내고 앞뒤만 꾸민다
+    if(p0 && p0.nodeType === 1 && p0.namespaceURI !== "http://www.w3.org/2000/svg" && !TS_DONE.has(n) && s0.length < 4000){ const fm = TS_FN.exec(s0);
+      if(fm){ const sp = document.createElement("span"); sp.setAttribute("data-raw", ""); sp.textContent = fm[0]; const na = document.createTextNode(s0.slice(0, fm.index)), nb = document.createTextNode(s0.slice(fm.index + fm[0].length));
+        p0.insertBefore(na, n); p0.insertBefore(sp, n); p0.insertBefore(nb, n); p0.removeChild(n); if(na.nodeValue) tsNode(na, force); if(nb.nodeValue) tsNode(nb, force); return; } } }
   const s = n.nodeValue, par = n.parentNode; const noSci = !!(par && par.nodeType === 1 && par.closest("#pageH, .mono-raw")); if(!par || TS_DONE.has(n) || !(force || TS_QUICK.test(s) || (!noSci && TS_SCI.test(s)))) return;
   const txt = t => { const e = document.createTextNode(t); TS_DONE.add(e); return e; };
   const P = tsParts(s, noSci); if(P.length === 1 && !P[0][1] && tsMath(P[0][0], false, false, par.namespaceURI === "http://www.w3.org/2000/svg").every(x => !x[1])){ if(P[0][0] !== s){ TS_DONE.add(n); n.nodeValue = P[0][0]; } return; }          // v186: 변수가 있으면 아래에서 글꼴을 준다
@@ -13412,7 +13419,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v237)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v238)\n`;
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
               `⚑ Band-constrained fit applied: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ is the model (blend width ${FT.wb.toFixed(0)}), the model also below ω₁ — the low-frequency extrapolation choice is overridden.\n`) : "")
@@ -13709,11 +13716,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v237)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v238)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v237)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v238)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19960,7 +19967,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v237); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v238); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20470,7 +20477,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v237)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v238)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21135,7 +21142,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v237); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v238); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
