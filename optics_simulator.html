@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v251</span>
+  <span class="ver" id="appVer">v252</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -906,6 +906,18 @@ document.documentElement.style.setProperty("--z", UIZ);
       <select id="expfield"></select></div>
     <div class="row"><span id="expStat" style="font-size:11px;color:var(--dim);flex:1"></span><button class="btn" id="expClear" style="display:none" data-en="Remove">지우기</button></div>
     <div id="expRes" style="display:none;font-size:11.5px;margin-top:4px"></div>
+    <div id="xfBox" style="display:none;margin-top:6px;border-top:1px solid var(--line);padding-top:6px">
+      <div style="font-size:12px;font-weight:600" data-en="Fit each field (per-field parameters)">자기장마다 맞추기 (자기장별 파라미터)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12px;margin:5px 0"><span style="color:var(--dim)" data-en="Free:">풀 것:</span>
+        <label style="font-weight:400;display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><input type="checkbox" id="xfM" checked style="accent-color:var(--acc);margin:0"><span>ω_c (m*)</span></label>
+        <label style="font-weight:400;display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><input type="checkbox" id="xfW" checked style="accent-color:var(--acc);margin:0"><span>ω_p</span></label>
+        <label style="font-weight:400;display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><input type="checkbox" id="xfG" checked style="accent-color:var(--acc);margin:0"><span>γ</span></label></div>
+      <div class="row"><button class="btn" id="xfRun" data-en="Fit every loaded set">넣은 세트마다 맞추기</button>
+        <button class="btn" id="xfClr" style="display:none" data-en="Remove fits">맞춤 지우기</button>
+        <button class="btn" id="xfCsv" style="display:none" data-en="Save table">표 저장</button></div>
+      <div class="note" data-en="For each loaded R(B)/R(0) set, the Drude carriers get their own ω_c (through m*), ω_p and γ at that field; ε∞, the Lorentz terms and the zero-field model (the denominator R(0)) stay as on the cards. The cards are not changed: the result is the table below and the dashed curves. This is how per-field parameters are usually extracted (one fit per field); with two carriers the fit is repeated with the opposite relative sign of the charges. Each fit starts from several places (the card values, a grid of masses, and three global searches); when different solutions fit about as well, the table says which parameters differ. Takes a few seconds per field.">넣은 R(B)/R(0) 세트마다 Drude 캐리어의 ω_c (m* 로), ω_p, γ 를 그 자기장의 값으로 따로 맞춘다. ε∞, Lorentz 항, 영자기장 모형 (분모 R(0)) 은 카드의 값 그대로다. 카드는 바꾸지 않는다 — 결과는 아래 표와 점선 곡선이다. 자기장별 파라미터를 뽑는 보통의 방식 (자기장마다 한 번씩 맞춤) 이며, 캐리어가 둘이면 전하의 상대 부호를 반대로 한 맞춤도 함께 해 본다. 맞춤마다 여러 곳에서 출발한다 (카드 값, 질량 격자, 전역 탐색 세 번) — 서로 다른 해가 비슷하게 맞으면 어느 변수가 갈리는지 표 아래에 적는다. 자기장 하나에 몇 초 걸린다.</div>
+      <div id="xfOut" style="font-size:11.5px"></div>
+    </div>
     <div class="note" data-en="Two-column text, space or comma separated. # comments are ignored.">공백/콤마 구분 2열 텍스트. # 주석 무시.</div>
   </div>
 
@@ -6126,6 +6138,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v249</td><td>Spectra — 평균의 이름에 구성원 파일 이름의 공통 뒷부분도 남긴다 (<code>scan_01_MIR_10K</code> … → <code>avg(n=6) scan_MIR_10K</code>): 전에는 공통 앞부분만 남아 대역 · 온도 꼬리표가 사라졌고, 「평균을 Merge 탭으로」 로 넘긴 세그먼트의 온도를 Merge 가 읽지 못했다</td></tr>
 <tr><td>2026-12</td><td>v250</td><td>Fit — Drude (D) · Lorentz (L) 줄의 변수 (<span class="tx">\omega_p</span>, <span class="tx">\gamma</span>, <span class="tx">\omega_0</span>) 는 한계를 따로 적지 않으면 0 이상으로 맞춘다: 전에는 한계가 없어, 논문의 반사율 (WTe₂ 100 K) 을 Drude 둘 + Lorentz 다섯으로 맞추면 <span class="tx">\gamma</span> = −394, <span class="tx">\omega_p</span> = −2654 같은 음수가 나왔다. 음수가 필요하면 <code>?[-100:100]</code> 처럼 한계를 적는다. 맞춘 값이 한계에 닿으면 그 변수를 따로 알린다. KK Transform — 「edge 최소」 가 찾는 구간 (1500–6000 cm⁻¹) 의 끝에 걸리면 극소가 아니라고 알린다</td></tr>
 <tr><td>2026-12</td><td>v251</td><td>Magneto-Optics — R(B)/R(0) 파일의 자기장을 읽어 넣을 때, B 리스트가 기본값 (내장 예시의 5.18, 10.02, 14.86 T) 그대로면 그것을 치우고 파일의 자기장만 둔다. 데이터가 x 범위의 0.6 배보다 짧으면 x 끝을 데이터에 맞춘다 (예: 545 cm⁻¹ 까지의 자료 → 600). 둘 다 상태 줄에 적는다</td></tr>
+<tr><td>2026-12</td><td>v252</td><td>Magneto-Optics — <b>자기장마다 맞추기</b>: 넣은 R(B)/R(0) 세트마다 Drude 캐리어의 <span class="tx">\omega_c</span> (m* 로), <span class="tx">\omega_p</span>, <span class="tx">\gamma</span> 를 그 자기장의 값으로 따로 맞춘다 (풀 것은 고를 수 있음). 영자기장 모형 (분모), ε∞, Lorentz 항은 카드 그대로이고 카드는 바꾸지 않는다 — 결과는 표 (자기장별 m*, <span class="tx">\omega_c</span>, <span class="tx">\omega_p</span>, <span class="tx">\gamma</span>, rms) 와 점선 곡선, 표는 파일로 저장. 캐리어가 둘이면 상대 부호를 반대로 한 맞춤의 rms 도 함께 적는다</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7795,6 +7808,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v249</td><td>Spectra — the name of an average keeps the common ending of the member file names too (<code>scan_01_MIR_10K</code> … → <code>avg(n=6) scan_MIR_10K</code>): before, only the common beginning survived, the band and temperature tags were lost, and Merge could not read the temperature of a segment sent with “Average to Merge”</td></tr>
 <tr><td>2026-12</td><td>v250</td><td>Fit — the parameters of Drude (D) and Lorentz (L) lines (<span class="tx">\omega_p</span>, <span class="tx">\gamma</span>, <span class="tx">\omega_0</span>) are now kept at or above 0 unless limits are written: before there was no limit, and fitting a published reflectance (WTe₂ at 100 K) with two Drude and five Lorentz terms returned negative values such as <span class="tx">\gamma</span> = −394 and <span class="tx">\omega_p</span> = −2654. Write limits such as <code>?[-100:100]</code> if a negative value is wanted. Parameters that end on a limit are now listed. KK Transform — when the “edge minimum” falls on the end of the search window (1500–6000 cm⁻¹) a note says it is not a minimum</td></tr>
 <tr><td>2026-12</td><td>v251</td><td>Magneto-Optics — when the fields of R(B)/R(0) files are read in and the B list still holds its default (5.18, 10.02, 14.86 T, the fields of the built-in example), the default is removed and only the fields of the files remain. When the data end below 0.6 of the x range, the end of the x range is fitted to the data (e.g. data up to 545 cm⁻¹ → 600). Both are noted in the status line</td></tr>
+<tr><td>2026-12</td><td>v252</td><td>Magneto-Optics — <b>fit each field</b>: for every loaded R(B)/R(0) set the Drude carriers get their own <span class="tx">\omega_c</span> (through m*), <span class="tx">\omega_p</span> and <span class="tx">\gamma</span> at that field (what is free can be chosen). The zero-field model (the denominator), ε∞ and the Lorentz terms stay as on the cards, and the cards are not changed — the result is a table (m*, <span class="tx">\omega_c</span>, <span class="tx">\omega_p</span>, <span class="tx">\gamma</span> and rms per field) and dashed curves; the table can be saved. With two carriers the rms of the fit with the opposite relative sign is given as well</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -9875,6 +9889,73 @@ function expResShow(w, curves, exp, mask, ax){
 function expRawNames(el, names){ if(!el) return; const t = el.textContent; let segs = [[t, false]];
   for(const nm of names){ if(!nm) continue; const out = []; for(const [u, raw] of segs){ if(raw){ out.push([u, raw]); continue; } const parts = u.split(nm); parts.forEach((q, k) => { if(k) out.push([nm, true]); if(q) out.push([q, false]); }); } segs = out; }
   el.textContent = ""; for(const [u, raw] of segs){ if(raw){ const sp = document.createElement("span"); sp.setAttribute("data-raw", ""); sp.textContent = u; el.appendChild(sp); } else el.appendChild(document.createTextNode(u)); } }
+// v252: 자기장별 맞춤.  세트마다 Drude 캐리어의 m (→ ω_c), ω_p, γ 를 풀어 R(B)/R(0) 에 맞춘다.  분모 R(0) 와 ε∞ · Lorentz 항은 카드의 모형.  결과는 EXP_FITS (열쇠 = 자기장) 에 두고 카드는 건드리지 않는다
+const EXP_FITS = new Map();
+function expFitLors(){ const L = []; for(const k of [0,1,2,3]) if($("L"+k+"on") && $("L"+k+"on").checked){ const q = {w0:num("L"+k+"w0"), wp:num("L"+k+"wp"), g:num("L"+k+"g"), wc:num("L"+k+"wc")||0}; if(q.w0>0 && q.wp>0 && q.g>0) L.push(q); } return L; }
+function expFitOne(B, pts, types){
+  const epsinf = num("epsinf"), lors = expFitLors(), x0 = num("xmin"), x1 = num("xmax"), fm = $("xfM").checked, fw = $("xfW").checked, fg = $("xfG").checked;
+  let q = pts.filter(p => p[0] > 0 && !(p[0] < x0) && !(p[0] > x1) && isFinite(p[1])); if(q.length > 400){ const k = Math.ceil(q.length/400); q = q.filter((p, i) => i % k === 0); }
+  if(q.length < 8) return null;
+  const wd = Float64Array.from(q, p => p[0]), yd = q.map(p => p[1]), R0 = computeRgeo(wd, 0, epsinf, carriers, lors), n = wd.length;
+  const base = carriers.map((c, j) => Object.assign(JSON.parse(JSON.stringify(c)), {gB:0, wB:0, wp:Math.sqrt(wp2Eff(c, B)), g:gEff(c, B), type:types ? types[j] : c.type}));
+  const nf = (fm ? 1 : 0) + (fw ? 1 : 0) + (fg ? 1 : 0); if(!nf) return null;
+  const build = p => base.map((c, j) => { const o = Object.assign({}, c); let k = j*nf; if(fm) o.m = Math.exp(p[k++]); if(fw) o.wp = Math.exp(p[k++]); if(fg) o.g = Math.exp(p[k++]); return o; });
+  const resid = p => { const RB = computeRgeo(wd, B, epsinf, build(p), lors), r = new Float64Array(n); for(let i = 0; i < n; i++){ r[i] = RB[i]/R0[i] - yd[i]; if(!isFinite(r[i])) return null; } return r; };
+  const ss = r => { let s = 0; for(let i = 0; i < r.length; i++) s += r[i]*r[i]; return s; };
+  const p0 = [], lo = [], hi = []; for(const c of base){ if(fm){ p0.push(Math.log(Math.max(1e-3, c.m))); lo.push(Math.log(1e-3)); hi.push(Math.log(20)); } if(fw){ p0.push(Math.log(Math.max(1, c.wp))); lo.push(0); hi.push(Math.log(1e5)); } if(fg){ p0.push(Math.log(Math.max(1e-3, c.g))); lo.push(Math.log(1e-3)); hi.push(Math.log(1e5)); } }
+  const r0 = resid(p0); if(!r0) return null; const starts = [[ss(r0), p0]];
+  if(fm && base.length <= 2){ const G = [0.004, 0.012, 0.035, 0.1, 0.3, 1, 3]; const rec = (j, p) => { if(j === base.length){ const r = resid(p); if(r) starts.push([ss(r), p.slice()]); return; } for(const g of G){ p[j*nf] = Math.log(g); rec(j + 1, p); } }; rec(0, p0.slice()); }
+  starts.sort((a, b) => a[0] - b[0]); let best = null; const sols = [];
+  for(const s of starts.slice(0, 4)){ const o = efLM(resid, s[1], 80, lo, hi); if(o){ sols.push(o); if(!best || o.c < best.c) best = o; } }
+  { // 전역 탐색: 카드 값 둘레의 상자 (m* 0.002–5; ω_p 는 카드 값의 1/10–10 배; γ 는 1/50–50 배) 에서 differential evolution 두 번 (씨앗 다름) → LM
+    const dl = [], dh = []; for(const c of base){ if(fm){ dl.push(Math.log(0.002)); dh.push(Math.log(5)); } if(fw){ dl.push(Math.log(Math.max(1, c.wp/10))); dh.push(Math.log(Math.min(1e5, c.wp*10))); } if(fg){ dl.push(Math.log(Math.max(1e-3, c.g/50))); dh.push(Math.log(Math.min(1e5, c.g*50))); } }
+    const dbg = []; for(const seed of (window.XF_SEEDS || [20261223, 7, 31])){ const g = efDE(v => { const r = resid(v); return r ? ss(r) : 1e99; }, dl, dh, seed); if(g && isFinite(g.c)){ const o = efLM(resid, g.p, window.XF_IT || 80, lo, hi); dbg.push([seed, Math.sqrt(g.c/n), g.gen, g.stop, o ? Math.sqrt(o.c/n) : null]); if(o){ sols.push(o); if(!best || o.c < best.c) best = o; } } } window.XF_DBG = dbg; }
+  if(!best) return null;
+  // 이름만 바꾼 같은 해: 같은 부호의 캐리어끼리 바꾸거나, 모든 부호가 뒤집히게 바꾸는 것 (반사율은 전체 부호에 무관).  그런 순열 가운데 기준에 가장 가까운 것으로 적는다
+  const NC = base.length, perms = []; { const rec = (a, rest) => { if(!rest.length){ const same = a.every((j, i) => base[j].type === base[i].type), flip = a.every((j, i) => base[j].type !== base[i].type); if(same || flip) perms.push(a.slice()); return; } rest.forEach((x, i) => rec(a.concat([x]), rest.slice(0, i).concat(rest.slice(i + 1)))); }; if(NC <= 4) rec([], base.map((c, j) => j)); else perms.push(base.map((c, j) => j)); }
+  const permute = (q, a) => { const o = new Array(q.length); a.forEach((j, i) => { for(let k = 0; k < nf; k++) o[i*nf + k] = q[j*nf + k]; }); return o; };
+  const nearest = (q, ref) => { let bp = q, bd = Infinity; for(const a of perms){ const o = permute(q, a); let d = 0; for(let k = 0; k < o.length; k++) d += (o[k] - ref[k])*(o[k] - ref[k]); if(d < bd){ bd = d; bp = o; } } return bp; };
+  best.p = nearest(best.p, p0); for(const o of sols) if(o !== best) o.p = nearest(o.p, best.p);
+  // 비슷하게 맞는 다른 해 (rms 가 가장 좋은 것의 1.3 배 안, 적어도 10⁻⁴ 까지): 변수마다 그 해들에서의 범위.  30 % 넘게 벌어지면 데이터가 그 변수를 하나로 정하지 못하는 것
+  const near = sols.filter(o => o.c <= Math.max(1.69*best.c, n*1e-8)), names = [], spread = [];
+  base.forEach((c, j) => { if(fm) names.push([j, "m*"]); if(fw) names.push([j, "ω_p"]); if(fg) names.push([j, "γ"]); });
+  names.forEach((nm, k) => { let a = Infinity, b = -Infinity; for(const o of near){ a = Math.min(a, o.p[k]); b = Math.max(b, o.p[k]); } if(b - a > Math.log(1.3)) spread.push({car:nm[0], par:nm[1], lo:Math.exp(a), hi:Math.exp(b)}); });
+  return {B, n, spread, nsol:near.length, cars:build(best.p), rms:Math.sqrt(best.c/n), rms0:Math.sqrt(starts.find(s => s[1] === p0) ? ss(r0)/n : NaN), atb:best.atb.some(v => v), free:{m:fm, wp:fw, g:fg}};
+}
+function expFitSets(){
+  const sel = document.getElementById("expfield"), sets = expSets.size ? [...expSets.values()].sort((a, b) => a.B - b.B) : (expData ? [{B:parseFloat(sel.value), name:"", pts:expData}] : []);
+  EXP_FITS.clear(); const t0 = performance.now();
+  for(const s of sets){ if(!(s.B > 0)) continue; const f = expFitOne(s.B, s.pts, null); if(!f) continue;
+    if(carriers.length === 2){ const g = expFitOne(s.B, s.pts, [carriers[0].type, carriers[1].type === "e" ? "h" : "e"]); if(g){ f.rmsFlip = g.rms; f.flipCars = g.cars; } }
+    f.name = s.name; EXP_FITS.set(expKey(s.B), f); }
+  window.EXP_FIT_MS = performance.now() - t0; update(); expFitShow();
+}
+function expFitShow(){
+  const el = document.getElementById("xfOut"); if(!el) return; const has = EXP_FITS.size > 0; $("xfClr").style.display = has ? "" : "none"; $("xfCsv").style.display = has ? "" : "none";
+  if(!has){ el.innerHTML = ""; return; }
+  const cell = "padding:2px 9px 2px 0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap", hd = ["B (T)", tr_("캐리어", "carrier"), "m*", "ω<sub>c</sub>", "ω<sub>p</sub>", "γ"];
+  let rows = ""; const wS = [], wF = [], wL = [];
+  for(const F of [...EXP_FITS.values()].sort((a, b) => a.B - b.B)){ F.cars.forEach((c, j) => { const wc = wc_signed(c, F.B);
+      rows += `<tr><td style="${cell}">${j ? "" : F.B}</td><td style="${cell}">${c.name || "D" + (j + 1)} (${c.type})</td><td style="${cell}">${+c.m.toPrecision(4)}</td><td style="${cell}">${(wc >= 0 ? "+" : "−") + Math.abs(wc).toPrecision(4)}</td><td style="${cell}">${+c.wp.toPrecision(5)}</td><td style="${cell}">${+c.g.toPrecision(4)}</td></tr>`; });
+    rows += `<tr><td></td><td colspan="5" style="padding:0 0 5px 0;color:var(--dim);white-space:nowrap">rms ${F.rms0.toFixed(4)} → <b style="color:var(--ink)">${F.rms.toFixed(4)}</b>${isFinite(F.rmsFlip) ? tr_(" · 부호 반대 ", " · other sign ") + F.rmsFlip.toFixed(4) : ""}</td></tr>`;
+    if(F.spread && F.spread.length) wS.push(`${F.B} T: ` + F.spread.map(s => `${F.cars[s.car].name || "D" + (s.car + 1)} ${s.par.replace("ω_p", "ω<sub>p</sub>")} ${+s.lo.toPrecision(3)}–${+s.hi.toPrecision(3)}`).join(", "));
+    if(F.atb) wL.push(F.B + " T");
+    if(isFinite(F.rmsFlip) && F.rmsFlip < 1.5*F.rms) wF.push(`${F.B} T (${F.rmsFlip.toFixed(4)} ${tr_("대", "vs")} ${F.rms.toFixed(4)})`); }
+  const warn = [];
+  if(wS.length) warn.push(tr_("<b>비슷하게 맞는 다른 해가 있다</b> (rms 가 1.3 배 안) — 아래 변수는 이 자료만으로 하나로 정해지지 않는다. 아는 값은 「풀 것」 에서 빼고 카드에 넣어 고정할 것.", "<b>Other solutions fit about as well</b> (rms within a factor 1.3) — the parameters below are not fixed by these data alone. Take what is known out of “Free” and set it on the cards.") + "<br>" + wS.join("<br>"));
+  if(wL.length) warn.push(tr_(`<b>한계에 닿은 변수가 있다</b>: ${wL.join(", ")} (m* 0.001–20, ω<sub>p</sub> ≤ 10⁵, γ 0.001–10⁵) — 데이터가 그 변수를 정하지 못한다.`, `<b>A parameter ended on a limit</b>: ${wL.join(", ")} (m* 0.001–20, ω<sub>p</sub> ≤ 10⁵, γ 0.001–10⁵) — the data do not fix it.`));
+  if(wF.length) warn.push(tr_(`<b>상대 부호를 바꾼 맞춤도 비슷하거나 더 잘 맞는다</b>: ${wF.join(", ")} — 변수를 모두 풀면 이 자료만으로는 두 캐리어의 상대 부호 (e · h) 를 가리지 못한다.`, `<b>The other relative sign fits about as well or better</b>: ${wF.join(", ")} — with all parameters free these data do not decide the relative sign (e / h) of the two carriers.`));
+  el.innerHTML = `<div style="overflow-x:auto;margin-top:4px"><table style="border-collapse:collapse"><tr style="color:var(--dim)">${hd.map(s => `<td style="${cell}">${s}</td>`).join("")}</tr>${rows}</table></div>`
+    + `<div style="color:var(--dim);margin-top:2px">${tr_("ω<sub>c</sub>, ω<sub>p</sub>, γ: cm⁻¹. ω<sub>c</sub> 의 부호: 전자 −, 정공 + (이 탭의 규약). rms: R(B)/R(0) 의 실측 − 모형 (x 범위 안), 카드의 모형 → 맞춤. 반사율은 두 캐리어의 상대 부호만 가린다. 맞춤 곡선은 그림의 점선.", "ω<sub>c</sub>, ω<sub>p</sub>, γ in cm⁻¹. Sign of ω<sub>c</sub>: electrons −, holes + (the convention of this tab). rms: measured − model for R(B)/R(0) inside the x range, model of the cards → fit. Reflectance fixes only the relative sign of the two carriers. The fitted curves are the dashed lines.")}</div>`
+    + (warn.length ? `<div class="warn" style="margin-top:3px">${warn.join("<br>")}</div>` : "");
+}
+function expFitCsv(){
+  const L = ["# optics_simulator - per-field fit of R(B)/R(0): Drude carriers with their own m* (omega_c), omega_p, gamma at each field; eps_inf, Lorentz terms and the zero-field model as on the cards", "# omega_c = (-1 for e, +1 for h) * 0.93373 * B / m*   [cm-1]; rms: measured - model, inside the x range", "B_T\tcarrier\ttype\tm\tomega_c\tomega_p\tgamma\trms_cards\trms_fit\trms_opposite_sign\tfile"];
+  for(const F of [...EXP_FITS.values()].sort((a, b) => a.B - b.B)) F.cars.forEach((c, j) => L.push([F.B, c.name || "D" + (j + 1), c.type, c.m.toPrecision(6), wc_signed(c, F.B).toPrecision(6), c.wp.toPrecision(6), c.g.toPrecision(6), F.rms0.toPrecision(4), F.rms.toPrecision(4), isFinite(F.rmsFlip) ? F.rmsFlip.toPrecision(4) : "", F.name || ""].join("\t")));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([L.join("\n")], {type:"text/plain"})); a.download = "per_field_fit.tsv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+document.addEventListener("DOMContentLoaded", () => { const r = document.getElementById("xfRun"); if(!r) return; r.onclick = () => { r.disabled = true; const t = r.textContent; r.textContent = tr_("맞추는 중…", "Fitting…"); setTimeout(() => { try{ expFitSets(); } finally { r.disabled = false; r.textContent = t; } }, 30); };
+  document.getElementById("xfClr").onclick = () => { EXP_FITS.clear(); update(); expFitShow(); }; document.getElementById("xfCsv").onclick = expFitCsv; });
 function expBin(pts, x0, x1){      // 그릴 때만: x 범위 안의 점이 500 개를 넘으면 이웃한 k 점씩 평균 (k = ⌈n/400⌉).  [그릴 점, k]
   const q = pts.filter(p => !(p[0] < x0) && !(p[0] > x1)); if(q.length <= 500) return [q, 1];
   const k = Math.ceil(q.length/400), out = []; for(let i = 0; i < q.length; i += k){ let sx = 0, sy = 0, n = 0; for(let j = i; j < Math.min(i + k, q.length); j++){ sx += q[j][0]; sy += q[j][1]; n++; } out.push([sx/n, sy/n]); } return [out, k];
@@ -9888,7 +9969,7 @@ function expFieldOf(name, text){      // 파일 이름 · 머리글에서 자기
 }
 document.getElementById("expfile").onchange = async ev=>{
   const fs = [...ev.target.files]; if(!fs.length) return;
-  window.EXP_BLIST_CLEARED = false; for(const f of fs) await expLoadOne(f);
+  EXP_FITS.clear(); expFitShow(); window.EXP_BLIST_CLEARED = false; for(const f of fs) await expLoadOne(f);
   { let mx = -Infinity; const all = expSets.size ? [...expSets.values()].map(s => s.pts) : (expData ? [expData] : []); for(const pts of all) for(const q of pts) if(q[0] > mx) mx = q[0];      // v251: 데이터가 x 범위의 0.6 배보다 짧으면 x 끝을 데이터에 맞춘다
     const xe = document.getElementById("xmax"), x1 = parseFloat(xe.value); window.EXP_XFIT = null; if(isFinite(mx) && mx > 0 && isFinite(x1) && mx < 0.6*x1){ const nx = Math.ceil(mx*1.05/50)*50; window.EXP_XFIT = [x1, nx]; xe.value = nx; xe.dispatchEvent(new Event("change", {bubbles:true})); if(typeof update === "function") update(); }
     const st = document.getElementById("expStat"); if(st && (window.EXP_XFIT || window.EXP_BLIST_CLEARED)) setTimeout(() => { const d = document.createElement("div"); d.id = "expAutoNote"; d.style.color = "var(--dim)"; d.textContent = [window.EXP_BLIST_CLEARED ? tr_("B 리스트의 기본값 (내장 예시의 자기장) 을 파일의 자기장으로 바꿨다.", "The default B list (the fields of the built-in example) was replaced by the fields of the files.") : "", window.EXP_XFIT ? tr_(`x 범위의 끝을 ${window.EXP_XFIT[0]} → ${window.EXP_XFIT[1]} cm⁻¹ 로 줄였다 (데이터의 끝에 맞춤).`, `The end of the x range was reduced from ${window.EXP_XFIT[0]} to ${window.EXP_XFIT[1]} cm⁻¹ (to the end of the data).`) : ""].filter(s => s).join(" "); const o = document.getElementById("expAutoNote"); if(o) o.remove(); st.appendChild(d); }, 0); }
@@ -9929,7 +10010,7 @@ function expLoadOne(f){
     if(cl) cl.style.display = pts.length ? "" : "none";
   });
 };
-document.addEventListener("DOMContentLoaded", () => { const cl = document.getElementById("expClear"); if(cl) cl.onclick = () => { expData = null; expSets.clear(); document.getElementById("expfile").value = ""; document.getElementById("expStat").textContent = ""; cl.style.display = "none"; schedule(); }; });
+document.addEventListener("DOMContentLoaded", () => { const cl = document.getElementById("expClear"); if(cl) cl.onclick = () => { EXP_FITS.clear(); expFitShow(); expData = null; expSets.clear(); document.getElementById("expfile").value = ""; document.getElementById("expStat").textContent = ""; cl.style.display = "none"; schedule(); }; });
 
 // ---------- main update ----------
 const $ = id=>document.getElementById(id);
@@ -10093,6 +10174,11 @@ function update(){
       `ω*(1D) = ${(cmp.wp/Math.sqrt(epsinf)).toFixed(1)} cm⁻¹`;
   } else { $("cmpWc").textContent = ""; }
 
+  // v252: 자기장별 맞춤 곡선 (점선)
+  if(typeof EXP_FITS !== "undefined" && EXP_FITS.size){ for(const F of EXP_FITS.values()){ const j = Bs.findIndex(b => Math.abs(b - F.B) < 0.011), FB = convolve(computeRgeo(w, F.B, epsinf, F.cars, lors), fwhm, dw), y = new Float64Array(NW), yd = new Float64Array(NW);
+      for(let i = 0; i < NW; i++){ y[i] = FB[i]/R0[i]; yd[i] = FB[i] - R0[i]; }
+      curves.push({y, yd, color: j < 0 ? "#888888" : j === 0 ? "#111111" : cmap(Bs.length>2 ? (j-1)/(Bs.length-2) : 0.5), label:`${F.B} T ` + tr_("(맞춤)", "(fit)"), B:F.B, model:"XF", dash:true}); } }
+  { const xb = document.getElementById("xfBox"); if(xb) xb.style.display = (expData || expSets.size) ? "" : "none"; }
   // mask region from raw R0
   const th = num("mask"); let mask = null; MASK_TH = th;
   if(th>0){ let a=null,b=null;
@@ -13454,7 +13540,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v251)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v252)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13755,11 +13841,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v251)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v252)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v251)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v252)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -20038,7 +20124,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v251); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v252); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20560,7 +20646,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v251)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v252)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21235,7 +21321,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v251); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v252); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
