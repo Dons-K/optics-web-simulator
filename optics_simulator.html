@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v248</span>
+  <span class="ver" id="appVer">v249</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -5264,7 +5264,7 @@ Spectra·Reflectivity Merge·KK Transform 탭의 파일 입력은 <b>Bruker OPUS
 <tr><th>항목</th><th>기능</th><th>기본 · 범위</th><th>부수 효과</th></tr>
 <tr><td><span class="ui">표시</span> — <span class="ui">평균 (검정)</span>, <span class="ui">±1 SD 띠</span></td><td>위 그림에 평균 곡선, 평균 ± SD 띠를 더한다 (따로 켤 수 있다). 띠는 그 <span class="tx">\omega</span> 에서 체크한 곡선들이 흩어진 정도이지 평균의 불확도 (SEM) 가 아니다 — 조건이 다른 측정을 섞어 체크하면 조건 사이의 차이가 띠가 된다</td><td>둘 다 꺼짐 (v88 — 기본 화면은 측정 곡선만)</td><td>노이즈가 지나치게 큰 곡선이 체크되어 있는 동안에는 켜도 그리지 않는다. 아래의 평균 버튼들은 표시 여부와 상관없이 동작한다</td></tr>
 <tr><td><span class="ui">통계 구간 [cm⁻¹]</span></td><td><span class="tx">\Delta RMS</span> 와 readout 수치 (평균의 평균, SD 의 평균, SEM) 를 내는 <span class="tx">\omega</span> 구간. 평균 스펙트럼 자체는 전 구간에서 계산된다</td><td>빈칸 = 전 구간</td><td>—</td></tr>
-<tr><td><span class="ui">평균을 목록에 추가</span></td><td>평균을 <code>avg(n=…) 공통 이름</code> 이라는 체크 안 된 새 항목으로 넣는다 (공통 이름 = 들어간 파일 이름들의 공통 앞부분을 구분자 <code>_ . -</code> 에서 끊은 것; 예: <code>avg(n=4) R_MID_ITO2_DRY0WATER1_32</code>) — 묶음마다 평균을 만든 뒤 평균끼리 겹쳐 비교하는 용도</td><td>—</td><td>—</td></tr>
+<tr><td><span class="ui">평균을 목록에 추가</span></td><td>평균을 <code>avg(n=…) 공통 이름</code> 이라는 체크 안 된 새 항목으로 넣는다 (공통 이름 = 들어간 파일 이름들의 공통 앞부분을 구분자 <code>_ . -</code> 에서 끊은 것; 예: <code>avg(n=4) R_MID_ITO2_DRY0WATER1_32</code>; 이름 끝이 같으면 그 뒷부분도 붙인다 — <code>scan_01_MIR_10K</code>, <code>scan_02_MIR_10K</code> → <code>avg(n=2) scan_MIR_10K</code>) — 묶음마다 평균을 만든 뒤 평균끼리 겹쳐 비교하는 용도</td><td>—</td><td>—</td></tr>
 <tr><td><span class="ui">평균 저장 (.dat)</span></td><td>열: <span class="tx">\omega</span>, 평균, SEM, SD, <span class="tx">n</span>. 머리줄 (<code>#</code>) 에 들어간 파일 이름과 격자 처리 방식이 적힌다</td><td>—</td><td>셋째 열 (SEM) 은 KK 탭이 <span class="tx">\delta R</span> 로 읽는 자리다</td></tr>
 <tr><td><span class="ui">평균을 Merge 탭으로</span></td><td>평균을 <a href="#m-B-ko">Reflectivity Merge</a> 의 세그먼트로 넣고 그 탭으로 옮긴다</td><td>—</td><td>—</td></tr>
 </table>
@@ -6123,6 +6123,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v246</td><td>Ellipsometry — 견주는 파일 (x, Ψ, Δ) 을 넣으면 파일 − 모형의 평균과 rms 를 Ψ, Δ 따로 적는다 (그림 범위 안, 모형을 파일의 x 에 보간; Δ 의 차이는 ±180° 로 접음). Δ 가 360° − Δ 로 읽을 때 훨씬 잘 맞으면 규약이 반대로 보인다고, 머리말의 단위가 고른 단위와 다르면 그렇다고 알린다. 단위를 바꾸면 파일을 버리던 것을, 파일의 x 를 새 단위로 옮기도록 고침</td></tr>
 <tr><td>2026-12</td><td>v247</td><td>Gating — 넣은 배경 농도 n, <span class="tx">E_F</span>, m* 가 포물선 한 띠의 관계 <span class="tx">E_F = \hbar^2(3\pi^2 n)^{2/3}/2m^*</span> 에서 20 % 넘게 벗어나면, 그 띠의 <span class="tx">E_F</span> 와 <span class="tx">\lambda_{TF}</span> 가 그만큼 달라진다는 것을 ② 아래에 적는다 (기본값 n = 4.5×10²⁰ cm⁻³, m* = 0.2 에서는 1.07 eV 인데 넣은 값은 0.2 eV)</td></tr>
 <tr><td>2026-12</td><td>v248</td><td>Gating — <span class="tx">E_F</span> 를 기본으로 n 과 m* 에서 계산한다 (<span class="tx">E_F = \hbar^2(3\pi^2 n)^{2/3}/2m^*</span>, 새 체크 칸; 끄면 종전처럼 직접 입력). 기본값의 결과가 바뀐다: <span class="tx">E_F</span> 0.2 → 1.071 eV, <span class="tx">\lambda_{TF}</span> 0.405 → 0.936 nm, λ 안의 <span class="tx">\Delta n/n</span> 41.8 → 17.5 %. 막 전체로 본 변화 (<span class="tx">n_{2D}/(n\,t)</span>) 와 ③ · ④ 는 그대로. 이전 판에서 저장한 세션은 넣어 둔 <span class="tx">E_F</span> 를 그대로 쓴다</td></tr>
+<tr><td>2026-12</td><td>v249</td><td>Spectra — 평균의 이름에 구성원 파일 이름의 공통 뒷부분도 남긴다 (<code>scan_01_MIR_10K</code> … → <code>avg(n=6) scan_MIR_10K</code>): 전에는 공통 앞부분만 남아 대역 · 온도 꼬리표가 사라졌고, 「평균을 Merge 탭으로」 로 넘긴 세그먼트의 온도를 Merge 가 읽지 못했다</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -6931,7 +6932,7 @@ When different samples or conditions are loaded together, perfectly good measure
 <tr><th>Item</th><th>Function</th><th>Default · range</th><th>Side effects</th></tr>
 <tr><td><span class="ui">Show</span> — <span class="ui">mean (black)</span>, <span class="ui">±1 SD band</span></td><td>Adds the mean and the mean ± SD band to the plot (each can be turned on separately). The band is the spread of the checked curves at that <span class="tx">\omega</span>, not the uncertainty of the mean (SEM) — if measurements under different conditions are checked together, the band is the difference between the conditions</td><td>Both off (v88 — by default only the measured curves are drawn)</td><td>Neither is drawn, even when on, while a curve with excessive noise is checked. The average buttons below work whether or not the mean is shown</td></tr>
 <tr><td><span class="ui">Statistics range [cm⁻¹]</span></td><td>The <span class="tx">\omega</span> range used for <span class="tx">\Delta RMS</span> and for the numbers in the readout (mean of the mean, mean SD, SEM). The average spectrum itself is always computed over the whole range</td><td>Empty = whole range</td><td>—</td></tr>
-<tr><td><span class="ui">Add average to list</span></td><td>Puts the mean in the list as a new unchecked entry named <code>avg(n=…) common name</code> (common name = the common beginning of the member file names, cut at a separator <code>_ . -</code>; e.g. <code>avg(n=4) R_MID_ITO2_DRY0WATER1_32</code>) — make one average per group, then overlay the averages</td><td>—</td><td>—</td></tr>
+<tr><td><span class="ui">Add average to list</span></td><td>Puts the mean in the list as a new unchecked entry named <code>avg(n=…) common name</code> (common name = the common beginning of the member file names, cut at a separator <code>_ . -</code>; e.g. <code>avg(n=4) R_MID_ITO2_DRY0WATER1_32</code>; a common ending is kept as well — <code>scan_01_MIR_10K</code>, <code>scan_02_MIR_10K</code> → <code>avg(n=2) scan_MIR_10K</code>) — make one average per group, then overlay the averages</td><td>—</td><td>—</td></tr>
 <tr><td><span class="ui">Save average (.dat)</span></td><td>Columns: <span class="tx">\omega</span>, mean, SEM, SD, <span class="tx">n</span>. The header lines (<code>#</code>) list the files and how the grids were handled</td><td>—</td><td>The third column (SEM) is where the KK tab reads <span class="tx">\delta R</span></td></tr>
 <tr><td><span class="ui">Send average to Merge tab</span></td><td>Adds the mean as a segment of <a href="#m-B-en">Reflectivity Merge</a> and switches to that tab</td><td>—</td><td>—</td></tr>
 </table>
@@ -7789,6 +7790,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v246</td><td>Ellipsometry — with a comparison file (x, Ψ, Δ) loaded, the mean and rms of file − model are given separately for Ψ and Δ (inside the plotted range, the model interpolated to the x of the file; Δ differences folded to ±180°). A warning appears when Δ agrees far better read as 360° − Δ (opposite convention), and when the unit in the header differs from the unit chosen. Changing the unit used to drop the file; its x is now converted to the new unit</td></tr>
 <tr><td>2026-12</td><td>v247</td><td>Gating — when the background density n, <span class="tx">E_F</span> and m* entered depart by more than 20 % from the one-parabolic-band relation <span class="tx">E_F = \hbar^2(3\pi^2 n)^{2/3}/2m^*</span>, a note under ② gives that band\u2019s <span class="tx">E_F</span> and by how much <span class="tx">\lambda_{TF}</span> differs (with the defaults n = 4.5×10²⁰ cm⁻³, m* = 0.2 it is 1.07 eV against the 0.2 eV entered)</td></tr>
 <tr><td>2026-12</td><td>v248</td><td>Gating — <span class="tx">E_F</span> is now computed from n and m* by default (<span class="tx">E_F = \hbar^2(3\pi^2 n)^{2/3}/2m^*</span>, new check box; switch it off to enter E_F as before). Results with the defaults change: <span class="tx">E_F</span> 0.2 → 1.071 eV, <span class="tx">\lambda_{TF}</span> 0.405 → 0.936 nm, <span class="tx">\Delta n/n</span> inside λ 41.8 → 17.5 %. The film-averaged change (<span class="tx">n_{2D}/(n\,t)</span>) and parts ③ and ④ are unchanged. Sessions saved by earlier versions keep the E_F they stored</td></tr>
+<tr><td>2026-12</td><td>v249</td><td>Spectra — the name of an average keeps the common ending of the member file names too (<code>scan_01_MIR_10K</code> … → <code>avg(n=6) scan_MIR_10K</code>): before, only the common beginning survived, the band and temperature tags were lost, and Merge could not read the temperature of a segment sent with “Average to Merge”</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13445,7 +13447,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v248)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v249)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13745,11 +13747,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v248)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v249)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v248)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v249)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -17026,6 +17028,10 @@ function svAvgName(R){
   // 공통 앞부분이 낱말 중간에서 끊겼으면 (…_32_00 | 1.0, …_32_00 | 2.0) 마지막 구분자까지 되돌린다 → …_32
   if(names.some(s => s.length > p.length && !/[\s._-]/.test(s[p.length]))) p = p.replace(/[^\s._-]*$/, "");
   p = p.replace(/[\s._-]+$/, "");
+  { const st = names.map(s => s.replace(/\.[A-Za-z0-9]{1,4}$/, "")); let q = st[0];      // v249: 공통 뒷부분 (확장자 뺀 이름에서; 구분자에서 시작하도록 끊는다) — 예: scan_01_MIR_10K, scan_02_MIR_10K → MIR_10K
+    for(const s of st){ let k = 0; while(k < q.length && k < s.length && q[q.length - 1 - k] === s[s.length - 1 - k]) k++; q = q.slice(q.length - k); }
+    if(st.some(s => s.length > q.length && !/[\s._-]/.test(s[s.length - q.length - 1]))) q = q.replace(/^[^\s._-]*/, "");
+    q = q.replace(/^[\s._-]+/, ""); if(q && names.length > 1 && st.every(s => s.length >= p.length + q.length + 1)) p = p ? p + "_" + q : q; }
   return `avg(n=${R.n})` + (p ? " " + p : "") + (svAtmN(R) ? ` [atm ${svAtmLabel(true)}]` : "");
 }
 function svAvgText(R){
@@ -20024,7 +20030,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v248); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v249); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20546,7 +20552,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v248)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v249)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21219,7 +21225,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v248); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v249); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
