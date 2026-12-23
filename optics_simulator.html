@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v253</span>
+  <span class="ver" id="appVer">v254</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -762,6 +762,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <div class="row"><label>γ [cm⁻¹]</label><input type="number" id="L3g" value="250" step="25"></div>
       <div class="row"><label>ωc(17.5 T) [cm⁻¹]</label><input type="number" id="L3wc" value="-60" step="5"></div>
     </div>
+    <div id="LwcNow" style="display:none;font-size:11.5px;color:var(--dim);margin:2px 0 4px"></div>
     <div class="note" data-en="<span class=&quot;tx&quot;>\varepsilon _{\pm} += \omega _{p}^{2}/(\omega _{0}^{2} - \omega ^{2} + s\cdot \omega \cdot \omega _{c} - i\omega \gamma). \omega _{c}</span> is the value at 17.5 T and scales with B (0: field independent). <a class=&quot;fxl&quot; data-fx=&quot;fxn-A17&quot;>Details</a>"><span class="tx">\varepsilon _{\pm} += \omega _{p}^{2}/(\omega _{0}^{2} - \omega ^{2} + s\cdot \omega \cdot \omega _{c} - i\omega \gamma). \omega _{c}</span> 는 17.5 T 기준값이고 <span class="tx">B</span> 에 비례한다 (0 이면 <span class="tx">B</span> 무관). <a class="fxl" data-fx="fxn-A17">자세히</a></div>
   </div>
 
@@ -6149,6 +6150,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v251</td><td>Magneto-Optics — R(B)/R(0) 파일의 자기장을 읽어 넣을 때, B 리스트가 기본값 (내장 예시의 5.18, 10.02, 14.86 T) 그대로면 그것을 치우고 파일의 자기장만 둔다. 데이터가 x 범위의 0.6 배보다 짧으면 x 끝을 데이터에 맞춘다 (예: 545 cm⁻¹ 까지의 자료 → 600). 둘 다 상태 줄에 적는다</td></tr>
 <tr><td>2026-12</td><td>v252</td><td>Magneto-Optics — <b>자기장마다 맞추기</b>: 넣은 R(B)/R(0) 세트마다 Drude 캐리어의 <span class="tx">\omega_c</span> (m* 로), <span class="tx">\omega_p</span>, <span class="tx">\gamma</span> 를 그 자기장의 값으로 따로 맞춘다 (풀 것은 고를 수 있음). 영자기장 모형 (분모), ε∞, Lorentz 항은 카드 그대로이고 카드는 바꾸지 않는다 — 결과는 표 (자기장별 m*, <span class="tx">\omega_c</span>, <span class="tx">\omega_p</span>, <span class="tx">\gamma</span>, rms) 와 점선 곡선, 표는 파일로 저장. 캐리어가 둘이면 상대 부호를 반대로 한 맞춤의 rms 도 함께 적는다</td></tr>
 <tr><td>2026-12</td><td>v253</td><td>Fit — <b>σ₁ · ε₁ 을 함께 맞춤</b>: 둘째 파일로 넣은 σ₁(ω), ε₁(ω) (예: KK Transform 의 CSV) 를 반사율 · 타원계 데이터와 한 번에 맞춘다 (격자가 달라도 됨; 맨 아래 물질의 값). 상대 오차로 무게를 정하고, σ₁ · ε₁ 의 데이터와 모형, 잔차를 따로 그린다. 같은 반사율의 KK 결과는 새 정보가 아니라 무게를 바꾸는 것임을 설명에 적었다</td></tr>
+<tr><td>2026-12</td><td>v254</td><td>Magneto-Optics — Lorentz 항의 <span class="tx">\omega_c</span> (칸의 값은 17.5 T 기준) 가 지금 자기장에서 얼마인지, 다른 자기장에서 아는 값을 어떻게 넣는지를 카드 아래에 적는다</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7820,6 +7822,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v251</td><td>Magneto-Optics — when the fields of R(B)/R(0) files are read in and the B list still holds its default (5.18, 10.02, 14.86 T, the fields of the built-in example), the default is removed and only the fields of the files remain. When the data end below 0.6 of the x range, the end of the x range is fitted to the data (e.g. data up to 545 cm⁻¹ → 600). Both are noted in the status line</td></tr>
 <tr><td>2026-12</td><td>v252</td><td>Magneto-Optics — <b>fit each field</b>: for every loaded R(B)/R(0) set the Drude carriers get their own <span class="tx">\omega_c</span> (through m*), <span class="tx">\omega_p</span> and <span class="tx">\gamma</span> at that field (what is free can be chosen). The zero-field model (the denominator), ε∞ and the Lorentz terms stay as on the cards, and the cards are not changed — the result is a table (m*, <span class="tx">\omega_c</span>, <span class="tx">\omega_p</span>, <span class="tx">\gamma</span> and rms per field) and dashed curves; the table can be saved. With two carriers the rms of the fit with the opposite relative sign is given as well</td></tr>
 <tr><td>2026-12</td><td>v253</td><td>Fit — <b>σ₁ and ε₁ fitted together</b>: σ₁(ω), ε₁(ω) given as a second file (for example the CSV of KK Transform) are fitted in one go with the reflectance or ellipsometry data (different grids allowed; values of the bottom material). Weights follow from a relative error; data, model and residuals of σ₁ and ε₁ are drawn separately. The note states that KK results of the same reflectance change the weighting rather than add information</td></tr>
+<tr><td>2026-12</td><td>v254</td><td>Magneto-Optics — below the Lorentz cards, the <span class="tx">\omega_c</span> of each term at the present field (the boxes hold the value at 17.5 T), and how to enter a value known at another field</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -10185,6 +10188,9 @@ function update(){
       `ω*(1D) = ${(cmp.wp/Math.sqrt(epsinf)).toFixed(1)} cm⁻¹`;
   } else { $("cmpWc").textContent = ""; }
 
+  { const el = document.getElementById("LwcNow"); if(el){ const Bn = num("Bnum"), a = [];          // v254: Lorentz 항의 ω_c — 칸의 값은 17.5 T 기준, 지금 자기장에서의 값을 적는다
+      for(const k of [0, 1, 2, 3]) if($("L" + k + "on") && $("L" + k + "on").checked){ const wc = num("L" + k + "wc") || 0; if(wc !== 0 && num("L" + k + "w0") > 0 && num("L" + k + "wp") > 0) a.push(`L${k + 1} ${(wc*Bn/17.5 >= 0 ? "+" : "−") + Math.abs(wc*Bn/17.5).toPrecision(4)}`); }
+      el.style.display = a.length ? "" : "none"; if(a.length) el.textContent = tr_(`지금 자기장 (${Bn} T) 에서의 ω_c: ${a.join(", ")} cm⁻¹.  칸의 값은 17.5 T 에서의 값이다 — 자기장 B′ 에서 아는 값은 × 17.5/B′ 해서 넣는다.`, `ω_c at the present field (${Bn} T): ${a.join(", ")} cm⁻¹.  The boxes hold the value at 17.5 T — a value known at a field B′ is entered × 17.5/B′.`); } }
   // v252: 자기장별 맞춤 곡선 (점선)
   if(typeof EXP_FITS !== "undefined" && EXP_FITS.size){ for(const F of EXP_FITS.values()){ const j = Bs.findIndex(b => Math.abs(b - F.B) < 0.011), FB = convolve(computeRgeo(w, F.B, epsinf, F.cars, lors), fwhm, dw), y = new Float64Array(NW), yd = new Float64Array(NW);
       for(let i = 0; i < NW; i++){ y[i] = FB[i]/R0[i]; yd[i] = FB[i] - R0[i]; }
@@ -13551,7 +13557,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v253)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v254)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13852,11 +13858,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v253)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v254)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v253)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v254)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -20135,7 +20141,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v253); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v254); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20657,7 +20663,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v253)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v254)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21364,7 +21370,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v253); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v254); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
