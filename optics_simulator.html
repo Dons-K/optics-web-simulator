@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v252</span>
+  <span class="ver" id="appVer">v253</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1835,6 +1835,13 @@ substrate NGO semi
     <h2 data-en="Data">데이터</h2>
     <textarea id="efData" rows="6" spellcheck="false" placeholder="Energy (eV)&#9;Psi&#9;Delta&#10;4.96&#9;16.47&#9;244.12&#10;…" style="width:100%;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:6px;box-sizing:border-box"></textarea>
     <div class="row"><label data-en="File">파일</label><input type="file" id="efDF" accept=".csv,.txt,.dat" style="flex:1 1 0;min-width:0"></div>
+    <div class="row"><label data-en="σ₁ · ε₁ file (fitted together)">σ₁ · ε₁ 파일 (함께 맞춤)</label><input type="file" id="efJF" accept=".csv,.txt,.dat" style="flex:1 1 0;min-width:0"></div>
+    <div class="row" id="efJRow" style="display:none"><label data-en="Use, relative error">쓸 것, 상대 오차</label>
+      <select id="efJUse" style="flex:1 1 0;min-width:0"><option value="b" data-en="σ₁ and ε₁">σ₁ 과 ε₁</option><option value="s" data-en="σ₁ only">σ₁ 만</option><option value="e" data-en="ε₁ only">ε₁ 만</option></select>
+      <input type="number" id="efJRel" value="5" min="0.1" max="100" step="any" style="flex:0 0 56px"><span style="font-size:11px;color:var(--dim)">%</span>
+      <button class="btn" id="efJClr" style="flex:0 0 auto" data-en="Remove">빼기</button></div>
+    <div id="efJStat" style="font-size:11.5px;color:var(--dim);margin:-2px 0 4px"></div>
+    <div class="note" data-en="Optional. σ₁(ω) in (Ω·cm)⁻¹ and/or ε₁(ω) of the bottom material of the model (the “substrate” line) — for example from the KK Transform tab (its CSV can be given here as it is) — are fitted together with the data above; the grids need not be the same. Columns are found by name (s1 or sigma1; e1 or eps1); without a heading: x, σ₁ [, ε₁]. Each point is weighted by (relative error × |value| + a tenth of that × the largest |value|), unless the file has error columns (ds1, de1). Note what this adds: σ₁, ε₁ obtained by Kramers–Kronig from the same reflectance carry no new information — fitting them together only shifts the weight towards the absorptive part (and brings in the extrapolations of the KK). New information comes from an independent measurement: ellipsometry (ε₁, ε₂ directly), THz transmission, or a d.c. conductivity (“D sdc=… g=…” in the model).">선택. 모형의 맨 아래 물질 (「substrate」 줄) 의 σ₁(ω) ((Ω·cm)⁻¹) 과 ε₁(ω) — 예: KK Transform 탭의 결과 (그 CSV 를 그대로 넣어도 된다) — 를 위의 데이터와 함께 맞춘다; 격자가 달라도 된다. 열은 이름으로 찾는다 (s1 · sigma1; e1 · eps1); 머리말이 없으면 x, σ₁ [, ε₁]. 점마다 무게는 (상대 오차 × |값| + 그 1/10 × 가장 큰 |값|), 파일에 오차 열 (ds1, de1) 이 있으면 그것. 무엇이 더해지는지 주의: 같은 반사율에서 Kramers–Kronig 로 얻은 σ₁ · ε₁ 은 새 정보가 아니다 — 함께 맞추면 흡수 쪽에 무게가 더 실릴 뿐이다 (KK 의 외삽도 함께 들어온다). 새 정보는 독립된 측정에서 온다: 타원계 (ε₁, ε₂ 를 직접), THz 투과, 직류 전도도 (모형의 「D sdc=… g=…」).</div>
     <div class="row"><label data-en="Unit of x, angle(s) θ">x 의 단위, 입사각 θ</label>
       <select id="efU" style="flex:0 0 68px"><option value="eV">eV</option><option value="nm">nm</option><option value="cm">cm⁻¹</option></select>
       <input type="text" id="efTh" value="70" style="flex:1 1 0;min-width:0"><span style="font-size:11px;color:var(--dim)">°</span></div>
@@ -1914,6 +1921,8 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
     <div class="r0panel" id="efP1"><canvas id="cvEF1"></canvas></div>
     <div class="r0panel" id="efP2"><canvas id="cvEF2"></canvas></div>
     <div class="r0panel" id="efP6" style="display:none"><canvas id="cvEF6"></canvas></div>
+    <div class="r0panel" id="efPs1" style="display:none"><canvas id="cvEFs1"></canvas></div>
+    <div class="r0panel" id="efPe1" style="display:none"><canvas id="cvEFe1"></canvas></div>
     <div class="r0panel"><canvas id="cvEF3"></canvas></div>
     <div class="r0panel" id="efP7" style="display:none"><canvas id="cvEF7"></canvas></div>
     <div class="r0panel" id="efP4" style="display:none"><canvas id="cvEF4"></canvas></div>
@@ -6139,6 +6148,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v250</td><td>Fit — Drude (D) · Lorentz (L) 줄의 변수 (<span class="tx">\omega_p</span>, <span class="tx">\gamma</span>, <span class="tx">\omega_0</span>) 는 한계를 따로 적지 않으면 0 이상으로 맞춘다: 전에는 한계가 없어, 논문의 반사율 (WTe₂ 100 K) 을 Drude 둘 + Lorentz 다섯으로 맞추면 <span class="tx">\gamma</span> = −394, <span class="tx">\omega_p</span> = −2654 같은 음수가 나왔다. 음수가 필요하면 <code>?[-100:100]</code> 처럼 한계를 적는다. 맞춘 값이 한계에 닿으면 그 변수를 따로 알린다. KK Transform — 「edge 최소」 가 찾는 구간 (1500–6000 cm⁻¹) 의 끝에 걸리면 극소가 아니라고 알린다</td></tr>
 <tr><td>2026-12</td><td>v251</td><td>Magneto-Optics — R(B)/R(0) 파일의 자기장을 읽어 넣을 때, B 리스트가 기본값 (내장 예시의 5.18, 10.02, 14.86 T) 그대로면 그것을 치우고 파일의 자기장만 둔다. 데이터가 x 범위의 0.6 배보다 짧으면 x 끝을 데이터에 맞춘다 (예: 545 cm⁻¹ 까지의 자료 → 600). 둘 다 상태 줄에 적는다</td></tr>
 <tr><td>2026-12</td><td>v252</td><td>Magneto-Optics — <b>자기장마다 맞추기</b>: 넣은 R(B)/R(0) 세트마다 Drude 캐리어의 <span class="tx">\omega_c</span> (m* 로), <span class="tx">\omega_p</span>, <span class="tx">\gamma</span> 를 그 자기장의 값으로 따로 맞춘다 (풀 것은 고를 수 있음). 영자기장 모형 (분모), ε∞, Lorentz 항은 카드 그대로이고 카드는 바꾸지 않는다 — 결과는 표 (자기장별 m*, <span class="tx">\omega_c</span>, <span class="tx">\omega_p</span>, <span class="tx">\gamma</span>, rms) 와 점선 곡선, 표는 파일로 저장. 캐리어가 둘이면 상대 부호를 반대로 한 맞춤의 rms 도 함께 적는다</td></tr>
+<tr><td>2026-12</td><td>v253</td><td>Fit — <b>σ₁ · ε₁ 을 함께 맞춤</b>: 둘째 파일로 넣은 σ₁(ω), ε₁(ω) (예: KK Transform 의 CSV) 를 반사율 · 타원계 데이터와 한 번에 맞춘다 (격자가 달라도 됨; 맨 아래 물질의 값). 상대 오차로 무게를 정하고, σ₁ · ε₁ 의 데이터와 모형, 잔차를 따로 그린다. 같은 반사율의 KK 결과는 새 정보가 아니라 무게를 바꾸는 것임을 설명에 적었다</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7809,6 +7819,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v250</td><td>Fit — the parameters of Drude (D) and Lorentz (L) lines (<span class="tx">\omega_p</span>, <span class="tx">\gamma</span>, <span class="tx">\omega_0</span>) are now kept at or above 0 unless limits are written: before there was no limit, and fitting a published reflectance (WTe₂ at 100 K) with two Drude and five Lorentz terms returned negative values such as <span class="tx">\gamma</span> = −394 and <span class="tx">\omega_p</span> = −2654. Write limits such as <code>?[-100:100]</code> if a negative value is wanted. Parameters that end on a limit are now listed. KK Transform — when the “edge minimum” falls on the end of the search window (1500–6000 cm⁻¹) a note says it is not a minimum</td></tr>
 <tr><td>2026-12</td><td>v251</td><td>Magneto-Optics — when the fields of R(B)/R(0) files are read in and the B list still holds its default (5.18, 10.02, 14.86 T, the fields of the built-in example), the default is removed and only the fields of the files remain. When the data end below 0.6 of the x range, the end of the x range is fitted to the data (e.g. data up to 545 cm⁻¹ → 600). Both are noted in the status line</td></tr>
 <tr><td>2026-12</td><td>v252</td><td>Magneto-Optics — <b>fit each field</b>: for every loaded R(B)/R(0) set the Drude carriers get their own <span class="tx">\omega_c</span> (through m*), <span class="tx">\omega_p</span> and <span class="tx">\gamma</span> at that field (what is free can be chosen). The zero-field model (the denominator), ε∞ and the Lorentz terms stay as on the cards, and the cards are not changed — the result is a table (m*, <span class="tx">\omega_c</span>, <span class="tx">\omega_p</span>, <span class="tx">\gamma</span> and rms per field) and dashed curves; the table can be saved. With two carriers the rms of the fit with the opposite relative sign is given as well</td></tr>
+<tr><td>2026-12</td><td>v253</td><td>Fit — <b>σ₁ and ε₁ fitted together</b>: σ₁(ω), ε₁(ω) given as a second file (for example the CSV of KK Transform) are fitted in one go with the reflectance or ellipsometry data (different grids allowed; values of the bottom material). Weights follow from a relative error; data, model and residuals of σ₁ and ε₁ are drawn separately. The note states that KK results of the same reflectance change the weighting rather than add information</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13540,7 +13551,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v252)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v253)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13841,11 +13852,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v252)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v253)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v252)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v253)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -20124,7 +20135,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v252); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v253); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20646,7 +20657,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v252)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v253)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -20705,7 +20716,31 @@ function efRepApply(D){
   if(EF_REP === "a" && noD) D.warn.push(T(`N, C, S 의 표현이 「측정」 인데 데이터 ${noD} 점에 탈편광 D 가 없다 — 그 점은 D = 0 으로 보았다 (Ψ, Δ 만으로는 측정 C, S 를 알 수 없다).`, `The representation of N, C, S is “measured” but ${noD} data point(s) have no depolarisation D — D = 0 was assumed there (the measured C, S cannot be recovered from Ψ, Δ alone).`));
   if(EF_DEPFIT && ne && !add.length) D.warn.push(T("「D 를 잔차에」 를 켰지만 데이터에 탈편광이 없다.", "“D in the residuals” is on but the data contain no depolarisation."));
   D.pts.push(...add); D.nD = add.length; return D; }
-function efReadData(){ return efRepApply(efReadData0()); }
+function efReadData(){ return efJointAdd(efRepApply(efReadData0())); }
+// v253: 함께 맞출 σ₁ · ε₁ (둘째 파일).  점은 세기 점과 같은 꼴 {q:"S1" | "E1", y, sy};  모형 값은 맨 아래 물질의 ε 에서 (efInt)
+let EF_JT = null;
+function efJointAdd(D){
+  const st = $b("efJStat"), row = $b("efJRow"); if(!EF_JT){ if(st) st.innerHTML = ""; if(row) row.style.display = "none"; return D; }
+  row.style.display = ""; const T0 = efTable(EF_JT.text, D.unit, 2), use = $b("efJUse").value, rel = Math.min(1, Math.max(0.001, (+$b("efJRel").value || 5)/100)), warn = D.warn || (D.warn = []);
+  const nm = (T0.cols || []).map(s => s.replace(/\([^)]*\)/g, "").replace(/[\s_.]/g, "")), fi = L => nm.findIndex(s => L.indexOf(s) >= 0);
+  let iS = T0.cols ? fi(["s1", "sigma1", "sig1", "σ1"]) : 0, iE = T0.cols ? fi(["e1", "eps1", "epsilon1", "ε1"]) : (T0.rows.length && T0.rows[0].length >= 3 ? 1 : -1);
+  const iSs = T0.cols ? fi(["ds1", "dsigma1", "errs1", "errsigma1"]) : -1, iEs = T0.cols ? fi(["de1", "deps1", "erre1", "erreps1"]) : -1;
+  if(iS < 0 && iE < 0){ st.innerHTML = `<span class="warn">${T(`${EF_JT.name}: σ₁ (s1 · sigma1) 이나 ε₁ (e1 · eps1) 열을 찾지 못했다 — 함께 맞추지 않는다.`, `${EF_JT.name}: no σ₁ (s1, sigma1) or ε₁ (e1, eps1) column found — nothing is fitted together.`)}</span>`; return D; }
+  if(use === "s") iE = -1; if(use === "e") iS = -1;
+  const th = D.pts.length ? D.pts[0].th : 0, add = [], cnt = {S1:0, E1:0}; let xa = Infinity, xb = -Infinity;
+  for(const [q, i, is] of [["S1", iS, iSs], ["E1", iE, iEs]]){ if(i < 0) continue; let mx = 0; for(const r of T0.rows) if(isFinite(r[1 + i])) mx = Math.max(mx, Math.abs(r[1 + i]));
+    for(const r of T0.rows){ const y = r[1 + i]; if(!isFinite(y)) continue; const w = efW(r[0], T0.unit), x = D.unit === "cm" ? w : D.unit === "eV" ? w/EF_EV : 1e7/w, s = is >= 0 && r[1 + is] > 0 ? r[1 + is] : rel*Math.abs(y) + 0.1*rel*mx;
+      add.push({x, w, th, q, pol:"u", y, sy:s > 0 ? s : 1}); cnt[q]++; if(w < xa) xa = w; if(w > xb) xb = w; } }
+  if(!add.length){ st.innerHTML = `<span class="warn">${T(`${EF_JT.name}: 읽은 점이 없다.`, `${EF_JT.name}: no points read.`)}</span>`; return D; }
+  for(const p of add) D.pts.push(p);
+  const what = [cnt.S1 ? `σ₁ ${cnt.S1}` : "", cnt.E1 ? `ε₁ ${cnt.E1}` : ""].filter(s => s).join(", ");
+  D.kind = [D.kind, cnt.S1 ? "σ₁" : "", cnt.E1 ? "ε₁" : ""].filter(s => s).join(", "); D.joint = {name:EF_JT.name, nS:cnt.S1, nE:cnt.E1, own:(cnt.S1 > 0 && iSs >= 0) || (cnt.E1 > 0 && iEs >= 0)};
+  st.innerHTML = T(`함께 맞춤: ${EF_JT.name} — ${what} 점, ${+xa.toPrecision(5)}–${+xb.toPrecision(5)} cm⁻¹ (σ₁ 의 단위는 (Ω·cm)⁻¹ 로 본다)`, `Fitted together: ${EF_JT.name} — ${what} points, ${+xa.toPrecision(5)}–${+xb.toPrecision(5)} cm⁻¹ (σ₁ is taken to be in (Ω·cm)⁻¹)`);
+  { let wa = Infinity, wb = -Infinity; for(const p of D.pts) if(p.q !== "S1" && p.q !== "E1"){ if(p.w < wa) wa = p.w; if(p.w > wb) wb = p.w; }
+    if(isFinite(wa) && (xb < wa/20 || xa > wb*20)){ const m = T(`σ₁ · ε₁ 파일의 x (${+xa.toPrecision(4)}–${+xb.toPrecision(4)} cm⁻¹ 로 읽음) 가 위 데이터 (${+wa.toPrecision(4)}–${+wb.toPrecision(4)} cm⁻¹) 와 20 배 넘게 떨어져 있다 — 단위가 다르면 그 파일의 머리말 첫 열 이름에 cm-1 · eV · nm 를 적을 것 (머리말이 없으면 위 데이터의 단위로 읽는다).`, `The x of the σ₁, ε₁ file (read as ${+xa.toPrecision(4)}–${+xb.toPrecision(4)} cm⁻¹) lies more than a factor 20 away from the data above (${+wa.toPrecision(4)}–${+wb.toPrecision(4)} cm⁻¹) — if the unit differs, name it (cm-1, eV, nm) in the first column name of that file's heading (without a heading the unit of the data above is used).`); warn.push(m); st.innerHTML += `<br><span class="warn">${m}</span>`; } }
+  if(cnt.S1 && add.some(p => p.q === "S1" && p.y < 0)) warn.push(T("σ₁ 에 음수가 있다 — 열이 맞는지 확인.", "Some σ₁ values are negative — check the column."));
+  return D;
+}
 const efNum = v => String(+(+v).toPrecision(8));
 // eV ↔ 파수: EF_EV [cm⁻¹/eV] (mlEps 앞에서 선언).  CompleteEASE 는 λ[nm] = 1240/E[eV] 로 바꾼다 (그 모의 기록과의 대조: 1240 이면 소수 6 자리까지 맞고 1239.842 면 두께가 1.3 × 10⁻⁴ 만큼 어긋난다)
 const efHc = () => { EF_EV = $b("efHc").value === "codata" ? 8065.544 : 1e7/1240; return EF_EV; };
@@ -20864,6 +20899,7 @@ function efParse(text){
 // v153: 세기 점 p = {w, th (°), q: "R" | "T", pol: "s" | "p" | "u"} 의 모형값.  EF_REF = "sub" 면 층이 없는 같은 기판의 값으로 나눈다.
 let EF_WT = "ncs", EF_REF = "abs";
 function efInt(S, p){
+  if(p.q === "S1" || p.q === "E1"){ const e = mlEps(S.sub.m, p.w); return !e ? NaN : p.q === "S1" ? p.w*Math.abs(e.im)/59.9585 : e.re; }          // v253: 맨 아래 물질의 σ₁ = ω ε₂/59.9585 ((Ω·cm)⁻¹, ω 는 cm⁻¹), ε₁
   if(p.q === "D"){ const o = emPoint({kind:"L", S}, p.w, "cm", {...EF_O, thDeg:p.th}); return o ? o.dep : NaN; }          // v165: 탈편광 (분율)
   if(p.q[0] === "m" || p.q[0] === "A"){ const o = emPoint({kind:"L", S}, p.w, "cm", {...EF_O, thDeg:p.th}); if(!o) return NaN;          // v174: m_ij = M_ij/M_11;  A_ps = r_sp/r_pp, A_sp = r_ps/r_ss (WVASE 의 정의) 의 실수 · 허수부
     if(p.q[0] === "m") return o.M[4*(+p.q[1] - 1) + (+p.q[2] - 1)]/o.M[0];
@@ -21245,8 +21281,8 @@ function efDraw(){
   const R = EF, u = R.D.unit, pts = R.pts, n = R.n, K = R.K; EF_EV = R.ev; EF_WT = R.wt; EF_REP = R.rep || "b"; const col = ["#111111", "#1f4fd8", "#d92b2b", "#12a150", "#b26a00", "#7a3fc4"], L = [];
   $b("efwrap").style.display = "";
   const xs = pts.map(p => p.x), x0 = Math.min(...xs), x1 = Math.max(...xs), pad = x1 > x0 ? 0.02*(x1 - x0) : 0.01*x0, XL = u === "cm" ? T("파수 (cm^{−1})", "Wavenumber (cm^{−1})") : u === "eV" ? T("광자 에너지 (eV)", "Photon energy (eV)") : T("파장 (nm)", "Wavelength (nm)");
-  const pe = pts.filter(p => !p.q), pi = pts.filter(p => p.q), angs = [...new Set(pe.map(p => p.th))], angA = [...new Set(pts.map(p => p.th))], NG = 300, cP = [], cD = [], cI = []; EF_REF = R.ref;
-  $b("efP1").style.display = $b("efP2").style.display = pe.length ? "" : "none"; $b("efP6").style.display = pi.length ? "" : "none";
+  const pe = pts.filter(p => !p.q), pi = pts.filter(p => p.q), piI = pi.filter(p => p.q !== "S1" && p.q !== "E1"), angs = [...new Set(pe.map(p => p.th))], angA = [...new Set(pts.map(p => p.th))], NG = 300, cP = [], cD = [], cI = []; EF_REF = R.ref;
+  $b("efP1").style.display = $b("efP2").style.display = pe.length ? "" : "none"; $b("efP6").style.display = piI.length ? "" : "none";
   efConvRun(R.conv, () => { const ctx = {kind:"L", S:R.S};
     angs.forEach((th, a) => { const d = pe.filter(p => p.th === th).sort((p, q) => p.x - q.x), gx = new Float64Array(NG), gp = new Float64Array(NG).fill(NaN), gd = new Float64Array(NG).fill(NaN);
       for(let i = 0; i < NG; i++){ gx[i] = x0 + (x1 - x0)*i/(NG - 1); const o = x1 > x0 || i === 0 ? emPoint(ctx, efW(gx[i], u), "cm", {...EF_O, thDeg:th}) : null; if(o){ gp[i] = efPsi(o.N, o.C, o.S); gd[i] = efDel(o.S, o.C); } }
@@ -21254,18 +21290,22 @@ function efDraw(){
       cP.push({x:dx, y:Float64Array.from(d, p => efPsi(p.N, p.C, p.S)), color:c, mark:true, lw:0.01, label:many ? (a ? "" : T("데이터 (점)", "data (dots)")) : T("데이터", "data") + lab}, {x:gx, y:gp, color:c, dash:true, label:many ? (a ? "" : T("모형 (파선)", "model (dashed)")) : T("모형", "model") + lab});
       cD.push({x:dx, y:Float64Array.from(d, p => efDel(p.S, p.C)), color:c, mark:true, lw:0.01, label:many ? (a ? "" : T("데이터 (점)", "data (dots)")) : T("데이터", "data") + lab}, {x:gx, y:gd, color:c, dash:true, label:many ? (a ? "" : T("모형 (파선)", "model (dashed)")) : T("모형", "model") + lab}); }); });
   const o = {x0:x0 - pad, x1:x1 + pad, xlab:XL};
-  const gI = [...new Set(pi.map(p => p.q + "|" + p.pol + "|" + p.th))];          // v153: 세기 — (R | T, 편광, 각) 마다 데이터 (점) 와 모형 (파선)
+  const gI = [...new Set(piI.map(p => p.q + "|" + p.pol + "|" + p.th))];          // v153: 세기 — (R | T, 편광, 각) 마다 데이터 (점) 와 모형 (파선)
   gI.forEach((key, a) => { const [qq, pol, th] = key.split("|"), d = pi.filter(p => p.q + "|" + p.pol + "|" + p.th === key).sort((p, s) => p.x - s.x), gx = new Float64Array(NG), gy = new Float64Array(NG).fill(NaN);
     for(let i = 0; i < NG; i++){ gx[i] = x0 + (x1 - x0)*i/(NG - 1); if(x1 > x0 || i === 0) gy[i] = efInt(R.S, {w:efW(gx[i], u), th:+th, q:qq, pol}); }
     const c = gI.length <= 2 ? col[qq === "T" ? 2 : 0] : col[a % col.length], lab = qq + (pol === "u" ? "" : "_" + pol) + (+th > 0 ? ` ${th}°` : "");
     cI.push({x:Float64Array.from(d, p => p.x), y:Float64Array.from(d, p => p.y), color:c, mark:true, lw:0.01, label:T("데이터 ", "data ") + lab}, {x:gx, y:gy, color:c, dash:true, label:T("모형 ", "model ") + lab}); });
-  if(pi.length) mlPlot($b("cvEF6"), cI, {...o, title:pi.some(p => p.q[0] === "m" || p.q[0] === "A") ? T("Mueller 요소 m_ij · 일반화 타원계 Re, Im A_ps, A_sp (데이터: 점, 모형: 파선)", "Mueller elements m_ij · generalised ellipsometry Re, Im A_ps, A_sp (data: points, model: dashed)") : pi.every(p => p.q === "D") ? T("탈편광 D = 1 − (N² + C² + S²) (분율)", "Depolarisation D = 1 − (N² + C² + S²) (fraction)") : R.ref === "sub" ? T("R, T — 맨 기판에 대한 비", "R, T — ratio to the bare substrate") : "R, T" + (pi.some(p => p.q === "D") ? ", D" : ""), ylab:pi.every(p => p.q === "D") ? "D" : "R, T"});
+  for(const [qq, cv, pn, ttl, yl] of [["S1", "cvEFs1", "efPs1", T("σ₁ — 맨 아래 물질 (데이터: 점, 모형: 파선)", "σ₁ — bottom material (data: points, model: dashed)"), "σ₁ ((Ω·cm)⁻¹)"], ["E1", "cvEFe1", "efPe1", T("ε₁ — 맨 아래 물질 (데이터: 점, 모형: 파선)", "ε₁ — bottom material (data: points, model: dashed)"), "ε₁"]]){          // v253
+    const d = pi.filter(p => p.q === qq).sort((p, s) => p.x - s.x); $b(pn).style.display = d.length ? "" : "none"; if(!d.length) continue;
+    const xa = d[0].x, xb = d[d.length - 1].x, gx = new Float64Array(NG), gy = new Float64Array(NG).fill(NaN); for(let i = 0; i < NG; i++){ gx[i] = xa + (xb - xa)*i/(NG - 1); if(xb > xa || i === 0) gy[i] = efInt(R.S, {w:efW(gx[i], u), q:qq}); }
+    mlPlot($b(cv), [{x:Float64Array.from(d, p => p.x), y:Float64Array.from(d, p => p.y), color:col[0], mark:true, lw:0.01, label:T("데이터", "data")}, {x:gx, y:gy, color:col[2], dash:true, label:T("모형", "model")}], {...o, x0:u === "cm" ? 0 : xa - 0.03*(xb - xa), x1:xb + 0.03*(xb - xa), title:ttl, ylab:yl}); }
+  if(piI.length) mlPlot($b("cvEF6"), cI, {...o, title:pi.some(p => p.q[0] === "m" || p.q[0] === "A") ? T("Mueller 요소 m_ij · 일반화 타원계 Re, Im A_ps, A_sp (데이터: 점, 모형: 파선)", "Mueller elements m_ij · generalised ellipsometry Re, Im A_ps, A_sp (data: points, model: dashed)") : pi.every(p => p.q === "D") ? T("탈편광 D = 1 − (N² + C² + S²) (분율)", "Depolarisation D = 1 − (N² + C² + S²) (fraction)") : R.ref === "sub" ? T("R, T — 맨 기판에 대한 비", "R, T — ratio to the bare substrate") : "R, T" + (pi.some(p => p.q === "D") ? ", D" : ""), ylab:pi.every(p => p.q === "D") ? "D" : "R, T"});
   if(pe.length) mlPlot($b("cvEF1"), cP, {...o, title:"Ψ (°)", ylab:"Ψ (°)"});
   if(pe.length) mlPlot($b("cvEF2"), cD, {...o, title:T("Δ (°) — 데이터의 규약, −90…270°", "Δ (°) — convention of the data, −90…270°"), ylab:"Δ (°)"});
   const off = []; { let j = 0; for(const p of pts){ off.push(j); j += p.q ? 1 : K; } }          // v153: 점마다 잔차의 자리 (타원계 K 개, 세기 1 개)
   const idx = pts.map((p, i) => i).sort((a, b) => pts[a].x - pts[b].x), ie = idx.filter(i => !pts[i].q), rx = Float64Array.from(ie, i => pts[i].x), rr = k => Float64Array.from(ie, i => R.r[off[i] + k]);
   const rs = !pe.length ? [] : K === 3 ? [{x:rx, y:rr(0), color:col[0], mark:true, lw:0.01, label:"N"}, {x:rx, y:rr(1), color:col[1], mark:true, lw:0.01, label:"C"}, {x:rx, y:rr(2), color:col[2], mark:true, lw:0.01, label:"S"}] : [{x:rx, y:rr(0), color:col[0], mark:true, lw:0.01, label:"Ψ"}, {x:rx, y:rr(1), color:col[2], mark:true, lw:0.01, label:"Δ"}];
-  ["R", "T"].forEach((qq, a) => { const ii = idx.filter(i => pts[i].q === qq); if(ii.length) rs.push({x:Float64Array.from(ii, i => pts[i].x), y:Float64Array.from(ii, i => R.r[off[i]]), color:col[3 + a], mark:true, lw:0.01, label:qq}); });
+  ["R", "T", "S1", "E1"].forEach((qq, a) => { const ii = idx.filter(i => pts[i].q === qq); if(ii.length) rs.push({x:Float64Array.from(ii, i => pts[i].x), y:Float64Array.from(ii, i => R.r[off[i]]), color:col[(3 + a) % col.length], mark:true, lw:0.01, label:qq === "S1" ? "σ₁" : qq === "E1" ? "ε₁" : qq}); });
   { const ii = idx.filter(i => pts[i].q && (pts[i].q[0] === "m" || pts[i].q[0] === "A")); if(ii.length) rs.push({x:Float64Array.from(ii, i => pts[i].x), y:Float64Array.from(ii, i => R.r[off[i]]), color:col[1], mark:true, lw:0.01, label:"m_ij, A"}); }          // v174
   mlPlot($b("cvEF3"), rs, {...o, title:pi.length ? T("잔차: (데이터 − 모형)/σ", "Residuals: (data − model)/σ") + (pe.length && K === 3 ? T(" — N, C, S 는 σ = 0.001", " — σ = 0.001 for N, C, S") : "") : K === 3 ? T("잔차: (데이터 − 모형) × 1000", "Residuals: (data − model) × 1000") : T("잔차: (데이터 − 모형)/σ", "Residuals: (data − model)/σ"), ylab:pi.length ? "/σ" : K === 3 ? "× 10^{−3}" : "/σ", hl:[0]});
   const vb = !R.pbp && R.S ? [...R.S.layers, R.S.sub].find(b => b && b.m.vdf) : null;
@@ -21288,7 +21328,10 @@ function efDraw(){
   // 읽기
   L.push(T(`데이터: ${R.D.kind}, ${n} 점 (입사각 ${angA.join(", ")}°), x ${+x0.toPrecision(6)}–${+x1.toPrecision(6)} ${u === "cm" ? "cm^{−1}" : u}; 규약 ${R.conv < 0 ? "e^(+iωt)" : "e^(−iωt)"}` + (u === "eV" ? `; λ = ${+(1e7/R.ev).toPrecision(7)} nm·eV / E` : ""), `Data: ${R.D.kind}, ${n} points (angle of incidence ${angA.join(", ")}°), x ${+x0.toPrecision(6)}–${+x1.toPrecision(6)} ${u === "cm" ? "cm^{−1}" : u}; convention ${R.conv < 0 ? "e^(+iωt)" : "e^(−iωt)"}` + (u === "eV" ? `; λ = ${+(1e7/R.ev).toPrecision(7)} nm·eV / E` : "")));
   L.push(`MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(5) : "—"}   (n = ${n}, m = ${R.m}${R.pbp ? T(` — 점별 n, k ${R.mpbp} 개 포함`, ` — including ${R.mpbp} point-by-point n, k`) : ""};  ` + (pi.length ? `√[Σ r²/(N − m)], N = ${R.NR}; r = (ΔR, ΔT)/σ` + (!pe.length ? "" : K === 3 ? ", (ΔN, ΔC, ΔS)/0.001" : ", ΔΨ/σ_Ψ, ΔΔ/σ_Δ") + ")" : K === 3 ? `√[Σ((ΔN)² + (ΔC)² + (ΔS)²)/0.001²/(3n − m)])` : `√[Σ((ΔΨ/σ_Ψ)² + (ΔΔ/σ_Δ)²)/(2n − m)])`));
-  if(pi.length){ const sg = [...new Set(pi.map(p => p.sy))], th = [...new Set(pi.map(p => p.th))], pl = [...new Set(pi.map(p => p.pol === "u" ? T("비편광", "unpolarised") : p.pol))];
+  { const pj = pi.filter(p => p.q === "S1" || p.q === "E1"); if(pj.length){ const nS = pj.filter(p => p.q === "S1").length, nE = pj.length - nS, xs = pj.map(p => p.w), a = [nS ? `σ₁ ${nS}` : "", nE ? `ε₁ ${nE}` : ""].filter(s => s).join(", ");
+      L.push(T(`함께 맞춘 ${a} 점 (맨 아래 물질; ${+Math.min(...xs).toPrecision(5)}–${+Math.max(...xs).toPrecision(5)} cm⁻¹): 잔차 = (데이터 − 모형)/σ, σ = ${R.D.joint && R.D.joint.own ? "파일의 오차 열" : (+$b("efJRel").value || 5) + " % × |값| + 그 1/10 × 최댓값"}. σ₁ = ω ε₂/59.9585 ((Ω·cm)⁻¹).`, `Fitted together: ${a} points (bottom material; ${+Math.min(...xs).toPrecision(5)}–${+Math.max(...xs).toPrecision(5)} cm⁻¹): residual = (data − model)/σ, σ = ${R.D.joint && R.D.joint.own ? "error column of the file" : (+$b("efJRel").value || 5) + " % × |value| + a tenth of that × the largest value"}. σ₁ = ω ε₂/59.9585 ((Ω·cm)⁻¹).`)); } }
+  const piNJ = pi.filter(p => p.q !== "S1" && p.q !== "E1");          // v253: 아래 줄의 pi 는 σ₁ · ε₁ 을 뺀 것
+  for(const pi of [piNJ]) if(pi.length){ const sg = [...new Set(pi.map(p => p.sy))], th = [...new Set(pi.map(p => p.th))], pl = [...new Set(pi.map(p => p.pol === "u" ? T("비편광", "unpolarised") : p.pol))];
     L.push(T(`R · T: ${pi.length} 점, 입사각 ${th.join(", ")}°, ${pl.join(" · ")}; σ ${sg.length === 1 ? "= " + sg[0] : "는 데이터의 열 (" + +Math.min(...sg).toPrecision(3) + "–" + +Math.max(...sg).toPrecision(3) + ")"}` + (R.ref === "sub" ? "; 모형값은 층이 없는 같은 기판에 대한 비" : ""), `R, T: ${pi.length} points, angle of incidence ${th.join(", ")}°, ${pl.join(", ")}; σ ${sg.length === 1 ? "= " + sg[0] : "from the data column (" + +Math.min(...sg).toPrecision(3) + "–" + +Math.max(...sg).toPrecision(3) + ")"}` + (R.ref === "sub" ? "; model values are ratios to the same substrate without the layers" : ""))); }
   if(R.D.dp && R.D.dp.length){ const dv = R.D.dp.map(q => q.d).filter(isFinite).sort((a, b) => a - b); L.push(T(`탈편광 (dpolE) ${dv.length} 점: 중앙값 ${+dv[dv.length >> 1].toPrecision(3)} %, 최대 ${+dv[dv.length - 1].toPrecision(3)} % — ${R.D.nD ? "잔차에 넣었다 ((D_데이터 − D_모형)/σ_D; σ_D = [고른 형태]/(% Weight/100))" : R.rep === "a" ? "측정 N, C, S 를 만드는 데 썼다 (잔차에는 넣지 않음)" : "읽기만 하고 맞춤에는 쓰지 않는다"}.`, `Depolarisation (dpolE), ${dv.length} points: median ${+dv[dv.length >> 1].toPrecision(3)} %, maximum ${+dv[dv.length - 1].toPrecision(3)} % — ${R.D.nD ? "included in the residuals ((D_data − D_model)/σ_D; σ_D = [chosen form]/(% Weight/100))" : R.rep === "a" ? "used to build the measured N, C, S (not in the residuals)" : "read but not used in the fit"}.`)); }
   if(pe.length) L.push(T(`N, C, S 의 표현: ${R.rep === "a" ? "측정 (평균한 뮬러 원소 −m12, m33, m34; 길이 √(1 − D))" : "CompleteEASE 표시 (cos 2Ψ, sin 2Ψ cos Δ, sin 2Ψ sin Δ; 길이 1)"} — 데이터와 모형 모두.  Ψ 는 cos 2Ψ = N.`, `Representation of N, C, S: ${R.rep === "a" ? "measured (averaged Mueller elements −m12, m33, m34; length √(1 − D))" : "CompleteEASE display (cos 2Ψ, sin 2Ψ cos Δ, sin 2Ψ sin Δ; length 1)"} — data and model alike.  Ψ from cos 2Ψ = N.`));
@@ -21321,7 +21364,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v252); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v253); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
@@ -21394,6 +21437,9 @@ $b("efCalc").onclick = () => efRun("calc"); $b("efFit").onclick = efFitBusy; $b(
 $b("efShow").addEventListener("change", () => efDraw()); $b("efUniq").onclick = efUniq;
 try{ fxChInit(); }catch(e){ if($b("fxChOut")) $b("fxChOut").textContent = String(e); }          // v179
 for(const id of ["efKind", "efPol", "efRef", "efRth", "efSy", "efRep", "efDepFit", "efDepW", "efDepForm"]) $b(id).addEventListener("change", () => { if($b("efData").value.trim()) efRun("calc"); });
+$b("efJF").addEventListener("change", e => { const f = e.target.files[0]; if(!f) return; fileAsText(f).then(t => { EF_JT = {name:f.name, text:t}; efRun("calc"); }); });
+$b("efJClr").onclick = () => { EF_JT = null; $b("efJF").value = ""; efRun("calc"); };
+["efJUse", "efJRel"].forEach(id => $b(id).addEventListener("change", () => efRun("calc")));
 $b("efDF").addEventListener("change", e => { const f = e.target.files[0]; if(!f) return; fileAsText(f).then(t => { $b("efData").value = t; efRun("calc"); }); });
 $b("efNK").addEventListener("change", async e => {      // n, k 파일 → ML_FILES (ε₁ = n² − k², ε₂ = 2nk).  머리말의 열 이름이 e1 · eps1 · ε 로 시작하면 ε₁, ε₂ 로 읽는다
   efHc(); for(const f of e.target.files){ const t = efTable(await fileAsText(f), $b("efU").value), eps = t.cols && /^(e1|eps|ε)/.test(t.cols[0]), rows = t.rows.map(q => ({w:efW(q[0], t.unit), a:q[1], b:q[2]})).filter(q => q.w > 0).sort((p, q) => p.w - q.w); if(rows.length < 2) continue;
