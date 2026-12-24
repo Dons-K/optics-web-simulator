@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v265</span>
+  <span class="ver" id="appVer">v266</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1419,7 +1419,7 @@ document.documentElement.style.setProperty("--z", UIZ);
       <select id="msTsrc"><option value="emb" data-en="Built-in ρxx, ρxy (10 K)">내장 ρxx, ρxy (10 K)</option><option value="file" data-en="File">파일</option></select></div>
     <div class="row" id="msTfileRow" style="display:none"><label data-en="File (B, ρxx, ρxy)">파일 (B, ρxx, ρxy)</label><input type="file" id="msTfile" accept=".txt,.dat,.csv,.tsv"></div>
     <div class="row"><label data-en="ω range">ω 구간</label><input type="number" id="msW0" value="130" step="10" min="0"><span style="font-size:11px;color:var(--dim)">–</span><input type="number" id="msW1" value="" step="10" min="0" placeholder="—"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
-    <div class="note" data-en="Reflectance file: two columns, ω [cm⁻¹] and R. Transport file: three columns, B [T], ρxx and ρxy [μΩ·cm], including the point B = 0. Lines starting with # are skipped. The files stay in this browser.">반사율 파일: 두 열 ω [cm⁻¹], R. 수송 파일: 세 열 B [T], ρxx, ρxy [μΩ·cm] — B = 0 의 점이 있어야 한다. # 로 시작하는 줄은 건너뛴다. 파일은 이 브라우저 밖으로 나가지 않는다.</div>
+    <div class="note" data-en="Reflectance file: two columns, ω [cm⁻¹] and R. Transport file: three columns, B [T], ρxx and ρxy [μΩ·cm], including the point B = 0. Sign of the Hall column: positive for holes, negative for electrons (papers that plot ρyx with this sign can be used as they are). Lines starting with # are skipped. The files stay in this browser.">반사율 파일: 두 열 ω [cm⁻¹], R. 수송 파일: 세 열 B [T], ρxx, ρxy [μΩ·cm] — B = 0 의 점이 있어야 한다. Hall 열의 부호: 정공이면 +, 전자면 − (이 부호로 ρyx 를 그린 논문의 값은 그대로 넣는다). # 로 시작하는 줄은 건너뛴다. 파일은 이 브라우저 밖으로 나가지 않는다.</div>
   </div>
   <div class="sec">
     <h2 data-en="Anchor and model">닻과 모형</h2>
@@ -6175,6 +6175,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v263</td><td>Thin-Film MO — 「겹쳐 볼 측정 데이터」 의 선택 칸 표기를 다듬고 (밑줄 표기 제거) 영어 화면용 이름을 붙임</td></tr>
 <tr><td>2026-12</td><td>v264</td><td>Magneto-Optics 「자기장마다 맞추기」 — <b>한 자기장의 값을 카드에 넣기</b>: 고른 자기장의 맞춤값이 되도록 m* 와 <span class="tx">\gamma(B)</span> · <span class="tx">\omega_p(B)</span> 의 계수를 카드에 넣는다 (영자기장 값은 그대로; B 도 그 자기장으로). 다른 탭 (Thin-Film MO 등) 에서 그 자기장의 모형을 이어 쓸 수 있다</td></tr>
 <tr><td>2026-12</td><td>v265</td><td>Thin-Film MO — 이 탭의 B 가 Magneto-Optics 탭의 B 와 다르면 B 칸 아래에 알린다 (이 탭은 자기장을 따로 갖고 기본값이 17.5 T 라, Magneto-Optics 에서 B 를 바꾸고 넘어오면 다른 자기장의 스펙트럼을 보게 된다)</td></tr>
+<tr><td>2026-12</td><td>v266</td><td>Model Screening — ① <b>edge 를 낮은 쪽에서 처음 나오는 최소로</b>: 띠 사이 흡수 때문에 R 이 edge 뒤에도 계속 내려가는 물질 (WTe₂ 등) 에서 구간 전체의 최소 (가시광 쪽) 를 edge 로 잡던 것을 고쳤다. 둘이 다르면 「데이터」 줄에 알린다. ② 닻을 건 2-띠의 수송 최적점을 몫까지 풀어 다듬은 값 (f, μ, n, 보상의 어긋남, 잔차) 을 함께 보인다 — 판정은 격자의 값 그대로. ③ 수송 파일의 Hall 열 부호 규약 (정공 +) 을 적었다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7858,6 +7859,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v263</td><td>Thin-Film MO — the choices of “Measured data to overlay” were tidied (no underscore notation) and given English names</td></tr>
 <tr><td>2026-12</td><td>v264</td><td>Magneto-Optics “fit each field” — <b>put a field’s values on the cards</b>: m* and the coefficients of <span class="tx">\gamma(B)</span>, <span class="tx">\omega_p(B)</span> are set so that the cards give the fitted values at the chosen field (zero-field values unchanged; B set to that field). The model at that field can then be used in the other tabs (Thin-Film MO, …)</td></tr>
 <tr><td>2026-12</td><td>v265</td><td>Thin-Film MO — a note under the B box when B on this tab differs from B on the Magneto-Optics tab (this tab keeps its own field, 17.5 T by default, so coming over after changing B there showed spectra at another field)</td></tr>
+<tr><td>2026-12</td><td>v266</td><td>Model Screening — ① <b>the edge is the first minimum from the low-frequency side</b>: in materials where interband absorption keeps R falling above the edge (WTe₂, for example) the global minimum in the visible was taken as the edge; a note on the “Data” line says when the two differ. ② The best anchored two-band transport point is also given refined with the share free (f, μ, n, departure from compensation, residuals) — the verdicts still use the grid values. ③ The sign convention of the Hall column (holes positive) is stated.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13614,7 +13616,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v265)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v266)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13915,11 +13917,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v265)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v266)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v265)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v266)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19659,6 +19661,15 @@ const msNum = id => { const v = parseFloat($b(id).value); return isFinite(v) ? v
 function msParse(txt, nc){ const out = []; for(const ln of decFix(String(txt)).split(/\r?\n/)){ const s = ln.trim(); if(!s || /^[#%;!]/.test(s)) continue; const v = s.split(/[\s,;]+/).map(Number); if(v.length >= nc && v.slice(0, nc).every(isFinite)) out.push(v.slice(0, nc)); } return out; }
 function msPick(a, n){ if(a.length <= n) return a.slice(); const o = []; for(let i = 0; i < n; i++) o.push(a[Math.round(i*(a.length - 1)/(n - 1))]); return o; }
 function msNoise(y){ const L = y.map(v => Math.log(Math.abs(v))), i0 = Math.floor(0.2*L.length); let s = 0, n = 0; for(let i = Math.max(i0, 1); i < L.length - 1; i++){ const d = L[i - 1] - 2*L[i] + L[i + 1]; if(isFinite(d)){ s += d*d; n++; } } return n ? Math.max(Math.sqrt(s/n/6), 1e-4) : 0.01; }
+function msEdgeFind(ra){          // v266: edge = 낮은 쪽에서 처음 나오는 뚜렷한 최소. 없으면 (또는 그것이 전체 최소와 같으면) 전체 최소.
+  const n = ra.length, s = new Float64Array(n); for(let i = 0; i < n; i++){ const a = []; for(let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) a.push(ra[j][1]); a.sort((x, y) => x - y); s[i] = a[a.length >> 1]; }
+  let ig = 0; for(let i = 1; i < n; i++) if(ra[i][1] < ra[ig][1]) ig = i;
+  let q = 0, m = 0; for(let i = 1; i < n - 1; i++){ const v = ra[i - 1][1] - 2*ra[i][1] + ra[i + 1][1]; q += v*v; m++; } const rise = Math.max(0.01, 4*Math.sqrt(q/Math.max(m, 1)/6));
+  let mx = s[0], first = -1; for(let i = 1; i < n - 1; i++){ if(s[i] > mx) mx = s[i]; if(mx - s[i] < 0.15) continue;          // 낮은 쪽의 높이에서 0.15 넘게 내려온 뒤
+    let lo = s[i], il = i, j = i + 1; while(j < n && s[j] < lo + rise){ if(s[j] < lo){ lo = s[j]; il = j; } j++; } if(j < n) first = il; break; }          // 다시 rise 만큼 오르기 전의 최소
+  if(first >= 0){ let b = first; for(let j = Math.max(0, first - 3); j <= Math.min(n - 1, first + 3); j++) if(ra[j][1] < ra[b][1]) b = j; first = b; }
+  if(first > 5 && first < n - 5 && ra[first][0] < 0.8*ra[ig][0]) return {im:first, alt:{w:ra[ig][0], R:ra[ig][1], end:!(ig > 5 && ig < n - 5)}};
+  return {im:ig, alt:null}; }
 function msData(){
   const rs = $b("msRsrc").value, ts = $b("msTsrc").value; let rp, tp, rname, tname;
   if(rs === "file"){ if(!MS_FILE.R) return {err:T("반사율 파일을 고를 것 (두 열: ω [cm⁻¹], R).", "Choose a reflectance file (two columns: ω [cm⁻¹], R).")}; rp = MS_FILE.R.pts; rname = MS_FILE.R.name; }
@@ -19667,7 +19678,8 @@ function msData(){
   else { const xy = RAW_TRANSPORT.xy; tp = RAW_TRANSPORT.xx.map(q => { let b = xy[0]; for(const z of xy) if(Math.abs(z[0] - q[0]) < Math.abs(b[0] - q[0])) b = z; return [q[0], q[1], b[1]]; }); tname = T("내장 (10 K)", "built-in (10 K)"); }
   const w0 = isFinite(msNum("msW0")) ? msNum("msW0") : -Infinity, w1 = isFinite(msNum("msW1")) ? msNum("msW1") : Infinity;
   const ra = rp.filter(q => q[0] >= w0 && q[0] <= w1 && q[1] > 0 && q[1] < 1.2).sort((a, b) => a[0] - b[0]); if(ra.length < 30) return {err:T("반사율 점이 30 개보다 적다 (구간을 볼 것).", "Fewer than 30 reflectance points (check the range).")};
-  let im = 0; for(let i = 1; i < ra.length; i++) if(ra[i][1] < ra[im][1]) im = i; const wEdge = ra[im][0], Rmin = ra[im][1];
+  const eg = msEdgeFind(ra); let wCut = NaN; if(eg.alt && !isFinite(msNum("msW1"))){ const c = 5*ra[eg.im][0], k = ra.findIndex(q => q[0] > c); if(k > eg.im + 6){ wCut = c; ra.length = k; } }          // v266: 끝을 비워 두었으면 edge 의 5 배까지만
+  const im = eg.im, edgeAlt = eg.alt, wEdge = ra[im][0], Rmin = ra[im][1];
   if(!(im > 5 && im < ra.length - 5)) return {err:T("구간 안에 반사율의 최소 (edge) 가 없다.", "No reflectance minimum (edge) inside the range.")};
   const rr = msPick(ra, 260), w = Float64Array.from(rr, q => q[0]), R = Float64Array.from(rr, q => q[1]);
   const t0 = tp.filter(q => q.every(isFinite)).sort((a, b) => Math.abs(a[0]) - Math.abs(b[0])); if(t0.length < 12) return {err:T("수송 점이 12 개보다 적다.", "Fewer than 12 transport points.")};
@@ -19688,7 +19700,7 @@ function msData(){
   // v216 (B7): ±B 의 ρxx 가 같고 ρxy 가 부호만 반대이면 대칭화 (ρxx 는 짝, ρxy 는 홀로 만든) 자료이다
   let symN = 0, symP = 0; { const neg = new Map(); for(const q of t0) if(q[0] < 0) neg.set(+(-q[0]).toPrecision(9), q);
     for(const q of t0) if(q[0] > 0.003*Bmax){ const m = neg.get(+q[0].toPrecision(9)); if(m){ symP++; if(Math.abs(m[1] - q[1]) <= 1e-9*Math.abs(q[1]) && Math.abs(m[2] + q[2]) <= 1e-9*Math.abs(q[2])) symN++; } } }
-  return {sym: symP >= 10 ? (symN === symP ? "yes" : symN === 0 ? "no" : "part") : (t0.some(q => q[0] < 0) ? "few" : "pos"), symN, symP, w, R, B, rxx, rxy, r0, SDC, sAuto, wEdge, Rmin, wref:wr, relx:msNoise(Array.from(rxx)), rely:msNoise(Array.from(rxy)), nR:(() => { let q = 0, m = 0; for(let i = 1; i < ra.length - 1; i++){ const v = ra[i - 1][1] - 2*ra[i][1] + ra[i + 1][1]; q += v*v; m++; } return Math.max(Math.sqrt(q/m/6), 1e-3); })(), rname, tname, nRin:ra.length, nRall:rp.length, wAll:(() => { let a = Infinity, b = -Infinity; for(const q of rp){ if(q[0] < a) a = q[0]; if(q[0] > b) b = q[0]; } return [a, b]; })(), hs:Math.sign(rxy[rxy.length - 1]), ib:$b("msIb").value, K:msNum("msK") > 1 ? msNum("msK") : 3, K2:msNum("msK2") > 1 ? msNum("msK2") : 1.5};
+  return {sym: symP >= 10 ? (symN === symP ? "yes" : symN === 0 ? "no" : "part") : (t0.some(q => q[0] < 0) ? "few" : "pos"), symN, symP, w, R, B, rxx, rxy, r0, SDC, sAuto, wEdge, Rmin, edgeAlt, wCut, wref:wr, relx:msNoise(Array.from(rxx)), rely:msNoise(Array.from(rxy)), nR:(() => { let q = 0, m = 0; for(let i = 1; i < ra.length - 1; i++){ const v = ra[i - 1][1] - 2*ra[i][1] + ra[i + 1][1]; q += v*v; m++; } return Math.max(Math.sqrt(q/m/6), 1e-3); })(), rname, tname, nRin:ra.length, nRall:rp.length, wAll:(() => { let a = Infinity, b = -Infinity; for(const q of rp){ if(q[0] < a) a = q[0]; if(q[0] > b) b = q[0]; } return [a, b]; })(), hs:Math.sign(rxy[rxy.length - 1]), ib:$b("msIb").value, K:msNum("msK") > 1 ? msNum("msK") : 3, K2:msNum("msK2") > 1 ? msNum("msK2") : 1.5};
 }
 // ── 수송: 등방 띠들 [{s, sig [(Ω·cm)⁻¹], mu [m²/Vs]}] + 자기장에 무관한 전도 sb → ρxx, ρxy [μΩ·cm]
 function msRho(bands, B, sb){ let xx = sb || 0, xy = 0; for(const b of bands){ const x = b.mu*B, d = 1 + x*x; xx += b.sig/d; xy += b.s*(b.r === undefined ? 1 : b.r)*b.sig*x/d; } /* v231: r = 이방성 인자 (한 쌍의 타원체, B ∥ 주축): r = 2√(μ∥μ⊥)/(μ∥ + μ⊥) ≤ 1; 없으면 1 (등방) */ const D = xx*xx + xy*xy; return [1e6*xx/D, 1e6*xy/D]; }
@@ -19707,11 +19719,13 @@ function msOpStarts(d){ const E = d.wEdge;          // 몫이 작은 쪽 (a) 이
   if(d.ib === "tl"){ const ib = [[98*E, 1.022*E, 0.24*E, 0.989*E], [104*E, 1.01*E, 0.2*E, 0.992*E]];
     return [[3.2, -0.6, 1.2, ...ib[0], 2.28*E, 0.69*E, 0.81*E], [2.5, -0.5, 1.2, ...ib[1], 2.7*E, 1.75*E, 1.7*E], [1.5, 0, 1.5, ...ib[0], 2.1*E, 2.6*E, 4.9*E], [0.5, 0.5, 3, ...ib[1], 2.8*E, 2.2*E, 1.7*E]]; }
   return [[2.7, 0.02, 12.8, 2.5*E, 1.69*E, 0.6*E, 0.5, 4*E, 0.3*E, 1*E], [3.2, -0.1, 10, 2.3*E, 1.6*E, 0.5*E, 0.5, 3*E, 1*E, 2*E], [2, 0.3, 14, 2.6*E, 1.75*E, 0.7*E, 0.5, 5*E, 2*E, 3*E], [1, 0.2, 12, 2.5*E, 1.7*E, 0.6*E, 0.5, 2.5*E, 0.5*E, 1*E]]; }
+const MS_XST = new WeakMap();
 function msOpFit(d, sa, sb, starts, fixB){          // fixB: 둘째 성분이 없다 (σ_b = 0) → γ_b 를 뺀다
   const B = msOpBounds(d), n = d.w.length, f = p => { const r = new Float64Array(n); for(let i = 0; i < n; i++){ const e = msEps(d, sa, sb, p, d.w[i]), v = (msR(e[0], e[1]) - d.R[i])/0.005; if(!isFinite(v)) return null; r[i] = v; } return r; };
   // 잔차에 영향이 없는 변수 (없는 둘째 성분의 γ; Lorentz 꼴에서 안 쓰는 자리) 는 맞춤에서 뺀다 — 넣어 두면 정규 행렬이 특이해져 걸음이 없다
   const off = [fixB ? 1 : -1, d.ib === "tl" ? -1 : 6].filter(i => i >= 0), keep = Array.from({length:10}, (_, i) => i).filter(i => off.indexOf(i) < 0), cut = v => keep.map(i => v[i]), full = v => { const o = Array(10).fill(0); keep.forEach((i, k) => o[i] = v[k]); return o; }, g = q => f(full(q));
-  let best = null; for(const s of starts){ const o = efLM(g, cut(s), 70, cut(B.lo), cut(B.hi)); if(o && (!best || o.c < best.c)) best = o; } if(best) best.p = full(best.p);
+  if(!MS_XST.has(d)) MS_XST.set(d, msStarts(16, B.lo.map((l, i) => i < 2 ? [-1.5, 3] : [l, B.hi[i]]), 266));          // v266
+  let best = null; for(const s of starts.concat(MS_XST.get(d))){ const o = efLM(g, cut(s), 70, cut(B.lo), cut(B.hi)); if(o && (!best || o.c < best.c)) best = o; } if(best) best.p = full(best.p);
   if(!best) return null; const p = best.p; let s = 0, sl = 0, nl = 0; const Rm = new Float64Array(n); for(let i = 0; i < n; i++){ const e = msEps(d, sa, sb, p, d.w[i]); Rm[i] = msR(e[0], e[1]); const q = (Rm[i] - d.R[i])**2; s += q; if(d.w[i] < 0.85*d.wEdge){ sl += q; nl++; } }
   return {p, Rm, rms:Math.sqrt(s/n), rmsLo:Math.sqrt(sl/Math.max(nl, 1)), ga:10**p[0], gb:10**p[1]}; }
 // ── v190: Model Screening 의 대안과 온도 대조 (D-MS-2)
@@ -19749,8 +19763,8 @@ function msFit2(d, S, st){          // 닻 S 에서 좁은 + 넓은: 넓은 쪽�
 function msData2(d){          // 둘째 반사율 (다른 온도) → {w, R, wEdge, …, S2, T2} 또는 null
   const src = $b("msR2src").value; if(src === "none" || src === $b("msRsrc").value && src !== "file") return null; let pts, name;
   if(src === "file"){ if(!MS_FILE.R2) return null; pts = MS_FILE.R2.pts; name = MS_FILE.R2.name; } else { const e = EMBED_R.find(q => q.label.indexOf(src + " K") >= 0); pts = e.pts; name = e.label; }
-  const w0 = isFinite(msNum("msW0")) ? msNum("msW0") : -Infinity, w1 = isFinite(msNum("msW1")) ? msNum("msW1") : Infinity, ra = pts.filter(q => q[0] >= w0 && q[0] <= w1 && q[1] > 0 && q[1] < 1.2).sort((a, b) => a[0] - b[0]); if(ra.length < 30) return null;
-  let im = 0; for(let i = 1; i < ra.length; i++) if(ra[i][1] < ra[im][1]) im = i; if(!(im > 5 && im < ra.length - 5)) return null; const rr = msPick(ra, 260), S2 = msNum("msSdc2"), T2 = msNum("msT2"); if(!(S2 > 0) || !(T2 > 0)) return null;
+  const w0 = isFinite(msNum("msW0")) ? msNum("msW0") : -Infinity, w1 = isFinite(msNum("msW1")) ? msNum("msW1") : (isFinite(d.wCut) ? d.wCut : Infinity), ra = pts.filter(q => q[0] >= w0 && q[0] <= w1 && q[1] > 0 && q[1] < 1.2).sort((a, b) => a[0] - b[0]); if(ra.length < 30) return null;
+  const im = msEdgeFind(ra).im; if(!(im > 5 && im < ra.length - 5)) return null; const rr = msPick(ra, 260), S2 = msNum("msSdc2"), T2 = msNum("msT2"); if(!(S2 > 0) || !(T2 > 0)) return null;
   let q = 0, m = 0; for(let i = 1; i < ra.length - 1; i++){ const v = ra[i - 1][1] - 2*ra[i][1] + ra[i + 1][1]; q += v*v; m++; }
   return {...d, w:Float64Array.from(rr, q => q[0]), R:Float64Array.from(rr, q => q[1]), wEdge:ra[im][0], Rmin:ra[im][1], nR:Math.max(Math.sqrt(q/m/6), 1e-3), rname:name, S2, T2}; }
 async function msAltRun(d, st, bO, o1a, say){          // 대안과 온도 대조.  돌려준다: {E, f1, d2, …}
@@ -19875,6 +19889,8 @@ async function msRun(){
     for(let i = 0; i < half; i++){ await say(T(`닻을 건 2-Drude: 몫을 훑는 중 ${i + 1}/${half} …`, `Anchored two-Drude: scanning the share ${i + 1}/${half} …`)); const f = fl[i], o = msOpFit(d, f*S, (1 - f)*S, st.concat(prev ? [prev] : [])); prev = o ? o.p : prev; opt.push(o); }
     for(let i = 0; i < F.length; i++){ const f = F[i], tr = msTrFit(d, p => ({b:[band(hs, Math.log10(f*S), p[0]), band(-hs, Math.log10((1 - f)*S), p[1])]}), trS, [-4, -4], [2.5, 2.5]), j = i < half ? i : F.length - 1 - i, o = opt[j]; scan.push({f, tr, o, swap:i >= half}); if(i % 6 === 0) await msYield(); }
     const ok = scan.filter(s => s.tr && s.o), trMin = Math.min(...ok.map(s => s.tr.sc)), opMin = Math.min(...ok.map(s => s.o.rms)), bT = ok.find(s => s.tr.sc === trMin), bO = ok.find(s => s.o.rms === opMin && !s.swap) || ok.find(s => s.o.rms === opMin);
+    let bTc = null; if(bT){ const f0 = Math.min(Math.max(bT.f, 1e-6), 1 - 1e-6), fOf = x => 1/(1 + 10**(-x)), tb0 = bT.tr.bands.b;          // v266: 격자 (0.05 간격) 의 최선에서 몫까지 풀어 다듬는다 (판정은 격자의 값 그대로)
+      const q = msTrFit(d, p => { const f = fOf(p[0]); return {b:[band(hs, Math.log10(f*S), p[1]), band(-hs, Math.log10((1 - f)*S), p[2])]}; }, [[Math.log10(f0/(1 - f0)), Math.log10(tb0[0].mu), Math.log10(tb0[1].mu)]], [-7, -4, -4], [7, 2.5, 2.5]); if(q && q.sc < bT.tr.sc*(1 - 1e-4)) bTc = {f:fOf(q.p[0]), tr:q}; }
     const flT = Math.hypot(d.relx, d.rely), setT = ok.filter(s => s.tr.sc <= d.K2*Math.max(trMin, flT)).map(s => s.f), setO = ok.filter(s => s.o.rms <= d.K2*Math.max(opMin, d.nR)).map(s => s.f), /* 바닥: 잡음 안이면 「맞는다」 */ both = setT.filter(f => setO.indexOf(f) >= 0);
     // ── 단계 4 의 부등식: 광학이 허용하는 넓은 성분의 몫, 수송이 요구하는 몫
     const fb = Math.min(bO.f, 1 - bO.f), small = bO.f < 0.5, sgB = fb*S, gB = small ? bO.o.ga : bO.o.gb, gN = small ? bO.o.gb : bO.o.ga, W = sgB*gB + (S - sgB)*gN, er = msEps(d, bO.f*S, (1 - bO.f)*S, bO.o.p, d.wref), Q = er[1]*d.wref/SIGC;
@@ -19891,7 +19907,7 @@ async function msRun(){
     await say(T("세 성분 …", "Three components …"));
     const lgt = x => 1/(1 + Math.exp(-x)), t3 = msTrFit(d, p => { const f = lgt(p[0]); return {b:[band(hs, Math.log10(f*(S - sgB)), p[1]), band(-hs, Math.log10((1 - f)*(S - sgB)), p[2])], sb:sgB}; }, [[0.85, 0.2, -0.16], [-0.85, -0.16, 0.2], [0, 0, 0], [1.5, 0.4, -0.4], [-1.5, -0.4, 0.4]].concat(msStarts(20, [[-3, 3], [-1.5, 1.2], [-1.5, 1.2]], 16)), [-12, -4, -4], [12, 2.5, 2.5]);
     const alt = await msAltRun(d, st, bO, o1a, say);          // v190
-    MS = {d, alt, flT, sens, hang, c1, cSame, cTie, cOpp, ani, aniA, o1a, o1f, scan, bT, bO, trMin, opMin, setT, setO, both, win, Q, W, er, fb, sgB, gB, gN, MRm, hall, rr, fComp, trE, t3, f3:t3 ? lgt(t3.p[0]) : NaN, ms:performance.now() - t0};
+    MS = {d, alt, flT, sens, hang, c1, cSame, cTie, cOpp, ani, aniA, o1a, o1f, scan, bT, bTc, bO, trMin, opMin, setT, setO, both, win, Q, W, er, fb, sgB, gB, gN, MRm, hall, rr, fComp, trE, t3, f3:t3 ? lgt(t3.p[0]) : NaN, ms:performance.now() - t0};
     msShow();
   } catch(e){ MS = null; out.innerHTML = `<span class="warn">${T("계산 중 오류", "Error during the calculation")}: ${String(e && e.message || e)}</span>`; }
   MS_BUSY = false; $b("msRunBtn").disabled = false; $b("msProg").textContent = ""; if($b("msRunTop")){ $b("msRunTop").disabled = false; $b("msProgTop").textContent = MS ? T("입력을 바꿨으면 다시 누른다.", "Press again after changing the inputs.") : ""; }
@@ -20013,7 +20029,7 @@ function msShow(){
   const at = w => { let k = 0; for(let i = 1; i < d.w.length; i++) if(Math.abs(d.w[i] - w) < Math.abs(d.w[k] - w)) k = i; return k; }, kr = at(d.wref);
   const A1 = 1 - M.o1a.Rm[kr], Am = 1 - d.R[kr], v1 = M.o1a.rmsLo > d.K*Math.max(M.bO.o.rmsLo, d.nR), vS = M.cSame.sc > d.K*Math.max(M.cOpp.sc, M.flT), vT = M.cTie.sc > d.K*Math.max(M.cOpp.sc, M.flT), v4 = M.both.length === 0, v5 = M.t3 && M.t3.sc <= d.K2*Math.max(M.trMin, M.flT);
   const rng = a => a.length ? msF(Math.min(...a), 2) + " – " + msF(Math.max(...a), 2) : "—", fbT = M.setT.map(f => Math.min(f, 1 - f)), fbO = M.setO.map(f => Math.min(f, 1 - f));
-  let h = `<div><b>${T("데이터", "Data")}</b>: R — ${d.rname}, ${d.w.length} ${T("점", "points")}, ${msF(d.w[0], 4)} – ${msF(d.w[d.w.length - 1], 4)} cm⁻¹${d.nRin > d.w.length ? T(` (구간 안 ${d.nRin} 점에서 고르게 뽑음)`, ` (picked evenly from ${d.nRin} points in the range)`) : ""}${d.wAll && (d.wAll[0] < d.w[0] - 1e-9 || d.wAll[1] > d.w[d.w.length - 1] + 1e-9) && d.nRall > d.nRin ? T(` — 자료는 ${msF(d.wAll[0], 4)} – ${msF(d.wAll[1], 4)} cm⁻¹ 이지만 「ω 구간」 밖 (또는 R ≤ 0, R ≥ 1.2) 의 ${d.nRall - d.nRin} 점은 쓰지 않았다`, ` — the data span ${msF(d.wAll[0], 4)} – ${msF(d.wAll[1], 4)} cm⁻¹, but ${d.nRall - d.nRin} points outside “ω range” (or with R ≤ 0, R ≥ 1.2) were not used`) : ""}, edge ${msF(d.wEdge, 4)} cm⁻¹ (R<sub>min</sub> ${msF(d.Rmin, 2)}); ${T("수송", "transport")} — ${d.tname}, ${d.B.length} ${T("점", "points")}, B ≤ ${msF(d.B[d.B.length - 1], 3)} T</div>`;
+  let h = `<div><b>${T("데이터", "Data")}</b>: R — ${d.rname}, ${d.w.length} ${T("점", "points")}, ${msF(d.w[0], 4)} – ${msF(d.w[d.w.length - 1], 4)} cm⁻¹${d.nRin > d.w.length ? T(` (구간 안 ${d.nRin} 점에서 고르게 뽑음)`, ` (picked evenly from ${d.nRin} points in the range)`) : ""}${d.wAll && (d.wAll[0] < d.w[0] - 1e-9 || d.wAll[1] > d.w[d.w.length - 1] + 1e-9) && d.nRall > d.nRin ? T(` — 자료는 ${msF(d.wAll[0], 4)} – ${msF(d.wAll[1], 4)} cm⁻¹ 이지만 「ω 구간」 밖 (또는 R ≤ 0, R ≥ 1.2) 의 ${d.nRall - d.nRin} 점은 쓰지 않았다`, ` — the data span ${msF(d.wAll[0], 4)} – ${msF(d.wAll[1], 4)} cm⁻¹, but ${d.nRall - d.nRin} points outside “ω range” (or with R ≤ 0, R ≥ 1.2) were not used`) : ""}, edge ${msF(d.wEdge, 4)} cm⁻¹ (R<sub>min</sub> ${msF(d.Rmin, 2)})${d.edgeAlt ? `<span id="msEdgeNote" style="color:#b7791f"> — ${T(`낮은 쪽에서 처음 나오는 최소를 edge 로 썼다. 구간 전체에서 가장 낮은 곳은 ${msF(d.edgeAlt.w, 4)} cm⁻¹ (R ${msF(d.edgeAlt.R, 2)}) 인데, 그 사이에서 R 이 다시 올랐다가 내려가므로 띠 사이 흡수 쪽으로 보았다. ${isFinite(d.wCut) ? `「ω 구간」 의 끝이 비어 있어 맞춤에는 edge 의 5 배 (${msF(d.wCut, 3)} cm⁻¹) 까지만 썼다 — 띠 사이 흡수 항 둘로는 그 위까지 그릴 수 없다. 다르게 하려면 끝을 넣을 것` : `맞춤은 「ω 구간」 전체를 본다`}`, `the first minimum from the low-frequency side is used as the edge. The lowest point of the range is at ${msF(d.edgeAlt.w, 4)} cm⁻¹ (R ${msF(d.edgeAlt.R, 2)}), but R rises again in between, so that part is taken as interband absorption. ${isFinite(d.wCut) ? `Since the end of “ω range” is empty, the fits use data only up to five times the edge (${msF(d.wCut, 3)} cm⁻¹) — two interband terms cannot describe the spectrum beyond; set the end to change this` : `The fits cover the whole “ω range”`}`)}</span>` : ""}; ${T("수송", "transport")} — ${d.tname}, ${d.B.length} ${T("점", "points")}, B ≤ ${msF(d.B[d.B.length - 1], 3)} T</div>`;
   h += `<div><b>${T("닻", "Anchor")}</b>: σ<sub>DC</sub> = ${msF(S, 4)} (Ω·cm)⁻¹ ${Math.abs(S/d.sAuto - 1) < 1e-9 ? "= 1/ρ<sub>xx</sub>(0)" : T("(넣은 값)", "(entered)")}; ${T("잡음", "noise")} ρ<sub>xx</sub> ${pc(d.relx)}, ρ<sub>xy</sub> ${pc(d.rely)}; MR(${msF(d.B[d.B.length - 1], 3)} T) ${msF(M.MRm, 4)}, ρ<sub>xy</sub>/ρ<sub>xx</sub>(0) ${msF(M.hall, 3)}</div>`;
   h += `<table style="margin-top:8px"><tr><th>#</th><th style="text-align:left">${T("가설", "Hypothesis")}</th><th style="text-align:left">${T("근거가 되는 수", "Numbers")}</th><th style="white-space:nowrap">${T("판정", "Verdict")}</th></tr>`;
   const row = (k, a, b, c) => `<tr><td>${k}</td><td style="text-align:left;white-space:normal">${a}</td><td style="text-align:left;white-space:normal">${b}</td><td style="white-space:nowrap">${c}</td></tr>`;
@@ -20025,7 +20041,7 @@ function msShow(){
   h += msAltRows(M, row, pc);          // v190
   h += `</table>`;
   const tb = M.bT.tr.bands.b, nOf = b => b.sig/(MS_E*b.mu*1e4), f3 = M.f3, b3 = M.t3 ? M.t3.bands.b : null;
-  h += `<div style="margin-top:8px"><b>${T("닻을 건 2-띠의 수송 최적점", "Best anchored two-band transport point")}</b>: f = ${msF(M.bT.f, 3)}; μ ${msF(tb[0].mu)}, ${msF(tb[1].mu)} m²/Vs; n ${msF(nOf(tb[0]))}, ${msF(nOf(tb[1]))} cm⁻³ — ${T("이 점의 반사율 rms", "reflectance rms at this point")} ${msF(M.bT.o.rms, 2)}</div>`;
+  h += `<div style="margin-top:8px"><b>${T("닻을 건 2-띠의 수송 최적점", "Best anchored two-band transport point")}</b>: f = ${msF(M.bT.f, 3)}; μ ${msF(tb[0].mu)}, ${msF(tb[1].mu)} m²/Vs; n ${msF(nOf(tb[0]))}, ${msF(nOf(tb[1]))} cm⁻³ — ${T("이 점의 반사율 rms", "reflectance rms at this point")} ${msF(M.bT.o.rms, 2)}${M.bTc ? (() => { const c = M.bTc.tr.bands.b, n1 = nOf(c[0]), n2 = nOf(c[1]); return `<br><span id="msTrRefine">${T(`위는 몫을 훑은 격자 (0.05 간격) 의 최선이다 (잔차 ρ<sub>xx</sub> ${msF(100*M.bT.tr.rx)} %, ρ<sub>xy</sub> ${msF(100*M.bT.tr.ry)} %). 몫까지 풀어 다듬으면`, `The above is the best point of the share grid (step 0.05; residuals ρ<sub>xx</sub> ${msF(100*M.bT.tr.rx)} %, ρ<sub>xy</sub> ${msF(100*M.bT.tr.ry)} %). Refined with the share free`)}: f = ${msF(M.bTc.f, 3)}; μ ${msF(c[0].mu)}, ${msF(c[1].mu)} m²/Vs; n ${msF(n1)}, ${msF(n2)} cm⁻³ ((n₂ − n₁)/n₁ = ${msF(100*(n2 - n1)/n1, 2)} %); ${T("잔차", "residuals")} ${msF(100*M.bTc.tr.rx)} %, ${msF(100*M.bTc.tr.ry)} %. ${T("판정은 격자의 값으로 한다.", "The verdicts use the grid values.")}</span>`; })() : ""}</div>`;
   h += `<div><b>${T("반사율 최적점", "Best reflectance point")}</b>: f<sub>b</sub> = ${msF(M.fb, 2)}; γ ${msF(M.gN)} ${T("과", "and")} ${msF(M.gB)} cm⁻¹; ε(${msF(d.wref, 4)}) = ${msF(M.er[0])} + ${msF(M.er[1])}i; W = Σσγ = ${msF(M.W)} (Ω<sub>p</sub>² = ${msF(SIGC*M.W)} cm⁻²), Q = ε₂ω/Z = ${msF(M.Q)}` + (M.win ? `; γ<sub>b</sub> ∈ [${msF(M.win.gm)}, ${msF(M.win.gp)}] cm⁻¹, σ<sub>b</sub> ∈ [${msF(M.win.s0)}, ${msF(M.win.s1)}]` : `; ${T("W < 2Qω: 부등식에 해가 없다", "W < 2Qω: the inequality has no solution")}`) + ` — ${T("이 점의 수송 잔차", "transport residuals at this point")} ${pc((M.scan.find(s => s.f === M.bO.f) || M.bO).tr.rx)}</div>`;
   h += msFirLine(M);          // v192
   if(M.trE) h += `<div><b>${T("광학이 허용하는 가장 큰 몫에서의 수송", "Transport at the largest share optics allows")}</b>: f<sub>b</sub> = ${msF(Math.min(M.trE.f, 1 - M.trE.f), 2)}; MR ${msF(M.trE.tr.mr, 3)} (${T("실측", "measured")} ${msF(M.MRm, 4)}); ${T("잔차", "residuals")} ${pc(M.trE.tr.rx)}, ${pc(M.trE.tr.ry)}</div>`;
@@ -20224,7 +20240,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v265); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v266); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20746,7 +20762,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v265)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v266)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21474,7 +21490,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v265); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v266); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
