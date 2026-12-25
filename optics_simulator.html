@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v268</span>
+  <span class="ver" id="appVer">v269</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1528,6 +1528,8 @@ document.documentElement.style.setProperty("--z", UIZ);
       <input type="number" id="xdWc" value="" step="any" min="0" placeholder="—"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
     <div class="row"><label data-en="Line 1/τ = ω">1/τ = ω 선</label>
       <input type="checkbox" id="xdLine" checked style="flex:0 0 auto"></div>
+    <div class="row"><label data-en="Fit 1/τ = a + bω² over" title="Fermi 액체 점검: 두 칸에 구간을 넣으면 1/τ 를 ω² 의 직선으로 맞춘다">1/τ = a + bω² 맞춤 구간</label>
+      <input type="number" id="xdF0" value="" step="any" min="0" placeholder="—"><input type="number" id="xdF1" value="" step="any" min="0" placeholder="—"><span style="font-size:11px;color:var(--dim)">cm⁻¹</span></div>
     <div class="note" data-en="<span class=&quot;tx&quot;>\varepsilon _{H}</span>: everything that is not the free carriers (interband transitions, <span class=&quot;tx&quot;>\varepsilon _{\infty}</span>) is taken out of <span class=&quot;tx&quot;>\sigma _{2}</span> as a constant: <span class=&quot;tx&quot;>\sigma _{2}^{f} = \sigma _{2} + \omega (\varepsilon _{H} - 1)/D. \omega _{p}</span> empty: the model value when the source is a Multilayer layer with free carriers only, otherwise the sum rule up to <span class=&quot;tx&quot;>\omega _{c}</span> (empty = top of the data). <span class=&quot;tx&quot;>1/\tau</span> and <span class=&quot;tx&quot;>m^{*}/m_{b}</span> are both proportional to <span class=&quot;tx&quot;>\omega _{p}^{2}</span>, so <span class=&quot;tx&quot;>\omega _{p}</span> and <span class=&quot;tx&quot;>\varepsilon _{H}</span> are inputs that have to be justified. <a class=&quot;fxl&quot; data-fx=&quot;fx-s21&quot;>Details</a>"><span class="tx">\varepsilon _{H}</span>: 자유 전하가 아닌 것 (띠간 전이, <span class="tx">\varepsilon _{\infty}</span>) 을 상수로 보고 <span class="tx">\sigma _{2}</span> 에서 뺀다: <span class="tx">\sigma _{2}^{f} = \sigma _{2} + \omega (\varepsilon _{H} - 1)/D. \omega _{p}</span> 를 비우면: 소스가 Multilayer 층이고 자유 전하 항만이면 모형의 값, 아니면 <span class="tx">\omega _{c}</span> 까지의 합 규칙 (비우면 데이터 끝까지). <span class="tx">1/\tau</span> 와 <span class="tx">m^{*}/m_{b}</span> 는 둘 다 <span class="tx">\omega _{p}^{2}</span> 에 비례하므로 <span class="tx">\omega _{p}</span> 와 <span class="tx">\varepsilon _{H}</span> 는 근거를 대야 하는 입력이다. <a class="fxl" data-fx="fx-s21">자세히</a></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="xdSave" data-en="Save the result (.txt)">결과 저장 (.txt)</button></div>
   </div>
@@ -6181,6 +6183,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v266</td><td>Model Screening — ① <b>edge 를 낮은 쪽에서 처음 나오는 최소로</b>: 띠 사이 흡수 때문에 R 이 edge 뒤에도 계속 내려가는 물질 (WTe₂ 등) 에서 구간 전체의 최소 (가시광 쪽) 를 edge 로 잡던 것을 고쳤다. 둘이 다르면 「데이터」 줄에 알린다. ② 닻을 건 2-띠의 수송 최적점을 몫까지 풀어 다듬은 값 (f, μ, n, 보상의 어긋남, 잔차) 을 함께 보인다 — 판정은 격자의 값 그대로. ③ 수송 파일의 Hall 열 부호 규약 (정공 +) 을 적었다.</td></tr>
 <tr><td>2026-12</td><td>v267</td><td>Multilayer 의 물질 줄에 <b>cauchy · sellmeier · urbach · vdf</b> 를 받는다 (전에는 Fit 탭에서만 — Multilayer · Ellipsometry 에서는 「모르는 줄」 이었다). 그 구조를 가져다 쓰는 Ellipsometry · Extended Drude · Grating 탭에서도 같다. 층 카드로 바꿔도 줄이 그대로 남는다. pbp 는 Fit 탭에서만.</td></tr>
 <tr><td>2026-12</td><td>v268</td><td>Grating — 무늬 모양에 <b>마름모</b> (45° 돌린 정사각형; r = 중심에서 꼭짓점까지). 정사각 격자에서 r = Λ/2 이면 체커보드가 된다. 문헌과 견준 결과: 체커보드 (Li, JOSA A 14, 2758 (1997), 표 1) 의 투과 차수 아홉 개가 21 × 21 차수에서 효율로 0.13 %p 안 (17.61 대 17.49, 12.85 대 12.86, 6.16 대 6.20, 4.25 대 4.31 %), 금속 층상 격자의 TM (Granet &amp; Guizal, JOSA A 13, 1019 (1996), 표 1) 은 같은 절단 차수에서 넷째 자리까지 같다.</td></tr>
+<tr><td>2026-12</td><td>v269</td><td>Extended Drude — <b>1/τ = a + bω² 맞춤</b>: 구간을 넣으면 절편과 기울기 (cm⁻¹ · meV · eV⁻¹, Fermi 액체 꼴의 계수 A = 4π²b′) 를 적고 1/τ 그림에 선을 겹친다. Johnson–Christy 의 Cu · Ag · Au 자료에서 Youn 등 (2007) 의 표 3 과 견줌 (Ag: 8.5 meV, 0.28 eV⁻¹ 대 8.3, 0.288).</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7867,6 +7870,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v266</td><td>Model Screening — ① <b>the edge is the first minimum from the low-frequency side</b>: in materials where interband absorption keeps R falling above the edge (WTe₂, for example) the global minimum in the visible was taken as the edge; a note on the “Data” line says when the two differ. ② The best anchored two-band transport point is also given refined with the share free (f, μ, n, departure from compensation, residuals) — the verdicts still use the grid values. ③ The sign convention of the Hall column (holes positive) is stated.</td></tr>
 <tr><td>2026-12</td><td>v267</td><td>Material lines of Multilayer now accept <b>cauchy, sellmeier, urbach and vdf</b> (they used to work on the Fit tab only — “unknown line” on Multilayer and Ellipsometry). The same holds for the tabs that take that structure (Ellipsometry, Extended Drude, Grating). The lines survive switching to layer cards. pbp stays with the Fit tab.</td></tr>
 <tr><td>2026-12</td><td>v268</td><td>Grating — a <b>diamond</b> pattern (a square turned by 45°; r = centre to corner). With r = Λ/2 on a square cell it is a checkerboard. Checked against the literature: the nine transmitted orders of the checkerboard (Li, JOSA A 14, 2758 (1997), Table 1) agree within 0.13 percentage points at 21 × 21 orders (17.61 vs 17.49, 12.85 vs 12.86, 6.16 vs 6.20, 4.25 vs 4.31 %); the TM efficiencies of a metallic lamellar grating (Granet &amp; Guizal, JOSA A 13, 1019 (1996), Table 1) agree to the fourth digit at the same truncation.</td></tr>
+<tr><td>2026-12</td><td>v269</td><td>Extended Drude — <b>fit 1/τ = a + bω²</b>: with a range entered, the intercept and slope are given (cm⁻¹, meV, eV⁻¹, and the Fermi-liquid coefficient A = 4π²b′) and the line is drawn on the 1/τ panel. Checked on the Johnson–Christy data of Cu, Ag and Au against Table 3 of Youn et al. (2007) (Ag: 8.5 meV, 0.28 eV⁻¹ vs 8.3, 0.288).</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13623,7 +13627,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v268)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v269)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13924,11 +13928,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v268)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v269)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v268)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v269)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -20223,13 +20227,20 @@ function updateX(){
   const num = id => { const v = parseFloat($b(id).value); return isFinite(v) ? v : NaN; }, eh = d.free ? 1 : (num("xdEh") >= 0 ? num("xdEh") : 1);
   const r = xdCalc(d.w, d.s1, d.s2, {eh, wp:num("xdWp"), wc:num("xdWc"), wpModel:d.wpModel}), w = d.w, N = w.length;
   XD = {...d, ...r, eh};
+  let fq = null, fqWarn = ""; { const a0 = num("xdF0"), a1 = num("xdF1");          // v269: 1/τ = a + bω² (최소 제곱)
+    if(isFinite(a0) || isFinite(a1)){ if(!(isFinite(a0) && isFinite(a1) && a1 > a0)) fqWarn = T("1/τ = a + bω² 맞춤: 구간의 시작과 끝을 둘 다 넣을 것 (시작 &lt; 끝).", "Fit 1/τ = a + bω²: enter both ends of the range (start &lt; end).");
+      else { let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0; for(let i = 0; i < N; i++) if(w[i] >= a0 && w[i] <= a1 && isFinite(r.tau[i])){ const x = w[i]*w[i]; n++; sx += x; sy += r.tau[i]; sxx += x*x; sxy += x*r.tau[i]; }
+        const det = n*sxx - sx*sx; if(n < 3 || !(det > 0)) fqWarn = T(`1/τ = a + bω² 맞춤: 구간 ${a0} – ${a1} cm⁻¹ 안의 점이 ${n} 개뿐이다 (셋 넘게 있어야 한다).`, `Fit 1/τ = a + bω²: only ${n} points lie in ${a0} – ${a1} cm⁻¹ (at least three are needed).`);
+        else { const b = (n*sxy - sx*sy)/det, a = (sy - b*sx)/n; let ss = 0; for(let i = 0; i < N; i++) if(w[i] >= a0 && w[i] <= a1 && isFinite(r.tau[i])) ss += (r.tau[i] - a - b*w[i]*w[i])**2; fq = {a, b, n, w0:a0, w1:a1, rms:Math.sqrt(ss/n)}; } } } }
+  XD.fq = fq;
   const f4 = v => isFinite(v) ? (Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? tsSci(v.toExponential(3)) : String(+v.toPrecision(4))) : "—";
   const nNegT = Array.from(r.tau).filter(v => v < 0).length, nNegM = Array.from(r.mst).filter(v => v < 0).length;
   const pick = [0, Math.round((N - 1)/4), Math.round((N - 1)/2), Math.round(3*(N - 1)/4), N - 1].filter((v, i, A) => A.indexOf(v) === i);
   let h = `<div><b>${T("소스", "Source")}</b>: ${d.name}; ${N} ${T("점", "points")}, ${f4(w[0])} – ${f4(w[N-1])} cm⁻¹</div>`;
   h += `<div><b>ω<sub>p</sub></b> = ${f4(r.wp)} cm⁻¹ (${f4(r.wp/8065.544)} eV) — ${r.src === "input" ? T("넣은 값", "as entered") : r.src === "model" ? T("모형의 값: √(Σω<sub>p,j</sub>²)", "model value: √(Σω<sub>p,j</sub>²)") : T(`합 규칙: ω<sub>p</sub>² = (2D/π)∫σ₁dω, 0 – ${f4(r.wc)} cm⁻¹ (첫 점 아래는 σ₁ 을 평평하게)`, `sum rule: ω<sub>p</sub>² = (2D/π)∫σ₁dω, 0 – ${f4(r.wc)} cm⁻¹ (σ₁ flat below the first point)`)}; &nbsp; <b>ε<sub>H</sub></b> = ${d.free ? T("쓰지 않음 (자유 전하 항만)", "not used (free carriers only)") : f4(eh)}</div>`;
   h += `<table style="margin-top:6px"><tr><th>ω (cm⁻¹)</th><th>σ₁</th><th>σ₂<sup>f</sup></th><th>1/τ (cm⁻¹)</th><th>(1/τ)/ω</th><th>m*/m<sub>b</sub></th></tr>` + pick.map(i => `<tr><td>${f4(w[i])}</td><td>${f4(d.s1[i])}</td><td>${f4(r.s2f[i])}</td><td>${f4(r.tau[i])}</td><td>${f4(r.tau[i]/w[i])}</td><td>${f4(r.mst[i])}</td></tr>`).join("") + `</table>`;
-  const warn = [];
+  if(fq) h += `<div id="xdFq" style="margin-top:6px"><b>1/τ = a + bω²</b> (${f4(fq.w0)} – ${f4(fq.w1)} cm⁻¹, ${fq.n} ${T("점", "points")}): a = ${f4(fq.a)} cm⁻¹ (${f4(fq.a/8.065544)} meV), b = ${f4(fq.b)} cm (ħ/τ = a + b′(ħω)² ${T("로 쓰면", "gives")} b′ = ${f4(fq.b*8065.544)} eV⁻¹; ${T("Fermi 액체 꼴", "Fermi-liquid form")} ħ/τ = A(ħω/2π)² ${T("의", "has")} A = 4π²b′ = ${f4(4*Math.PI*Math.PI*fq.b*8065.544)} eV⁻¹); ${T("잔차 rms", "rms residual")} ${f4(fq.rms)} cm⁻¹${fq.b < 0 ? T(" — b &lt; 0: 이 구간에서 1/τ 가 ω² 로 늘지 않는다", " — b &lt; 0: 1/τ does not grow as ω² over this range") : ""}</div>`;
+  const warn = []; if(fqWarn) warn.push(fqWarn);
   if(r.src === "sw" && d.sc) warn.push(T("이 층에는 초전도 항이 있다: ω = 0 의 δ 함수에 있는 spectral weight 는 합 규칙의 적분에 들어오지 않으므로 ω<sub>p</sub> 가 작게 나온다 — ω<sub>p</sub> 를 직접 넣을 것.", "This layer has a superconducting term: the spectral weight in the δ function at ω = 0 is not in the sum-rule integral, so ω<sub>p</sub> comes out too small — enter ω<sub>p</sub>."));
   { const rw = id => $b(id).value.trim(), vp = parseFloat(rw("xdWp")), vc = parseFloat(rw("xdWc"));           // v213
     if(rw("xdWp") !== "" && !(vp > 0)) warn.push(T(`ω<sub>p</sub> 칸의 ${rw("xdWp")} 는 쓸 수 없다 (양수여야 한다) — ${r.src === "model" ? "모형의 값" : "합 규칙의 값"} 을 썼다.`, `The ω<sub>p</sub> entry ${rw("xdWp")} cannot be used (it must be positive) — the ${r.src === "model" ? "model value" : "sum-rule value"} was used.`));
@@ -20244,6 +20255,7 @@ function updateX(){
   const x0 = (w[0] > 0 && w[0] < 0.2*w[N-1]) ? 0 : w[0], x1 = w[N-1], X = Array.from(w), C1 = [{x:X, y:Array.from(d.s1), color:"#d62728", label:"σ₁", lw:1.4}, {x:X, y:Array.from(r.s2f), color:"#1f77b4", label:d.free || eh === 1 ? "σ₂" : "σ₂ᶠ", lw:1.4}];
   kkMPlot(cvs[0], C1, {x0, x1, hl:[0], title:T("복소 전도도  [(Ω·cm)⁻¹]", "Complex conductivity  [(Ω·cm)⁻¹]"), xlab:WNX, ylab:"σ (Ω⁻¹cm⁻¹)"});
   const C2 = [{x:X, y:Array.from(r.tau), color:"#111111", label:"1/τ(ω)", lw:1.6}]; if($b("xdLine").checked) C2.push({x:X, y:X, color:"#888888", label:"1/τ = ω", lw:1, dash:true});
+  if(fq){ const xs = [], ys = []; for(let k = 0; k <= 60; k++){ const x = fq.w0 + (fq.w1 - fq.w0)*k/60; xs.push(x); ys.push(fq.a + fq.b*x*x); } C2.push({x:xs, y:ys, color:"#d62728", label:"a + bω²", lw:1.4, dash:true}); }
   kkMPlot(cvs[1], C2, {x0, x1, hl:[0], yclip:clip([C2[0]]), title:T("산란율 1/τ(ω)  [cm⁻¹]", "Scattering rate 1/τ(ω)  [cm⁻¹]"), xlab:WNX, ylab:"1/τ (cm⁻¹)"});
   const C3 = [{x:X, y:Array.from(r.mst), color:"#111111", label:"m*/m_b", lw:1.6}];
   kkMPlot(cvs[2], C3, {x0, x1, hl:[1], yclip:clip(C3), title:T("질량 증강 m*(ω)/m_b = 1 + λ(ω)", "Mass enhancement m*(ω)/m_b = 1 + λ(ω)"), xlab:WNX, ylab:"m*/m_b"});
@@ -20251,8 +20263,8 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v268); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
-    `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v269); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+    `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
 }
@@ -20773,7 +20785,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v268)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v269)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21501,7 +21513,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v268); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v269); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
