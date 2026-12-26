@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v272</span>
+  <span class="ver" id="appVer">v273</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1979,6 +1979,9 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
     <div class="row"><label data-en="Sidewall angle α" title="기판 면과 측벽 사이의 각 (무늬 물질 쪽에서 잰다). 90° = 수직 벽, 90° 보다 작으면 아래가 넓은 사다리꼴, 크면 위가 넓다. 직사각형과 원 무늬에 적용한다.">측벽 각도 α</label>
       <input type="number" id="rcSwa" value="90" step="1" min="20" max="160">
       <span style="font-size:11px;color:var(--dim)">°</span></div>
+    <div class="row"><label data-en="Cap on the pattern" title="무늬 위에만 얹힌 층 (식각 마스크로 남은 산화막 등). 폭은 무늬의 윗면 폭과 같다. 0 이면 없음.">무늬 위 덮개 층 두께</label>
+      <input type="number" id="rcDcap" value="0" step="0.005" min="0">
+      <span style="font-size:11px;color:var(--dim)">μm</span></div>
     <div class="row" id="rcSlRow" style="display:none"><label data-en="Slices; width given at" title="무늬 층을 이 수만큼 같은 두께로 자르고, 각 층의 폭은 그 층 가운데 높이의 값으로 둔다. 수를 늘려 결과가 변하지 않는지 확인한다.">슬라이스 수 · 폭의 기준</label>
       <input type="number" id="rcNsl" value="10" step="1" min="1" max="60">
       <select id="rcCdRef"><option value="mid" data-en="mid-height">가운데 높이</option><option value="top" data-en="top">윗면</option><option value="bot" data-en="bottom">바닥</option></select></div>
@@ -2022,6 +2025,14 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
       <option value="vac" data-en="vacuum">진공</option></select></div>
     <div class="row" id="rcNkcRow" style="display:none"><label>n, k</label>
       <input type="number" id="rcNc" value="1.5" step="0.1"><input type="number" id="rcKc" value="0" step="0.1" min="0"></div>
+    <div class="row" id="rcMkRow" style="display:none"><label data-en="Cap">덮개 층</label><select id="rcMk">
+      <option value="nk" data-en="constant n, k">상수 n, k</option>
+      <option value="t1" data-en="n, k table 1">n·k 표 1</option>
+      <option value="t2" data-en="n, k table 2">n·k 표 2</option>
+      <option value="model" data-en="Magneto-Optics tab model">Magneto-Optics 탭 모델</option>
+      <option value="sub" data-en="Thin-Film MO tab substrate model">Thin-Film MO 탭의 기판 모델</option></select></div>
+    <div class="row" id="rcNkkRow" style="display:none"><label>n, k</label>
+      <input type="number" id="rcNk" value="1.46" step="0.1"><input type="number" id="rcKk" value="0" step="0.1" min="0"></div>
     <div class="row" id="rcMuRow"><label data-en="Uniform layer">균일 층</label><select id="rcMu">
       <option value="nk" data-en="constant n, k">상수 n, k</option>
       <option value="t1" data-en="n, k table 1">n·k 표 1</option>
@@ -2092,6 +2103,9 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
         <button id="rcFli" class="on" data-en="Li's rule">Li 규칙</button>
         <button id="rcFla">Laurent</button>
       </div></div>
+    <div class="row"><label data-en="Show α, β instead of Ψ, Δ" for="rcAB" title="회전 편광자 엘립소미터 (검광자 45°) 의 Fourier 계수. α = −cos 2Ψ, β = sin 2Ψ cos Δ. 이 프로그램의 부호 규약 (수직 입사에서 r_p = −r_s) 기준이라 문헌의 그림과 부호가 다를 수 있다.">Ψ, Δ 대신 α, β 로 표시</label>
+      <input type="checkbox" id="rcAB" style="accent-color:var(--acc)">
+      <span style="font-size:11px;color:var(--dim)" data-en="rotating-polarizer Fourier coefficients">회전 편광자의 Fourier 계수</span></div>
     <div class="row"><label data-en="Compare with M − 1" for="rcCmp">M − 1 과 비교</label>
       <input type="checkbox" id="rcCmp" checked style="accent-color:var(--acc)">
       <span style="font-size:11px;color:var(--dim)" data-en="truncation check over the spectrum">스펙트럼 전체의 절단 오차 점검</span></div>
@@ -6216,6 +6230,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v270</td><td>Grating — <b>입사 매질의 굴절률 n₁</b> (기본 1): 유리 쪽에서 들어가는 경우를 계산한다. 효율은 입사 세기에 대한 값, θ 는 그 매질 안의 각; 회절이 열리는 파수도 n₁ 로 따진다. n₁ ≠ 1 이면 유효 매질 환산은 하지 않는다. Li 1997 의 체커보드 예 (n₁ = 1.5 에서 진공으로) 를 화면에서 그대로 넣을 수 있다.</td></tr>
 <tr><td>2026-12</td><td>v271</td><td>Grating — 물질에 <b>n·k 표</b> 두 개: 파장 (nm, μm) · 광자 에너지 (eV) · 파수 (cm⁻¹) 별 n, k 를 붙여 넣거나 파일로 읽어 무늬 · 무늬 사이 · 사이층 · 균일 층 · 기판에 쓴다 (자외–가시의 Si 처럼 분산이 큰 물질). 파수에 대해 선형 보간, 표 밖은 끝 값과 알림. 표는 세션에만 저장된다.</td></tr>
 <tr><td>2026-12</td><td>v272</td><td>Grating — <b>사다리꼴 단면</b>: 측벽 각도 α (90° = 수직 벽) 와 슬라이스 수, 폭의 기준 (가운데 높이 · 윗면 · 바닥). 무늬 층을 폭이 다른 얇은 층으로 잘라 계산한다 (직사각형 · 원 무늬). 윗면 · 바닥 폭을 화면에 적고 단면 그림도 사다리꼴로 그린다. 슬라이스 하나이고 기준이 가운데 높이이면 직사각 단면과 같은 값.</td></tr>
+<tr><td>2026-12</td><td>v273</td><td>Grating — <b>무늬 위 덮개 층</b> (식각 마스크로 남은 산화막 등; 두께와 물질, 폭은 무늬 윗면 폭) 과 <b>α, β 표시</b> (회전 편광자 엘립소미터의 Fourier 계수 α = −cos 2Ψ, β = sin 2Ψ cos Δ; 저장 파일에도 열 추가). Huang · Kong · Terry (2001) 의 Si 사다리꼴 격자 계산을 화면 입력만으로 할 수 있다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7906,6 +7921,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v270</td><td>Grating — <b>index of the incident medium n₁</b> (default 1), for light entering from the glass side. Efficiencies are relative to the incident power and θ is the angle inside that medium; the order-onset wavenumbers use n₁ too. The effective-medium retrieval is skipped when n₁ ≠ 1. The checkerboard example of Li 1997 (from n₁ = 1.5 into vacuum) can now be entered on the tab.</td></tr>
 <tr><td>2026-12</td><td>v271</td><td>Grating — two <b>n, k tables</b> as materials: paste or load n, k versus wavelength (nm, μm), photon energy (eV) or wavenumber (cm⁻¹) and use them for the pattern, between patterns, spacer, uniform layer or substrate (dispersive materials such as Si in the UV–visible). Linear interpolation in wavenumber; the end value and a notice outside the table. Tables are stored in the session only.</td></tr>
 <tr><td>2026-12</td><td>v272</td><td>Grating — <b>trapezoidal profile</b>: sidewall angle α (90° = vertical) with the number of slices and the height at which the width is given (mid-height, top, bottom). The patterned layer is cut into thin layers of different width (rectangle and circle patterns). The top and bottom widths are shown and the cross-section is drawn as a trapezoid. One slice with the mid-height reference equals the rectangular profile.</td></tr>
+<tr><td>2026-12</td><td>v273</td><td>Grating — <b>cap on the pattern</b> (e.g. oxide left from the etch mask; thickness and material, width equal to the top width of the pattern) and <b>α, β display</b> (rotating-polarizer Fourier coefficients α = −cos 2Ψ, β = sin 2Ψ cos Δ; also added as columns of the saved file). The Si trapezoid grating of Huang, Kong and Terry (2001) can now be computed from the screen inputs alone.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13662,7 +13678,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v272)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v273)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13963,11 +13979,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v272)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v273)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v272)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v273)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18023,7 +18039,7 @@ function rcEff(r, t){
 // B ∥ z (v99): 「Magneto-Optics 탭 모델」 물질에 ε_xx = (ε₊ + ε₋)/2, ε_xy = i(ε₊ − ε₋)/2 = −ε_yx, ε_zz 를 준다 (epsTensor). 그 밖의 물질은 등방.
 let RC_SHAPE = "rect", RC_FACT = "li";
 const RC = {res:null, conv:null, busy:false, stop:false, stale:false, cache:{}, pool:null, noWorker:false};
-const RC_KEYS = ["R0s","RSs","T0s","TSs","As","R0p","RSp","T0p","TSp","Ap","psi","del","Rbs","Rbp","Tbs","Tbp",
+const RC_KEYS = ["R0s","RSs","T0s","TSs","As","R0p","RSp","T0p","TSp","Ap","psi","del","alf","bet","Rbs","Rbp","Tbs","Tbp",
                  "rssr","rssi","rpsr","rpsi","rspr","rspi","rppr","rppi",
                  "R00s","R00p","ths","chs","thp","chp","th0s","th0p",        // B ≠ 0: B = 0 의 R₀, Kerr 회전·타원율각 (s, p 입사), B = 0 의 회전
                  "R0sc","R0pc","thpc",
@@ -18032,6 +18048,30 @@ const RC_CS = "#1f4fd8", RC_CP = "#d92b2b", RC_CB = "#b0b5bc", RC_CS2 = "#7aa0ff
 function rcNum(id, fb, lo, hi){
   let v = numB(id); if(!isFinite(v)) v = fb;
   if(lo !== undefined && v < lo) v = lo; if(hi !== undefined && v > hi) v = hi; return v;
+}
+// v272 · v273: 사다리꼴의 슬라이스와 덮개 층의 모양을 p 의 값 (geo, h, swa, nsl, cdref, dcap, ds) 에서 만든다. rcParams 와 rcFitP 가 부른다.
+function rcSlices(p){
+  p.slices = null; p.capGeo = p.dcap > 0 && p.h > 0 ? p.geo : null;
+  if(p.swa !== 90 && p.h > 0){
+    if(p.ds > 0) p.warn.push(T("사이층이 있는 구조에는 측벽 각도를 적용하지 않는다 (수직 벽으로 계산했다)", "The sidewall angle is not applied to a structure with a spacer (vertical walls were used)"));
+    else if(p.shape === "diam") p.warn.push(T("마름모 무늬에는 측벽 각도를 적용하지 않는다 (수직 벽으로 계산했다)", "The sidewall angle is not applied to the diamond pattern (vertical walls were used)"));
+    else {
+      const ct = 1/Math.tan(p.swa*Math.PI/180), off = p.cdref === "top" ? 0 : p.cdref === "bot" ? -2*p.h*ct : -p.h*ct, sl = []; let shut = false, full = false;
+      const wat = (w, L, z) => { if(w >= L) return L; let v = w + off + 2*z*ct; if(v <= 0){ shut = true; return 0; } if(v >= L){ full = true; return L; } return v; };
+      for(let j=0;j<p.nsl;j++){ const z = (j + 0.5)*p.h/p.nsl, d = p.h/p.nsl;
+        if(p.shape === "rect"){ const wx = wat(p.wx, p.Lx, z), wy = wat(p.wy, p.Ly, z); sl.push(wx > 0 && wy > 0 ? {d, geo:{kind:"rect", wx, wy}} : {d, homog:"b"}); }
+        else { const r = wat(2*p.r, Math.min(p.Lx, p.Ly)*(1 - 1e-9), z)/2; sl.push(r > 0 ? {d, geo:{kind:"circ", r}} : {d, homog:"b"}); } }
+      if(p.dcap > 0){ shut = false; const full0 = full;                                                  // 덮개: 윗면 (z = 0) 의 폭
+        if(p.shape === "rect"){ const wx = wat(p.wx, p.Lx, 0), wy = wat(p.wy, p.Ly, 0); p.capGeo = wx > 0 && wy > 0 ? {kind:"rect", wx, wy} : null; }
+        else { const r = wat(2*p.r, Math.min(p.Lx, p.Ly)*(1 - 1e-9), 0)/2; p.capGeo = r > 0 ? {kind:"circ", r} : null; }
+        full = full0; shut = sl.some(s => s.homog);
+        if(!p.capGeo) p.warn.push(T("무늬의 윗면 폭이 0 이라 덮개 층을 넣지 않았다", "The top width of the pattern is zero, so the cap was left out")); }
+      p.slices = sl; const w0 = p.shape === "rect" ? p.wx : 2*p.r, Lr = p.shape === "rect" ? p.Lx : Math.min(p.Lx, p.Ly), cl = v => Math.max(0, Math.min(Lr, v));
+      p.wTop = p.shape === "rect" && p.wx >= p.Lx ? p.Lx : cl(w0 + off); p.wBot = p.shape === "rect" && p.wx >= p.Lx ? p.Lx : cl(w0 + off + 2*p.h*ct);
+      if(shut) p.warn.push(T("측벽이 만나 무늬가 닫히는 높이가 있다 — 그 위 (또는 아래) 슬라이스는 「무늬 사이」 물질로 채웠다", "The sidewalls meet inside the layer — the slices beyond that height were filled with the material between patterns"));
+      if(full) p.warn.push(T("폭이 주기 (원은 Λ 의 최솟값) 에 닿는 높이가 있다 — 거기서는 폭을 주기로 두었다 (이웃 무늬가 겹치는 구조는 다루지 않는다)", "The width reaches the period at some height — it was set to the period there (overlapping patterns are not handled)"));
+    }
+  }
 }
 function rcParams(){
   const p = {warn:[]};
@@ -18049,22 +18089,9 @@ function rcParams(){
   p.h = rcNum("rcH", 0.5, 0); p.du = rcNum("rcDu", 0, 0); p.ds = p.h > 0 ? rcNum("rcDs", 0, 0) : 0;
   p.dtot = p.ds > 0 ? 2*p.h + p.ds : p.h;
   // v272: 사다리꼴 단면. 윗면에서 깊이 z 의 폭 w(z) = w_top + 2 z cot α (원은 r(z) = r_top + z cot α). 슬라이스 j 의 폭은 z_j = (j + ½) h/N 에서의 값. 그 방향으로 균일한 (w = Λ) 쪽은 그대로 둔다.
-  p.swa = rcNum("rcSwa", 90, 20, 160); p.nsl = Math.round(rcNum("rcNsl", 10, 1, 60)); p.cdref = $b("rcCdRef") ? $b("rcCdRef").value : "mid"; p.slices = null;
-  if(p.swa !== 90 && p.h > 0){
-    if(p.ds > 0) p.warn.push(T("사이층이 있는 구조에는 측벽 각도를 적용하지 않는다 (수직 벽으로 계산했다)", "The sidewall angle is not applied to a structure with a spacer (vertical walls were used)"));
-    else if(p.shape === "diam") p.warn.push(T("마름모 무늬에는 측벽 각도를 적용하지 않는다 (수직 벽으로 계산했다)", "The sidewall angle is not applied to the diamond pattern (vertical walls were used)"));
-    else {
-      const ct = 1/Math.tan(p.swa*Math.PI/180), off = p.cdref === "top" ? 0 : p.cdref === "bot" ? -2*p.h*ct : -p.h*ct, sl = []; let shut = false, full = false;
-      const wat = (w, L, z) => { if(w >= L) return L; let v = w + off + 2*z*ct; if(v <= 0){ shut = true; return 0; } if(v >= L){ full = true; return L; } return v; };
-      for(let j=0;j<p.nsl;j++){ const z = (j + 0.5)*p.h/p.nsl, d = p.h/p.nsl;
-        if(p.shape === "rect"){ const wx = wat(p.wx, p.Lx, z), wy = wat(p.wy, p.Ly, z); sl.push(wx > 0 && wy > 0 ? {d, geo:{kind:"rect", wx, wy}} : {d, homog:"b"}); }
-        else { const r = wat(2*p.r, Math.min(p.Lx, p.Ly)*(1 - 1e-9), z)/2; sl.push(r > 0 ? {d, geo:{kind:"circ", r}} : {d, homog:"b"}); } }
-      p.slices = sl; const w0 = p.shape === "rect" ? p.wx : 2*p.r, Lr = p.shape === "rect" ? p.Lx : Math.min(p.Lx, p.Ly), cl = v => Math.max(0, Math.min(Lr, v));
-      p.wTop = p.shape === "rect" && p.wx >= p.Lx ? p.Lx : cl(w0 + off); p.wBot = p.shape === "rect" && p.wx >= p.Lx ? p.Lx : cl(w0 + off + 2*p.h*ct);
-      if(shut) p.warn.push(T("측벽이 만나 무늬가 닫히는 높이가 있다 — 그 위 (또는 아래) 슬라이스는 「무늬 사이」 물질로 채웠다", "The sidewalls meet inside the layer — the slices beyond that height were filled with the material between patterns"));
-      if(full) p.warn.push(T("폭이 주기 (원은 Λ 의 최솟값) 에 닿는 높이가 있다 — 거기서는 폭을 주기로 두었다 (이웃 무늬가 겹치는 구조는 다루지 않는다)", "The width reaches the period at some height — it was set to the period there (overlapping patterns are not handled)"));
-    }
-  }
+  p.dcap = p.h > 0 ? rcNum("rcDcap", 0, 0) : 0;                      // v273: 덮개 층 (폭 = 무늬 윗면 폭; 사다리꼴이면 아래에서 고친다)
+  p.swa = rcNum("rcSwa", 90, 20, 160); p.nsl = Math.round(rcNum("rcNsl", 10, 1, 60)); p.cdref = $b("rcCdRef") ? $b("rcCdRef").value : "mid";
+  rcSlices(p);
   p.thDeg = rcNum("rcTh", 0, 0, 89); p.phiDeg = rcNum("rcPhi", 0); p.th = p.thDeg*Math.PI/180; p.phi = p.phiDeg*Math.PI/180; p.ninc = rcNum("rcNinc", 1, 1, 10);          // v270
   let w0 = rcNum("rcW0", 200, 1e-3), w1 = rcNum("rcW1", 6000, 1e-3);
   if(w0 > w1){ const t = w0; w0 = w1; w1 = t; p.warn.push(T(`ω 범위의 시작이 끝보다 커서 둘을 바꿔 ${w0} – ${w1} cm⁻¹ 로 계산했다`, `the start of the ω range exceeds the end; they were swapped to ${w0} – ${w1} cm⁻¹`)); }          // v209: 종전에는 끝을 시작의 두 배로 두어 범위 밖 (예: 6000 – 12000) 을 계산했다
@@ -18078,11 +18105,11 @@ function rcParams(){
   p.M = Math.round(rcNum("rcMh", 4, 0, (ux || uy) ? 60 : 8));
   p.Mx = ux ? 0 : p.M; p.My = uy ? 0 : p.M; p.Nh = (2*p.Mx + 1)*(2*p.My + 1);
   p.fact = RC_FACT; p.ws = rcNum("rcWs", 1000, 1e-3);
-  p.mat = {}; for(const X of ["a","b","c","u","s"]) p.mat[X] = {kind:$b("rcM"+X).value, n:rcNum("rcN"+X, 1), k:rcNum("rcK"+X, 0, 0)};
+  p.mat = {}; for(const X of ["a","b","c","u","s","k"]) p.mat[X] = {kind:$b("rcM"+X).value, n:rcNum("rcN"+X, 1), k:rcNum("rcK"+X, 0, 0)};
   p.model = tabAModel();
   p.tab = {};                                                                                          // v271
   for(const t of ["t1", "t2"]){
-    const used = ["a","b","c","u","s"].filter(X => p.mat[X].kind === t && (X !== "u" || p.du > 0) && (X !== "c" || p.ds > 0) && ((X !== "a" && X !== "b") || p.h > 0)); if(!used.length) continue;
+    const used = ["a","b","c","u","s","k"].filter(X => p.mat[X].kind === t && (X !== "k" || p.dcap > 0) && (X !== "u" || p.du > 0) && (X !== "c" || p.ds > 0) && ((X !== "a" && X !== "b") || p.h > 0)); if(!used.length) continue;
     const i = t.slice(1), tb = rcTabParse($b("rcT"+i+"Txt").value, $b("rcT"+i+"U").value); p.tab[t] = tb;
     if(!tb) p.warn.push(T(`n·k 표 ${i} 가 비어 있다 — 그 물질을 진공 (n = 1) 으로 계산했다`, `n, k table ${i} is empty — that material was computed as vacuum (n = 1)`));
     else { const a = tb.w[0], b = tb.w[tb.w.length-1];
@@ -18091,12 +18118,12 @@ function rcParams(){
   }
   p.B = rcNum("rcB", 0);
   const mdl = X => p.mat[X].kind === "model";
-  p.mo = p.B !== 0 && ((p.h > 0 && (mdl("a") || mdl("b"))) || (p.ds > 0 && mdl("c")) || (p.du > 0 && mdl("u")) || mdl("s"));      // 자기장이 실제로 걸리는 물질이 있는가
+  p.mo = p.B !== 0 && ((p.h > 0 && (mdl("a") || mdl("b"))) || (p.dcap > 0 && mdl("k")) || (p.ds > 0 && mdl("c")) || (p.du > 0 && mdl("u")) || mdl("s"));      // 자기장이 실제로 걸리는 물질이 있는가
   if(p.B !== 0 && !p.mo) p.warn.push(T("B ≠ 0 이지만 「Magneto-Optics 탭 모델」 인 물질이 없어 자기장이 결과에 들어가지 않는다", "B ≠ 0 but no material uses the Magneto-Optics tab model, so the field does not enter the result"));
   p.cmp = $b("rcCmp").checked && p.M >= 1 && p.Nh > 1;                                                  // 차수 M − 1 과 비교
   p.Mxc = p.Mx ? p.Mx - 1 : 0; p.Myc = p.My ? p.My - 1 : 0;
   // 유효 매질 환산 (Formulas 19h) 을 할 수 있는 조건: 수직 입사, 양쪽이 진공인 대칭 판, B 가 걸리지 않음
-  p.eff = p.thDeg === 0 && p.h > 0 && p.du === 0 && p.mat.s.kind === "vac" && !p.mo && p.ninc === 1 && !p.slices;
+  p.eff = p.thDeg === 0 && p.h > 0 && p.du === 0 && p.mat.s.kind === "vac" && !p.mo && p.ninc === 1 && !p.slices && !(p.dcap > 0);
   if(p.ninc !== 1) p.warn.push(T(`입사 매질 n₁ = ${p.ninc}: 반사 · 투과 효율은 입사 세기에 대한 값이고, θ 는 그 매질 안의 각이다. 유효 매질 환산과 진공 쪽 기준은 n₁ = 1 일 때만 한다.`, `Incident medium n₁ = ${p.ninc}: the efficiencies are relative to the incident power and θ is the angle inside that medium. The effective-medium retrieval is made for n₁ = 1 only.`));
   return p;
 }
@@ -18142,6 +18169,7 @@ function rcCall(p, om, Mx, My, fact, B){
   const L = [];
   if(p.h > 0){
     const ea = rcEpsMat(p, "a", om, B), pat = {d:p.h, kind:"pat", geo:p.geo, ea, eb:rcEpsMat(p, "b", om, B), fact:fact || p.fact, strips:48};
+    if(p.dcap > 0 && p.capGeo) L.push({d:p.dcap, kind:"pat", geo:p.capGeo, ea:rcEpsMat(p, "k", om, B), eb:pat.eb, fact:fact || p.fact, strips:48});   // v273: 덮개 (맨 위)
     if(p.slices){ const eb = pat.eb; for(const s of p.slices) L.push(s.homog ? {d:s.d, kind:"homog", eps:eb} : {d:s.d, kind:"pat", geo:s.geo, ea, eb, fact:fact || p.fact, strips:48}); }   // v272: 위 (입사 쪽) 부터
     else L.push(pat);
     if(p.ds > 0) L.push({d:p.ds, kind:"pat", geo:p.geo, ea, eb:rcEpsMat(p, "c", om, B), fact:fact || p.fact, strips:48}, pat);
@@ -18152,6 +18180,7 @@ function rcCall(p, om, Mx, My, fact, B){
 // 무늬 없는 기준: 무늬 층을 「무늬 사이」 물질로 채운 같은 적층 (기둥 배열이면 맨 기판, 구멍 배열이면 이어진 막)
 function rcBareCall(p, om, B){
   const L = [];
+  if(p.dcap > 0 && p.mat.b.kind !== "vac") L.push({d:p.dcap, kind:"homog", eps:rcEpsMat(p, "b", om, B)});      // v273: 덮개 자리도 「무늬 사이」 물질로
   if(p.ds > 0){ const b = {d:p.h, kind:"homog", eps:rcEpsMat(p, "b", om, B)}; L.push(b, {d:p.ds, kind:"homog", eps:rcEpsMat(p, "c", om, B)}, b); }   // 진공 층도 자리를 지켜야 한다
   else if(p.h > 0 && p.mat.b.kind !== "vac") L.push({d:p.h, kind:"homog", eps:rcEpsMat(p, "b", om, B)});
   if(p.du > 0) L.push({d:p.du, kind:"homog", eps:rcEpsMat(p, "u", om, B)});
@@ -18190,6 +18219,8 @@ function rcStore(res, i, job, out){
   y.rspr[i] = o.p.rs[0]; y.rspi[i] = o.p.rs[1]; y.rppr[i] = o.p.rp[0]; y.rppi[i] = o.p.rp[1];
   y.tssr[i] = o.s.ts[0]; y.tssi[i] = o.s.ts[1]; y.tppr[i] = o.p.tp[0]; y.tppi[i] = o.p.tp[1];
   const pd = psiDelta(z(o.p.rp), z(o.s.rs)); y.psi[i] = pd.psi; y.del[i] = pd.del;
+  { const a = o.p.rp[0]*o.p.rp[0] + o.p.rp[1]*o.p.rp[1], b2 = o.s.rs[0]*o.s.rs[0] + o.s.rs[1]*o.s.rs[1];                 // v273: α = (|r_pp|² − |r_ss|²)/(…), β = 2 Re(r_pp r_ss*)/(…)
+    y.alf[i] = (a - b2)/((a + b2) || 1); y.bet[i] = 2*(o.p.rp[0]*o.s.rs[0] + o.p.rp[1]*o.s.rs[1])/((a + b2) || 1); }
   y.Rbs[i] = b.s.R0; y.Rbp[i] = b.p.R0; y.Tbs[i] = b.s.T0; y.Tbp[i] = b.p.T0;
   const ks = rcKerrS(o), kp = rcKerrP(o); y.ths[i] = ks.th; y.chs[i] = ks.chi; y.thp[i] = kp.th; y.chp[i] = kp.chi;
   if(R.b0){ y.R00s[i] = R.b0.s.R0; y.R00p[i] = R.b0.p.R0; y.th0s[i] = rcKerrS(R.b0).th; y.th0p[i] = rcKerrP(R.b0).th; }
@@ -18403,15 +18434,19 @@ function rcDraw(){
     kkMPlot($b("cvRC9"), same ? [{x:w, y:y.chp, color:"#111111"}] : [{x:w, y:y.chs, color:RC_CS, label:lab("s")}, {x:w, y:y.chp, color:RC_CP, label:lab("p")}],
       {x0, x1, title:T(`타원율각 χ_{K} (°), sin 2χ = S_{3}/S_{0}`, `Ellipticity angle χ_{K} (°), sin 2χ = S_{3}/S_{0}`), xlab:WNX, ylab:"χ_{K} (°)", hl:[0]});
   } else if(!flat){
+    if($b("rcAB") && $b("rcAB").checked){                                                                  // v273
+      kkMPlot($b("cvRC4"), [{x:w, y:y.alf, color:"#111111"}], {x0, x1, title:"α = (|r_{pp}|² − |r_{ss}|²)/(|r_{pp}|² + |r_{ss}|²) = −cos 2Ψ", xlab:WNX, ylab:"α", hl:[0]});
+      kkMPlot($b("cvRC5"), [{x:w, y:y.bet, color:"#111111"}], {x0, x1, title:"β = 2 Re(r_{pp} r_{ss}*)/(|r_{pp}|² + |r_{ss}|²) = sin 2Ψ cos Δ", xlab:WNX, ylab:"β", hl:[0]});
+    } else {
     kkMPlot($b("cvRC4"), [{x:w, y:y.psi, color:"#111111"}], {x0, x1, title:"Ψ (°),  ρ = r_{pp}/r_{ss} = tan Ψ · e^{iΔ}", xlab:WNX, ylab:"Ψ (°)"});
-    kkMPlot($b("cvRC5"), [{x:w, y:y.del, color:"#111111"}], {x0, x1, title:"Δ (°)", xlab:WNX, ylab:"Δ (°)"});
+    kkMPlot($b("cvRC5"), [{x:w, y:y.del, color:"#111111"}], {x0, x1, title:"Δ (°)", xlab:WNX, ylab:"Δ (°)"}); }
   }
   // 읽기
   const shp = p.shape === "rect" ? T(`직사각형 ${p.wx} × ${p.wy} μm`, `rectangle ${p.wx} × ${p.wy} μm`) : p.shape === "diam" ? T(`마름모 r = ${p.r} μm`, `diamond r = ${p.r} μm`) : T(`원 r = ${p.r} μm`, `circle r = ${p.r} μm`);
   let html = "";
   if(RC.stale) html += `<span class="warn">${T("설정이 바뀌었다 — 아래 값과 그림은 이전 설정의 것이다. 「계산」 을 다시 누른다.", "Settings changed — the values and plots below belong to the previous settings. Press “Calculate” again.")}</span><br>`;
   if(r.err) html += `<span class="warn">⚠ ${T("계산 실패", "Calculation failed")}: ${r.err}</span><br>`;
-  html += (p.ninc !== 1 ? `n₁ = ${p.ninc}; ` : "") + (p.slices ? `α = ${p.swa}° (${p.slices.length} ${T("층", "slices")}); ` : "") + `Λ = ${p.Lx} × ${p.Ly} μm, ${shp}, h = ${p.h} μm` + (p.ds > 0 ? T(` / 사이층 ${p.ds} μm / ${p.h} μm`, ` / spacer ${p.ds} μm / ${p.h} μm`) : "") + (p.du > 0 ? T(`, 균일 층 ${p.du} μm`, `, uniform layer ${p.du} μm`) : "")
+  html += (p.ninc !== 1 ? `n₁ = ${p.ninc}; ` : "") + (p.slices ? `α = ${p.swa}° (${p.slices.length} ${T("층", "slices")}); ` : "") + (p.dcap > 0 && p.capGeo ? `${T("덮개", "cap")} ${p.dcap} μm (${rcMatName(p, "k")}); ` : "") + `Λ = ${p.Lx} × ${p.Ly} μm, ${shp}, h = ${p.h} μm` + (p.ds > 0 ? T(` / 사이층 ${p.ds} μm / ${p.h} μm`, ` / spacer ${p.ds} μm / ${p.h} μm`) : "") + (p.du > 0 ? T(`, 균일 층 ${p.du} μm`, `, uniform layer ${p.du} μm`) : "")
     + `;  θ = ${p.thDeg}°, φ = ${p.phiDeg}°` + (p.B ? `, B = ${p.B} T` : "") + `;  M = ${p.M} (${p.Nh} ${T("차수", "orders")}), ${p.fact === "li" ? T("Li 규칙", "Li's rule") : "Laurent"}`
     + ` <span class="g">— ${r.n} ${T("점", "points")}, ${r.t.toFixed(1)} s` + (r.nw ? T(`, 작업자 ${r.nw} 개`, `, ${r.nw} workers`) : "") + `</span><br>`;
   const oV = rcOnset(p, (p.ninc || 1)**2), s = r.star, warns = [...p.warn];
@@ -18500,6 +18535,7 @@ function rcGeo(){
     if(hs) o += gsv.rc(X0, top - hm - hs, X1 - X0, hs, colC, "#b0765c");
     if(p.slices){ const wt = p.wTop/p.Lx*per, wb = p.wBot/p.Lx*per; for(let i=0;i<3;i++){ const xm = X0 + (i + 0.5)*per; o += gsv.pg([[xm - wt/2, top - hh], [xm + wt/2, top - hh], [xm + wb/2, top], [xm - wb/2, top]], colA, "#3f7f75"); } }   // v272
     else for(let i=0;i<3;i++) o += gsv.rc(X0 + (i + 0.5)*per - wpx/2, top - hh, wpx, hh, colA, "#3f7f75");
+    if(p.dcap > 0 && p.capGeo){ const wc = (p.capGeo.kind === "rect" ? p.capGeo.wx : 2*p.capGeo.r)/p.Lx*per, hc = Math.max(4, Math.min(12, hh*p.dcap/p.h)); for(let i=0;i<3;i++) o += gsv.rc(X0 + (i + 0.5)*per - wc/2, top - hh - hc, wc, hc, "#c9d9f2", "#5b7bb5"); }   // v273
   }
   if(du) o += gsv.rc(X0, top, X1 - X0, du, colU, "#b89a4a");
   o += gsv.rc(X0, top + du, X1 - X0, 52, colS, "#8796a4");
@@ -18523,12 +18559,13 @@ function rcGeo(){
 }
 function rcInfo(){
   const p = rcParams(), t1 = n => 8e-8*n*n*n + 2e-3;                         // 호출 한 번의 대략적인 시간 (2N × 2N 고유분해가 지배)
-  const nl = p.ds > 0 ? 3 : (p.slices ? p.slices.length : 1), nc = 2*(2*p.Mxc + 1)*(2*p.Myc + 1), per = nl*(t1(2*p.Nh)*(p.mo ? 2 : 1) + (p.cmp ? t1(nc) : 0));
+  const nl = (p.ds > 0 ? 3 : (p.slices ? p.slices.length : 1)) + (p.dcap > 0 ? 1 : 0), nc = 2*(2*p.Mxc + 1)*(2*p.Myc + 1), per = nl*(t1(2*p.Nh)*(p.mo ? 2 : 1) + (p.cmp ? t1(nc) : 0));
   const nw = RC.noWorker ? 1 : Math.max(1, Math.min((navigator.hardwareConcurrency || 2) - 1, 6));
   $b("rcNinfo").textContent = T(`${p.Nh} 차수 · 약 ${(per*p.N/nw).toPrecision(2)} s`, `${p.Nh} orders · about ${(per*p.N/nw).toPrecision(2)} s`);
   $b("rcWRow").style.display = RC_SHAPE === "rect" ? "" : "none"; $b("rcRRow").style.display = RC_SHAPE !== "rect" ? "" : "none"; $b("rcDNote").style.display = RC_SHAPE === "diam" ? "" : "none";
-  for(const X of ["a","b","c","u","s"]) $b("rcNk"+X+"Row").style.display = $b("rcM"+X).value === "nk" && (X !== "u" || p.du > 0) && (X !== "c" || p.ds > 0) ? "" : "none";
-  if(["a","b","c","u","s"].some(X => /^t[12]$/.test($b("rcM"+X).value))) $b("rcTabBox").open = true;      // v271: 표를 고르면 표 상자를 편다
+  $b("rcMkRow").style.display = p.dcap > 0 ? "" : "none";                                               // v273
+  for(const X of ["a","b","c","u","s","k"]) $b("rcNk"+X+"Row").style.display = $b("rcM"+X).value === "nk" && (X !== "k" || p.dcap > 0) && (X !== "u" || p.du > 0) && (X !== "c" || p.ds > 0) ? "" : "none";
+  if(["a","b","c","u","s","k"].some(X => /^t[12]$/.test($b("rcM"+X).value) && (X !== "k" || p.dcap > 0))) $b("rcTabBox").open = true;      // v271: 표를 고르면 표 상자를 편다
   { const on = p.swa !== 90, sn = $b("rcSlNote"); $b("rcSlRow").style.display = on ? "" : "none"; sn.style.display = p.slices ? "" : "none";       // v272
     if(p.slices) sn.textContent = T(`사다리꼴: 윗면 폭 ${(+p.wTop.toPrecision(5))} μm, 바닥 폭 ${(+p.wBot.toPrecision(5))} μm (x 방향; 원은 지름), ${p.slices.length} 층으로 자른다. 계산 시간은 층 수에 비례한다.`, `Trapezoid: top width ${(+p.wTop.toPrecision(5))} μm, bottom width ${(+p.wBot.toPrecision(5))} μm (along x; diameter for a circle), cut into ${p.slices.length} slices. The run time is proportional to the number of slices.`); }
   $b("rcMcRow").style.display = p.ds > 0 ? "" : "none";
@@ -18541,6 +18578,8 @@ function rcCsv(){
   const r = RC.res; if(!r || !r.n){ $b("rcProg").textContent = T("먼저 「계산」 을 누른다.", "Press “Calculate” first."); return; }
   const {p, w, y} = r, g = v => isFinite(v) ? v.toPrecision(10) : "NaN", L = [], mk = X => p.mat[X].kind + (p.mat[X].kind === "nk" ? ` (n = ${p.mat[X].n}, k = ${p.mat[X].k})` : "");
   L.push("# optics_simulator - RCWA, periodic pattern; conventions: exp(-i w t), lengths in um, w in cm-1");
+  if(p.slices) L.push(`# profile: sidewall angle ${p.swa} deg (between the substrate plane and the wall, inside the pattern), ${p.slices.length} slices, width given at ${p.cdref === "mid" ? "mid-height" : p.cdref === "top" ? "the top" : "the bottom"}; top width ${+p.wTop.toPrecision(6)} um, bottom width ${+p.wBot.toPrecision(6)} um`);      // v273
+  if(p.dcap > 0 && p.capGeo) L.push(`# cap on the pattern: thickness ${p.dcap} um, material ${mk("k")}, width = top width of the pattern`);
   L.push(`# cell ${p.Lx} x ${p.Ly} um; pattern ${p.shape === "rect" ? "rectangle " + p.wx + " x " + p.wy + " um" : (p.shape === "diam" ? "diamond r = " : "circle r = ") + p.r + " um"}, h = ${p.h} um${p.ds > 0 ? " / spacer " + p.ds + " um (" + mk("c") + ") / " + p.h + " um, the same pattern through the three layers" : ""}; uniform layer ${p.du} um; substrate semi-infinite`);
   L.push(`# materials: pattern = ${mk("a")}; between = ${mk("b")}; uniform = ${mk("u")}; substrate = ${mk("s")}  [model = Magneto-Optics tab, sub = Thin-Film MO tab substrate]`);
   L.push(`# incidence theta = ${p.thDeg} deg, azimuth phi = ${p.phiDeg} deg from x; orders Mx = ${p.Mx}, My = ${p.My} (${p.Nh} harmonics); Fourier factorization: ${p.fact === "li" ? "Li (inverse rule across the walls; mean of the two orders of operation)" : "Laurent"}`);
@@ -18548,8 +18587,9 @@ function rcCsv(){
   L.push("# R0, T0 = zeroth order; Rsum, Tsum = all propagating orders; T = power entering the substrate (absorbed there if it absorbs); A = 1 - Rsum - Tsum");
   L.push("# Jones amplitudes of the zeroth reflected order: r_ss, r_ps (s incident), r_sp, r_pp (p incident); r_p = -r_s at normal incidence; rho = r_pp/r_ss = tan(Psi) exp(i Delta), Delta as displayed (Formulas 16)");
   L.push("# Rbare, Tbare = same stack with the patterned layer filled by the 'between' material");
-  let hdr = "w_cm-1,R0_s,Rsum_s,T0_s,Tsum_s,A_s,R0_p,Rsum_p,T0_p,Tsum_p,A_p,Re_rss,Im_rss,Re_rps,Im_rps,Re_rsp,Im_rsp,Re_rpp,Im_rpp,Psi_deg,Delta_deg,Rbare_s,Rbare_p,Tbare_s,Tbare_p";
-  const K = ["R0s","RSs","T0s","TSs","As","R0p","RSp","T0p","TSp","Ap","rssr","rssi","rpsr","rpsi","rspr","rspi","rppr","rppi","psi","del","Rbs","Rbp","Tbs","Tbp"];
+  let hdr = "w_cm-1,R0_s,Rsum_s,T0_s,Tsum_s,A_s,R0_p,Rsum_p,T0_p,Tsum_p,A_p,Re_rss,Im_rss,Re_rps,Im_rps,Re_rsp,Im_rsp,Re_rpp,Im_rpp,Psi_deg,Delta_deg,alpha,beta,Rbare_s,Rbare_p,Tbare_s,Tbare_p";
+  const K = ["R0s","RSs","T0s","TSs","As","R0p","RSp","T0p","TSp","Ap","rssr","rssi","rpsr","rpsi","rspr","rspi","rppr","rppi","psi","del","alf","bet","Rbs","Rbp","Tbs","Tbp"];
+  L.push("# alpha = (|r_pp|^2 - |r_ss|^2)/(|r_pp|^2 + |r_ss|^2) = -cos(2 Psi), beta = 2 Re(r_pp r_ss*)/(|r_pp|^2 + |r_ss|^2) = sin(2 Psi) cos(Delta): Fourier coefficients of a rotating-polarizer ellipsometer with the analyzer at 45 deg, in this program's sign convention (r_p = -r_s at normal incidence); published curves may differ by the sign of either");
   if(p.mo){ hdr += ",R0_s_B0,R0_p_B0,thetaK_s_deg,chiK_s_deg,thetaK_p_deg,chiK_p_deg,theta_s_B0_deg,theta_p_B0_deg"; K.push("R00s","R00p","ths","chs","thp","chp","th0s","th0p");
     L.push("# thetaK = rotation of the major axis of the zeroth reflected order from the incident polarization e1 towards e2 = z x e1; chiK = 0.5*asin(S3/S0); (E1, E2) = (r_ss, r_ps) for s, (-r_pp, r_sp) for p incidence; _B0 = same structure at B = 0"); }
   if(p.cmp){ hdr += ",R0_s_Mm1,R0_p_Mm1" + (p.mo ? ",thetaK_p_Mm1_deg" : ""); K.push("R0sc","R0pc"); if(p.mo) K.push("thpc");
@@ -18569,7 +18609,7 @@ $b("rcShR").onclick = ()=>rcSetShape("rcShR"); $b("rcShC").onclick = ()=>rcSetSh
 $b("rcFli").onclick = ()=>rcSetFact("rcFli");  $b("rcFla").onclick = ()=>rcSetFact("rcFla");
 // ───── v156: Ψ·Δ · Mueller 의 맞춤 (라이브러리 → LM).  Formulas 19i
 const RC_FIT = {lib:null, res:null, sur:null};
-const RC_FNAME = {wx:"rcWx", wy:"rcWy", r:"rcRad", h:"rcH", ds:"rcDs", du:"rcDu", lx:"rcLx", ly:"rcLy", na:"rcNa", ka:"rcKa", nb:"rcNb", kb:"rcKb", nc:"rcNc", kc:"rcKc", nu:"rcNu", ku:"rcKu", ns:"rcNs", ks:"rcKs"};
+const RC_FNAME = {swa:"rcSwa", dcap:"rcDcap", wx:"rcWx", wy:"rcWy", r:"rcRad", h:"rcH", ds:"rcDs", du:"rcDu", lx:"rcLx", ly:"rcLy", na:"rcNa", ka:"rcKa", nb:"rcNb", kb:"rcKb", nc:"rcNc", kc:"rcKc", nu:"rcNu", ku:"rcKu", ns:"rcNs", ks:"rcKs"};
 // 「wx 0.5:1.5, h 0.2:0.8」 → [{name, id, lo, hi, val}];  잘못이면 글
 function rcFitParams(text){
   const out = [];
@@ -18588,10 +18628,10 @@ function rcFitP(p0, P, v){
   let wx = p0.wx, wy = p0.wy, r = p0.r; const ux = p0.shape === "rect" && p0.wx >= p0.Lx, uy = p0.shape === "rect" && p0.wy >= p0.Ly;
   P.forEach((q, k) => { const x = v[k], n = q.name;
     if(n === "wx") wx = x; else if(n === "wy") wy = x; else if(n === "r") r = x; else if(n === "h") p.h = x; else if(n === "ds") p.ds = x; else if(n === "du") p.du = x;
-    else if(n === "lx") p.Lx = x; else if(n === "ly") p.Ly = x; else p.mat[n[1]][n[0]] = x; });
+    else if(n === "lx") p.Lx = x; else if(n === "ly") p.Ly = x; else if(n === "swa") p.swa = x; else if(n === "dcap") p.dcap = x; else p.mat[n[1]][n[0]] = x; });
   if(p.shape === "rect"){ p.wx = ux ? p.Lx : Math.min(wx, p.Lx); p.wy = uy ? p.Ly : Math.min(wy, p.Ly); p.geo = {kind:"rect", wx:p.wx, wy:p.wy}; }
   else { p.r = Math.min(r, Math.min(p.Lx, p.Ly)/2); p.geo = {kind:p.shape === "diam" ? "diam" : "circ", r:p.r}; }
-  if(!(p.h > 0)) p.ds = 0; p.dtot = p.ds > 0 ? 2*p.h + p.ds : p.h; return p;
+  if(!(p.h > 0)) p.ds = 0; p.dtot = p.ds > 0 ? 2*p.h + p.ds : p.h; rcSlices(p); return p;      // v273: 폭·두께·각도가 바뀌면 슬라이스도 다시
 }
 // 반사 0 차의 Jones 행렬 → 정규화한 Mueller 행렬 (m11 = 1).  규약 (DCONV) 은 부르는 쪽에서 efConvRun 으로 정한다.
 function rcMuel(o){ const z = a => ({re:a[0], im:a[1]}), M = emMueller(emConvJ({rpp:z(o.p.rp), rss:z(o.s.rs), rps:z(o.s.rp), rsp:z(o.p.rs)})), m0 = M[0]; for(let k = 0; k < 16; k++) M[k] /= m0; return M; }
@@ -18809,7 +18849,7 @@ const RC_PRESET = {rcLx:4, rcLy:4, rcWx:1.4, rcWy:3.3, rcH:0.5, rcDs:0.4, rcDu:0
                    rcB:0, rcTh:0, rcPhi:0, rcW0:400, rcW1:1600, rcN:40, rcMh:4, rcWs:750};
 function rcPreset(){ for(const k in RC_PRESET) $b(k).value = RC_PRESET[k]; rcSetShape("rcShR"); autoSave(); }
 $b("rcPre").onclick = rcPreset;
-$b("pageR").querySelector("aside").addEventListener("input", ()=>{ rcTouch(); autoSave(); });
+$b("pageR").querySelector("aside").addEventListener("input", e=>{ if(e.target && e.target.id === "rcAB"){ if(!RC.busy) rcDraw(); autoSave(); return; } rcTouch(); autoSave(); });   // v273: 표시만 바꾸는 선택은 결과를 낡았다고 하지 않는다
 window.addEventListener("resize", ()=>{ if($b("pageR").style.display !== "none" && !RC.busy) rcDraw(); });
 // 검산 (Formulas 19절): 무늬가 없는 극한을 Fresnel 식과, 자기광학 텐서 기판을 jonesAt (11절의 정확해)·kerrBulkAt (8절) 과 맞춘다
 function rcVerify(){
@@ -20352,7 +20392,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v272); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v273); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20874,7 +20914,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v272)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v273)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21602,7 +21642,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v272); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v273); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
