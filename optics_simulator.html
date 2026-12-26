@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v270</span>
+  <span class="ver" id="appVer">v271</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1991,6 +1991,8 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
     <div class="row"><label data-en="Pattern">무늬</label><select id="rcMa">
       <option value="model" data-en="Magneto-Optics tab model">Magneto-Optics 탭 모델</option>
       <option value="nk" data-en="constant n, k">상수 n, k</option>
+      <option value="t1" data-en="n, k table 1">n·k 표 1</option>
+      <option value="t2" data-en="n, k table 2">n·k 표 2</option>
       <option value="sub" data-en="Thin-Film MO tab substrate model">Thin-Film MO 탭의 기판 모델</option>
       <option value="vac" data-en="vacuum">진공</option></select></div>
     <div class="row" id="rcNkaRow" style="display:none"><label>n, k</label>
@@ -1998,12 +2000,16 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
     <div class="row"><label data-en="Between patterns">무늬 사이</label><select id="rcMb">
       <option value="vac" data-en="vacuum">진공</option>
       <option value="nk" data-en="constant n, k">상수 n, k</option>
+      <option value="t1" data-en="n, k table 1">n·k 표 1</option>
+      <option value="t2" data-en="n, k table 2">n·k 표 2</option>
       <option value="model" data-en="Magneto-Optics tab model">Magneto-Optics 탭 모델</option>
       <option value="sub" data-en="Thin-Film MO tab substrate model">Thin-Film MO 탭의 기판 모델</option></select></div>
     <div class="row" id="rcNkbRow" style="display:none"><label>n, k</label>
       <input type="number" id="rcNb" value="1.5" step="0.1"><input type="number" id="rcKb" value="0" step="0.1" min="0"></div>
     <div class="row" id="rcMcRow" style="display:none"><label data-en="Spacer">사이층</label><select id="rcMc">
       <option value="nk" data-en="constant n, k">상수 n, k</option>
+      <option value="t1" data-en="n, k table 1">n·k 표 1</option>
+      <option value="t2" data-en="n, k table 2">n·k 표 2</option>
       <option value="model" data-en="Magneto-Optics tab model">Magneto-Optics 탭 모델</option>
       <option value="sub" data-en="Thin-Film MO tab substrate model">Thin-Film MO 탭의 기판 모델</option>
       <option value="vac" data-en="vacuum">진공</option></select></div>
@@ -2011,6 +2017,8 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
       <input type="number" id="rcNc" value="1.5" step="0.1"><input type="number" id="rcKc" value="0" step="0.1" min="0"></div>
     <div class="row" id="rcMuRow"><label data-en="Uniform layer">균일 층</label><select id="rcMu">
       <option value="nk" data-en="constant n, k">상수 n, k</option>
+      <option value="t1" data-en="n, k table 1">n·k 표 1</option>
+      <option value="t2" data-en="n, k table 2">n·k 표 2</option>
       <option value="model" data-en="Magneto-Optics tab model">Magneto-Optics 탭 모델</option>
       <option value="sub" data-en="Thin-Film MO tab substrate model">Thin-Film MO 탭의 기판 모델</option>
       <option value="vac" data-en="vacuum">진공</option></select></div>
@@ -2019,10 +2027,22 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
     <div class="row"><label data-en="Substrate">기판</label><select id="rcMs">
       <option value="model" data-en="Magneto-Optics tab model">Magneto-Optics 탭 모델</option>
       <option value="nk" data-en="constant n, k">상수 n, k</option>
+      <option value="t1" data-en="n, k table 1">n·k 표 1</option>
+      <option value="t2" data-en="n, k table 2">n·k 표 2</option>
       <option value="sub" data-en="Thin-Film MO tab substrate model">Thin-Film MO 탭의 기판 모델</option>
       <option value="vac" data-en="vacuum">진공</option></select></div>
     <div class="row" id="rcNksRow" style="display:none"><label>n, k</label>
       <input type="number" id="rcNs" value="3.42" step="0.1"><input type="number" id="rcKs" value="0" step="0.1" min="0"></div>
+    <details id="rcTabBox" style="margin:4px 0"><summary style="cursor:pointer;font-size:12px" data-en="n, k tables (dispersive materials)">n·k 표 (분산이 있는 물질)</summary>
+    <div class="row"><label data-en="n, k table 1" title="한 줄에 x, n, k (k 는 없으면 0). 숫자로 시작하지 않는 줄은 건너뛴다. 표 사이는 파수에 대해 선형 보간하고, 표 밖은 끝 값을 쓴다 (알림).">n·k 표 1</label>
+      <select id="rcT1U" style="max-width:88px"><option value="nm">nm</option><option value="um">μm</option><option value="eV">eV</option><option value="cm">cm⁻¹</option></select>
+      <input type="file" id="rcT1File" accept=".txt,.dat,.csv,.nk,.mat" onchange="rcTabFile(this, 'rcT1Txt')" style="max-width:170px"></div>
+    <textarea id="rcT1Txt" rows="3" spellcheck="false" style="width:100%;font:11px/1.45 ui-monospace,Consolas,monospace;padding:6px" placeholder="x      n      k&#10;300    5.00   4.16&#10;400    5.57   0.387"></textarea>
+    <div class="row"><label data-en="n, k table 2" title="한 줄에 x, n, k (k 는 없으면 0). 숫자로 시작하지 않는 줄은 건너뛴다. 표 사이는 파수에 대해 선형 보간하고, 표 밖은 끝 값을 쓴다 (알림).">n·k 표 2</label>
+      <select id="rcT2U" style="max-width:88px"><option value="nm">nm</option><option value="um">μm</option><option value="eV">eV</option><option value="cm">cm⁻¹</option></select>
+      <input type="file" id="rcT2File" accept=".txt,.dat,.csv,.nk,.mat" onchange="rcTabFile(this, 'rcT2Txt')" style="max-width:170px"></div>
+    <textarea id="rcT2Txt" rows="3" spellcheck="false" style="width:100%;font:11px/1.45 ui-monospace,Consolas,monospace;padding:6px" placeholder="x      n      k&#10;300    5.00   4.16&#10;400    5.57   0.387"></textarea>
+    <div class="note" data-en="First column: wavelength, photon energy or wavenumber in the unit chosen; then n and k. Linear interpolation in wavenumber; outside the table the end value is used and a notice is shown. The table is kept in the session file, not in the program.">첫 열은 고른 단위의 파장 · 광자 에너지 · 파수, 다음이 n, k. 파수에 대해 선형 보간하고, 표 밖에서는 끝 값을 쓰며 알린다. 표는 세션 파일에만 남고 프로그램에는 들어가지 않는다.</div></details>
     <div class="note" data-en="Constant: <span class=&quot;tx&quot;>\varepsilon  = (n + ik)^{2}</span>. The models are read from the other tabs as they stand. The substrate is semi-infinite; if it absorbs, <span class=&quot;tx&quot;>T</span> is the power entering it. <a class=&quot;fxl&quot; data-fx=&quot;fx-s19a&quot;>Details</a>">상수: <span class="tx">\varepsilon  = (n + ik)^{2}</span>. 모델은 다른 탭의 현재 값을 그대로 읽는다. 기판은 반무한이고, 흡수가 있으면 <span class="tx">T</span> 는 기판으로 들어간 일률이다. <a class="fxl" data-fx="fx-s19a">자세히</a></div>
   </div>
 
@@ -6187,6 +6207,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v268</td><td>Grating — 무늬 모양에 <b>마름모</b> (45° 돌린 정사각형; r = 중심에서 꼭짓점까지). 정사각 격자에서 r = Λ/2 이면 체커보드가 된다. 문헌과 견준 결과: 체커보드 (Li, JOSA A 14, 2758 (1997), 표 1) 의 투과 차수 아홉 개가 21 × 21 차수에서 효율로 0.13 %p 안 (17.61 대 17.49, 12.85 대 12.86, 6.16 대 6.20, 4.25 대 4.31 %), 금속 층상 격자의 TM (Granet &amp; Guizal, JOSA A 13, 1019 (1996), 표 1) 은 같은 절단 차수에서 넷째 자리까지 같다.</td></tr>
 <tr><td>2026-12</td><td>v269</td><td>Extended Drude — <b>1/τ = a + bω² 맞춤</b>: 구간을 넣으면 절편과 기울기 (cm⁻¹ · meV · eV⁻¹, Fermi 액체 꼴의 계수 A = 4π²b′) 를 적고 1/τ 그림에 선을 겹친다. Johnson–Christy 의 Cu · Ag · Au 자료에서 Youn 등 (2007) 의 표 3 과 견줌 (Ag: 8.5 meV, 0.28 eV⁻¹ 대 8.3, 0.288).</td></tr>
 <tr><td>2026-12</td><td>v270</td><td>Grating — <b>입사 매질의 굴절률 n₁</b> (기본 1): 유리 쪽에서 들어가는 경우를 계산한다. 효율은 입사 세기에 대한 값, θ 는 그 매질 안의 각; 회절이 열리는 파수도 n₁ 로 따진다. n₁ ≠ 1 이면 유효 매질 환산은 하지 않는다. Li 1997 의 체커보드 예 (n₁ = 1.5 에서 진공으로) 를 화면에서 그대로 넣을 수 있다.</td></tr>
+<tr><td>2026-12</td><td>v271</td><td>Grating — 물질에 <b>n·k 표</b> 두 개: 파장 (nm, μm) · 광자 에너지 (eV) · 파수 (cm⁻¹) 별 n, k 를 붙여 넣거나 파일로 읽어 무늬 · 무늬 사이 · 사이층 · 균일 층 · 기판에 쓴다 (자외–가시의 Si 처럼 분산이 큰 물질). 파수에 대해 선형 보간, 표 밖은 끝 값과 알림. 표는 세션에만 저장된다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7875,6 +7896,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v268</td><td>Grating — a <b>diamond</b> pattern (a square turned by 45°; r = centre to corner). With r = Λ/2 on a square cell it is a checkerboard. Checked against the literature: the nine transmitted orders of the checkerboard (Li, JOSA A 14, 2758 (1997), Table 1) agree within 0.13 percentage points at 21 × 21 orders (17.61 vs 17.49, 12.85 vs 12.86, 6.16 vs 6.20, 4.25 vs 4.31 %); the TM efficiencies of a metallic lamellar grating (Granet &amp; Guizal, JOSA A 13, 1019 (1996), Table 1) agree to the fourth digit at the same truncation.</td></tr>
 <tr><td>2026-12</td><td>v269</td><td>Extended Drude — <b>fit 1/τ = a + bω²</b>: with a range entered, the intercept and slope are given (cm⁻¹, meV, eV⁻¹, and the Fermi-liquid coefficient A = 4π²b′) and the line is drawn on the 1/τ panel. Checked on the Johnson–Christy data of Cu, Ag and Au against Table 3 of Youn et al. (2007) (Ag: 8.5 meV, 0.28 eV⁻¹ vs 8.3, 0.288).</td></tr>
 <tr><td>2026-12</td><td>v270</td><td>Grating — <b>index of the incident medium n₁</b> (default 1), for light entering from the glass side. Efficiencies are relative to the incident power and θ is the angle inside that medium; the order-onset wavenumbers use n₁ too. The effective-medium retrieval is skipped when n₁ ≠ 1. The checkerboard example of Li 1997 (from n₁ = 1.5 into vacuum) can now be entered on the tab.</td></tr>
+<tr><td>2026-12</td><td>v271</td><td>Grating — two <b>n, k tables</b> as materials: paste or load n, k versus wavelength (nm, μm), photon energy (eV) or wavenumber (cm⁻¹) and use them for the pattern, between patterns, spacer, uniform layer or substrate (dispersive materials such as Si in the UV–visible). Linear interpolation in wavenumber; the end value and a notice outside the table. Tables are stored in the session only.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13631,7 +13653,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v270)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v271)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13932,11 +13954,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v270)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v271)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v270)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v271)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18032,6 +18054,15 @@ function rcParams(){
   p.fact = RC_FACT; p.ws = rcNum("rcWs", 1000, 1e-3);
   p.mat = {}; for(const X of ["a","b","c","u","s"]) p.mat[X] = {kind:$b("rcM"+X).value, n:rcNum("rcN"+X, 1), k:rcNum("rcK"+X, 0, 0)};
   p.model = tabAModel();
+  p.tab = {};                                                                                          // v271
+  for(const t of ["t1", "t2"]){
+    const used = ["a","b","c","u","s"].filter(X => p.mat[X].kind === t && (X !== "u" || p.du > 0) && (X !== "c" || p.ds > 0) && ((X !== "a" && X !== "b") || p.h > 0)); if(!used.length) continue;
+    const i = t.slice(1), tb = rcTabParse($b("rcT"+i+"Txt").value, $b("rcT"+i+"U").value); p.tab[t] = tb;
+    if(!tb) p.warn.push(T(`n·k 표 ${i} 가 비어 있다 — 그 물질을 진공 (n = 1) 으로 계산했다`, `n, k table ${i} is empty — that material was computed as vacuum (n = 1)`));
+    else { const a = tb.w[0], b = tb.w[tb.w.length-1];
+      if(tb.w.length < 2) p.warn.push(T(`n·k 표 ${i} 에 점이 하나뿐이라 상수로 계산했다`, `n, k table ${i} has a single point; it was used as a constant`));
+      else if(p.w0 < a*(1 - 1e-9) || p.w1 > b*(1 + 1e-9)) p.warn.push(T(`n·k 표 ${i} 의 범위 (${a.toPrecision(5)} – ${b.toPrecision(5)} cm⁻¹, ${tb.w.length} 점) 밖에서는 끝 값을 썼다`, `outside the range of n, k table ${i} (${a.toPrecision(5)} – ${b.toPrecision(5)} cm⁻¹, ${tb.w.length} points) the end value was used`)); }
+  }
   p.B = rcNum("rcB", 0);
   const mdl = X => p.mat[X].kind === "model";
   p.mo = p.B !== 0 && ((p.h > 0 && (mdl("a") || mdl("b"))) || (p.ds > 0 && mdl("c")) || (p.du > 0 && mdl("u")) || mdl("s"));      // 자기장이 실제로 걸리는 물질이 있는가
@@ -18043,8 +18074,30 @@ function rcParams(){
   if(p.ninc !== 1) p.warn.push(T(`입사 매질 n₁ = ${p.ninc}: 반사 · 투과 효율은 입사 세기에 대한 값이고, θ 는 그 매질 안의 각이다. 유효 매질 환산과 진공 쪽 기준은 n₁ = 1 일 때만 한다.`, `Incident medium n₁ = ${p.ninc}: the efficiencies are relative to the incident power and θ is the angle inside that medium. The effective-medium retrieval is made for n₁ = 1 only.`));
   return p;
 }
+// v271: n·k 표. 단위 → 파수 (cm⁻¹): nm 10⁷/x, μm 10⁴/x, eV 8065.544 x. 반환 {w, n, k} (w 오름차순) 또는 null
+const RC_TABC = {};
+function rcTabParse(txt, unit){
+  const key = unit + "|" + txt; if(RC_TABC.key === key) return RC_TABC.val;
+  const rows = [];
+  for(const ln of String(txt || "").split(/\r?\n/)){
+    const t = ln.trim().split(/[\s,;]+/).map(Number);
+    if(t.length < 2 || !isFinite(t[0]) || !isFinite(t[1]) || !(t[0] > 0)) continue;
+    const w = unit === "nm" ? 1e7/t[0] : unit === "um" ? 1e4/t[0] : unit === "eV" ? 8065.544*t[0] : t[0];
+    rows.push([w, t[1], isFinite(t[2]) ? Math.max(0, t[2]) : 0]);
+  }
+  rows.sort((a, b) => a[0] - b[0]);
+  const val = rows.length ? {w:rows.map(r => r[0]), n:rows.map(r => r[1]), k:rows.map(r => r[2])} : null;
+  RC_TABC.key = key; RC_TABC.val = val; return val;
+}
+function rcTabAt(tb, om){
+  const w = tb.w, N = w.length; if(om <= w[0]) return [tb.n[0], tb.k[0]]; if(om >= w[N-1]) return [tb.n[N-1], tb.k[N-1]];
+  let lo = 0, hi = N - 1; while(hi - lo > 1){ const m = (lo + hi) >> 1; if(w[m] <= om) lo = m; else hi = m; }
+  const f = (om - w[lo])/((w[hi] - w[lo]) || 1); return [tb.n[lo] + f*(tb.n[hi] - tb.n[lo]), tb.k[lo] + f*(tb.k[hi] - tb.k[lo])];
+}
+function rcTabFile(inp, id){ const f = inp.files && inp.files[0]; if(!f) return; const rd = new FileReader(); rd.onload = () => { const e = $b(id); e.value = String(rd.result); e.dispatchEvent(new Event("input", {bubbles:true})); e.dispatchEvent(new Event("change", {bubbles:true})); }; rd.readAsText(f); }
 function rcEpsMat(p, X, om, B){
   const m = p.mat[X];
+  if(m.kind === "t1" || m.kind === "t2"){ const tb = p.tab[m.kind]; if(!tb) return {re:1, im:0}; const [n, k] = rcTabAt(tb, om); return {re:n*n - k*k, im:2*n*k}; }
   if(m.kind === "nk") return {re:m.n*m.n - m.k*m.k, im:2*m.n*m.k};                         // ε = (n + ik)²
   if(m.kind === "model"){ TLS = p.model.tls;
     if(!B) return epsAt(om, 0, p.model.epsinf, p.model.list, p.model.lors, +1);
@@ -18055,7 +18108,7 @@ function rcEpsMat(p, X, om, B){
 }
 function rcMatName(p, X){
   const m = p.mat[X];
-  return m.kind === "nk" ? `n = ${m.n}${m.k ? " + " + m.k + "i" : ""}` : m.kind === "model" ? T("탭 A 모델", "Tab A model")
+  return m.kind === "t1" || m.kind === "t2" ? T(`n·k 표 ${m.kind.slice(1)}`, `n, k table ${m.kind.slice(1)}`) : m.kind === "nk" ? `n = ${m.n}${m.k ? " + " + m.k + "i" : ""}` : m.kind === "model" ? T("탭 A 모델", "Tab A model")
        : m.kind === "sub" ? T("Thin-Film 탭 기판 모델", "Thin-Film tab substrate model") : T("진공", "vacuum");
 }
 // 한 번의 rcwa 호출을 값만으로 적는다 (작업자 스레드로 보낼 수 있게 함수·DOM 참조가 없다)
@@ -18447,6 +18500,7 @@ function rcInfo(){
   $b("rcNinfo").textContent = T(`${p.Nh} 차수 · 약 ${(per*p.N/nw).toPrecision(2)} s`, `${p.Nh} orders · about ${(per*p.N/nw).toPrecision(2)} s`);
   $b("rcWRow").style.display = RC_SHAPE === "rect" ? "" : "none"; $b("rcRRow").style.display = RC_SHAPE !== "rect" ? "" : "none"; $b("rcDNote").style.display = RC_SHAPE === "diam" ? "" : "none";
   for(const X of ["a","b","c","u","s"]) $b("rcNk"+X+"Row").style.display = $b("rcM"+X).value === "nk" && (X !== "u" || p.du > 0) && (X !== "c" || p.ds > 0) ? "" : "none";
+  if(["a","b","c","u","s"].some(X => /^t[12]$/.test($b("rcM"+X).value))) $b("rcTabBox").open = true;      // v271: 표를 고르면 표 상자를 편다
   $b("rcMcRow").style.display = p.ds > 0 ? "" : "none";
   $b("rcMuRow").style.display = p.du > 0 ? "" : "none";
 }
@@ -20268,7 +20322,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v270); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v271); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -20790,7 +20844,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v270)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v271)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21518,7 +21572,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v270); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v271); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
