@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v277</span>
+  <span class="ver" id="appVer">v278</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -6242,6 +6242,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v275</td><td>Grating 맞춤 — <b>여러 방위각의 자료를 함께 맞춘다</b>: 데이터에 「phi = 85」 줄을 두면 그 아래가 그 방위각의 자료다. conical 배치에서 방위각 하나로는 얽히는 변수 (윗면 폭과 측벽) 를 가르는 용도 (라이브러리 → LM 방법). 규약 선택지 아래에 두 선택이 무엇의 부호를 바꾸는지 적었다.</td></tr>
 <tr><td>2026-12</td><td>v276</td><td>Grating 맞춤 — <b>고정 값의 불확도 전파</b>: 입사각 · 방위각 · 맞추지 않는 구조 값 · n·k 표 (n, k 전체의 상대값) 의 표준불확도를 적으면, 그 값이 그만큼 다를 때 맞춘 변수가 얼마나 움직이는지 (선형 근사) 와 잡음과 합친 표준불확도를 결과에 적는다. 종전의 표준오차는 잡음만 담았다.</td></tr>
 <tr><td>2026-12</td><td>v277</td><td>Grating — <b>모서리 둥글림</b>: 윗 모서리 반지름 (윗면과 벽에 접하는 원으로 깎는다) 과 바닥 모서리 반지름 (바닥 면과 벽에 접하는 원으로 채운다). 폭과 측벽 각도는 둥글리기 전의 직선 벽을 가리킨다. 맞춤 변수 이름은 rt, rb. 단면 그림과 CSV 머리말에 반영했고, 설명서의 「한계」 를 지금의 단면 모형에 맞게 고쳤다.</td></tr>
+<tr><td>2026-12</td><td>v278</td><td>Grating 맞춤 — <b>슬라이스 수 점검</b>: 사다리꼴 · 둥근 모서리 단면을 맞춘 뒤, 슬라이스를 두 배로 한 스펙트럼을 한 번 계산해 모형이 얼마나 바뀌는지와 그 때문에 맞춘 변수가 얼마나 움직이는지 (선형 근사) 를 결과에 적는다. 표준오차보다 크면 슬라이스 수를 늘리라고 알린다. (문헌 자료 맞춤에서 6 과 24 슬라이스의 차가 표준오차만 했다.)</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7937,6 +7938,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v275</td><td>Grating fit — <b>data at several azimuths are fitted together</b>: a line “phi = 85” in the data starts the block of that azimuth. Meant to separate parameters that are correlated at a single azimuth in conical mounting (top width and sidewall); “Library → LM” method. A note under the convention choice says which signs the two choices change.</td></tr>
 <tr><td>2026-12</td><td>v276</td><td>Grating fit — <b>propagation of the uncertainties of fixed values</b>: given standard uncertainties of the angle of incidence, azimuth, structure values that are not fitted, or an n, k table (relative, for all n or all k), the result lists how far the fitted parameters move (linear approximation) and the standard uncertainty combined with noise. The standard errors shown before contained noise only.</td></tr>
 <tr><td>2026-12</td><td>v277</td><td>Grating — <b>corner rounding</b>: a top corner radius (a circle tangent to the top and the wall removes material) and a bottom corner radius (a circle tangent to the substrate plane and the wall adds material). The width and the sidewall angle refer to the straight walls before rounding. Fit names rt, rb. The profile drawing and the CSV header show it, and the “Limits” paragraph of the manual now describes the present profile model.</td></tr>
+<tr><td>2026-12</td><td>v278</td><td>Grating fit — <b>slice check</b>: after fitting a trapezoidal or corner-rounded profile, one spectrum with twice as many slices is calculated, and the result states how much the model changes and how far the fitted parameters would move (linear approximation). If a shift exceeds its standard error, the result says to increase the number of slices. (In a fit of published data the difference between 6 and 24 slices was as large as the standard errors.)</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13693,7 +13695,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v277)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v278)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13994,11 +13996,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v277)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v278)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v277)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v278)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18777,7 +18779,7 @@ async function rcFitRun(){
     for(const x of cs.slice(0, 3)){ prog(T(`Levenberg–Marquardt (시작점 ${++k} / ${Math.min(3, cs.length)})`, `Levenberg–Marquardt (start ${k} of ${Math.min(3, cs.length)})`)); const t = await rcFitLM(ev, res, L.G[x[1]], lo, hi); if(t && (!best || t.c < best.c)) best = t; if(RC.stop) break; }
     }
     if(!best) throw new Error(T("맞춤을 시작하지 못했다.", "The fit could not be started."));
-    const n = D.pts.length, atb = best.p.map((x, a) => x <= lo[a] || x >= hi[a]), fr = P.map((q, a) => a).filter(a => !atb[a]); let sig = null, corr = null, rob = false, ub = null, utot = null;
+    const n = D.pts.length, atb = best.p.map((x, a) => x <= lo[a] || x >= hi[a]), fr = P.map((q, a) => a).filter(a => !atb[a]); let sig = null, corr = null, rob = false, ub = null, utot = null, slc = null;
     if(!RC.stop && n > m && fr.length){ const J = await best.jac(best.p, best.r);
       if(J){ const A0 = efJtJ(J, n), A = fr.map(a => fr.map(b => A0[a][b])), inv = []; let good = true; for(let a = 0; a < fr.length; a++){ const e = Array(fr.length).fill(0); e[a] = 1; const col = efSolve(A, e); if(!col){ good = false; break; } inv.push(col); }
         if(good){ const s2 = best.c/(n - m), mf = fr.length; let C = inv.map(c => c.map(x => x*s2));
@@ -18793,8 +18795,14 @@ async function rcFitRun(){
               if(!aq){ ub.push({name:u.name, val:u.val, dp:null}); continue; }
               const rq = res(aq), g = fr.map(a => { let s = 0; for(let i = 0; i < n; i++) s += J[a][i]*(rq[i] - best.r[i]); return s; }), dp = Array(m).fill(0);
               fr.forEach((a, x) => { let s = 0; for(let y = 0; y < mf; y++) s += inv[x][y]*g[y]; dp[a] = -s; }); ub.push({name:u.name, val:u.val, dp}); }
-            utot = sig.map((s, a) => Math.sqrt((isFinite(s) ? s*s : 0) + ub.reduce((t, u) => t + (u.dp ? u.dp[a]*u.dp[a] : 0), 0))); } } } }
-    R = {D, P, W, PH:W.PH, conv, rob, ub, utot, vals:best.p, a:best.a, r:best.r, mse:Math.sqrt(best.c/Math.max(n - m, 1)), n, m, sig, corr, atb, it:best.it, ne:best.ne, stop:best.stop, libN:SU ? 0 : L.G.length, nd, reused, tLib, t:(performance.now() - t0)/1000, sur:SU ? SU.info : null,
+            utot = sig.map((s, a) => Math.sqrt((isFinite(s) ? s*s : 0) + ub.reduce((t, u) => t + (u.dp ? u.dp[a]*u.dp[a] : 0), 0))); }
+          if(!RC.stop && rcFitP(p0, P, best.p).slices){                                                            // v278: 슬라이스 수 점검
+            prog(T("슬라이스 수 점검 (두 배로 한 스펙트럼)", "checking the number of slices (spectrum with twice as many)"));
+            const n2 = Math.min(2*p0.nsl, 400), a2 = (await rcFitEval({...p0, nsl:n2}, P, [best.p], W, conv))[0];
+            if(a2){ const rq = res(a2), g = fr.map(a => { let s = 0; for(let i = 0; i < n; i++) s += J[a][i]*(rq[i] - best.r[i]); return s; }), dp = Array(m).fill(0); let sd = 0, sr = 0;
+              fr.forEach((a, x) => { let s = 0; for(let y = 0; y < mf; y++) s += inv[x][y]*g[y]; dp[a] = -s; }); for(let i = 0; i < n; i++){ sd += (rq[i] - best.r[i])**2; sr += best.r[i]**2; }
+              slc = {n1:p0.nsl, n2, dp, dm:Math.sqrt(sd/n)/1000, rr:Math.sqrt(sr/n)/1000, big:fr.some(a => isFinite(sig[a]) && Math.abs(dp[a]) > sig[a])}; } } } } }
+    R = {D, P, W, PH:W.PH, conv, rob, ub, utot, slc, vals:best.p, a:best.a, r:best.r, mse:Math.sqrt(best.c/Math.max(n - m, 1)), n, m, sig, corr, atb, it:best.it, ne:best.ne, stop:best.stop, libN:SU ? 0 : L.G.length, nd, reused, tLib, t:(performance.now() - t0)/1000, sur:SU ? SU.info : null,
          libBest:SU ? null : L.G[cs[0][1]], libMse:SU ? NaN : Math.sqrt(cs[0][0]/Math.max(n - m, 1)), M:p0.M, th:p0.thDeg, phi:[...new Set(W.PH)].join(", "), nw:RC.pool ? RC.pool.length : 0};
     P.forEach((q, a) => { $b(q.id).value = +best.p[a].toPrecision(7); });          // 맞춘 값을 입력 칸에
   } catch(e){ err = String(e && e.message || e); }
@@ -18819,6 +18827,9 @@ function rcFitDraw(){
     for(const u of R.ub) L.push(`   ${u.name} + ${u.val}${/^t[12][nk]$/.test(u.name) ? T(" (상대)", " (relative)") : ""}:   ` + (u.dp ? R.P.map((q, a) => `${q.name} ${u.dp[a] >= 0 ? "+" : "−"}${(+Math.abs(u.dp[a]).toPrecision(3))}`).join(",   ") : T("계산하지 못했다 (그 값을 쓰지 않는 구조)", "could not be calculated (the value is not used by this structure)")));
     if(R.utot) L.push(T("합성 표준불확도 (잡음 ⊕ 고정 값):   ", "Combined standard uncertainty (noise ⊕ fixed values):   ") + R.P.map((q, a) => `${q.name} ± ${R.atb[a] ? "—" : +R.utot[a].toPrecision(3)}`).join(",   "));
     L.push(T("이 값들은 선형 근사다: 이동이 한계 폭에 견줄 만큼 크면 그 고정 값을 바꿔 다시 맞춰 확인한다.", "These are linear estimates: if a shift is comparable to the limits, check by refitting with the fixed value changed.")); }
+  if(R.slc){ const s = R.slc, mv = R.P.map((q, a) => `${q.name} ${R.atb[a] ? "—" : (s.dp[a] >= 0 ? "+" : "−") + (+Math.abs(s.dp[a]).toPrecision(3))}`).join(",   ");          // v278
+    L.push(T(`슬라이스 수 점검 (선형 근사): 슬라이스를 ${s.n1} → ${s.n2} 개로 늘리면 모형이 rms ${+s.dm.toPrecision(3)} 만큼 바뀌고 (잔차의 rms ${+s.rr.toPrecision(3)}), 맞춘 변수는   ${mv}   만큼 움직인다.`, `Slice check (linear approximation): with ${s.n2} slices instead of ${s.n1} the model changes by ${+s.dm.toPrecision(3)} rms (rms residual ${+s.rr.toPrecision(3)}), and the fitted parameters move by   ${mv}.`)
+      + " " + (s.big ? T("표준오차보다 큰 이동이 있다 — 슬라이스 수를 늘려 다시 맞춘다.", "A shift exceeds its standard error — increase the number of slices and fit again.") : T("모두 표준오차보다 작다.", "All are smaller than the standard errors."))); }
   const o = $b("rcFout"); o.style.display = ""; o.innerHTML = L.map(mlHtml).join("\n"); $b("rcFwrap").style.display = "";
   const by = l => D.pts.filter(p => p.lab === l && (!multi || p.ph === ph0)).sort((a, b) => a.x - b.x), hasE = D.labs.includes("N"), oo = {x0:X[0], x1:X[X.length - 1], xlab:lab};
   $b("rcP12").style.display = $b("rcP13").style.display = hasE ? "" : "none";
@@ -20479,7 +20490,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v277); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v278); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21001,7 +21012,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v277)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v278)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21729,7 +21740,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v277); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v278); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
