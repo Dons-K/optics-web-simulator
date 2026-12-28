@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v288</span>
+  <span class="ver" id="appVer">v289</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1955,6 +1955,9 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
 
   <div class="sec">
     <h2 data-en="Structure">구조</h2>
+    <div class="row"><label for="rcLu" data-en="Length unit" title="구조의 길이 (주기 · 폭 · 반지름 · 두께 · 모서리 반지름) 를 적고 보여 주는 단위. 맞춤 변수의 한계와 결과에도 쓰인다. 계산과 CSV 는 μm 그대로다.">길이 단위</label>
+      <select id="rcLu"><option value="um">μm</option><option value="nm">nm</option></select>
+      <span style="font-size:11px;color:var(--dim)" data-en="for the structure inputs, the fit limits and the results">구조 입력 · 맞춤 한계 · 결과 표시</span></div>
     <div class="row"><label data-en="Period Λx, Λy">주기 Λ<sub>x</sub>, Λ<sub>y</sub></label>
       <input type="number" id="rcLx" value="2" step="0.1" min="0">
       <input type="number" id="rcLy" value="2" step="0.1" min="0">
@@ -6273,6 +6276,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v286</td><td>Grating — <b>Li 규칙의 처리 순서</b> 를 고를 수 있다: 두 순서의 평균 (기본, 종전과 같음) · x 먼저 · y 먼저. 2 차원 무늬에서만 값이 달라지고 차수를 올리면 같은 값으로 간다. 「y 먼저」 는 Reticolo · meent 와 같은 식이어서 같은 차수에서 그 코드들과 10⁻¹³ 까지 같다 (기본값은 10⁻³ … 10⁻² 다르다).</td></tr>
 <tr><td>2026-12</td><td>v287</td><td>Grating 화면 — 「계산」 칸의 <b>그래프 가로축</b> 에서 파수 (cm⁻¹) · 파장 (nm) · 광자 에너지 (eV) 를 고른다 (입력과 CSV 는 cm⁻¹ 그대로). 범례는 곡선이 덜 지나는 쪽 위 모서리에 놓인다. Ψ 와 Δ 그림이 나란히 놓이고 흡수 그림은 그 뒤에 온다.</td></tr>
 <tr><td>2026-12</td><td>v288</td><td>Grating — 「계산」 칸의 <b>Mueller 행렬 (4 × 4) 표시</b> 를 켜면 반사 0 차의 Mueller 행렬 16 요소를 작은 그림 4 × 4 로 그린다 (m11 로 나눈 값; 첫 칸은 나누기 전의 M11 = ½ Σ|r|²). 부호 규약은 맞춤 칸의 선택을 따르고, 가로축 단위 선택도 따른다. 대칭으로 0 인 요소는 0 의 직선으로 그린다.</td></tr>
+<tr><td>2026-12</td><td>v289</td><td>Grating — 「구조」 칸 맨 위의 <b>길이 단위</b> 에서 μm · nm 를 고른다. 주기 · 폭 · 반지름 · 두께 · 모서리 반지름의 입력과 슬라이더, 구조 그림과 결과 줄, 맞춤 변수의 한계 (예: wx 280:360) 와 맞춘 값 · 불확도가 그 단위로 바뀐다. 표시만 바꾸는 것이라 계산과 CSV 는 μm 그대로이고, 단위를 바꿔도 결과는 다시 계산할 필요가 없다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7979,6 +7983,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v286</td><td>Grating — the <b>order of operation of Li's rule</b> can be chosen: mean of both orders (default, as before), x first, or y first. It matters only for 2D patterns and all choices converge to the same value. “y first” is the formulation of Reticolo and meent and agrees with those codes to 10⁻¹³ at the same truncation (the default differs by 10⁻³ … 10⁻²).</td></tr>
 <tr><td>2026-12</td><td>v287</td><td>Grating screen — <b>Plot x-axis</b> in the “Calculation” section selects wavenumber (cm⁻¹), wavelength (nm) or photon energy (eV) for the plots (inputs and the CSV stay in cm⁻¹). The legend is placed in the upper corner that fewer curves cross. The Ψ and Δ plots sit side by side, with the absorption plot after them.</td></tr>
 <tr><td>2026-12</td><td>v288</td><td>Grating — ticking <b>Show the Mueller matrix (4 × 4)</b> in the “Calculation” section plots the 16 elements of the Mueller matrix of the 0th reflected order as a 4 × 4 grid of small plots (normalised by m11; the first cell is M11 = ½ Σ|r|² before normalisation). The sign convention follows the choice in the fit section and the x-axis unit follows the plot setting. Elements that vanish by symmetry are drawn as a line at zero.</td></tr>
+<tr><td>2026-12</td><td>v289</td><td>Grating — <b>Length unit</b> at the top of the “Structure” section selects μm or nm. Inputs and sliders for periods, widths, radius, thicknesses and corner radii, the structure drawing and read-out, and the fit limits (e.g. wx 280:360), fitted values and uncertainties follow it. It only changes the display: calculation and CSV stay in μm, and switching the unit does not require a new calculation.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -11211,6 +11216,7 @@ function applyState(st){
       const e = $(id); if(!e) continue;
       if(e.type === "checkbox") e.checked = !!v; else e.value = v;
     }
+    if(typeof rcLuApply === "function" && $("rcLu")) rcLuApply($("rcLu").value, false);      // v289: 저장한 값은 그때의 표시 단위로 적혀 있다
     if(st.ui.vals && ("gEf" in st.ui.vals) && !("gEfAuto" in st.ui.vals) && $("gEfAuto")) $("gEfAuto").checked = false;      // v248: 이전 판에서 저장한 세션은 넣어 둔 E_F 를 그대로 쓴다
     // 토글은 onclick 을 눌러 전역 변수(GEXP, WEXP, DCONV, ELLMODE …)까지 맞춘다
     for(const [id,on] of Object.entries(st.ui.tg||{}))
@@ -13735,7 +13741,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v288)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v289)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -14036,11 +14042,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v288)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v289)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v288)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v289)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18128,8 +18134,23 @@ const RC_KEYS = ["R0s","RSs","T0s","TSs","As","R0p","RSp","T0p","TSp","Ap","psi"
                  "R0sc","R0pc","thpc",
                  "tssr","tssi","tppr","tppi"];                                 // 투과 0 차의 진폭 (유효 매질 환산용, v101)                                        // 차수 M − 1 의 R₀, θ_K (p)
 const RC_CS = "#1f4fd8", RC_CP = "#d92b2b", RC_CB = "#b0b5bc", RC_CS2 = "#7aa0ff", RC_CP2 = "#f0a0a0", RC_C2 = "#6b7280";
+// v289: 길이 단위 표시 (μm · nm).  입력 칸의 값과 눈금은 RC_LUCUR 단위로 적혀 있고, rcNum 이 μm 로 바꿔 읽는다.
+const RC_LIDS = ["rcLx","rcLy","rcWx","rcWy","rcRad","rcH","rcDs","rcDu","rcDcap","rcDco","rcRt","rcRb"], RC_LSET = new Set(RC_LIDS), RC_LNAME = new Set(["wx","wy","w","r","h","ds","du","dcap","dco","rt","rb","lx","ly"]);
+let RC_LUCUR = "um";
+function rcLU(){ return RC_LUCUR === "nm" ? 1000 : 1; }
+function rcLv(v){ const f = rcLU(); return f === 1 || typeof v !== "number" ? v : +(v*f).toPrecision(6); }      // μm 값 → 표시 단위의 수
+function rcLn(){ return RC_LUCUR === "nm" ? "nm" : "μm"; }
+function rcLuApply(u, conv){                                    // conv: 칸의 값도 바꾼다 (사용자가 단위를 고를 때). 불러오기 뒤에는 눈금 · 단위 글자만 맞춘다
+  u = u === "nm" ? "nm" : "um"; const k = u === RC_LUCUR ? 1 : u === "nm" ? 1000 : 1e-3, sc = (e, a) => { const v = parseFloat(e.getAttribute(a)); if(isFinite(v)) e.setAttribute(a, +(v*k).toPrecision(7)); };
+  for(const id of RC_LIDS){ const e = $b(id), s = $b(id + "_sl"); if(!e) continue;
+    if(k !== 1){ sc(e, "step"); sc(e, "max"); if(s) for(const a of ["min", "max", "step", "data-min0", "data-max0", "data-st"]) sc(s, a);
+      if(conv && e.value !== "" && isFinite(+e.value)) e.value = +(+e.value*k).toPrecision(7); }
+    if(s && e.value !== "" && isFinite(+e.value)) s.value = e.value;
+    const sp = Array.from(e.parentElement.querySelectorAll("span")).find(x => /^(μm|nm)$/.test(x.textContent.trim())); if(sp) sp.textContent = u === "nm" ? "nm" : "μm"; }
+  RC_LUCUR = u; if($b("rcLu")) $b("rcLu").value = u;
+}
 function rcNum(id, fb, lo, hi){
-  let v = numB(id); if(!isFinite(v)) v = fb;
+  let v = numB(id); if(RC_LSET.has(id)) v /= rcLU(); if(!isFinite(v)) v = fb;
   if(lo !== undefined && v < lo) v = lo; if(hi !== undefined && v > hi) v = hi; return v;
 }
 // v272 · v273: 사다리꼴의 슬라이스와 덮개 층의 모양을 p 의 값 (geo, h, swa, nsl, cdref, dcap, ds) 에서 만든다. rcParams 와 rcFitP 가 부른다.
@@ -18146,8 +18167,8 @@ function rcSlices(p){
       if(rnd && p.swa > 90){ r1 = 0; r2 = 0; p.warn.push(T("측벽 각도가 90° 보다 크면 모서리 둥글림을 적용하지 않는다", "Corner rounding is not applied when the sidewall angle exceeds 90°")); }
       if(r1 > 0 || r2 > 0){
         const tw = p.shape === "rect" ? Math.min(p.wx >= p.Lx ? Infinity : p.wx + off, p.wy >= p.Ly ? Infinity : p.wy + off) : 2*p.r + off;      // 둥글리기 전 윗면 폭 (가장 좁은 방향)
-        if(r1*t2 > tw/2){ r1 = Math.max(0, tw/2/t2); p.warn.push(T(`윗 모서리 반지름이 윗면 폭에 비해 크다 — ${+r1.toPrecision(4)} μm (윗면의 평평한 부분이 0) 로 줄였다`, `The top corner radius is too large for the top width — reduced to ${+r1.toPrecision(4)} μm (no flat part left on top)`)); }
-        if((r1 + r2)*vc > p.h){ const f = p.h/((r1 + r2)*vc); r1 *= f; r2 *= f; p.warn.push(T(`모서리 반지름의 합이 무늬 높이에 비해 크다 — 윗 ${+r1.toPrecision(4)}, 바닥 ${+r2.toPrecision(4)} μm (벽의 직선 부분이 0) 로 줄였다`, `The corner radii are too large for the height — reduced to ${+r1.toPrecision(4)} (top) and ${+r2.toPrecision(4)} μm (bottom); no straight wall is left`)); } }
+        if(r1*t2 > tw/2){ r1 = Math.max(0, tw/2/t2); p.warn.push(T(`윗 모서리 반지름이 윗면 폭에 비해 크다 — ${rcLv(+r1.toPrecision(4))} ${rcLn()} (윗면의 평평한 부분이 0) 로 줄였다`, `The top corner radius is too large for the top width — reduced to ${rcLv(+r1.toPrecision(4))} ${rcLn()} (no flat part left on top)`)); }
+        if((r1 + r2)*vc > p.h){ const f = p.h/((r1 + r2)*vc); r1 *= f; r2 *= f; p.warn.push(T(`모서리 반지름의 합이 무늬 높이에 비해 크다 — 윗 ${rcLv(+r1.toPrecision(4))}, 바닥 ${rcLv(+r2.toPrecision(4))} ${rcLn()} (벽의 직선 부분이 0) 로 줄였다`, `The corner radii are too large for the height — reduced to ${rcLv(+r1.toPrecision(4))} (top) and ${rcLv(+r2.toPrecision(4))} ${rcLn()} (bottom); no straight wall is left`)); } }
       p.r1 = r1; p.r2 = r2;
       const dl = z => { const y = p.h - z;                                                                 // 둥글림이 반폭에 더하는 값 (윗 모서리 < 0, 바닥 모서리 > 0)
         if(r1 > 0 && z < r1*vc) return -r1*t2 + Math.sqrt(Math.max(0, r1*r1 - (r1 - z)*(r1 - z))) - z*ct;
@@ -18567,7 +18588,7 @@ function rcDraw(){
     const e = r.eff, sameE = dif(e.s.nr, e.p.nr) < 1e-7 && dif(e.s.ni, e.p.ni) < 1e-7;
     const two = (ka, kb, la, lb) => sameE ? [{x:w, y:e.p[ka], color:"#111111", label:la + " (s = p)"}, {x:w, y:e.p[kb], color:RC_C2, dash:true, label:lb + " (s = p)"}]
       : [{x:w, y:e.s[ka], color:RC_CS, label:la + " s (E ∥ y)"}, {x:w, y:e.s[kb], color:RC_CS2, dash:true, label:lb + " s"}, {x:w, y:e.p[ka], color:RC_CP, label:la + " p (E ∥ x)"}, {x:w, y:e.p[kb], color:RC_CP2, dash:true, label:lb + " p"}];
-    rcPlot($b("cvRC10"), two("nr", "ni", "Re n", "Im n"), {x0, x1, title:T(`유효 굴절률 n_{eff} (두께 d = ${+p.dtot.toPrecision(6)} μm 의 균일한 판으로 환산)`, `Effective index n_{eff} (retrieved for a uniform slab of thickness d = ${+p.dtot.toPrecision(6)} μm)`), xlab:WNX, ylab:"n_{eff}", hl:[0]});
+    rcPlot($b("cvRC10"), two("nr", "ni", "Re n", "Im n"), {x0, x1, title:T(`유효 굴절률 n_{eff} (두께 d = ${rcLv(+p.dtot.toPrecision(6))} ${rcLn()} 의 균일한 판으로 환산)`, `Effective index n_{eff} (retrieved for a uniform slab of thickness d = ${rcLv(+p.dtot.toPrecision(6))} ${rcLn()})`), xlab:WNX, ylab:"n_{eff}", hl:[0]});
     rcPlot($b("cvRC11"), two("er", "mr", "Re ε", "Re μ"), {x0, x1, title:T("유효 ε, μ 의 실수부 (ε = n/z, μ = n z)", "Real parts of the effective ε and μ (ε = n/z, μ = n z)"), xlab:WNX, ylab:"Re ε_{eff}, Re μ_{eff}", hl:[0]});
   }
   // B ≠ 0: R₀(B)/R₀(0), Kerr 회전·타원율각.  B = 0: Ψ, Δ
@@ -18597,11 +18618,11 @@ function rcDraw(){
     rcPlot($b("cvRC5"), [{x:w, y:y.del, color:"#111111"}], {x0, x1, title:"Δ (°)", xlab:WNX, ylab:"Δ (°)"}); }
   }
   // 읽기
-  const shp = p.shape === "rect" ? T(`직사각형 ${p.wx} × ${p.wy} μm`, `rectangle ${p.wx} × ${p.wy} μm`) : p.shape === "diam" ? T(`마름모 r = ${p.r} μm`, `diamond r = ${p.r} μm`) : T(`원 r = ${p.r} μm`, `circle r = ${p.r} μm`);
+  const shp = p.shape === "rect" ? T(`직사각형 ${rcLv(p.wx)} × ${rcLv(p.wy)} ${rcLn()}`, `rectangle ${rcLv(p.wx)} × ${rcLv(p.wy)} ${rcLn()}`) : p.shape === "diam" ? T(`마름모 r = ${rcLv(p.r)} ${rcLn()}`, `diamond r = ${rcLv(p.r)} ${rcLn()}`) : T(`원 r = ${rcLv(p.r)} ${rcLn()}`, `circle r = ${rcLv(p.r)} ${rcLn()}`);
   let html = "";
   if(RC.stale) html += `<span class="warn">${T("설정이 바뀌었다 — 아래 값과 그림은 이전 설정의 것이다. 「계산」 을 다시 누른다.", "Settings changed — the values and plots below belong to the previous settings. Press “Calculate” again.")}</span><br>`;
   if(r.err) html += `<span class="warn">⚠ ${T("계산 실패", "Calculation failed")}: ${r.err}</span><br>`;
-  html += (p.ninc !== 1 ? `n₁ = ${p.ninc}; ` : "") + (p.slices ? `α = ${p.swa}° (${p.slices.length} ${T("층", "slices")})` + (p.r1 > 0 || p.r2 > 0 ? `, ${T("모서리 반지름", "corner radii")} ${+p.r1.toPrecision(4)} / ${+p.r2.toPrecision(4)} μm` : "") + "; " : "") + (p.dco > 0 && !rcCoatWhy(p) ? `${T("덮는 막", "covering film")} ${p.dco} μm (${rcMatName(p, "o")}); ` : "") + (p.dcap > 0 && p.capGeo ? `${T("덮개", "cap")} ${p.dcap} μm (${rcMatName(p, "k")}); ` : "") + `Λ = ${p.Lx} × ${p.Ly} μm, ${shp}, h = ${p.h} μm` + (p.ds > 0 ? T(` / 사이층 ${p.ds} μm / ${p.h} μm`, ` / spacer ${p.ds} μm / ${p.h} μm`) : "") + (p.du > 0 ? T(`, 균일 층 ${p.du} μm`, `, uniform layer ${p.du} μm`) : "")
+  html += (p.ninc !== 1 ? `n₁ = ${p.ninc}; ` : "") + (p.slices ? `α = ${p.swa}° (${p.slices.length} ${T("층", "slices")})` + (p.r1 > 0 || p.r2 > 0 ? `, ${T("모서리 반지름", "corner radii")} ${rcLv(+p.r1.toPrecision(4))} / ${rcLv(+p.r2.toPrecision(4))} ${rcLn()}` : "") + "; " : "") + (p.dco > 0 && !rcCoatWhy(p) ? `${T("덮는 막", "covering film")} ${rcLv(p.dco)} ${rcLn()} (${rcMatName(p, "o")}); ` : "") + (p.dcap > 0 && p.capGeo ? `${T("덮개", "cap")} ${rcLv(p.dcap)} ${rcLn()} (${rcMatName(p, "k")}); ` : "") + `Λ = ${rcLv(p.Lx)} × ${rcLv(p.Ly)} ${rcLn()}, ${shp}, h = ${rcLv(p.h)} ${rcLn()}` + (p.ds > 0 ? T(` / 사이층 ${rcLv(p.ds)} ${rcLn()} / ${rcLv(p.h)} ${rcLn()}`, ` / spacer ${rcLv(p.ds)} ${rcLn()} / ${rcLv(p.h)} ${rcLn()}`) : "") + (p.du > 0 ? T(`, 균일 층 ${rcLv(p.du)} ${rcLn()}`, `, uniform layer ${rcLv(p.du)} ${rcLn()}`) : "")
     + `;  θ = ${p.thDeg}°, φ = ${p.phiDeg}°` + (p.B ? `, B = ${p.B} T` : "") + `;  M = ${p.M} (${p.Nh} ${T("차수", "orders")}), ${p.fact !== "laurent" ? T("Li 규칙", "Li's rule") + (p.fact === "lix" ? T(" (x 먼저)", " (x first)") : p.fact === "liy" ? T(" (y 먼저)", " (y first)") : "") : "Laurent"}`
     + ` <span class="g">— ${r.n} ${T("점", "points")}, ${r.t.toFixed(1)} s` + (r.nw ? T(`, 작업자 ${r.nw} 개`, `, ${r.nw} workers`) : "") + `</span><br>`;
   const oV = rcOnset(p, (p.ninc || 1)**2), s = r.star, warns = [...p.warn];
@@ -18678,8 +18699,8 @@ function rcGeo(){
     o += p.shape === "rect" ? gsv.rc(x - sc*p.wx/2, yv - sc*p.wy/2, sc*p.wx, sc*p.wy, colA, "#3f7f75") : p.shape === "diam" ? gsv.pg([[x - sc*p.r, yv], [x, yv - sc*p.r], [x + sc*p.r, yv], [x, yv + sc*p.r]], colA, "#3f7f75") : gsv.ci(x, yv, sc*p.r, colA, "#3f7f75");
   }
   for(let i=-1;i<=2;i++){ if(i > -1 && i < 2){ o += gsv.ln(cx + (i - 0.5)*a, cy - 1.5*b, cx + (i - 0.5)*a, cy + 1.5*b, "#8796a4", 0.7, 'stroke-dasharray="3 3"') + gsv.ln(cx - 1.5*a, cy + (i - 0.5)*b, cx + 1.5*a, cy + (i - 0.5)*b, "#8796a4", 0.7, 'stroke-dasharray="3 3"'); } }
-  o += gsv.da(pf, cx - 0.5*a, cy + 1.5*b + 14, cx + 0.5*a, cy + 1.5*b + 14, "d", GC.dim, 1) + gsv.tx(cx, cy + 1.5*b + 30, `Λ${gSub("x")} = ${p.Lx} μm`, {a:"middle", s:11, c:"#555"});
-  o += gsv.da(pf, cx - 1.5*a - 14, cy - 0.5*b, cx - 1.5*a - 14, cy + 0.5*b, "d", GC.dim, 1) + gsv.tx(cx - 1.5*a - 20, cy + 4, `Λ${gSub("y")} = ${p.Ly} μm`, {a:"end", s:11, c:"#555"});
+  o += gsv.da(pf, cx - 0.5*a, cy + 1.5*b + 14, cx + 0.5*a, cy + 1.5*b + 14, "d", GC.dim, 1) + gsv.tx(cx, cy + 1.5*b + 30, `Λ${gSub("x")} = ${rcLv(p.Lx)} ${rcLn()}`, {a:"middle", s:11, c:"#555"});
+  o += gsv.da(pf, cx - 1.5*a - 14, cy - 0.5*b, cx - 1.5*a - 14, cy + 0.5*b, "d", GC.dim, 1) + gsv.tx(cx - 1.5*a - 20, cy + 4, `Λ${gSub("y")} = ${rcLv(p.Ly)} ${rcLn()}`, {a:"end", s:11, c:"#555"});
   const L = Math.min(1.2*a, 1.2*b, 70);                    // 입사면 방향 (k 의 면내 성분)
   if(p.thDeg > 0) o += gsv.ar(pf, cx - L*Math.cos(p.phi), cy + L*Math.sin(p.phi), cx + L*Math.cos(p.phi), cy - L*Math.sin(p.phi), "k", GC.k, 2.4)
     + gsv.tx(cx + L*Math.cos(p.phi) + 6, cy - L*Math.sin(p.phi) - 6, T(`입사면 φ = ${p.phiDeg}°`, `plane of incidence φ = ${p.phiDeg}°`), {s:11, c:GC.k, w:600});
@@ -18708,12 +18729,12 @@ function rcGeo(){
     + gsv.tx(X1 + 16, top - 68, `B = ${p.B} T`, {a:"middle", s:11, c:GC.B, w:600});
   // 물질 범례 (단면 아래, 두 줄)
   const items = [];
-  if(p.h > 0){ items.push([colA, "#3f7f75", T(`무늬: ${rcMatName(p, "a")}, h = ${p.h} μm`, `pattern: ${rcMatName(p, "a")}, h = ${p.h} μm`)]);
+  if(p.h > 0){ items.push([colA, "#3f7f75", T(`무늬: ${rcMatName(p, "a")}, h = ${rcLv(p.h)} ${rcLn()}`, `pattern: ${rcMatName(p, "a")}, h = ${rcLv(p.h)} ${rcLn()}`)]);
                items.push([colB, "#8796a4", T(`무늬 사이: ${rcMatName(p, "b")}`, `between: ${rcMatName(p, "b")}`)]);
-               if(p.ds > 0) items.push([colC, "#b0765c", T(`사이층: ${rcMatName(p, "c")}, ${p.ds} μm`, `spacer: ${rcMatName(p, "c")}, ${p.ds} μm`)]);
-               if(p.dcap > 0 && p.capGeo) items.push(["#c9d9f2", "#5b7bb5", T(`덮개: ${rcMatName(p, "k")}, ${p.dcap} μm`, `cap: ${rcMatName(p, "k")}, ${p.dcap} μm`)]);
-               if(p.dco > 0 && !rcCoatWhy(p)) items.push(["#f3d9a4", "#b98a2e", T(`덮는 막: ${rcMatName(p, "o")}, ${p.dco} μm`, `covering film: ${rcMatName(p, "o")}, ${p.dco} μm`)]); }
-  if(du) items.push([colU, "#b89a4a", T(`균일 층: ${rcMatName(p, "u")}, ${p.du} μm`, `uniform layer: ${rcMatName(p, "u")}, ${p.du} μm`)]);
+               if(p.ds > 0) items.push([colC, "#b0765c", T(`사이층: ${rcMatName(p, "c")}, ${rcLv(p.ds)} ${rcLn()}`, `spacer: ${rcMatName(p, "c")}, ${rcLv(p.ds)} ${rcLn()}`)]);
+               if(p.dcap > 0 && p.capGeo) items.push(["#c9d9f2", "#5b7bb5", T(`덮개: ${rcMatName(p, "k")}, ${rcLv(p.dcap)} ${rcLn()}`, `cap: ${rcMatName(p, "k")}, ${rcLv(p.dcap)} ${rcLn()}`)]);
+               if(p.dco > 0 && !rcCoatWhy(p)) items.push(["#f3d9a4", "#b98a2e", T(`덮는 막: ${rcMatName(p, "o")}, ${rcLv(p.dco)} ${rcLn()}`, `covering film: ${rcMatName(p, "o")}, ${rcLv(p.dco)} ${rcLn()}`)]); }
+  if(du) items.push([colU, "#b89a4a", T(`균일 층: ${rcMatName(p, "u")}, ${rcLv(p.du)} ${rcLn()}`, `uniform layer: ${rcMatName(p, "u")}, ${rcLv(p.du)} ${rcLn()}`)]);
   items.push([colS, "#8796a4", T(`기판: ${rcMatName(p, "s")}`, `substrate: ${rcMatName(p, "s")}`)]);
   const lgw = Math.max(...items.filter((q, k) => k % 2 === 0).map(q => q[2].length))*6.4 + 34, lg1 = items.length <= 3 && lgw > 190, lgd = Math.max(190, Math.min(lgw, 250));      // v279
   items.forEach((q, k) => { const lx = lg1 ? 430 : 430 + (k % 2)*lgd, ly = lg1 ? 244 + k*20 : 244 + Math.floor(k/2)*20;
@@ -18731,10 +18752,10 @@ function rcInfo(){
   for(const X of ["a","b","c","u","s","k","o"]) $b("rcNk"+X+"Row").style.display = $b("rcM"+X).value === "nk" && (X !== "o" || p.dco > 0) && (X !== "k" || p.dcap > 0) && (X !== "u" || p.du > 0) && (X !== "c" || p.ds > 0) ? "" : "none";
   if(["a","b","c","u","s","k","o"].some(X => /^t[12]$/.test($b("rcM"+X).value) && (X !== "k" || p.dcap > 0) && (X !== "o" || p.dco > 0))) $b("rcTabBox").open = true;      // v271: 표를 고르면 표 상자를 편다
   { const on = p.swa !== 90 || p.rt > 0 || p.rb > 0, sn = $b("rcSlNote"); $b("rcSlRow").style.display = on ? "" : "none"; sn.style.display = p.slices ? "" : "none";       // v272
-    if(p.slices) sn.textContent = T(`사다리꼴: 윗면 폭 ${(+p.wTop.toPrecision(5))} μm, 바닥 폭 ${(+p.wBot.toPrecision(5))} μm (x 방향; 원은 지름), ${p.slices.length} 층으로 자른다. 계산 시간은 층 수에 비례한다.`, `Trapezoid: top width ${(+p.wTop.toPrecision(5))} μm, bottom width ${(+p.wBot.toPrecision(5))} μm (along x; diameter for a circle), cut into ${p.slices.length} slices. The run time is proportional to the number of slices.`);
+    if(p.slices) sn.textContent = T(`사다리꼴: 윗면 폭 ${rcLv((+p.wTop.toPrecision(5)))} ${rcLn()}, 바닥 폭 ${rcLv((+p.wBot.toPrecision(5)))} ${rcLn()} (x 방향; 원은 지름), ${p.slices.length} 층으로 자른다. 계산 시간은 층 수에 비례한다.`, `Trapezoid: top width ${rcLv((+p.wTop.toPrecision(5)))} ${rcLn()}, bottom width ${rcLv((+p.wBot.toPrecision(5)))} ${rcLn()} (along x; diameter for a circle), cut into ${p.slices.length} slices. The run time is proportional to the number of slices.`);
     if(p.slices && (p.r1 > 0 || p.r2 > 0)){ const d = p.h/p.slices.length, vc = 1 - Math.cos(p.swa*Math.PI/180), nt = p.r1*vc/d, nb = p.r2*vc/d, few = (p.r1 > 0 && nt < 2) || (p.r2 > 0 && nb < 2);
-      sn.textContent += T(` 위의 폭은 둥글리기 전의 값이다. 둥글린 뒤: 윗면의 평평한 폭 ${+p.prof[0][1].toPrecision(5)} μm, 바닥에 닿는 폭 ${+p.prof[p.prof.length - 1][1].toPrecision(5)} μm (반지름 윗 ${+p.r1.toPrecision(4)}, 바닥 ${+p.r2.toPrecision(4)} μm). 둥근 부분에 드는 슬라이스: ${[p.r1 > 0 ? "윗 " + nt.toFixed(1) : "", p.r2 > 0 ? "바닥 " + nb.toFixed(1) : ""].filter(x => x).join(", ")} 개` + (few ? " — 2 개보다 적다. 슬라이스 수를 늘린다." : "."),
-        ` The widths above are those before rounding. After rounding: flat width on top ${+p.prof[0][1].toPrecision(5)} μm, width at the substrate ${+p.prof[p.prof.length - 1][1].toPrecision(5)} μm (radii ${+p.r1.toPrecision(4)} top, ${+p.r2.toPrecision(4)} μm bottom). Slices inside the rounded parts: ${[p.r1 > 0 ? nt.toFixed(1) + " top" : "", p.r2 > 0 ? nb.toFixed(1) + " bottom" : ""].filter(x => x).join(", ")}` + (few ? " — fewer than 2; increase the number of slices." : ".")); } }
+      sn.textContent += T(` 위의 폭은 둥글리기 전의 값이다. 둥글린 뒤: 윗면의 평평한 폭 ${rcLv(+p.prof[0][1].toPrecision(5))} ${rcLn()}, 바닥에 닿는 폭 ${rcLv(+p.prof[p.prof.length - 1][1].toPrecision(5))} ${rcLn()} (반지름 윗 ${rcLv(+p.r1.toPrecision(4))}, 바닥 ${rcLv(+p.r2.toPrecision(4))} ${rcLn()}). 둥근 부분에 드는 슬라이스: ${[p.r1 > 0 ? "윗 " + nt.toFixed(1) : "", p.r2 > 0 ? "바닥 " + nb.toFixed(1) : ""].filter(x => x).join(", ")} 개` + (few ? " — 2 개보다 적다. 슬라이스 수를 늘린다." : "."),
+        ` The widths above are those before rounding. After rounding: flat width on top ${rcLv(+p.prof[0][1].toPrecision(5))} ${rcLn()}, width at the substrate ${rcLv(+p.prof[p.prof.length - 1][1].toPrecision(5))} ${rcLn()} (radii ${rcLv(+p.r1.toPrecision(4))} top, ${rcLv(+p.r2.toPrecision(4))} ${rcLn()} bottom). Slices inside the rounded parts: ${[p.r1 > 0 ? nt.toFixed(1) + " top" : "", p.r2 > 0 ? nb.toFixed(1) + " bottom" : ""].filter(x => x).join(", ")}` + (few ? " — fewer than 2; increase the number of slices." : ".")); } }
   $b("rcMcRow").style.display = p.ds > 0 ? "" : "none";
   { const a = +$b("rcW0").value, c = +$b("rcW1").value, el = $b("rcWlam"), lam = w => { const u = 1e4/w; return u < 1 ? [+(u*1000).toPrecision(4), "nm"] : [+u.toPrecision(4), "μm"]; };        // v279: 파장 · 에너지 환산
     if(el){ if(a > 0 && c > a){ const l1 = lam(c), l0 = lam(a); el.textContent = `λ = ${l1[0]}${l1[1] === l0[1] ? "" : " " + l1[1]} – ${l0[0]} ${l0[1]};   ${+(a/8065.54).toPrecision(3)} – ${+(c/8065.54).toPrecision(3)} eV`; } else el.textContent = ""; } }
@@ -18778,6 +18799,7 @@ function updateR(){ rcInfo(); rcGeo(); rcDraw(); }
 $b("rcShR").onclick = ()=>rcSetShape("rcShR"); $b("rcShC").onclick = ()=>rcSetShape("rcShC"); $b("rcShD").onclick = ()=>rcSetShape("rcShD");
 $b("rcFli").onclick = ()=>rcSetFact("rcFli");  $b("rcFla").onclick = ()=>rcSetFact("rcFla");
 $b("rcLiOrd").onchange = ()=>rcTouch();
+$b("rcLu").onchange = ()=>{ rcLuApply($b("rcLu").value, true); rcInfo(); rcGeo(); if(!RC.busy) rcDraw(); if(RC_FIT.res) rcFitDraw(); autoSave(); };
 $b("rcXu").onchange = ()=>{ for(const k of [1,2,3,4,5,7,8,9,10,11,"m0","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","m14","m15"]){ const s = PLT["cvRC"+k]; if(s){ delete s.x; delete s.fit; } } rcDraw(); };
 $b("rcFc").addEventListener("change", ()=>{ if(!RC.busy && $b("rcMM").checked) rcDrawMuel(); });      // 단위가 바뀌면 사용자가 정한 가로 범위는 지운다
 // ───── v156: Ψ·Δ · Mueller 의 맞춤 (라이브러리 → LM).  Formulas 19i
@@ -18789,10 +18811,10 @@ function rcFitParams(text){
   for(const tok of text.split(/[,;\n]+/).map(s => s.trim()).filter(s => s)){
     const m = /^([A-Za-z]+)\s*\[?\s*([-+\d.eE]+)\s*:\s*([-+\d.eE]+)\s*\]?$/.exec(tok), name = m ? m[1].toLowerCase() : "";
     if(!m || !RC_FNAME[name]) return T(`「${tok}」 를 읽지 못했다 — 「이름 아래:위」 로 적는다 (이름: ${Object.keys(RC_FNAME).join(", ")}).`, `Cannot read “${tok}” — write “name lo:hi” (names: ${Object.keys(RC_FNAME).join(", ")}).`);
-    const lo = +m[2], hi = +m[3]; if(!(isFinite(lo) && isFinite(hi) && hi > lo)) return T(`${name}: 한계는 아래 < 위.`, `${name}: the limits must be lo < hi.`);
+    const lf = RC_LNAME.has(name) ? rcLU() : 1, lo = +m[2]/lf, hi = +m[3]/lf; if(!(isFinite(lo) && isFinite(hi) && hi > lo)) return T(`${name}: 한계는 아래 < 위.`, `${name}: the limits must be lo < hi.`);
     if(out.some(p => p.name === name)) return T(`${name} 이 두 번 있다.`, `${name} appears twice.`);
     if(out.some(p => (p.name === "w" && /^w[xy]$/.test(name)) || (name === "w" && /^w[xy]$/.test(p.name)))) return T("w (wx = wy 로 묶음) 는 wx, wy 와 함께 쓸 수 없다.", "w (ties wx = wy) cannot be used together with wx or wy.");
-    const v = numB(RC_FNAME[name]); out.push({name, id:RC_FNAME[name], lo, hi, val:Math.min(Math.max(isFinite(v) ? v : (lo + hi)/2, lo), hi)});
+    const v = numB(RC_FNAME[name])/lf; out.push({name, id:RC_FNAME[name], lo, hi, val:Math.min(Math.max(isFinite(v) ? v : (lo + hi)/2, lo), hi)});
   }
   return out;
 }
@@ -18803,7 +18825,7 @@ function rcFitUnc(text, P){
     const m = /^([A-Za-z0-9]+)\s*[=:±]?\s*([0-9.eE+-]+)$/.exec(tok), name = m ? m[1].toLowerCase() : "", val = m ? Number(m[2]) : NaN;
     if(!m || !ok.includes(name) || !(val > 0)) return T(`고정 값의 불확도 「${tok}」 를 읽지 못했다 — 「이름 값」 으로 적는다 (이름: ${ok.join(", ")}; 값은 0 보다 크게).`, `Cannot read the uncertainty “${tok}” — write “name value” (names: ${ok.join(", ")}; value above 0).`);
     if(P.some(q => q.name === name)) return T(`「${name}」 는 맞추는 변수라 고정 값의 불확도에 넣을 수 없다.`, `“${name}” is a fit parameter and cannot be given as a fixed value.`);
-    out.push({name, val});
+    out.push({name, val:RC_LNAME.has(name) ? val/rcLU() : val});
   }
   return out;
 }
@@ -18961,7 +18983,7 @@ async function rcFitRun(){
               ordc = {m1:p0.M, m2:M2, dp, dm:Math.sqrt(sd/n)/1000, rr:Math.sqrt(sr/n)/1000, r2:Math.sqrt(sq/n)/1000, big:fr.some(a => isFinite(sig[a]) && Math.abs(dp[a]) > sig[a])}; } } } } }
     R = {D, P, W, PH:W.PH, conv, rob, ub, utot, slc, ordc, vals:best.p, a:best.a, r:best.r, mse:Math.sqrt(best.c/Math.max(n - m, 1)), n, m, sig, corr, atb, it:best.it, ne:neAll || best.ne, stop:best.stop, libN:SU ? 0 : L.G.length, nd, reused, tLib, t:(performance.now() - t0)/1000, sur:SU ? SU.info : null,
          libBest:SU ? null : L.G[cs[0][1]], libMse:SU ? NaN : Math.sqrt(cs[0][0]/Math.max(n - m, 1)), M:p0.M, th:p0.thDeg, phi:[...new Set(W.PH)].join(", "), nw:RC.pool ? RC.pool.length : 0};
-    P.forEach((q, a) => { $b(q.id).value = +best.p[a].toPrecision(7); if(q.name === "w") $b("rcWy").value = +best.p[a].toPrecision(7); });          // 맞춘 값을 입력 칸에 (w 는 두 칸에)
+    P.forEach((q, a) => { const v = +(best.p[a]*(RC_LNAME.has(q.name) ? rcLU() : 1)).toPrecision(7); $b(q.id).value = v; if(q.name === "w") $b("rcWy").value = v; });          // 맞춘 값을 입력 칸에 (w 는 두 칸에)
   } catch(e){ err = String(e && e.message || e); }
   RC.busy = false; rcButtons(); prog("");
   if(!R) return rcFitSay(err); RC_FIT.res = R; if(typeof autoSave === "function") autoSave(); rcTouch(); rcFitDraw();
@@ -18975,19 +18997,20 @@ function rcFitDraw(){
   L.push(`MSE = ${+R.mse.toPrecision(5)}   (√[Σ((${T("데이터 − 모형", "data − model")})/0.001)²/(n − m)], n = ${R.n}, m = ${R.m})`);
   if(R.sur) L.push(...rcSurLines(R)); else L.push(T(`라이브러리 ${R.libN} 스펙트럼 (변수마다 ${R.nd} 점; ${R.reused ? "앞서 계산한 것을 다시 씀" : "계산 " + R.tLib.toFixed(1) + " s"}), 가장 가까운 점의 MSE ${+R.libMse.toPrecision(4)} → Levenberg–Marquardt ${R.it} 번 되풀이 (스펙트럼 계산 ${R.ne} 번)${R.stop === "maxit" ? " — 되풀이 한도에서 멈춤" : R.stop === "stop" ? " — 중지됨: 수렴한 값이 아니다" : ""}; 모두 ${R.t.toFixed(1)} s${R.nw ? ", 작업자 " + R.nw + " 개" : ""}`,
            `library of ${R.libN} spectra (${R.nd} per parameter; ${R.reused ? "reused" : "calculated in " + R.tLib.toFixed(1) + " s"}), MSE of the nearest point ${+R.libMse.toPrecision(4)} → Levenberg–Marquardt, ${R.it} iteration(s) (${R.ne} spectra)${R.stop === "maxit" ? " — stopped at the iteration limit" : R.stop === "stop" ? " — stopped: not a converged value" : ""}; ${R.t.toFixed(1)} s in all${R.nw ? ", " + R.nw + " workers" : ""}`));
-  L.push(T("맞춘 변수 (값 ± 표준오차) — 입력 칸에 넣었다:", "Fitted parameters (value ± standard error) — written into the inputs:"));
-  R.P.forEach((q, a) => L.push(`   ${q.name} = ${efNum(R.vals[a])}` + (R.atb[a] ? T("   (한계에 닿음 — 오차 없음)", "   (at a limit — no error)") : R.sig && isFinite(R.sig[a]) ? ` ± ${+R.sig[a].toPrecision(3)}` : "") + `   [${q.lo}:${q.hi}]`));
+  L.push(T("맞춘 변수 (값 ± 표준오차) — 입력 칸에 넣었다:", "Fitted parameters (value ± standard error) — written into the inputs:") + (rcLU() !== 1 ? T("  (길이 변수와 그 이동 · 불확도는 nm)", "  (lengths, their shifts and uncertainties in nm)") : ""));
+  const lf = q => RC_LNAME.has(q.name) ? rcLU() : 1, lun = q => RC_LNAME.has(q.name) && rcLU() !== 1 ? " nm" : "";      // v289: 길이 변수는 고른 단위로
+  R.P.forEach((q, a) => L.push(`   ${q.name} = ${efNum(R.vals[a]*lf(q))}` + (R.atb[a] ? T("   (한계에 닿음 — 오차 없음)", "   (at a limit — no error)") : R.sig && isFinite(R.sig[a]) ? ` ± ${+(R.sig[a]*lf(q)).toPrecision(3)}` : "") + lun(q) + `   [${+(q.lo*lf(q)).toPrecision(7)}:${+(q.hi*lf(q)).toPrecision(7)}]`));
   if(R.rob) L.push(T("표준오차 · 상관: 파수마다 묶은 sandwich 추정 (N, C, S 의 세 값은 독립이 아니다; Formulas 19i).", "Standard errors and correlations: sandwich estimate clustered by wavenumber (the three values N, C, S are not independent; Formulas 19i)."));
   if(R.corr && R.m > 1){ L.push(T("상관 계수:", "Correlation coefficients:")); R.P.forEach((q, a) => L.push("   " + R.corr[a].map(v => isFinite(v) ? v.toFixed(3).padStart(7) : "      —").join(" ") + "   " + q.name)); }
   if(R.ub && R.ub.length){                                                                                         // v276
     L.push(T("고정 값의 불확도 전파 (선형 근사) — 그 값이 표준불확도만큼 클 때 맞춘 변수의 이동:", "Propagated uncertainties of fixed values (linear approximation) — shift of the fitted parameters when the value is larger by its standard uncertainty:"));
-    for(const u of R.ub) L.push(`   ${u.name} + ${u.val}${/^t[12][nk]$/.test(u.name) ? T(" (상대)", " (relative)") : ""}:   ` + (u.dp ? R.P.map((q, a) => `${q.name} ${u.dp[a] >= 0 ? "+" : "−"}${(+Math.abs(u.dp[a]).toPrecision(3))}`).join(",   ") : T("계산하지 못했다 (그 값을 쓰지 않는 구조)", "could not be calculated (the value is not used by this structure)")));
-    if(R.utot) L.push(T("합성 표준불확도 (잡음 ⊕ 고정 값):   ", "Combined standard uncertainty (noise ⊕ fixed values):   ") + R.P.map((q, a) => `${q.name} ± ${R.atb[a] ? "—" : +R.utot[a].toPrecision(3)}`).join(",   "));
+    for(const u of R.ub) L.push(`   ${u.name} + ${+(u.val*(RC_LNAME.has(u.name) ? rcLU() : 1)).toPrecision(6)}${/^t[12][nk]$/.test(u.name) ? T(" (상대)", " (relative)") : ""}:   ` + (u.dp ? R.P.map((q, a) => `${q.name} ${u.dp[a] >= 0 ? "+" : "−"}${(+Math.abs(u.dp[a]*lf(q)).toPrecision(3))}`).join(",   ") : T("계산하지 못했다 (그 값을 쓰지 않는 구조)", "could not be calculated (the value is not used by this structure)")));
+    if(R.utot) L.push(T("합성 표준불확도 (잡음 ⊕ 고정 값):   ", "Combined standard uncertainty (noise ⊕ fixed values):   ") + R.P.map((q, a) => `${q.name} ± ${R.atb[a] ? "—" : +(R.utot[a]*lf(q)).toPrecision(3)}`).join(",   "));
     L.push(T("이 값들은 선형 근사다: 이동이 한계 폭에 견줄 만큼 크면 그 고정 값을 바꿔 다시 맞춰 확인한다.", "These are linear estimates: if a shift is comparable to the limits, check by refitting with the fixed value changed.")); }
-  if(R.slc){ const s = R.slc, mv = R.P.map((q, a) => `${q.name} ${R.atb[a] ? "—" : (s.dp[a] >= 0 ? "+" : "−") + (+Math.abs(s.dp[a]).toPrecision(3))}`).join(",   ");          // v278
+  if(R.slc){ const s = R.slc, mv = R.P.map((q, a) => `${q.name} ${R.atb[a] ? "—" : (s.dp[a] >= 0 ? "+" : "−") + (+Math.abs(s.dp[a]*lf(q)).toPrecision(3))}`).join(",   ");          // v278
     L.push(T(`슬라이스 수 점검 (선형 근사): 슬라이스를 ${s.n1} → ${s.n2} 개로 늘리면 모형이 rms ${+s.dm.toPrecision(3)} 만큼 바뀌고 (잔차의 rms ${+s.rr.toPrecision(3)}), 맞춘 변수는   ${mv}   만큼 움직인다.`, `Slice check (linear approximation): with ${s.n2} slices instead of ${s.n1} the model changes by ${+s.dm.toPrecision(3)} rms (rms residual ${+s.rr.toPrecision(3)}), and the fitted parameters move by   ${mv}.`)
       + " " + (s.dm > 0.3*s.rr ? T("모형의 변화가 잔차에 견줄 만큼 크다 — 위의 이동은 어림일 뿐이다. 슬라이스 수를 늘려 다시 맞춘다.", "The change of the model is comparable to the residual — the shifts above are rough estimates only. Increase the number of slices and fit again.") : s.big ? T("표준오차보다 큰 이동이 있다 — 슬라이스 수를 늘려 다시 맞춘다.", "A shift exceeds its standard error — increase the number of slices and fit again.") : T("모두 표준오차보다 작다.", "All are smaller than the standard errors."))); }
-  if(R.ordc){ const s = R.ordc, mv = R.P.map((q, a) => `${q.name} ${R.atb[a] ? "—" : (s.dp[a] >= 0 ? "+" : "−") + (+Math.abs(s.dp[a]).toPrecision(3))}`).join(",   ");          // v280
+  if(R.ordc){ const s = R.ordc, mv = R.P.map((q, a) => `${q.name} ${R.atb[a] ? "—" : (s.dp[a] >= 0 ? "+" : "−") + (+Math.abs(s.dp[a]*lf(q)).toPrecision(3))}`).join(",   ");          // v280
     L.push(T(`차수 점검 (선형 근사): 차수를 M = ${s.m1} → ${s.m2} 로 올리면 모형이 rms ${+s.dm.toPrecision(3)} 만큼 바뀌고 (잔차의 rms ${+s.rr.toPrecision(3)} → 같은 변수 값에서 ${+s.r2.toPrecision(3)}), 맞춘 변수는   ${mv}   만큼 움직인다.`, `Order check (linear approximation): with M = ${s.m2} instead of ${s.m1} the model changes by ${+s.dm.toPrecision(3)} rms (rms residual ${+s.rr.toPrecision(3)} → ${+s.r2.toPrecision(3)} at the same parameter values), and the fitted parameters move by   ${mv}.`)
       + " " + (s.dm > 0.3*s.rr ? T("모형의 변화가 잔차에 견줄 만큼 크다 — 위의 이동은 어림일 뿐이다. 차수 M 을 올려 다시 맞춘다.", "The change of the model is comparable to the residual — the shifts above are rough estimates only. Increase the order M and fit again.") : s.big ? T("표준오차보다 큰 이동이 있다 — 차수 M 을 올려 다시 맞춘다.", "A shift exceeds its standard error — increase the order M and fit again.") : T("모두 표준오차보다 작다.", "All are smaller than the standard errors."))); }
   const o = $b("rcFout"); o.style.display = ""; o.innerHTML = L.map(mlHtml).join("\n"); $b("rcFwrap").style.display = "";
@@ -19108,9 +19131,9 @@ const RC_PRESET = {rcLx:4, rcLy:4, rcWx:1.4, rcWy:3.3, rcH:0.5, rcDs:0.4, rcDu:0
 // 예: Si 선 격자 (v279). Si = 633 nm 근처의 상수 n, k (Aspnes–Studna 표의 620 · 653 nm 사이). 고전 배치, 가시광.
 const RC_PRESET2 = {rcLx:0.7, rcLy:0.7, rcWx:0.32, rcWy:0.7, rcH:0.3, rcSwa:86, rcRt:0, rcRb:0.03, rcNsl:30, rcCdRef:"mid", rcDcap:0, rcDco:0, rcDs:0, rcDu:0, rcMa:"nk", rcNa:3.88, rcKa:0.02, rcMb:"vac", rcMs:"nk", rcNs:3.88, rcKs:0.02,
                     rcB:0, rcTh:65, rcPhi:0, rcNinc:1, rcW0:12500, rcW1:25000, rcN:30, rcMh:15, rcWs:15800};
-function rcPreset(P){ P = P && P.rcLx ? P : RC_PRESET; for(const k in P) if($b(k)) $b(k).value = P[k]; rcSetShape("rcShR"); autoSave(); }
+function rcPreset(P){ P = P && P.rcLx ? P : RC_PRESET; const u = RC_LUCUR; rcLuApply("um", false); for(const k in P) if($b(k)) $b(k).value = P[k]; rcLuApply(u, true); rcSetShape("rcShR"); autoSave(); }      // v289: 예시 값은 μm
 $b("rcPre").onclick = () => rcPreset(RC_PRESET); $b("rcPre2").onclick = () => rcPreset(RC_PRESET2);
-$b("pageR").querySelector("aside").addEventListener("input", e=>{ if(e.target && (e.target.id === "rcAB" || e.target.id === "rcMM")){ if(!RC.busy) rcDraw(); autoSave(); return; } if(e.target && e.target.id === "rcXu"){ autoSave(); return; } rcTouch(); autoSave(); });   // v273: 표시만 바꾸는 선택은 결과를 낡았다고 하지 않는다
+$b("pageR").querySelector("aside").addEventListener("input", e=>{ if(e.target && (e.target.id === "rcAB" || e.target.id === "rcMM")){ if(!RC.busy) rcDraw(); autoSave(); return; } if(e.target && (e.target.id === "rcXu" || e.target.id === "rcLu")){ autoSave(); return; } rcTouch(); autoSave(); });   // v273: 표시만 바꾸는 선택은 결과를 낡았다고 하지 않는다
 window.addEventListener("resize", ()=>{ if($b("pageR").style.display !== "none" && !RC.busy) rcDraw(); });
 // 검산 (Formulas 19절): 무늬가 없는 극한을 Fresnel 식과, 자기광학 텐서 기판을 jonesAt (11절의 정확해)·kerrBulkAt (8절) 과 맞춘다
 function rcVerify(){
@@ -20653,7 +20676,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v288); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v289); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21175,7 +21198,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v288)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v289)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21903,7 +21926,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v288); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v289); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
