@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v302</span>
+  <span class="ver" id="appVer">v303</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -2209,10 +2209,12 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
       <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px;color:var(--dim);margin-bottom:5px">
         <b data-en="3D view">3D 보기</b>
         <span data-en="drag to rotate · Shift + wheel to zoom · double-click to reset">끌어서 돌리기 · Shift + 휠로 확대 · 두 번 눌러 처음으로</span>
-        <label style="display:flex;gap:6px;align-items:center;margin-left:auto;cursor:pointer" title="앞쪽을 잘라 내는 면의 위치 (y). 가운데가 무늬 중심을 지나는 면이다."><span data-en="Cut position">자르는 위치</span><input type="range" id="rcCut3" min="0" max="100" value="50" style="width:140px;accent-color:var(--acc)"></label>
+        <label style="display:flex;gap:6px;align-items:center;margin-left:auto" title="산업 그림: 어두운 배경에 역할별 선명한 색과 광택 (반도체 구조 그림에서 흔한 꼴). 밝은 도면: 위의 조감도 · 단면과 같은 색."><span data-en="Style">꼴</span><select id="rc3dSty" style="font-size:12px;padding:1px 4px"><option value="ind" data-en="industry render">산업 그림</option><option value="app" data-en="light drawing">밝은 도면</option></select></label>
+        <label style="display:flex;gap:6px;align-items:center;cursor:pointer" title="앞쪽을 잘라 내는 면의 위치 (y). 가운데가 무늬 중심을 지나는 면이다."><span data-en="Cut position">자르는 위치</span><input type="range" id="rcCut3" min="0" max="100" value="50" style="width:140px;accent-color:var(--acc)"></label>
       </div>
       <div id="rc3dWrap" style="position:relative">
         <canvas id="rcGl" role="img" aria-label="3D view of the structure" style="width:100%;height:380px;display:block;border:1px solid #d9dee3;border-radius:8px;background:radial-gradient(ellipse at 50% 38%,#ffffff 0%,#f3f5f8 55%,#e3e7ec 100%);touch-action:pan-y;cursor:grab"></canvas>
+        <svg id="rc3dLin" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden" aria-hidden="true"></svg>
         <div id="rc3dLab" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;font-size:12px;color:#444"></div>
       </div>
       <div class="note" id="rc3dNote" style="display:none"></div>
@@ -6348,6 +6350,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v300</td><td>Grating 조감도 — <b>솟은 무늬</b> (무늬 사이가 비어 있는 선 · 직사각 기둥 · 원기둥) 를 입체로: 홈의 바닥, 오른쪽 · 앞쪽 벽, 윗면을 따로 그린다 (기운 벽은 윗면 폭과 바닥 폭을 잇는다). 전에는 빈 곳이 윗면 높이의 흰 면으로 보였다. 구멍 뚫린 무늬 · 마름모 · 덮는 막이 있는 구조는 전과 같다.</td></tr>
 <tr><td>2026-12</td><td>v301</td><td>Grating 「구조」 에 <b>3D 보기</b>: 끌어서 돌리고 (Shift + 휠로 확대, 두 번 눌러 처음으로) 「자르는 위치」 로 앞쪽을 잘라 내는 면을 옮긴다. 계산에 들어가는 층 목록을 그대로 그린다 — 적층 줄무늬, 깊이별 폭, 구멍의 벽과 바닥, 솟은 무늬, 엇갈린 배열, 덮는 막, 기판, 입사 · 0 차 반사 빔. 깊이 방향 배율은 「실제 비율」 선택을 따른다. WebGL 이 없는 브라우저에서는 조감도와 단면만 보인다.</td></tr>
 <tr><td>2026-12</td><td>v302</td><td>Grating 3D 보기의 표현 — 약한 원근, 반구 조명과 반사광, 구멍 · 홈 안쪽이 깊을수록 어두워지는 음영, 무늬 가장자리의 윤곽선, 2 배 초과표본 (매끈한 가장자리), 바닥 그림자, 잘라 낸 부분의 윤곽, 빔의 빛무리와 윗면에 닿는 자리, 좌표축 · 「입사」 · 「0차 반사」 글자. 끌다 놓으면 미끄러지듯 멈춘다. 균일한 방향의 주기 경계에 보이던 옅은 선을 없앰.</td></tr>
+<tr><td>2026-12</td><td>v303</td><td>Grating 3D 보기 — <b>「산업 그림」 꼴</b> (기본): 어두운 배경, 역할별 선명한 색 (적층 1 은 푸른색, 적층 2 는 호박색, 기판은 회청색 …), 광택 (두 광원의 반사광과 가장자리 빛), 빛을 더해 그리는 밝은 빔, 층 이름과 물질을 가리키는 지시선. 「꼴」 에서 「밝은 도면」 (조감도 · 단면과 같은 색) 으로 바꿀 수 있다. 색은 3D 보기에서만 다르다 — 범례와 계산은 그대로.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -8068,6 +8071,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v300</td><td>Grating bird’s-eye view — <b>raised patterns</b> (lines, rectangular pillars and cylinders with empty space between them) are drawn in relief: the trench floor, the right and front walls and the top faces (slanted walls join the top and bottom widths). Before, the empty space appeared as a white face at the top level. Hole patterns, diamonds and coated structures are drawn as before.</td></tr>
 <tr><td>2026-12</td><td>v301</td><td>Grating “Structure”: a <b>3D view</b> — drag to rotate (Shift + wheel to zoom, double-click to reset) and move the cutting plane with “Cut position”. It draws the very layer list used in the calculation: stack stripes, width against depth, hole walls and floors, raised patterns, staggered arrays, covering films, the substrate and the incident and zeroth-order reflected beams. The depth scale follows the “True scale” switch. Browsers without WebGL show the bird’s-eye view and the section only.</td></tr>
 <tr><td>2026-12</td><td>v302</td><td>Grating 3D view, rendering — mild perspective, hemisphere lighting with a specular highlight, holes and trenches darkening with depth, an outline along pattern edges, 2× supersampling (smooth edges), a ground shadow, the outline of the part cut away, a beam glow and footprint on the top surface, axes and “incident” / “0th order” labels. Releasing a drag lets the view coast to a stop. The faint lines at period boundaries along a uniform direction are gone.</td></tr>
+<tr><td>2026-12</td><td>v303</td><td>Grating 3D view — an <b>“industry render” style</b> (default): dark background, vivid colours by role (stack 1 blue, stack 2 amber, substrate slate …), gloss (specular light from two sources and a rim light), a bright additive beam, and leader lines naming each layer and its material. “Style” switches back to the “light drawing” (same colours as the bird’s-eye view and section). Only the 3D view uses these colours — the legend and the calculation are unchanged.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13825,7 +13829,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v302)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v303)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -14126,11 +14130,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v302)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v303)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v302)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v303)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18996,16 +19000,20 @@ function rcGeo3(p){
   const H = Math.round(y0 + (Math.ceil(items.length/nc) - 1)*19 + 16);
   geoPut("geoR2", gsv.open(W, H, pf) + o + gsv.close());
   { const rgb = c_ => [parseInt(c_.slice(1, 3), 16)/255, parseInt(c_.slice(3, 5), 16)/255, parseInt(c_.slice(5, 7), 16)/255], wh = c_ => c_ === "#ffffff" ? 1 : 0; let z = 0;      // v301: 3D 장면
-    const lay = DL.map(l => { const z0 = z; z += l.d; if(l.kind !== "pat") { const cc = col(l.eps); return {z0, z1:z, kind:-1, h1:0, h2:0, h3:0, cin:[0, 0, 0], cout:rgb(cc), cc:[0, 0, 0], vac:[0, wh(cc), 0], stag:0}; }
+    const kx = new Map(); for(const X of ["o","k","w","v","u","s","c","b","a"]) kx.set(key(rcEpsMat(p, X, om, 0)), X); const lt = z_ => kx.get(key(z_)) || "";      // v303: 유전율 → 물질 글자 (역할별 색 · 이름)
+    const lay = DL.map(l => { const z0 = z; z += l.d; if(l.kind !== "pat") { const cc = col(l.eps); return {z0, z1:z, kind:-1, h1:0, h2:0, h3:0, cin:[0, 0, 0], cout:rgb(cc), cc:[0, 0, 0], vac:[0, wh(cc), 0], stag:0, L:["", lt(l.eps), ""]}; }
       const g = l.geo, ci = col(l.ea), co = col(l.eb), ce = l.ec ? col(l.ec) : "#000000";
-      return {z0, z1:z, kind:g.kind === "rect" ? 0 : g.kind === "circ" ? 1 : 2, h1:g.kind === "rect" ? g.wx/2 : g.r, h2:g.kind === "rect" ? g.wy/2 : 0, h3:l.ec && g.w2 > g.wx ? g.w2/2 : 0, cin:rgb(ci), cout:rgb(co), cc:rgb(ce), vac:[wh(ci), wh(co), l.ec ? wh(ce) : 0], stag:g.stag ? 1 : 0}; });
-    rc3dSet({Lx, Ly, D, lay, sub:{col:rgb(colS), vac:wh(colS)}, tru, th:p.th, phi:p.phi}); }
+      return {z0, z1:z, kind:g.kind === "rect" ? 0 : g.kind === "circ" ? 1 : 2, h1:g.kind === "rect" ? g.wx/2 : g.r, h2:g.kind === "rect" ? g.wy/2 : 0, h3:l.ec && g.w2 > g.wx ? g.w2/2 : 0, cin:rgb(ci), cout:rgb(co), cc:rgb(ce), vac:[wh(ci), wh(co), l.ec ? wh(ce) : 0], stag:g.stag ? 1 : 0, L:[lt(l.ea), lt(l.eb), l.ec ? lt(l.ec) : ""]}; });
+    rc3dSet({Lx, Ly, D, lay, sub:{col:rgb(colS), vac:wh(colS), L:lt(c.epsSub) || "s"}, tru, th:p.th, phi:p.phi, names:["a","b","c","k","o","u","v","w","s"].filter(X => has[X]).map(X => [X, `${nm[X]}: ${rcMatName(p, X)}`])}); }
 }
 // ───── v301 · v302: 끌어서 돌리는 3D 보기 ─────
 // 좌표: 세계 (x, y, z[아래로 +]) [μm]; 모형 X = x − cx, Y = y − cy, Z = −(z − cz)·zs (위로 +). 약한 원근, 보는 방향은 yaw (z 축 둘레) · pitch (올려본 각).
 // 층마다 상자 하나를 그리고 조각 셰이더가 그 점이 무늬 안인지 밖인지 (격자 · 엇갈린 배열 포함) 보고 색을 정하거나 빈 곳이면 버린다 → 윗면 · 자른 면 · 구멍 바닥 · 턱이 저절로 나온다.
 // 빈 곳과 물질 사이의 옆벽 (구멍의 벽, 기둥의 벽) 은 따로 관 모양으로 그리고 블록 밖은 버린다.
-const RC3D = {gl:null, ok:null, scene:null, yaw:-0.55, pitch:0.52, zoom:1.05, cut:0.5, mesh:{}, drag:null, vel:0, raf:0};
+const RC3D = {gl:null, ok:null, scene:null, yaw:-0.55, pitch:0.52, zoom:1.05, cut:0.5, mesh:{}, drag:null, vel:0, raf:0, sty:"ind"};
+// v303: 「산업 그림」 의 역할별 색 (선형에 가까운 값이 아니라 화면 색; 셰이더에서 제곱해 쓴다). 같은 유전율이면 같은 글자 → 같은 색
+const RC3D_PAL = {a:[0.66, 0.72, 0.80], b:[0.30, 0.74, 0.98], c:[1.00, 0.70, 0.22], u:[0.62, 0.52, 0.95], v:[0.25, 0.85, 0.66], w:[0.98, 0.50, 0.62], s:[0.50, 0.56, 0.66], k:[0.42, 0.88, 0.48], o:[0.98, 0.42, 0.78]};
+const RC3D_BG = {ind:"radial-gradient(ellipse at 50% 34%,#2c4668 0%,#152338 52%,#070c16 100%)", app:"radial-gradient(ellipse at 50% 38%,#ffffff 0%,#f3f5f8 55%,#e3e7ec 100%)"};
 function rc3dInit(cv){
   if(RC3D.ok !== null) return RC3D.ok;
   let gl = null; try { gl = cv.getContext("webgl", {antialias:true, alpha:true, premultipliedAlpha:false, preserveDrawingBuffer:true}) || cv.getContext("experimental-webgl", {preserveDrawingBuffer:true}); } catch(e){ gl = null; }
@@ -19013,20 +19021,20 @@ function rc3dInit(cv){
   const HPD = "#ifdef GL_FRAGMENT_PRECISION_HIGH\n#define HP highp\n#else\n#define HP mediump\n#endif\n";
   const VS = HPD + `attribute vec3 a_a; attribute vec3 a_b; attribute vec2 a_c;
 uniform mat4 u_m; uniform mediump int u_mode; uniform vec3 u_min; uniform vec3 u_max; uniform vec3 u_cen; uniform float u_zs; uniform HP vec2 u_L; uniform HP vec4 u_sh; uniform vec2 u_sn;
-varying vec3 v_w; varying vec3 v_n; varying float v_d;
+varying vec3 v_w; varying vec3 v_n; varying float v_d; varying vec3 v_p;
 void main(){ vec3 w; vec3 n;
-  if(u_mode >= 2){ v_w = a_a; v_n = a_b; v_d = 0.0; gl_Position = u_m*vec4(a_a, 1.0); return; }
+  if(u_mode >= 2){ v_w = a_a; v_n = a_b; v_d = 0.0; v_p = a_a; gl_Position = u_m*vec4(a_a, 1.0); return; }
   if(u_mode == 0){ w = mix(u_min, u_max, a_a); n = a_b; }
   else { vec2 hh = mix(u_sh.yz, u_sn, a_a.z); vec2 q = (u_sh.x < 0.5) ? a_b.xy*hh : a_b.xy*hh.x; w = vec3(a_a.xy*u_L + q, mix(u_min.z, u_max.z, a_a.z)); n = vec3(a_c, 0.0); }
-  v_w = w; v_n = vec3(n.xy, -n.z); v_d = w.z*u_zs;
-  gl_Position = u_m*vec4(w.x - u_cen.x, w.y - u_cen.y, -(w.z - u_cen.z)*u_zs, 1.0); }`;
+  v_w = w; v_n = vec3(n.xy, -n.z); v_d = w.z*u_zs; v_p = vec3(w.x - u_cen.x, w.y - u_cen.y, -(w.z - u_cen.z)*u_zs);
+  gl_Position = u_m*vec4(v_p, 1.0); }`;
   const FS = HPD + `precision HP float;
-uniform mediump int u_mode; uniform vec3 u_cin; uniform vec3 u_cout; uniform vec3 u_cc; uniform vec3 u_light; uniform vec3 u_view; uniform HP vec4 u_sh; uniform vec4 u_clip; uniform HP vec2 u_L; uniform vec3 u_vac; uniform float u_stag; uniform float u_alpha; uniform vec4 u_fx;
-varying vec3 v_w; varying vec3 v_n; varying float v_d;
+uniform mediump int u_mode; uniform vec3 u_cin; uniform vec3 u_cout; uniform vec3 u_cc; uniform vec3 u_light; uniform vec3 u_view; uniform HP vec4 u_sh; uniform vec4 u_clip; uniform HP vec2 u_L; uniform vec3 u_vac; uniform float u_stag; uniform float u_alpha; uniform vec4 u_fx; uniform vec4 u_g; uniform vec3 u_l2; uniform vec4 u_st;
+varying vec3 v_w; varying vec3 v_n; varying float v_d; varying vec3 v_p;
 float sdf(vec2 f, float hh){ if(u_sh.x < 0.5){ vec2 q = abs(f) - vec2(hh, u_sh.z); return max(q.x, q.y); } if(u_sh.x < 1.5) return length(f) - hh; return (abs(f.x) + abs(f.y) - hh)*0.7071; }
 void main(){
   if(u_mode == 2){ gl_FragColor = vec4(u_cin, u_alpha*v_n.x); return; }
-  if(u_mode == 3){ vec2 q = max(abs(v_w.xy - u_clip.zw) - u_clip.xy, 0.0); float d = length(q)/u_fx.w; gl_FragColor = vec4(0.05, 0.08, 0.12, 0.30*exp(-4.0*d*d)); return; }
+  if(u_mode == 3){ vec2 q = max(abs(v_w.xy - u_clip.zw) - u_clip.xy, 0.0); float d = length(q)/u_fx.w; gl_FragColor = vec4(u_st.rgb, u_st.a*exp(-4.0*d*d)); return; }
   vec3 col; float edge = 1.0;
   if(u_mode == 1){ float e = 1e-4*u_L.x; if(v_w.x < u_clip.x - e || v_w.x > u_clip.y + e || v_w.y < u_clip.z - e || v_w.y > u_clip.w + e) discard; col = u_cin; }
   else { float sa = 1.0; float sb = 1.0;
@@ -19037,14 +19045,16 @@ void main(){
     if(vac > 0.5) discard; }
   vec3 n = normalize(v_n); if(dot(n, u_view) < 0.0) n = -n;
   float dif = max(dot(n, u_light), 0.0); float hemi = 0.5 + 0.5*n.z;
-  float sp = pow(max(dot(n, normalize(u_light + u_view)), 0.0), 40.0)*u_fx.x;
+  float sp = pow(max(dot(n, normalize(u_light + u_view)), 0.0), u_g.y)*u_fx.x + pow(max(dot(n, normalize(u_l2 + u_view)), 0.0), 0.5*u_g.y)*u_fx.x*u_g.x;      // u_g: 둘째 광원의 세기, 광택 지수, 가장자리 빛, 면 위의 밝기 기울기
+  float rim = pow(1.0 - max(dot(n, u_view), 0.0), 2.5)*u_g.z;
   float ao = 1.0; if(u_mode == 1 || abs(n.z) > 0.5) ao = 1.0 - 0.62*(1.0 - exp(-max(v_d, 0.0)/u_fx.y));
-  vec3 c = col*col*(0.20 + 0.30*hemi + 0.66*dif)*ao*edge + vec3(sp)*ao;
+  float grad = 1.0 + u_g.w*dot(v_p, u_light)/u_fx.w;
+  vec3 c = col*col*(0.20 + 0.30*hemi + 0.66*dif + 0.25*max(dot(n, u_l2), 0.0)*u_g.x + rim)*ao*edge*grad + vec3(sp)*ao;
   gl_FragColor = vec4(sqrt(min(c, vec3(1.0))), 1.0); }`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if(!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   try { const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, "a_a"); gl.bindAttribLocation(pr, 1, "a_b"); gl.bindAttribLocation(pr, 2, "a_c"); gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr); RC3D.U = {};
-    for(const n of ["u_m","u_mode","u_min","u_max","u_cen","u_zs","u_L","u_sh","u_cin","u_cout","u_cc","u_light","u_view","u_clip","u_vac","u_stag","u_alpha","u_sn","u_fx"]) RC3D.U[n] = gl.getUniformLocation(pr, n);
+    for(const n of ["u_m","u_mode","u_min","u_max","u_cen","u_zs","u_L","u_sh","u_cin","u_cout","u_cc","u_light","u_view","u_clip","u_vac","u_stag","u_alpha","u_sn","u_fx","u_g","u_l2","u_st"]) RC3D.U[n] = gl.getUniformLocation(pr, n);
   } catch(e){ RC3D.ok = false; RC3D.err = String(e).slice(0, 200); return false; }
   // 상자 (0…1)³: 면마다 법선 (세계 좌표, z 아래로 +)
   const B = [], F = [[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,-1]], [[0,0,1],[1,0,1],[1,1,1],[0,1,1],[0,0,1]], [[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,-1,0]], [[0,1,0],[1,1,0],[1,1,1],[0,1,1],[0,1,0]], [[0,0,0],[0,1,0],[0,1,1],[0,0,1],[-1,0,0]], [[1,0,0],[1,1,0],[1,1,1],[1,0,1],[1,0,0]]];
@@ -19066,7 +19076,7 @@ function rc3dWall(gl, kind, stag, jm){
 }
 function rc3dSet(S){
   const cv = $b("rcGl"), note = $b("rc3dNote"); if(!cv) return;
-  if(!rc3dInit(cv)){ cv.style.display = "none"; if($b("rc3dLab")) $b("rc3dLab").style.display = "none"; if(note){ note.style.display = ""; note.textContent = T("이 브라우저에서는 3D 보기 (WebGL) 를 쓸 수 없다 — 위의 조감도와 단면을 본다.", "The 3D view (WebGL) is not available in this browser — use the bird's-eye view and the section above."); } return; }
+  if(!rc3dInit(cv)){ cv.style.display = "none"; if($b("rc3dLab")) $b("rc3dLab").style.display = "none"; if($b("rc3dLin")) $b("rc3dLin").style.display = "none"; if(note){ note.style.display = ""; note.textContent = T("이 브라우저에서는 3D 보기 (WebGL) 를 쓸 수 없다 — 위의 조감도와 단면을 본다.", "The 3D view (WebGL) is not available in this browser — use the bird's-eye view and the section above."); } return; }
   S.Yh = Math.min(1.5*S.Ly, 1.8*S.Lx); S.ts = 0.14*3*S.Lx;                                                 // y 반폭, 기판을 그리는 두께 (모형 길이)
   const w = 3*S.Lx; S.zs = S.tru ? 1 : S.D > 1.3*w ? 1.3*w/S.D : S.D < 0.25*w ? 0.25*w/S.D : 1;
   const big = 8*Math.max(w, 2*S.Yh); let ap = 0.5*S.Lx;                                                     // v302: 균일한 방향의 반폭은 블록보다 훨씬 크게 (주기 경계에 선이 생기지 않는다); ap = 빈 곳의 폭 (깊이에 따른 어두움의 눈금)
@@ -19083,36 +19093,39 @@ function rc3dDraw(){
   gl.uniformMatrix4fv(U.u_m, false, new Float32Array(M)); RC3D.M = M;
   const lv = [-0.42, 0.50, 0.76], ln = Math.hypot(...lv), R = [c, -s, 0], Up = [s*sp, c*sp, cp], Tw = [-s*cp, -c*cp, sp], L = [0, 1, 2].map(i => (lv[0]*R[i] + lv[1]*Up[i] + lv[2]*Tw[i])/ln);
   gl.uniform3fv(U.u_light, L); gl.uniform3fv(U.u_view, Tw);
+  const ind = RC3D.sty === "ind", l2v = [0.62, 0.18, 0.56], l2n = Math.hypot(...l2v); gl.uniform3fv(U.u_l2, [0, 1, 2].map(i => (l2v[0]*R[i] + l2v[1]*Up[i] + l2v[2]*Tw[i])/l2n)); gl.uniform4f(U.u_g, ind ? 0.7 : 0, ind ? 64 : 40, ind ? 0.16 : 0, ind ? 0.16 : 0);
+  if(cv.dataset.sty !== RC3D.sty){ cv.dataset.sty = RC3D.sty; cv.style.background = RC3D_BG[RC3D.sty]; cv.style.borderColor = ind ? "#0d1626" : "#d9dee3"; }
+  const pc = (l, i) => { const X = l.L[i]; return ind && RC3D_PAL[X] ? RC3D_PAL[X] : i === 0 ? l.cin : i === 1 ? l.cout : l.cc; }, sc = ind && RC3D_PAL[S.sub.L] ? RC3D_PAL[S.sub.L] : S.sub.col;
   const w = 3*S.Lx, ycut = -S.Yh + Math.max(0, Math.min(0.97, RC3D.cut))*2*S.Yh, zt = S.D + S.ts/S.zs, cen = [w/2, 0, zt/2], top = cen[2]*S.zs, bot = -top, yc = 0.5*(ycut + S.Yh);
   gl.uniform3fv(U.u_cen, cen); gl.uniform1f(U.u_zs, S.zs); gl.uniform2f(U.u_L, S.Lx, S.Ly); gl.uniform1f(U.u_alpha, 1);
   const tri = (V, q, al) => { for(const i of [0, 1, 2, 0, 2, 3]) V.push(...q[i], al === undefined ? 1 : al, 0, 0, 0, 0); };
   // 바닥 그림자 (블록 아래의 평면, 블록에서 멀어질수록 옅다)
   { const R0 = 0.55*S.ext, V = [], zb = bot - 0.002*S.ext, x1 = w/2 + 1.6*R0, y0 = ycut - 1.6*R0, y1 = S.Yh + 1.6*R0; tri(V, [[-x1, y0, zb], [x1, y0, zb], [x1, y1, zb], [-x1, y1, zb]]);
-    RC3D.shd = rc3dBuf(gl, V, RC3D.shd); gl.uniform1i(U.u_mode, 3); gl.uniform4f(U.u_clip, w/2, 0.5*(S.Yh - ycut), 0, yc); gl.uniform4f(U.u_fx, 0, 1, 1, R0); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    RC3D.shd = rc3dBuf(gl, V, RC3D.shd); gl.uniform1i(U.u_mode, 3); gl.uniform4f(U.u_clip, w/2, 0.5*(S.Yh - ycut), 0, yc); gl.uniform4f(U.u_fx, 0, 1, 1, R0); if(ind) gl.uniform4f(U.u_st, 0.45, 0.72, 1.0, 0.20); else gl.uniform4f(U.u_st, 0.05, 0.08, 0.12, 0.30);      // 어두운 배경에서는 그림자 대신 옅은 빛 gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     rc3dBind(gl, RC3D.shd); gl.drawArrays(gl.TRIANGLES, 0, RC3D.shd.n); gl.depthMask(true); gl.disable(gl.BLEND); }
   gl.uniform4f(U.u_clip, 0, w, ycut, S.Yh);
   const jm = Math.ceil(S.Yh/S.Ly) + 1, ew = 0.022*Math.min(S.Lx, S.Ly);
   for(let li = 0; li < S.lay.length; li++){ const l = S.lay[li], nx = S.lay[li + 1], sm = nx && nx.kind === l.kind && nx.stag === l.stag && !l.h3 && !nx.h3 && nx.vac[0] === l.vac[0] && nx.vac[1] === l.vac[1];      // 다음 층이 같은 꼴이면 벽을 그 크기까지 잇는다
-    gl.uniform3f(U.u_min, 0, ycut, l.z0); gl.uniform3f(U.u_max, w, S.Yh, l.z1); gl.uniform4f(U.u_sh, l.kind, l.h1, l.h2, l.h3); gl.uniform1f(U.u_stag, l.stag); gl.uniform4f(U.u_fx, 0.22, l.ap, ew, 1);
-    gl.uniform3fv(U.u_cin, l.cin); gl.uniform3fv(U.u_cout, l.cout); gl.uniform3fv(U.u_cc, l.cc); gl.uniform3f(U.u_vac, l.vac[0], l.vac[1], l.vac[2]);
+    gl.uniform3f(U.u_min, 0, ycut, l.z0); gl.uniform3f(U.u_max, w, S.Yh, l.z1); gl.uniform4f(U.u_sh, l.kind, l.h1, l.h2, l.h3); gl.uniform1f(U.u_stag, l.stag); gl.uniform4f(U.u_fx, ind ? 0.5 : 0.22, l.ap, ew, S.ext);
+    const c0 = pc(l, 0), c1 = pc(l, 1), c2 = pc(l, 2); gl.uniform3fv(U.u_cin, c0); gl.uniform3fv(U.u_cout, c1); gl.uniform3fv(U.u_cc, c2); gl.uniform3f(U.u_vac, l.vac[0], l.vac[1], l.vac[2]);
     gl.uniform1i(U.u_mode, 0); rc3dBind(gl, RC3D.box); gl.drawArrays(gl.TRIANGLES, 0, RC3D.box.n);
     if(l.kind < 0) continue;
     const wall = (hh, colr) => { gl.uniform1i(U.u_mode, 1); gl.uniform4f(U.u_sh, l.kind, hh, l.h2, 0); gl.uniform2f(U.u_sn, sm ? nx.h1 : hh, sm ? nx.h2 : l.h2); gl.uniform3fv(U.u_cin, colr); const m = rc3dWall(gl, l.kind, l.stag, jm); rc3dBind(gl, m); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1.5, -6); gl.drawArrays(gl.TRIANGLES, 0, m.n); gl.disable(gl.POLYGON_OFFSET_FILL); };      // 벽을 조금 앞으로: 층 사이의 좁은 턱 (계단) 과 깊이가 겹쳐 얼룩지지 않게
-    if(l.h3 > 0){ if(l.vac[1] && !l.vac[2]) wall(l.h3, l.cc); if(l.vac[0] !== l.vac[2]) wall(l.h1, l.vac[0] ? l.cc : l.cin); }
-    else if(l.vac[0] !== l.vac[1]) wall(l.h1, l.vac[0] ? l.cout : l.cin);
+    if(l.h3 > 0){ if(l.vac[1] && !l.vac[2]) wall(l.h3, c2); if(l.vac[0] !== l.vac[2]) wall(l.h1, l.vac[0] ? c2 : c0); }
+    else if(l.vac[0] !== l.vac[1]) wall(l.h1, l.vac[0] ? c1 : c0);
   }
-  if(!S.sub.vac){ gl.uniform1i(U.u_mode, 0); gl.uniform3f(U.u_min, 0, ycut, S.D); gl.uniform3f(U.u_max, w, S.Yh, zt); gl.uniform4f(U.u_sh, -1, 0, 0, 0); gl.uniform4f(U.u_fx, 0.12, S.ap, ew, 1); gl.uniform3fv(U.u_cout, S.sub.col); gl.uniform3f(U.u_vac, 0, 0, 0); rc3dBind(gl, RC3D.box); gl.drawArrays(gl.TRIANGLES, 0, RC3D.box.n); }
+  if(!S.sub.vac){ gl.uniform1i(U.u_mode, 0); gl.uniform3f(U.u_min, 0, ycut, S.D); gl.uniform3f(U.u_max, w, S.Yh, zt); gl.uniform4f(U.u_sh, -1, 0, 0, 0); gl.uniform4f(U.u_fx, ind ? 0.6 : 0.12, S.ap, ew, S.ext); gl.uniform3fv(U.u_cout, sc); gl.uniform3f(U.u_vac, 0, 0, 0); rc3dBind(gl, RC3D.box); gl.drawArrays(gl.TRIANGLES, 0, RC3D.box.n); }
   // 겹쳐 그리는 것 (모형 좌표): 잘라 낸 부분의 윤곽, 좌표축, 빔과 닿는 자리
   const ad = (a, b, f) => [a[0] + f*b[0], a[1] + f*b[1], a[2] + f*b[2]], cr = (a, b) => [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
   gl.uniform1i(U.u_mode, 2); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   { const V = [], zb2 = top - S.D*S.zs, x0 = -w/2, x1 = w/2, y0 = -S.Yh, y1 = ycut, ln2 = (a, b) => V.push(...a, 1, 0, 0, 0, 0, ...b, 1, 0, 0, 0, 0);                  // 잘라 낸 앞부분의 모서리
     if(y1 - y0 > 1e-6*S.Yh){ for(const z of [top, zb2]){ ln2([x0, y0, z], [x1, y0, z]); ln2([x0, y0, z], [x0, y1, z]); ln2([x1, y0, z], [x1, y1, z]); } ln2([x0, y0, top], [x0, y0, zb2]); ln2([x1, y0, top], [x1, y0, zb2]); }
-    RC3D.gho = rc3dBuf(gl, V, RC3D.gho); gl.uniform3f(U.u_cin, 0.36, 0.42, 0.49); gl.uniform1f(U.u_alpha, 0.5); rc3dBind(gl, RC3D.gho); if(RC3D.gho.n) gl.drawArrays(gl.LINES, 0, RC3D.gho.n); }
+    RC3D.gho = rc3dBuf(gl, V, RC3D.gho); if(ind) gl.uniform3f(U.u_cin, 0.62, 0.78, 0.98); else gl.uniform3f(U.u_cin, 0.36, 0.42, 0.49); gl.uniform1f(U.u_alpha, ind ? 0.42 : 0.5); rc3dBind(gl, RC3D.gho); if(RC3D.gho.n) gl.drawArrays(gl.LINES, 0, RC3D.gho.n); }
   const hw = 0.024*S.ext, AX = 0.2*S.ext, O = [-w/2 - 0.14*S.ext, -S.Yh - 0.04*S.ext, top], lab = [];      // 좌표축: 앞 왼쪽 위 모서리 바깥
   { const V = [], arrow = (A, d, len, wd) => { const w1 = Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [-d[1], d[0], 0], n1 = Math.hypot(...w1), u1 = w1.map(v => v/n1), B2 = ad(A, d, len - 4.5*wd), tip = ad(A, d, len);
       for(const wv of [u1, cr(d, u1)]){ tri(V, [ad(A, wv, wd), ad(B2, wv, wd), ad(B2, wv, -wd), ad(A, wv, -wd)]); for(const q of [tip, ad(B2, wv, 2.4*wd), ad(B2, wv, -2.4*wd)]) V.push(...q, 1, 0, 0, 0, 0); } };
     arrow(O, [1, 0, 0], AX, 0.22*hw); arrow(O, [0, 1, 0], AX, 0.22*hw); arrow(O, [0, 0, -1], AX, 0.22*hw);
-    RC3D.axs = rc3dBuf(gl, V, RC3D.axs); gl.uniform3f(U.u_cin, 0.2, 0.22, 0.25); gl.uniform1f(U.u_alpha, 0.9); rc3dBind(gl, RC3D.axs); gl.drawArrays(gl.TRIANGLES, 0, RC3D.axs.n);
+    RC3D.axs = rc3dBuf(gl, V, RC3D.axs); if(ind) gl.uniform3f(U.u_cin, 0.82, 0.88, 0.96); else gl.uniform3f(U.u_cin, 0.2, 0.22, 0.25); gl.uniform1f(U.u_alpha, 0.9); rc3dBind(gl, RC3D.axs); gl.drawArrays(gl.TRIANGLES, 0, RC3D.axs.n);
     lab.push([ad(O, [1, 0, 0], AX*1.12), "x", 1], [ad(O, [0, 1, 0], AX*1.12), "y", 1], [ad(O, [0, 0, -1], AX*1.12), "z", 1]); }
   { const st = Math.sin(S.th), ct = Math.cos(S.th), cph = Math.cos(S.phi), sph = Math.sin(S.phi), P = [0, yc, top + 0.004*S.ext], Lb = 0.74*S.ext, V = [], G = [];
     const ki = [st*cph, st*sph, -ct], kr = [st*cph, st*sph, ct], w1 = S.th > 1e-6 ? [-sph, cph, 0] : [1, 0, 0];
@@ -19122,13 +19135,27 @@ function rc3dDraw(){
     rib(V, A, ad(Pi, ki, -5*hw), ki, hw); head(Pi, ki); rib(V, Pr, ad(E, kr, -5*hw), kr, hw); head(E, kr); rib(G, A, Pi, ki, 2.6*hw, 0.16); rib(G, Pr, E, kr, 2.6*hw, 0.16);
     { const e1 = [cph, sph, 0], e2 = [-sph, cph, 0], rb = 0.17*Math.min(w, S.Yh - ycut + 0.3*S.Yh), sx = Math.min(1/Math.max(ct, 0.25), 2.6), n = 48;                         // 닿는 자리: 입사면 방향으로 1/cos θ 만큼 긴 타원, 가장자리로 갈수록 옅다
       for(let i=0;i<n;i++){ const a = 2*Math.PI*i/n, b = 2*Math.PI*(i + 1)/n, pa = ad(ad(P, e1, rb*sx*Math.cos(a)), e2, rb*Math.sin(a)), pb = ad(ad(P, e1, rb*sx*Math.cos(b)), e2, rb*Math.sin(b)); G.push(...P, 0.5, 0, 0, 0, 0, ...pa, 0, 0, 0, 0, 0, ...pb, 0, 0, 0, 0, 0); } }
-    gl.uniform3f(U.u_cin, 0.95, 0.60, 0.10); gl.uniform1f(U.u_alpha, 1); gl.depthMask(false); RC3D.glw = rc3dBuf(gl, G, RC3D.glw); rc3dBind(gl, RC3D.glw); gl.drawArrays(gl.TRIANGLES, 0, RC3D.glw.n); gl.depthMask(true);
-    gl.uniform3f(U.u_cin, 0.88, 0.50, 0.04); gl.uniform1f(U.u_alpha, 0.95); RC3D.beam = rc3dBuf(gl, V, RC3D.beam); rc3dBind(gl, RC3D.beam); gl.drawArrays(gl.TRIANGLES, 0, RC3D.beam.n);
+    if(ind){ gl.uniform3f(U.u_cin, 1.0, 0.36, 0.30); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); } else gl.uniform3f(U.u_cin, 0.95, 0.60, 0.10);      // 어두운 배경: 빛을 더하는 섞기 (레이저 꼴)
+    gl.uniform1f(U.u_alpha, ind ? 1.6 : 1); gl.depthMask(false); RC3D.glw = rc3dBuf(gl, G, RC3D.glw); rc3dBind(gl, RC3D.glw); gl.drawArrays(gl.TRIANGLES, 0, RC3D.glw.n); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    if(ind) gl.uniform3f(U.u_cin, 1.0, 0.50, 0.42); else gl.uniform3f(U.u_cin, 0.88, 0.50, 0.04); gl.uniform1f(U.u_alpha, 0.95); RC3D.beam = rc3dBuf(gl, V, RC3D.beam); rc3dBind(gl, RC3D.beam); gl.drawArrays(gl.TRIANGLES, 0, RC3D.beam.n);
     lab.push([ad(A, ki, -0.06*S.ext), T("입사", "incident"), 0], [ad(E, kr, 0.06*S.ext), T("0차 반사", "0th order"), 0]); }
   gl.disable(gl.BLEND);
   // 글자 (HTML): 모형 점을 화면으로
-  const lb = $b("rc3dLab"); if(lb){ lb.innerHTML = lab.map(q => { const X = q[0][0], Y = q[0][1], Z = q[0][2], wv = M[3]*X + M[7]*Y + M[11]*Z + 1, px = (0.5 + 0.5*(M[0]*X + M[4]*Y + M[8]*Z + M[12])/wv)*cw, py = (0.5 - 0.5*(M[1]*X + M[5]*Y + M[9]*Z + M[13])/wv)*chh;
-    return `<span style="position:absolute;left:${px.toFixed(1)}px;top:${py.toFixed(1)}px;transform:translate(-50%,-50%);white-space:nowrap;${q[2] ? "font-style:italic;color:#333" : "font-weight:600;color:#c77a06;text-shadow:0 0 3px #fff,0 0 3px #fff"}">${q[1]}</span>`; }).join(""); }
+  const prj = q => { const X = q[0], Y = q[1], Z = q[2], wv = M[3]*X + M[7]*Y + M[11]*Z + 1; return [(0.5 + 0.5*(M[0]*X + M[4]*Y + M[8]*Z + M[12])/wv)*cw, (0.5 - 0.5*(M[1]*X + M[5]*Y + M[9]*Z + M[13])/wv)*chh]; };
+  const lb = $b("rc3dLab"), sv = $b("rc3dLin"), ink = ind ? "#e8eef7" : "#333", acc = ind ? "#ff9d8f" : "#c77a06", halo = ind ? "0 0 4px #0b1320,0 0 4px #0b1320" : "0 0 3px #fff,0 0 3px #fff";
+  let html = lab.map(q => { const s2 = prj(q[0]); return `<span style="position:absolute;left:${s2[0].toFixed(1)}px;top:${s2[1].toFixed(1)}px;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:${halo};${q[2] ? "font-style:italic;color:" + ink : "font-weight:600;color:" + acc}">${q[1]}</span>`; }).join(""), lines = "";
+  // v303: 층 이름의 지시선 — 자른 면의 (화면에서) 오른쪽 가장자리에서 오른쪽 글자 줄로
+  { const mdl = (x, y, z) => [x - cen[0], y - cen[1], -(z - cen[2])*S.zs], rgt = prj(mdl(w, ycut, 0))[0] >= prj(mdl(0, ycut, 0))[0], xe = rgt ? w : 0, xs = rgt ? 2.5*S.Lx : 0.5*S.Lx, ys = Math.ceil(ycut/S.Ly - 1e-9)*S.Ly, items = [], seen = {};
+    const put = (X, pt) => { if(X && !seen[X]){ seen[X] = 1; const nmv = (S.names.find(q => q[0] === X) || [])[1]; if(nmv) items.push({t:nmv, a:prj(mdl(...pt)), c:ind && RC3D_PAL[X] ? RC3D_PAL[X] : null}); } };
+    for(const l of S.lay){ const zm = 0.5*(l.z0 + l.z1); if(l.kind >= 0){ if(l.vac[0]) put(l.L[0], [xs, Math.min(ys, S.Yh), l.z0]); else put(l.L[0], [l.h1 < 0.5*S.Lx ? xs : xe, ycut, zm]); if(l.h3 > 0 && !l.vac[2]) put(l.L[2], [xs + (rgt ? 1 : -1)*0.5*(l.h1 + l.h3), ycut, zm]); }
+      if(!l.vac[1]) put(l.L[1], [xe, ycut, zm]); }
+    if(!S.sub.vac) put(S.sub.L, [xe, ycut, S.D + 0.5*S.ts/S.zs]);
+    let xr = 0; for(const cx of [0, w]) for(const cy2 of [ycut, S.Yh]) for(const cz of [0, zt]) xr = Math.max(xr, prj(mdl(cx, cy2, cz))[0]);
+    const tw = Math.max(...items.map(q => q.t.length), 4)*6.6 + 14, lx = Math.min(xr + 44, cw - tw); items.sort((p1, p2) => p1.a[1] - p2.a[1]);
+    let yprev = -1e9; for(const it of items){ const ly = Math.max(it.a[1], yprev + 18, 14); yprev = ly; if(ly > chh - 8 || lx < it.a[0] + 12) continue; const dot = it.c ? `rgb(${it.c.map(v => Math.round(255*v)).join(",")})` : ink;
+      lines += `<polyline points="${it.a[0].toFixed(1)},${it.a[1].toFixed(1)} ${(lx - 22).toFixed(1)},${ly.toFixed(1)} ${(lx - 5).toFixed(1)},${ly.toFixed(1)}" fill="none" stroke="${ind ? "#b9c9de" : "#667382"}" stroke-width="1" opacity="0.85"/><circle cx="${it.a[0].toFixed(1)}" cy="${it.a[1].toFixed(1)}" r="2.6" fill="${dot}" stroke="${ind ? "#0b1320" : "#fff"}" stroke-width="1"/>`;
+      html += `<span class="rc3c" style="position:absolute;left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px;transform:translate(0,-50%);white-space:nowrap;color:${ink};text-shadow:${halo}">${it.t}</span>`; } }
+  if(lb) lb.innerHTML = html; if(sv) sv.innerHTML = lines;
 }
 (function(){ const cv = document.getElementById("rcGl"); if(!cv) return;
   const coast = now => { RC3D.raf = 0; if(RC3D.drag || Math.abs(RC3D.vel) < 4e-4){ RC3D.vel = 0; return; } const dt = Math.min(100, Math.max(1, now - (RC3D.ct || now - 16)))/16; RC3D.ct = now;      // 놓은 뒤 미끄러지듯 멈춘다 (시간 기준: 약 0.6 초, 느린 기기에서도 같은 각도)
@@ -19141,6 +19168,7 @@ function rc3dDraw(){
   cv.addEventListener("wheel", e => { if(!e.shiftKey) return; e.preventDefault(); RC3D.zoom = Math.max(0.4, Math.min(6, RC3D.zoom*Math.exp(-(e.deltaY || e.deltaX)*0.0015))); rc3dDraw(); }, {passive:false});
   cv.addEventListener("dblclick", () => { RC3D.vel = 0; RC3D.yaw = -0.55; RC3D.pitch = 0.52; RC3D.zoom = 1.05; rc3dDraw(); });
   const sl = document.getElementById("rcCut3"); if(sl) sl.addEventListener("input", () => { RC3D.cut = sl.value/100; rc3dDraw(); });
+  const sy = document.getElementById("rc3dSty"); if(sy) sy.addEventListener("change", () => { RC3D.sty = sy.value; rc3dDraw(); });
   window.addEventListener("resize", () => { if(RC3D.scene) rc3dDraw(); });
 })();
 function rcInfo(){
@@ -21155,7 +21183,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v302); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v303); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21677,7 +21705,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v302)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v303)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -22405,7 +22433,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v302); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v303); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
