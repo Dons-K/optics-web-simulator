@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v291</span>
+  <span class="ver" id="appVer">v292</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -2161,7 +2161,10 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
       <select id="rcFm" style="flex:1 1 0;min-width:0"><option value="lib" data-en="Library → LM">라이브러리 → LM</option><option value="sur" data-en="Surrogate (neural network) → LM">대리 모형 (신경망) → LM</option><option value="surf" data-en="Surrogate, fine (larger network; minutes) → LM">대리 모형, 정밀 (큰 신경망; 분 단위) → LM</option></select></div>
     <div class="row" id="rcFsRow" style="display:none"><label data-en="Surrogate: training spectra (blank: 500)">대리 모형: 학습 스펙트럼 수 (빈칸: 500)</label><input type="text" id="rcFs" value="" style="flex:0 0 70px">
       <label style="flex:0 0 auto;font-size:12px"><input type="checkbox" id="rcFsk" style="accent-color:var(--acc)"> <span data-en="no RCWA refinement">RCWA 마무리 생략</span></label></div>
-    <div class="row"><button id="rcFsim" class="btn" data-en="Simulated data">모의 데이터</button><button id="rcFit" class="btn" data-en="Fit">맞춤</button></div>
+    <div class="row"><label for="rcFsn" data-en="Noise σ (simulated data, sensitivity)" title="「모의 데이터」 가 Mueller 요소 (m11 로 나눈 값) 마다 더하는 정규 잡음의 표준편차. Ψ, Δ 는 잡음이 든 N = −m12, C = m33, S = m34 에서 만든다. 「민감도」 의 예상 표준오차에도 쓴다 (0 이면 0.001).">잡음 σ (모의 데이터 · 민감도)</label>
+      <input type="number" id="rcFsn" value="0" step="0.001" min="0">
+      <span style="font-size:11px;color:var(--dim)" data-en="per Mueller element">Mueller 요소마다</span></div>
+    <div class="row"><button id="rcFsim" class="btn" data-en="Simulated data">모의 데이터</button><button id="rcSens" class="btn" data-en="Sensitivity" title="「맞출 변수와 한계」 에 적은 변수마다, 지금 값에서 조금 바꿀 때 Ψ, Δ, Mueller 요소가 얼마나 바뀌는지 그린다. 데이터가 없어도 된다.">민감도</button><button id="rcFit" class="btn" data-en="Fit">맞춤</button></div>
     <div class="note" data-en="Fits the structure of this tab to measured <span class=&quot;tx&quot;>\Psi</span>, <span class=&quot;tx&quot;>\Delta</span> and/or normalised Mueller elements (columns Psi, Delta, m12 … m44; one angle of incidence — the <span class=&quot;tx&quot;>\theta</span>, <span class=&quot;tx&quot;>\varphi</span> entered above). Parameters: wx, wy, w (both widths tied: wx = wy), <span class=&quot;tx&quot;>r</span>, <span class=&quot;tx&quot;>h</span>, ds, du, dcap, dco (thicknesses, μm; dco = covering film), swa (sidewall angle, °), rt, rb (top and bottom corner radii, μm), lx, ly (periods), na ka nb kb nc kc nu ku ns ks (constant <span class=&quot;tx&quot;>n</span>, <span class=&quot;tx&quot;>k</span> of pattern, between, spacer, uniform layer, substrate), each with limits <span class=&quot;tx&quot;>lo:hi</span>. A library of spectra is calculated on a grid over the limits (reused while nothing else changes), then Levenberg–Marquardt starts from the 3 nearest. “Surrogate” trains a neural network (parameters → spectrum) on random spectra within the limits, fits on it and refines with the true RCWA — meant for many data sets of one structure within narrow limits. “Stop” interrupts. The profile is a symmetric trapezoid (sidewall angle) with rounded corners and a cap on the pattern; an order check (and, with slices, a slice check) is appended to the result — if it reports a shift larger than the standard error, raise that setting and fit again. <a class=&quot;fxl&quot; data-fx=&quot;fx-s19i&quot;>Details</a>">이 탭의 구조를 측정한 <span class="tx">\Psi</span>, <span class="tx">\Delta</span> 나 정규화한 Mueller 요소에 맞춘다 (열 Psi, Delta, m12 … m44; 입사각 하나 — 위에 적은 <span class="tx">\theta</span>, <span class="tx">\varphi</span>). 변수: wx, wy, w (두 폭을 같게 묶음: wx = wy), <span class="tx">r</span>, <span class="tx">h</span>, ds, du, dcap, dco (두께, μm; dco = 덮는 막), swa (측벽 각도, °), rt, rb (윗 · 바닥 모서리 반지름, μm), lx, ly (주기), na ka nb kb nc kc nu ku ns ks no ko (무늬 · 무늬 사이 · 사이층 · 균일 층 · 기판의 상수 <span class="tx">n</span>, <span class="tx">k</span>), 각각 한계 <span class="tx">lo:hi</span> 와 함께. 한계 위의 격자에서 스펙트럼 라이브러리를 계산해 두고 (다른 것이 그대로면 다시 쓴다), 가장 가까운 3 점에서 Levenberg–Marquardt 를 한다. 「대리 모형」 은 한계 안의 무작위 스펙트럼으로 신경망 (변수 → 스펙트럼) 을 학습해 그 위에서 맞추고 참 RCWA 로 마무리한다 — 같은 구조 · 좁은 한계의 데이터를 여러 개 맞출 때 쓴다. 「중지」 로 멈춘다. 단면은 대칭 사다리꼴 (측벽 각도) 에 모서리 둥글림과 무늬 위 덮개 층까지다; 결과 끝에 차수 점검 (슬라이스가 있으면 슬라이스 수 점검도) 이 붙는다 — 표준오차보다 큰 이동이 있다고 나오면 그 값을 올려 다시 맞춘다. <a class="fxl" data-fx="fx-s19i">자세히</a></div>
   </div>
 </aside>
@@ -2169,6 +2172,13 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
 <main>
   <details class="geo" open><summary data-en="Structure (current settings)">구조 (현재 설정)</summary><div class="geobox" id="geoR"></div></details>
   <style>#rcFwrap{display:grid; grid-template-columns:repeat(var(--cols,2),1fr); gap:12px} @media (max-width:900px){ #rcFwrap{grid-template-columns:1fr} }</style>
+  <style>@media (max-width:900px){ #rcSwrap{grid-template-columns:1fr !important} }</style>
+  <div class="readout" id="rcSout" style="display:none"></div>
+  <div id="rcSwrap" style="display:none;grid-template-columns:repeat(var(--cols,2),1fr);gap:12px">
+    <div class="r0panel" id="rcPs1"><canvas id="cvRCs1"></canvas></div>
+    <div class="r0panel" id="rcPs2"><canvas id="cvRCs2"></canvas></div>
+    <div class="r0panel" id="rcPs3"><canvas id="cvRCs3"></canvas></div>
+  </div>
   <div class="readout" id="rcFout" style="display:none;white-space:pre-wrap"></div>
   <div id="rcFwrap" style="display:none">
     <div class="r0panel" id="rcP12"><canvas id="cvRC12"></canvas></div>
@@ -6279,6 +6289,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v289</td><td>Grating — 「구조」 칸 맨 위의 <b>길이 단위</b> 에서 μm · nm 를 고른다. 주기 · 폭 · 반지름 · 두께 · 모서리 반지름의 입력과 슬라이더, 구조 그림과 결과 줄, 맞춤 변수의 한계 (예: wx 280:360) 와 맞춘 값 · 불확도가 그 단위로 바뀐다. 표시만 바꾸는 것이라 계산과 CSV 는 μm 그대로이고, 단위를 바꿔도 결과는 다시 계산할 필요가 없다.</td></tr>
 <tr><td>2026-12</td><td>v290</td><td>Grating — 맞춤 그림이 순방향 그림과 같은 약속을 따른다: 「그래프 가로축」 의 단위 (자료의 단위가 달라도 바꿔 그린다), 화면 언어의 축 제목. <b>Δ</b> 는 뛰는 곳이 가장 적은 360° 구간에 그리고 (−180° … 180° 가 아니면 제목에 구간을 적는다), 맞춤의 Mueller 요소는 <b>4 × 4 작은 그림</b> 으로 (점 = 자료에 있는 요소, 선 = 모형의 15 요소).</td></tr>
 <tr><td>2026-12</td><td>v291</td><td>Grating 맞춤 — 맞춘 변수를 <b>표</b> 로 보인다: 값 ± 표준오차, 한계, 그리고 있으면 합성 불확도와 슬라이스 · 차수 점검에서의 이동이 한 줄에 놓인다. 데이터를 붙여 넣는 상자를 두 배 높이로 키웠다 (아래 모서리를 끌어 더 키울 수 있다).</td></tr>
+<tr><td>2026-12</td><td>v292</td><td>Grating 맞춤 — <b>민감도</b> 버튼: 「맞출 변수와 한계」 에 적은 변수마다 지금 값에서 δ (길이 1 nm, 측벽 각 1°, n · k 0.01) 만큼 키울 때 Ψ, Δ, Mueller 15 요소가 얼마나 바뀌는지 그리고, 변수 사이의 닮음 (코사인) 과 잡음 σ 에서 예상되는 표준오차를 표로 보인다 (데이터가 없어도 된다). <b>잡음 σ</b> 칸: 「모의 데이터」 가 Mueller 요소마다 그 크기의 정규 잡음을 더한다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7988,6 +7999,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v289</td><td>Grating — <b>Length unit</b> at the top of the “Structure” section selects μm or nm. Inputs and sliders for periods, widths, radius, thicknesses and corner radii, the structure drawing and read-out, and the fit limits (e.g. wx 280:360), fitted values and uncertainties follow it. It only changes the display: calculation and CSV stay in μm, and switching the unit does not require a new calculation.</td></tr>
 <tr><td>2026-12</td><td>v290</td><td>Grating — the fit plots follow the same conventions as the forward plots: the unit chosen in “Plot x-axis” (data in another unit are converted) and axis titles in the screen language. <b>Δ</b> is drawn in the 360° interval with the fewest jumps (the interval is given in the title unless it is −180° … 180°), and the Mueller elements of a fit appear as a <b>4 × 4 grid</b> (points = elements present in the data, line = all 15 model elements).</td></tr>
 <tr><td>2026-12</td><td>v291</td><td>Grating fit — the fitted parameters are shown as a <b>table</b>: value ± standard error, limits and, when available, the combined uncertainty and the shifts from the slice and order checks in one row. The box for pasting data is twice as tall (drag its lower corner to enlarge it further).</td></tr>
+<tr><td>2026-12</td><td>v292</td><td>Grating fit — <b>Sensitivity</b> button: for each parameter listed in “Fit parameters and limits”, plots how Ψ, Δ and the 15 Mueller elements change when it grows by δ (1 nm for lengths, 1° for the sidewall angle, 0.01 for n and k) at the current values, with a table of the similarity between parameters (cosine) and the standard errors expected for noise σ (no data needed). <b>Noise σ</b>: “Simulated data” adds Gaussian noise of that size to each Mueller element.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13745,7 +13757,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v291)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v292)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -14046,11 +14058,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v291)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v292)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v291)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v292)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18810,8 +18822,8 @@ function updateR(){ rcInfo(); rcGeo(); rcDraw(); }
 $b("rcShR").onclick = ()=>rcSetShape("rcShR"); $b("rcShC").onclick = ()=>rcSetShape("rcShC"); $b("rcShD").onclick = ()=>rcSetShape("rcShD");
 $b("rcFli").onclick = ()=>rcSetFact("rcFli");  $b("rcFla").onclick = ()=>rcSetFact("rcFla");
 $b("rcLiOrd").onchange = ()=>rcTouch();
-$b("rcLu").onchange = ()=>{ rcLuApply($b("rcLu").value, true); rcInfo(); rcGeo(); if(!RC.busy) rcDraw(); if(RC_FIT.res) rcFitDraw(); autoSave(); };
-$b("rcXu").onchange = ()=>{ for(const k of [1,2,3,4,5,7,8,9,10,11,"m0","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","m14","m15",12,13,15,"f1","f2","f3","f4","f5","f6","f7","f8","f9","f10","f11","f12","f13","f14","f15"]){ const s = PLT["cvRC"+k]; if(s){ delete s.x; delete s.fit; } } rcDraw(); if(RC_FIT.res) rcFitDraw(); };
+$b("rcLu").onchange = ()=>{ rcLuApply($b("rcLu").value, true); rcInfo(); rcGeo(); if(!RC.busy) rcDraw(); if(RC_FIT.res) rcFitDraw(); if(RC_SENS.res) rcSensDraw(); autoSave(); };
+$b("rcXu").onchange = ()=>{ for(const k of [1,2,3,4,5,7,8,9,10,11,"m0","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","m14","m15",12,13,15,"f1","f2","f3","f4","f5","f6","f7","f8","f9","f10","f11","f12","f13","f14","f15"]){ const s = PLT["cvRC"+k]; if(s){ delete s.x; delete s.fit; } } rcDraw(); if(RC_FIT.res) rcFitDraw(); if(RC_SENS.res) rcSensDraw(); };
 $b("rcFc").addEventListener("change", ()=>{ if(!RC.busy && $b("rcMM").checked) rcDrawMuel(); });      // 단위가 바뀌면 사용자가 정한 가로 범위는 지운다
 // ───── v156: Ψ·Δ · Mueller 의 맞춤 (라이브러리 → LM).  Formulas 19i
 const RC_FIT = {lib:null, res:null, sur:null};
@@ -19048,6 +19060,54 @@ function rcFitDraw(){
   const rsd = D.labs.map((l, k) => { const ii = D.pts.map((p, i) => i).filter(i => D.pts[i].lab === l).sort((a, b) => cx(D.pts[a].x) - cx(D.pts[b].x)); return {x:Float64Array.from(ii, i => cx(D.pts[i].x)), y:Float64Array.from(ii, i => R.r[i]), color:col[k % col.length], mark:true, lw:0.01, label:l}; });
   mlPlot($b("cvRC15"), rsd, {...oo, title:T("잔차: (데이터 − 모형) × 1000", "Residuals: (data − model) × 1000"), ylab:"× 10^{−3}", hl:[0]});
 }
+// v292: 민감도.  변수마다 지금 값 ± δ/2 에서 Mueller 를 계산한다 (가운데 차분).  δ: 길이 1 nm, 각도 1°, 그 밖 (n, k) 0.01
+const RC_SENS = {res:null};
+function rcSensStep(name){ return RC_LNAME.has(name) ? [0.001, "1 nm"] : name === "swa" ? [1, "1°"] : [0.01, "0.01"]; }
+function rcSensSay(s){ const o = $b("rcSout"); o.style.display = ""; o.innerHTML = `<span class="warn">${mlHtml(s)}</span>`; $b("rcSwrap").style.display = "none"; RC_SENS.res = null; }
+async function rcSensRun(){
+  if(RC.busy) return; const P = rcFitParams($b("rcFp").value || ""); if(typeof P === "string") return rcSensSay(P);
+  if(!P.length) return rcSensSay(T("「맞출 변수와 한계」 에 변수를 적는다 (예: wx 0.28:0.36, h 0.26:0.34) — 그 변수들의 민감도를 계산한다. 값은 입력 칸의 지금 값을 쓴다.", "Write the parameters in “Fit parameters and limits” (e.g. wx 0.28:0.36, h 0.26:0.34) — the sensitivity is calculated for those, at the current values of the inputs."));
+  const p0 = rcParams(), conv = $b("rcFc").value === "p" ? -1 : +1, N = Math.min(p0.N, 200), W = Array.from({length:N}, (x, i) => p0.w0 + (p0.w1 - p0.w0)*i/(N - 1)), base = P.map(q => q.val), vs = [];
+  P.forEach((q, a) => { const d = rcSensStep(q.name)[0]; for(const s of [0.5, -0.5]){ const v = base.slice(); v[a] += s*d; vs.push(v); } });
+  RC.busy = true; RC.stop = false; rcButtons(); let out = null, err = ""; const t0 = performance.now();
+  $b("rcProg").textContent = T(`민감도: 스펙트럼 ${vs.length} 개 계산 중 …`, `Sensitivity: calculating ${vs.length} spectra …`);
+  try { out = await rcFitEval(p0, P, vs, W, conv, null); } catch(e){ err = String(e && e.message || e); }
+  RC.busy = false; rcButtons(); $b("rcProg").textContent = T(`민감도 ${((performance.now() - t0)/1000).toFixed(1)} s`, `Sensitivity ${((performance.now() - t0)/1000).toFixed(1)} s`);
+  if(!out || out.some(a => !a)) return rcSensSay(T("민감도를 계산하지 못했다", "The sensitivity could not be calculated") + (err ? ": " + err : RC.stop ? T(" (중지)", " (stopped)") : ""));
+  RC_SENS.res = {P, W, out, conv, th:p0.thDeg, phi:p0.phiDeg, M:p0.M, base, sig:Math.max(0, +$b("rcFsn").value || 0) || 0.001}; rcSensDraw();
+}
+function rcSensDraw(){
+  const S = RC_SENS.res; if(!S) return; const {P, W, out} = S, n = W.length, m = P.length, col = ["#111111", "#1f4fd8", "#d92b2b", "#12a150", "#b26a00", "#7a3fc4", "#0b7285", "#c2255c"], x = Float64Array.from(W);
+  const psi = (a, i) => efPsiDir(-a[16*i + 1], a[16*i + 10], a[16*i + 11]), del = (a, i) => efDel(a[16*i + 11], a[16*i + 10]), rms = a => { let s = 0, k = 0; for(const v of a) if(isFinite(v)){ s += v*v; k++; } return k ? Math.sqrt(s/k) : NaN; };
+  const dP = [], dD = [], dM = [], vec = [];
+  P.forEach((q, a) => { const A = out[2*a], B = out[2*a + 1], p = new Float64Array(n), d = new Float64Array(n), mm = new Float64Array(n), v = new Float64Array(15*n);
+    for(let i = 0; i < n; i++){ p[i] = psi(A, i) - psi(B, i); let t = del(A, i) - del(B, i); t = ((t + 180) % 360 + 360) % 360 - 180; d[i] = t; let s = 0; for(let k = 1; k < 16; k++){ const e = A[16*i + k] - B[16*i + k]; v[15*i + k - 1] = e; s += e*e; } mm[i] = Math.sqrt(s/15); }
+    dP.push(p); dD.push(d); dM.push(mm); vec.push(v); });
+  const lab = (q) => `${q.name} +${rcSensStep(q.name)[1]}`, cv = arr => P.map((q, a) => ({x, y:arr[a], color:col[a % col.length], label:lab(q)})), o0 = {x0:W[0], x1:W[n - 1], xlab:WNX, hl:[0]};
+  $b("rcSwrap").style.display = "grid";
+  rcPlot($b("cvRCs1"), cv(dP), {...o0, title:T("민감도: 변수를 δ 만큼 키울 때 Ψ 의 변화 (°)", "Sensitivity: change of Ψ (°) when a parameter grows by δ"), ylab:"δΨ (°)"});
+  rcPlot($b("cvRCs2"), cv(dD), {...o0, title:T("민감도: Δ 의 변화 (°)", "Sensitivity: change of Δ (°)"), ylab:"δΔ (°)"});
+  rcPlot($b("cvRCs3"), cv(dM), {...o0, title:T("민감도: Mueller 15 요소의 변화 (rms)", "Sensitivity: change of the 15 Mueller elements (rms)"), ylab:"rms δm", hl:[]});
+  // 닮음 (코사인) 과 잡음 σ 에서의 예상 표준오차: cov = σ² (JᵀJ)⁻¹,  J 의 열 = (15 요소 × 점) 의 변화 / δ
+  const dot = (u, v) => { let s = 0; for(let i = 0; i < u.length; i++) s += u[i]*v[i]; return s; }, G = P.map((q, a) => P.map((r, b) => dot(vec[a], vec[b])));
+  const A = G.map((r, a) => r.map((v, b) => v/(rcSensStep(P[a].name)[0]*rcSensStep(P[b].name)[0]))), I = A.map((r, a) => r.map((v, b) => a === b ? 1 : 0)); let sing = false;
+  for(let c = 0; c < m && !sing; c++){ let pv = c; for(let r = c + 1; r < m; r++) if(Math.abs(A[r][c]) > Math.abs(A[pv][c])) pv = r; if(!(Math.abs(A[pv][c]) > 1e-300)){ sing = true; break; }
+    [A[c], A[pv]] = [A[pv], A[c]]; [I[c], I[pv]] = [I[pv], I[c]]; const d = A[c][c]; for(let k = 0; k < m; k++){ A[c][k] /= d; I[c][k] /= d; }
+    for(let r = 0; r < m; r++) if(r !== c){ const f = A[r][c]; if(f) for(let k = 0; k < m; k++){ A[r][k] -= f*A[c][k]; I[r][k] -= f*I[c][k]; } } }
+  const se = P.map((q, a) => sing ? NaN : S.sig*Math.sqrt(Math.max(I[a][a], 0))), se1 = P.map((q, a) => S.sig*rcSensStep(q.name)[0]/Math.sqrt(G[a][a]));
+  S.se = se; S.se1 = se1; S.cos = G.map((r, a) => r.map((v, b) => v/Math.sqrt(G[a][a]*G[b][b])));
+  const xu = $b("rcXu") ? $b("rcXu").value : "cm", xf = w => xu === "nm" ? `${+(1e7/w).toPrecision(4)} nm` : xu === "ev" ? `${+(w/8065.544).toPrecision(4)} eV` : `${+w.toPrecision(5)} cm⁻¹`;
+  const lf = q => RC_LNAME.has(q.name) ? rcLU() : 1, un = q => RC_LNAME.has(q.name) ? " " + rcLn() : q.name === "swa" ? "°" : "", f3 = v => isFinite(v) ? String(+v.toPrecision(3)) : "—", th = (t, l) => `<th style="text-align:${l ? "left" : "right"}">${t}</th>`, td = (t, l) => `<td style="text-align:${l ? "left" : "right"}">${t}</td>`;
+  let html = `<b>${T("민감도", "Sensitivity")}</b> <span class="g">— ${T(`입사각 ${S.th}°, 방위각 ${S.phi}°, 차수 M = ${S.M}, ${n} 점; 지금 값에서 가운데 차분 (± δ/2). 규약 e`, `angle of incidence ${S.th}°, azimuth ${S.phi}°, order M = ${S.M}, ${n} points; central difference (± δ/2) at the current values. Convention e`)}<sup>${S.conv < 0 ? "+" : "−"}iωt</sup></span>`
+    + `<table id="rcStab" style="width:auto;margin:4px 0 6px"><tr>` + th(T("변수 (지금 값)", "parameter (current value)"), 1) + th("δ") + th("rms δΨ (°)") + th("rms δΔ (°)") + th("rms δm") + th(T("δm 이 가장 큰 곳", "largest δm at")) + th(T(`예상 표준오차 (σ = ${S.sig}): 이 변수만`, `expected standard error (σ = ${S.sig}): this parameter alone`)) + th(T("모두 함께 맞출 때", "all fitted together")) + `</tr>`;
+  P.forEach((q, a) => { let im = 0; for(let i = 1; i < n; i++) if(dM[a][i] > dM[a][im]) im = i;
+    html += `<tr>` + td(`${mlHtml(q.name)} = ${+(S.base[a]*lf(q)).toPrecision(6)}${un(q)}`, 1) + td(rcSensStep(q.name)[1]) + td(f3(rms(dP[a]))) + td(f3(rms(dD[a]))) + td(f3(rms(dM[a]))) + td(xf(W[im])) + td("± " + f3(se1[a]*lf(q)) + un(q)) + td(sing ? "—" : "± " + f3(se[a]*lf(q)) + un(q)) + `</tr>`; });
+  html += `</table>`;
+  if(m > 1){ html += `<span class="g">${T("변수 사이의 닮음 (Mueller 변화의 코사인; ±1 에 가까우면 두 변수를 가르기 어렵다):", "Similarity between parameters (cosine of the Mueller changes; close to ±1 means the two are hard to separate):")}</span><table id="rcScos" style="width:auto;margin:2px 0 4px"><tr>` + th("", 1) + P.map(q => th(mlHtml(q.name))).join("") + `</tr>`;
+    P.forEach((q, a) => { html += `<tr>` + td(mlHtml(q.name), 1) + P.map((r, b) => td(S.cos[a][b].toFixed(3))).join("") + `</tr>`; }); html += `</table>`; }
+  html += `<span class="g">${T("예상 표준오차는 15 요소를 모두 잡음 σ 로 잰다고 볼 때의 선형 어림이다 (모형 오차 · 계통 오차는 들어 있지 않다).", "The expected standard errors are linear estimates for all 15 elements measured with noise σ (no model or systematic errors).")}</span>`;
+  const o = $b("rcSout"); o.style.display = ""; o.innerHTML = html;
+}
 // 모의 데이터: 지금의 구조에서 Ψ, Δ 와 Mueller 의 15 요소 (ω 범위와 점 수는 「계산」 칸의 것, 200 점까지)
 async function rcFitSim(){
   if(RC.busy) return; const p0 = rcParams(), conv = $b("rcFc").value === "p" ? -1 : +1, N = Math.min(p0.N, 200), W = Array.from({length:N}, (x, i) => p0.w0 + (p0.w1 - p0.w0)*i/(N - 1));
@@ -19056,7 +19116,8 @@ async function rcFitSim(){
   RC.busy = false; rcButtons(); if(!a) return rcFitSay(T("모의 데이터를 계산하지 못했다.", "The simulated data could not be calculated."));
   const nm = []; for(let r = 1; r <= 4; r++) for(let c = 1; c <= 4; c++) if(r + c > 2) nm.push("m" + r + c);
   const L = ["Wavenumber (cm-1)\tPsi\tDelta\t" + nm.join("\t")];
-  W.forEach((w, i) => { const M = a.subarray(16*i, 16*i + 16), Nn = -M[1], C = M[10], S = M[11]; L.push([w.toFixed(4), efPsiDir(Nn, C, S).toFixed(6), efDel(S, C).toFixed(6), ...Array.from(M).slice(1).map(v => v.toFixed(7))].join("\t")); });
+  const sgm = Math.max(0, +$b("rcFsn").value || 0), gs = () => { let u = 0; while(u < 1e-300) u = Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random()); };      // v292: 잡음 (Box–Muller)
+  W.forEach((w, i) => { const M = sgm > 0 ? Float64Array.from(a.subarray(16*i, 16*i + 16), (v, k) => k ? v + sgm*gs() : v) : a.subarray(16*i, 16*i + 16), Nn = -M[1], C = M[10], S = M[11]; L.push([w.toFixed(4), efPsiDir(Nn, C, S).toFixed(6), efDel(S, C).toFixed(6), ...Array.from(M).slice(1).map(v => v.toFixed(7))].join("\t")); });
   $b("rcFd").value = L.join("\n"); $b("rcFu").value = "cm"; if(typeof autoSave === "function") autoSave();
 }
 // v171: 정방향 대리 모형 (변수 → 스펙트럼; PCA + 다층 퍼셉트론) — US 8,577,820 의 구도.  근거와 시험: D-RC-13 · D-RC-14, bench/RESULT_grating_nn.md.
@@ -19144,7 +19205,7 @@ function rcSurLines(R){ const s = R.sur, f = v => +v.toPrecision(3);
   if(s.skip && s.vrms > 1) L.push(T("주의: 대리 모형의 오차가 잔차의 단위 (0.001) 보다 크다 — 값이 치우칠 수 있다. 표본 수를 늘리거나, 한계를 좁히거나, 「정밀」 을 고르거나, RCWA 마무리를 켠다.", "Note: the error of the surrogate exceeds the unit of the residuals (0.001) — the values may be biased. Use more samples, narrower limits, “fine”, or switch the RCWA refinement on."));
   return L; }
 $b("rcFm").addEventListener("change", () => { $b("rcFsRow").style.display = $b("rcFm").value === "lib" ? "none" : ""; }); $b("rcFsRow").style.display = $b("rcFm").value === "lib" ? "none" : "";
-$b("rcFit").onclick = rcFitRun; $b("rcFsim").onclick = rcFitSim;
+$b("rcFit").onclick = rcFitRun; $b("rcFsim").onclick = rcFitSim; $b("rcSens").onclick = rcSensRun;
 $b("rcRun").onclick = rcRun; $b("rcConv").onclick = rcConvRun; $b("rcCsv").onclick = rcCsv;
 $b("rcStop").onclick = ()=>{ RC.stop = true; };
 $b("rcBsync").onclick = ()=>{ $b("rcB").value = $("Bnum").value; rcTouch(); };
@@ -19156,7 +19217,7 @@ const RC_PRESET2 = {rcLx:0.7, rcLy:0.7, rcWx:0.32, rcWy:0.7, rcH:0.3, rcSwa:86, 
                     rcB:0, rcTh:65, rcPhi:0, rcNinc:1, rcW0:12500, rcW1:25000, rcN:30, rcMh:15, rcWs:15800};
 function rcPreset(P){ P = P && P.rcLx ? P : RC_PRESET; const u = RC_LUCUR; rcLuApply("um", false); for(const k in P) if($b(k)) $b(k).value = P[k]; rcLuApply(u, true); rcSetShape("rcShR"); autoSave(); }      // v289: 예시 값은 μm
 $b("rcPre").onclick = () => rcPreset(RC_PRESET); $b("rcPre2").onclick = () => rcPreset(RC_PRESET2);
-$b("pageR").querySelector("aside").addEventListener("input", e=>{ if(e.target && (e.target.id === "rcAB" || e.target.id === "rcMM")){ if(!RC.busy) rcDraw(); autoSave(); return; } if(e.target && (e.target.id === "rcXu" || e.target.id === "rcLu")){ autoSave(); return; } rcTouch(); autoSave(); });   // v273: 표시만 바꾸는 선택은 결과를 낡았다고 하지 않는다
+$b("pageR").querySelector("aside").addEventListener("input", e=>{ if(e.target && (e.target.id === "rcAB" || e.target.id === "rcMM")){ if(!RC.busy) rcDraw(); autoSave(); return; } if(e.target && (e.target.id === "rcXu" || e.target.id === "rcLu" || e.target.id === "rcFsn")){ autoSave(); return; } rcTouch(); autoSave(); });   // v273: 표시만 바꾸는 선택은 결과를 낡았다고 하지 않는다
 window.addEventListener("resize", ()=>{ if($b("pageR").style.display !== "none" && !RC.busy) rcDraw(); });
 // 검산 (Formulas 19절): 무늬가 없는 극한을 Fresnel 식과, 자기광학 텐서 기판을 jonesAt (11절의 정확해)·kerrBulkAt (8절) 과 맞춘다
 function rcVerify(){
@@ -20699,7 +20760,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v291); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v292); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21221,7 +21282,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v291)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v292)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21949,7 +22010,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v291); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v292); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
