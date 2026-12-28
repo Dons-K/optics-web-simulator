@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v287</span>
+  <span class="ver" id="appVer">v288</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -2126,6 +2126,9 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
     <div class="row"><label data-en="Show α, β instead of Ψ, Δ" for="rcAB" title="회전 편광자 엘립소미터 (검광자 45°) 의 Fourier 계수. α = −cos 2Ψ, β = sin 2Ψ cos Δ. 이 프로그램의 부호 규약 (수직 입사에서 r_p = −r_s) 기준이라 문헌의 그림과 부호가 다를 수 있다.">Ψ, Δ 대신 α, β 로 표시</label>
       <input type="checkbox" id="rcAB" style="accent-color:var(--acc)">
       <span style="font-size:11px;color:var(--dim)" data-en="rotating-polarizer Fourier coefficients">회전 편광자의 Fourier 계수</span></div>
+    <div class="row"><label data-en="Show the Mueller matrix (4 × 4)" for="rcMM" title="반사 0 차의 Jones 행렬에서 만든 Mueller 행렬 (탈편광 없음). 부호 규약은 아래 맞춤 칸의 「규약」 선택을 따른다.">Mueller 행렬 (4 × 4) 표시</label>
+      <input type="checkbox" id="rcMM" style="accent-color:var(--acc)">
+      <span style="font-size:11px;color:var(--dim)" data-en="normalised by m11; convention as chosen in the fit section">m11 로 나눈 값; 규약은 맞춤 칸의 선택</span></div>
     <div class="row"><label data-en="Compare with M − 1" for="rcCmp">M − 1 과 비교</label>
       <input type="checkbox" id="rcCmp" checked style="accent-color:var(--acc)">
       <span style="font-size:11px;color:var(--dim)" data-en="truncation check over the spectrum">스펙트럼 전체의 절단 오차 점검</span></div>
@@ -2181,6 +2184,7 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
     <div class="r0panel" id="rcP11" style="display:none"><canvas id="cvRC11"></canvas></div>
     <div class="r0panel" id="rcP4"><canvas id="cvRC4"></canvas></div>
     <div class="r0panel" id="rcP5"><canvas id="cvRC5"></canvas></div>
+    <div class="r0panel" id="rcPM" style="display:none;grid-column:1/-1"><div id="rcMMt" style="font-size:12px;font-weight:600;color:#222;padding:4px 6px 6px"></div><div id="rcMMg" style="display:grid;gap:4px"><div style="min-width:0"><canvas id="cvRCm0"></canvas></div><div style="min-width:0"><canvas id="cvRCm1"></canvas></div><div style="min-width:0"><canvas id="cvRCm2"></canvas></div><div style="min-width:0"><canvas id="cvRCm3"></canvas></div><div style="min-width:0"><canvas id="cvRCm4"></canvas></div><div style="min-width:0"><canvas id="cvRCm5"></canvas></div><div style="min-width:0"><canvas id="cvRCm6"></canvas></div><div style="min-width:0"><canvas id="cvRCm7"></canvas></div><div style="min-width:0"><canvas id="cvRCm8"></canvas></div><div style="min-width:0"><canvas id="cvRCm9"></canvas></div><div style="min-width:0"><canvas id="cvRCm10"></canvas></div><div style="min-width:0"><canvas id="cvRCm11"></canvas></div><div style="min-width:0"><canvas id="cvRCm12"></canvas></div><div style="min-width:0"><canvas id="cvRCm13"></canvas></div><div style="min-width:0"><canvas id="cvRCm14"></canvas></div><div style="min-width:0"><canvas id="cvRCm15"></canvas></div></div></div>
     <div class="r0panel" id="rcP3"><canvas id="cvRC3"></canvas></div>
     <div class="r0panel" id="rcP6" style="display:none"><canvas id="cvRC6"></canvas></div>
   </div>
@@ -6268,6 +6272,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v285</td><td>Grating 맞춤 — 변수 <b>w</b>: 두 방향의 폭을 같게 묶어 (wx = wy) 하나로 맞춘다 (정사각 구멍 · 기둥). 둘째 · 셋째 시작점은 네 번 되풀이한 뒤에도 가장 좋은 해보다 뚜렷이 나쁘면 (비용 1.5 배 초과) 멈춘다 — 2 차원 맞춤의 시간이 준다.</td></tr>
 <tr><td>2026-12</td><td>v286</td><td>Grating — <b>Li 규칙의 처리 순서</b> 를 고를 수 있다: 두 순서의 평균 (기본, 종전과 같음) · x 먼저 · y 먼저. 2 차원 무늬에서만 값이 달라지고 차수를 올리면 같은 값으로 간다. 「y 먼저」 는 Reticolo · meent 와 같은 식이어서 같은 차수에서 그 코드들과 10⁻¹³ 까지 같다 (기본값은 10⁻³ … 10⁻² 다르다).</td></tr>
 <tr><td>2026-12</td><td>v287</td><td>Grating 화면 — 「계산」 칸의 <b>그래프 가로축</b> 에서 파수 (cm⁻¹) · 파장 (nm) · 광자 에너지 (eV) 를 고른다 (입력과 CSV 는 cm⁻¹ 그대로). 범례는 곡선이 덜 지나는 쪽 위 모서리에 놓인다. Ψ 와 Δ 그림이 나란히 놓이고 흡수 그림은 그 뒤에 온다.</td></tr>
+<tr><td>2026-12</td><td>v288</td><td>Grating — 「계산」 칸의 <b>Mueller 행렬 (4 × 4) 표시</b> 를 켜면 반사 0 차의 Mueller 행렬 16 요소를 작은 그림 4 × 4 로 그린다 (m11 로 나눈 값; 첫 칸은 나누기 전의 M11 = ½ Σ|r|²). 부호 규약은 맞춤 칸의 선택을 따르고, 가로축 단위 선택도 따른다. 대칭으로 0 인 요소는 0 의 직선으로 그린다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -7973,6 +7978,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v285</td><td>Grating fit — parameter <b>w</b>: both widths are tied (wx = wy) and fitted as one (square holes or pillars). The second and third starting points stop after four iterations if they are still clearly worse than the best solution (cost more than 1.5 times) — 2D fits take less time.</td></tr>
 <tr><td>2026-12</td><td>v286</td><td>Grating — the <b>order of operation of Li's rule</b> can be chosen: mean of both orders (default, as before), x first, or y first. It matters only for 2D patterns and all choices converge to the same value. “y first” is the formulation of Reticolo and meent and agrees with those codes to 10⁻¹³ at the same truncation (the default differs by 10⁻³ … 10⁻²).</td></tr>
 <tr><td>2026-12</td><td>v287</td><td>Grating screen — <b>Plot x-axis</b> in the “Calculation” section selects wavenumber (cm⁻¹), wavelength (nm) or photon energy (eV) for the plots (inputs and the CSV stay in cm⁻¹). The legend is placed in the upper corner that fewer curves cross. The Ψ and Δ plots sit side by side, with the absorption plot after them.</td></tr>
+<tr><td>2026-12</td><td>v288</td><td>Grating — ticking <b>Show the Mueller matrix (4 × 4)</b> in the “Calculation” section plots the 16 elements of the Mueller matrix of the 0th reflected order as a 4 × 4 grid of small plots (normalised by m11; the first cell is M11 = ½ Σ|r|² before normalisation). The sign convention follows the choice in the fit section and the x-axis unit follows the plot setting. Elements that vanish by symmetry are drawn as a line at zero.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13729,7 +13735,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v287)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v288)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -13970,7 +13976,7 @@ function kkMPlot(cv, curves, o){
   const X = xlog ? (v => M.l + Math.log(v/o.x0)/LXk*pw) : (v => M.l + (v-o.x0)/(o.x1-o.x0)*pw), Y = v => M.t + (y1-v)/(y1-y0)*ph;
   g.clearRect(0,0,W,H); g.strokeStyle = "#e6e9ed"; g.fillStyle = "#555"; g.lineWidth = r; g.textAlign = "center";
   { let lastR = -1e9; for(const t of (xlog ? pltLogTicks(o.x0, o.x1) : ticks(o.x0, o.x1, 5))){ g.beginPath(); g.moveTo(X(t),M.t); g.lineTo(X(t),M.t+ph); g.stroke();
-    const lb = xlog ? String(+t.toPrecision(3)) : (+t.toPrecision(6)).toString(); if(xlog){ const hw = pltMeasure(g, lb).width/2; if(X(t) - hw < lastR + 0.4*F) continue; lastR = X(t) + hw; }
+    const lb = xlog ? String(+t.toPrecision(3)) : (+t.toPrecision(6)).toString(); { const hw = pltMeasure(g, lb).width/2; if(X(t) - hw < lastR + 0.4*F) continue; lastR = X(t) + hw; }
     pltText(g, lb, X(t), H-M.b+1.3*F); } }
   g.textAlign = "right";
   for(const t of yt){ g.beginPath(); g.moveTo(M.l,Y(t)); g.lineTo(W-M.r,Y(t)); g.stroke();
@@ -14030,11 +14036,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v287)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v288)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v287)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v288)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18490,13 +18496,31 @@ function rcDrawConv(){
   kkMPlot($b("cvRC6"), C, {x0:0.5, x1:Math.max(cv.M[cv.M.length-1], 2) + 0.5, title:T(`수렴: ω* = ${cv.ws} cm⁻¹ 의 R₀`, `Convergence: R₀ at ω* = ${cv.ws} cm⁻¹`) + (cv.p.mo ? `, B = ${cv.p.B} T` : ""),
     xlab:T("차수 M", "Orders M"), ylab:"R₀"});
 }
+// v288: Mueller 행렬 4 × 4.  r = RC.res.  규격화한 15 요소와, m11 칸에는 나누기 전의 M11 = ½(|r_pp|² + |r_ss|² + |r_ps|² + |r_sp|²)
+function rcMuelSpec(r, conv){
+  const N = r.w.length, y = r.y, M = Array.from({length:16}, () => new Float64Array(N).fill(NaN)), z = (a, b) => ({re:a, im:b});
+  efConvRun(conv, () => { for(let i = 0; i < N; i++){ if(!isFinite(y.rssr[i])) continue;
+    const m = emMueller(emConvJ({rpp:z(y.rppr[i], y.rppi[i]), rss:z(y.rssr[i], y.rssi[i]), rps:z(y.rpsr[i], y.rpsi[i]), rsp:z(y.rspr[i], y.rspi[i])})), m0 = m[0];
+    M[0][i] = m0; for(let k = 1; k < 16; k++) M[k][i] = m[k]/m0; } });
+  return M;
+}
+function rcDrawMuel(){
+  const r = RC.res, on = !!(r && r.n && $b("rcMM") && $b("rcMM").checked); $b("rcPM").style.display = on ? "" : "none"; if(!on) return;
+  const plus = $b("rcFc").value === "p", M = rcMuelSpec(r, plus ? -1 : +1), w = r.w, x0 = w[0], x1 = w[w.length-1], g = $b("rcMMg"), wd = g.clientWidth || 900;
+  const nc = wd >= 960 ? 4 : wd >= 500 ? 2 : 1; g.style.gridTemplateColumns = `repeat(${nc}, minmax(0, 1fr))`;
+  $b("rcMMt").innerHTML = T("Mueller 행렬 (반사 0 차) — m<sub>ij</sub> = M<sub>ij</sub>/M<sub>11</sub>; 첫 칸은 나누기 전의 M<sub>11</sub> = ½ Σ|r|². 규약 ", "Mueller matrix (0th reflected order) — m<sub>ij</sub> = M<sub>ij</sub>/M<sub>11</sub>; the first cell is M<sub>11</sub> = ½ Σ|r|² before normalisation. Convention ")
+    + (plus ? "exp(+iωt)" : "exp(−iωt)") + T(" (맞춤 칸에서 바꾼다)", " (change it in the fit section)") + (r.p.mo ? `, B = ${r.p.B} T` : "");
+  for(let k = 0; k < 16; k++){ let big = 0; for(let i = 0; i < w.length; i++){ const v = Math.abs(M[k][i]); if(v > big) big = v; }
+    const yy = k > 0 && big < 1e-9 ? M[k].map(v => isFinite(v) ? 0 : NaN) : M[k];                    // 대칭으로 0 인 요소: 반올림 잡음을 그리지 않는다
+    rcPlot($b("cvRCm"+k), [{x:w, y:yy, color:"#111111"}], {x0, x1, title:k === 0 ? "M_{11}" : `m_{${(k >> 2) + 1}${(k & 3) + 1}}`, xlab:k >= 16 - nc ? WNX : "", ylab:" ", hl:k === 0 ? [] : big < 1e-9 ? [-1, 1] : [0]}); }
+}
 // v287: 가로축 단위 (cm⁻¹ · nm · eV) 를 바꿔 그리고, 범례는 곡선이 덜 지나는 쪽 위 모서리에 둔다 (사용자가 옮겼으면 그대로)
 function rcPlot(cv, curves, o){
   const u = $b("rcXu") ? $b("rcXu").value : "cm"; let C = curves, O = o;
   if(u !== "cm"){
     const f = u === "nm" ? (v => 1e7/v) : (v => v/8065.544);
     C = curves.map(c => { const x = Float64Array.from(c.x, f), y = Float64Array.from(c.y); return u === "nm" ? {...c, x:x.reverse(), y:y.reverse()} : {...c, x, y}; });
-    const a = f(o.x0), b = f(o.x1); O = {...o, x0:Math.min(a, b), x1:Math.max(a, b), xlab:u === "nm" ? T("파장 (nm)", "Wavelength (nm)") : T("광자 에너지 (eV)", "Photon energy (eV)")};
+    const a = f(o.x0), b = f(o.x1); O = {...o, x0:Math.min(a, b), x1:Math.max(a, b), xlab:!o.xlab ? o.xlab : u === "nm" ? T("파장 (nm)", "Wavelength (nm)") : T("광자 에너지 (eV)", "Photon energy (eV)")};
   }
   if(!O.leg && C.some(c => c.label)){
     let lo = Infinity, hi = -Infinity; for(const c of C) for(let k = 0; k < c.y.length; k++){ const v = c.y[k]; if(isFinite(v)){ if(v < lo) lo = v; if(v > hi) hi = v; } }
@@ -18511,7 +18535,7 @@ function rcDraw(){
   $b("rcwrap").style.display = (r && r.n) || RC.conv ? "" : "none";
   if(RC.conv){ $b("rcP6").style.display = ""; rcDrawConv(); }
   if(!r || !r.n){
-    for(const k of [1,2,3,4,5,7,8,9,10,11]) $b("rcP"+k).style.display = "none";
+    for(const k of [1,2,3,4,5,7,8,9,10,11]) $b("rcP"+k).style.display = "none"; $b("rcPM").style.display = "none";
     $b("rcOut").innerHTML = r && r.err ? `<span class="warn">⚠ ${T("계산 실패", "Calculation failed")}: ${r.err}</span>`
       : `<span class="g">${T("「계산」 을 누르면 현재 설정으로 스펙트럼을 계산한다. 왼쪽 값을 바꾼 뒤에는 다시 눌러야 한다.", "Press “Calculate” to compute the spectrum for the current settings. Press it again after changing a value on the left.")}</span>`;
     return;
@@ -18638,6 +18662,7 @@ function rcDraw(){
   }
   if(warns.length) html += `<br><span class="warn">⚠ ${warns.join("<br>⚠ ")}</span>`;
   $b("rcOut").innerHTML = html;
+  rcDrawMuel();
 }
 // 구조 그림: 위에서 본 단위 격자 3 × 3 과 x 방향 단면 (축척: 면내는 맞고, 두께는 h 만 비례)
 function rcGeo(){
@@ -18753,7 +18778,8 @@ function updateR(){ rcInfo(); rcGeo(); rcDraw(); }
 $b("rcShR").onclick = ()=>rcSetShape("rcShR"); $b("rcShC").onclick = ()=>rcSetShape("rcShC"); $b("rcShD").onclick = ()=>rcSetShape("rcShD");
 $b("rcFli").onclick = ()=>rcSetFact("rcFli");  $b("rcFla").onclick = ()=>rcSetFact("rcFla");
 $b("rcLiOrd").onchange = ()=>rcTouch();
-$b("rcXu").onchange = ()=>{ for(const k of [1,2,3,4,5,7,8,9,10,11]){ const s = PLT["cvRC"+k]; if(s){ delete s.x; delete s.fit; } } rcDraw(); };      // 단위가 바뀌면 사용자가 정한 가로 범위는 지운다
+$b("rcXu").onchange = ()=>{ for(const k of [1,2,3,4,5,7,8,9,10,11,"m0","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","m14","m15"]){ const s = PLT["cvRC"+k]; if(s){ delete s.x; delete s.fit; } } rcDraw(); };
+$b("rcFc").addEventListener("change", ()=>{ if(!RC.busy && $b("rcMM").checked) rcDrawMuel(); });      // 단위가 바뀌면 사용자가 정한 가로 범위는 지운다
 // ───── v156: Ψ·Δ · Mueller 의 맞춤 (라이브러리 → LM).  Formulas 19i
 const RC_FIT = {lib:null, res:null, sur:null};
 const RC_FNAME = {swa:"rcSwa", rt:"rcRt", rb:"rcRb", dcap:"rcDcap", dco:"rcDco", no:"rcNo", ko:"rcKo", w:"rcWx", wx:"rcWx", wy:"rcWy", r:"rcRad", h:"rcH", ds:"rcDs", du:"rcDu", lx:"rcLx", ly:"rcLy", na:"rcNa", ka:"rcKa", nb:"rcNb", kb:"rcKb", nc:"rcNc", kc:"rcKc", nu:"rcNu", ku:"rcKu", ns:"rcNs", ks:"rcKs"};
@@ -19084,7 +19110,7 @@ const RC_PRESET2 = {rcLx:0.7, rcLy:0.7, rcWx:0.32, rcWy:0.7, rcH:0.3, rcSwa:86, 
                     rcB:0, rcTh:65, rcPhi:0, rcNinc:1, rcW0:12500, rcW1:25000, rcN:30, rcMh:15, rcWs:15800};
 function rcPreset(P){ P = P && P.rcLx ? P : RC_PRESET; for(const k in P) if($b(k)) $b(k).value = P[k]; rcSetShape("rcShR"); autoSave(); }
 $b("rcPre").onclick = () => rcPreset(RC_PRESET); $b("rcPre2").onclick = () => rcPreset(RC_PRESET2);
-$b("pageR").querySelector("aside").addEventListener("input", e=>{ if(e.target && e.target.id === "rcAB"){ if(!RC.busy) rcDraw(); autoSave(); return; } if(e.target && e.target.id === "rcXu"){ autoSave(); return; } rcTouch(); autoSave(); });   // v273: 표시만 바꾸는 선택은 결과를 낡았다고 하지 않는다
+$b("pageR").querySelector("aside").addEventListener("input", e=>{ if(e.target && (e.target.id === "rcAB" || e.target.id === "rcMM")){ if(!RC.busy) rcDraw(); autoSave(); return; } if(e.target && e.target.id === "rcXu"){ autoSave(); return; } rcTouch(); autoSave(); });   // v273: 표시만 바꾸는 선택은 결과를 낡았다고 하지 않는다
 window.addEventListener("resize", ()=>{ if($b("pageR").style.display !== "none" && !RC.busy) rcDraw(); });
 // 검산 (Formulas 19절): 무늬가 없는 극한을 Fresnel 식과, 자기광학 텐서 기판을 jonesAt (11절의 정확해)·kerrBulkAt (8절) 과 맞춘다
 function rcVerify(){
@@ -20627,7 +20653,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v287); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v288); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21149,7 +21175,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v287)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v288)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -21877,7 +21903,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v287); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v288); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
