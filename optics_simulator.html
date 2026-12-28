@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v297</span>
+  <span class="ver" id="appVer">v298</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -6331,6 +6331,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v295</td><td>Grating — 무늬 아래 <b>균일 층을 셋까지</b>: 「균일 층 2 · 3 두께」 칸 (위에서부터 균일 층, 2, 3, 기판). 물질은 두께가 0 보다 클 때 「물질」 칸에 나타난다. 맞춤 변수 du2, du3, nv, kv, nw, kw. 검증: 무늬 층 둘 (Si₃N₄ / SiO₂ 를 뚫은 원형 구멍) + 균일 층 셋의 공개 예제 구조를 공개 코드와 비교 (같은 규칙 · 차수에서 10⁻¹¹).</td></tr>
 <tr><td>2026-12</td><td>v296</td><td>Grating — <b>엇갈린 배열</b> (원형 무늬): 「엇갈린 배열」 을 켜면 구멍이 셀의 가운데와 모서리에 하나씩 놓인다 (중심 직사각 격자). 「육각: Λy = √3·Λx」 버튼으로 정육각 배열. Laurent 는 모양 계수에 (1 + (−1)^(p+q)), Li 규칙은 띠마다 두 구간의 Toeplitz 행렬. 구멍 지름은 대각선 이웃 거리까지. 검증: 공개 코드 (Laurent) 와 비교, 정사각 배열을 45° 돌린 것과의 일치.</td></tr>
 <tr><td>2026-12</td><td>v297</td><td>Grating 「구조」 그림에 <b>조감도와 깊이 단면</b>: 앞면을 무늬 중심에서 자른 블록 (윗면의 배열, 잘린 면의 층과 무늬, 입사 · 반사 화살표와 입사면) 과, 계산에 들어가는 층 목록을 그대로 그린 깊이 단면 (적층 줄무늬, 깊이별 폭, 깊이 눈금, 무늬 깊이 / 폭). 깊이 방향은 그림에 맞게 늘이거나 줄이며 배율을 적는다 — 「실제 비율」 로 바꿀 수 있다. 엇갈린 배열의 뒤 줄 구멍은 점선.</td></tr>
+<tr><td>2026-12</td><td>v298</td><td>Grating 조감도 · 깊이 단면 그림 — 높이를 내용에 맞춘다 (얇은 구조에서 아래가 비지 않는다), 그림 아래에 물질 범례 (이 구조에 든 것만; 적층은 「적층 1 · 2」), 좌표축은 왼쪽 위로.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -8046,6 +8047,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v295</td><td>Grating — up to <b>three uniform layers</b> under the pattern: the “Uniform layers 2 · 3” field (from the top: uniform layer, 2, 3, substrate). Their materials appear in the “Materials” section when the thickness is above 0. Fit names du2, du3, nv, kv, nw, kw. Checked: a public example structure with two patterned layers (circular hole through Si₃N₄ / SiO₂) and three uniform layers against a public code (10⁻¹¹ at the same rule and orders).</td></tr>
 <tr><td>2026-12</td><td>v296</td><td>Grating — <b>staggered array</b> (circular pattern): with “Staggered array” on, holes sit at the cell centre and at its corners (centred rectangular lattice). The button “hexagonal: Λy = √3·Λx” gives the regular hexagonal array. Laurent rule: shape coefficients × (1 + (−1)^(p+q)); Li rule: a two-segment Toeplitz matrix per strip. The hole diameter is limited by the diagonal neighbour. Checked against a public code (Laurent) and against a square array rotated by 45°.</td></tr>
 <tr><td>2026-12</td><td>v297</td><td>Grating “Structure” picture: a <b>bird’s-eye view and a depth section</b> — a block whose front face cuts through the pattern centres (array on top, layers and pattern on the cut face, incident and reflected arrows with the plane of incidence), and a depth section drawn from the very layer list used in the calculation (stack stripes, width against depth, depth ticks, pattern depth / width). The depth direction is stretched or compressed to fit and the factor is shown; “True scale” switches that off. Holes of the back row of a staggered array are dashed.</td></tr>
+<tr><td>2026-12</td><td>v298</td><td>Grating bird’s-eye view and depth section — the height follows the content (no empty space for thin structures), a material legend under the picture (only what the structure contains; “stack 1 · 2” for a stack), axes moved to the top left.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13803,7 +13805,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v297)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v298)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -14104,11 +14106,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v297)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v298)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v297)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v298)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18845,7 +18847,7 @@ function rcGeo3(p){
   let c = null; try { c = rcCall(p, rcNum("rcW0", 1000, 1e-3), 1, 1, null, 0); } catch(e){ c = null; }
   const Ls = c ? c.layers : [], D = Ls.reduce((s, l) => s + l.d, 0);
   if(!c || !Ls.length || !(D > 0)){ el.innerHTML = ""; return; }
-  const pf = "gR3_", W = 800, H = 400, om = c.wn, Lx = c.Lx, Ly = c.Ly, vac = X => p.mat[X].kind === "vac";
+  const pf = "gR3_", W = 800, om = c.wn, Lx = c.Lx, Ly = c.Ly, vac = X => p.mat[X].kind === "vac";
   const key = z => !z ? "" : z.re !== undefined ? z.re.toFixed(5) + "," + z.im.toFixed(5) : key(z.xx);
   const cX = {o:"#f3d9a4", k:"#c9d9f2", w:"#f7edcf", v:"#e6cf96", u:"#f1e3bd", s:vac("s") ? "#ffffff" : GC.sub[0], c:vac("c") ? "#ffffff" : "#e9b9a6", b:vac("b") ? "#ffffff" : GC.diel, a:vac("a") ? "#ffffff" : GC.film[0]};
   const cm = new Map(); for(const X of ["o","k","w","v","u","s","c","b","a"]) cm.set(key(rcEpsMat(p, X, om, 0)), cX[X]);      // 같은 유전율이면 같은 색 (뒤에 넣는 a, b 가 우선)
@@ -18857,7 +18859,7 @@ function rcGeo3(p){
     for(const l of Ls){ if(l.kind === "pat" && !l.ec) buf.push(l); else { flush(); DL.push(l); } } flush(); }
   const wOf = (l, which, alongY) => { const g = l.geo; if(!g) return 0; if(g.kind === "rect") return Math.max(0, alongY ? g.wy : which === 2 ? (g.w2 || 0) : g.wx); return 2*g.r; };
   const tru = !!($b("rcGeoTrue") && $b("rcGeoTrue").checked), stag = Ls.some(l => l.geo && l.geo.stag);
-  let o = gsv.open(W, H, pf), cid = 0;
+  let o = "", cid = 0, yb = 0;                             // v298: 높이는 내용에 맞춘다 (yb = 그린 것의 아래 끝)
   // 한 면 (가로 span [μm], 세로 깊이): 층의 띠 + 무늬의 기둥. 좌표는 면의 왼쪽 위가 원점인 화소
   const face = (span, su, sz, cs, cd, alongY) => { const Wf = span*su, Hf = D*sz, id = pf + "c" + (cid++);
     let s = `<clipPath id="${id}"><rect x="0" y="0" width="${gf(Wf)}" height="${gf(Hf)}"/></clipPath><g clip-path="url(#${id})">`, z = 0;
@@ -18882,6 +18884,7 @@ function rcGeo3(p){
     o += gsv.ln(ax, ZT, ax, ZT + Hf, GC.ink, 1);
     for(let v = 0; v <= D*(1 + 1e-9); v += st){ if(D - v < 0.35*st && D - v > 1e-9*D) continue; o += gsv.ln(ax - 4, ZT + v*sz, ax, ZT + v*sz, GC.ink, 1) + gsv.tx(ax - 7, ZT + v*sz + 4, rcLv(+v.toPrecision(6)), {a:"end", s:10, c:"#555"}); }
     o += gsv.ln(ax - 4, ZT + Hf, ax, ZT + Hf, GC.ink, 1) + gsv.tx(ax - 7, ZT + Hf + 4, rcLv(+D.toPrecision(4)), {a:"end", s:10, c:"#555"}) + gsv.tx(ax - 7, ZT - 9, `z (${rcLn()})`, {a:"end", s:10, c:"#555", i:1});
+    yb = Math.max(yb, ZT + Hf + 30 + (stag ? 24 : 8));
     if(stag) o += gsv.tx(x0 + 3*Lx*su/2, ZT + Hf + 46, T("점선: 반 주기 뒤 (y = Λy/2) 줄의 구멍", "dashed: holes of the row half a period behind (y = Λy/2)"), {a:"middle", s:10, c:"#777"});
   }
   // ── 왼쪽: 조감도 (앞면 = 무늬 중심을 지나는 xz 면, 옆면 = x = 3Λx/2 의 yz 면) ──
@@ -18913,11 +18916,19 @@ function rcGeo3(p){
     o += gsv.ar(pf, px - dx - (p.thDeg ? 0 : 5), py + dy - R*ct, px - (p.thDeg ? 0 : 5), py - 1, "k", GC.k, 2.4) + gsv.ar(pf, px + (p.thDeg ? 0 : 5), py - 1, px + dx + (p.thDeg ? 0 : 5), py - dy - R*ct, "k", GC.k, 2.4);
     o += gsv.tx(px - dx - 8, py + dy - R*ct + 2, T("입사", "incident"), {a:"end", s:11, c:GC.k, w:600}) + gsv.tx(px + dx + 8, py - dy - R*ct + 2, T("0차 반사", "0th order"), {s:11, c:GC.k, w:600});
     o += gsv.tx(XL + 226 + CA*Ys*su + 14, YT + Hf + sub + 18, `θ = ${p.thDeg}°, φ = ${p.phiDeg}°`, {a:"end", s:11, c:"#555"});
-    const ox = 26, oy = H - 34;                                                                             // 축
+    yb = Math.max(yb, YT + Hf + sub + 26);
+    const ox = 24, oy = 64;                                                                                 // 축 (왼쪽 위)
     o += gsv.ar(pf, ox, oy, ox + 34, oy, "i", GC.ink, 1.2) + gsv.ar(pf, ox, oy, ox + 34*CA*1.6, oy - 34*SA*1.6, "i", GC.ink, 1.2) + gsv.ar(pf, ox, oy, ox, oy + 26, "i", GC.ink, 1.2)
       + gsv.tx(ox + 38, oy + 4, "x", {s:11, i:1}) + gsv.tx(ox + 34*CA*1.6 + 4, oy - 34*SA*1.6 - 2, "y", {s:11, i:1}) + gsv.tx(ox - 4, oy + 30, "z", {s:11, i:1, a:"end"});
   }
-  geoPut("geoR2", o + gsv.close());
+  // 물질 범례 (그림 아래; 이 구조에 실제로 든 것만)
+  const nm = {a:T("무늬", "pattern"), b:p.stk ? T("적층 1 (무늬 사이)", "stack 1 (between)") : T("무늬 사이", "between"), c:p.stk ? T("적층 2", "stack 2") : T("사이층", "spacer"), k:T("덮개", "cap"), o:T("덮는 막", "covering film"), u:T("균일 층", "uniform layer"), v:T("균일 층 2", "uniform layer 2"), w:T("균일 층 3", "uniform layer 3"), s:T("기판", "substrate")};
+  const has = {a:p.h > 0, b:p.h > 0, c:p.h > 0 && (p.ds > 0 || p.stk), k:p.h > 0 && p.dcap > 0 && !!p.capGeo, o:p.h > 0 && p.dco > 0 && !rcCoatWhy(p), u:p.du > 0, v:p.dv > 0, w:p.dw > 0, s:true};
+  const items = ["a","b","c","k","o","u","v","w","s"].filter(X => has[X]).map(X => [col(rcEpsMat(p, X, om, 0)), `${nm[X]}: ${rcMatName(p, X)}`]);
+  const cw = Math.max(150, Math.min(250, Math.max(...items.map(q => q[1].length))*6.6 + 30)), nc = Math.max(1, Math.min(items.length, Math.floor((W - 28)/cw))), y0 = yb + 20;
+  items.forEach((q, k) => { const lx = 24 + (k % nc)*cw, ly = y0 + Math.floor(k/nc)*19; o += gsv.rc(lx, ly - 9, 11, 11, q[0], "#8796a4") + gsv.tx(lx + 17, ly + 1, q[1], {s:11, c:"#444"}); });
+  const H = Math.round(y0 + (Math.ceil(items.length/nc) - 1)*19 + 16);
+  geoPut("geoR2", gsv.open(W, H, pf) + o + gsv.close());
 }
 function rcInfo(){
   const p = rcParams(), t1 = n => 8e-8*n*n*n + 2e-3;                         // 호출 한 번의 대략적인 시간 (2N × 2N 고유분해가 지배)
@@ -20931,7 +20942,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v297); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v298); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21453,7 +21464,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v297)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v298)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -22181,7 +22192,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v297); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v298); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
