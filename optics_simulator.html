@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v306</span>
+  <span class="ver" id="appVer">v307</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -1990,7 +1990,7 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
       <input type="number" id="rcRt" value="0" step="0.005" min="0">
       <input type="number" id="rcRb" value="0" step="0.005" min="0">
       <span style="font-size:11px;color:var(--dim)">μm</span></div>
-    <div class="row"><label data-en="Width change with depth (bow)" title="깊이에 따라 폭 (원은 지름) 을 넓히거나 좁힌다. 「깊이 % : 폭 %」 를 쉼표로 나열한다 — 깊이는 윗면 0, 바닥 100; 폭은 위에 넣은 폭 (w 또는 2r) 에 대한 변화율이다. 예: 30:8 은 깊이 30 % 에서 폭 + 8 % (bow), 100:-10 은 바닥에서 − 10 %. 적지 않은 윗면 · 바닥은 0 으로 두고, 점 사이는 넘침 없는 매끄러운 곡선 (PCHIP) 으로 잇는다. 측벽 각도 · 모서리 둥글림에 더해진다. 직사각형은 두 방향 폭에 같은 비율로 적용한다 (그 방향으로 균일한 쪽은 그대로). 슬라이스로 계산하므로 슬라이스 수를 늘려 결과가 변하지 않는지 확인한다.">깊이별 폭 변화 (bow)</label>
+    <div class="row"><label data-en="Width change with depth (bow)" title="깊이에 따라 폭 (원은 지름) 을 넓히거나 좁힌다. 「깊이 % : 폭 %」 를 쉼표로 나열한다 — 깊이는 윗면 0, 바닥 100; 폭은 위에 넣은 폭 (w 또는 2r) 에 대한 변화율이다. 예: 30:8 은 깊이 30 % 에서 폭 + 8 % (bow), 100:-10 은 바닥에서 − 10 %. 적지 않은 윗면 · 바닥은 0 으로 두고, 점 사이는 넘침 없는 매끄러운 곡선 (PCHIP) 으로 잇는다. 측벽 각도 · 모서리 둥글림에 더해진다. 직사각형은 두 방향 폭에 같은 비율로 적용한다 (그 방향으로 균일한 쪽은 그대로). 슬라이스로 계산하므로 슬라이스 수를 늘려 결과가 변하지 않는지 확인한다. 맞춤 변수: bw1, bw2 … = 첫째, 둘째 … 점 (깊이 순) 의 폭 %, bz1 … = 그 점의 깊이 % (예 「bw1 0:20」).">깊이별 폭 변화 (bow)</label>
       <input type="text" id="rcProf" value="" placeholder="30:8, 100:-10" style="width:150px" spellcheck="false" autocomplete="off">
       <span style="font-size:11px;color:var(--dim)" data-en="depth % : width %">깊이 % : 폭 %</span></div>
     <details id="rcBowDet" style="margin:2px 0 8px"><summary style="cursor:pointer;font-size:12px;color:var(--dim)" data-en="Depth – width graph (drag the points)">깊이 – 폭 그래프 (점을 끌어 넣기)</summary>
@@ -6367,6 +6367,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v304</td><td>Grating 「구조」 칸 정리 — 그림 셋을 세로로 쌓던 것을 <b>보기 전환</b> 으로: 「3D」 (처음 화면) · 「조감도 · 깊이 단면」 · 「평면 · 단면」. 「실제 비율」, 3D 의 「꼴」 · 「자르는 위치」 는 같은 줄의 도구 줄에. 고른 보기는 이 브라우저에 기억한다. WebGL 이 없으면 「3D」 가 꺼지고 조감도가 처음 화면이 된다. 그림과 계산은 그대로.</td></tr>
 <tr><td>2026-12</td><td>v305</td><td>Grating 3D 보기 손질 — 빔은 빛을 받는 원통과 원뿔로, 좌표축은 화면 왼쪽 아래의 고정 표시로 (장면을 가리지 않는다), 금속 (ε₁ &lt; 0) 은 금속 빛깔과 강한 광택으로, 먼 쪽은 배경 빛깔에 묻히고 기판은 아래로 갈수록 배경으로 사라진다. 윗면 가장자리에 밝은 테, 구멍 안쪽 벽은 조금 어둡게, 빛무리와 잘라 낸 윤곽은 옅게. 이름표의 점 빛깔은 그 물질의 빛깔과 같게.</td></tr>
 <tr><td>2026-12</td><td>v306</td><td>Grating — <b>깊이별 폭 변화 (bow)</b>. 「측벽 각도」 · 「모서리 반지름」 아래의 새 칸에 「깊이 % : 폭 %」 를 쉼표로 적는다 (예 <code>30:8, 100:-10</code> = 깊이 30 % 에서 폭 + 8 %, 바닥에서 − 10 %; 폭은 넣은 폭 w 또는 2r 에 대한 비율). 점 사이는 넘침 없는 매끄러운 곡선 (PCHIP) 으로 잇고, 적지 않은 윗면 · 바닥은 0 이다. 측벽 각도 · 둥글림에 더해지며 슬라이스 (그 안의 평균 폭) 로 계산한다. 그 아래 「깊이 – 폭 그래프」 에서 점을 끌어 넣을 수 있다 (두 번 눌러 점 추가 · 삭제; 회색 계단은 계산에 들어가는 슬라이스). 구조 그림 세 가지 (3D 포함) 에 그대로 나타난다. 맞춤 변수로는 아직 쓸 수 없다.</td></tr>
+<tr><td>2026-12</td><td>v307</td><td>Grating — 깊이별 폭 변화의 점을 <b>맞춤 변수</b>로: <code>bw1</code>, <code>bw2</code> … = 첫째, 둘째 … 점 (깊이 순) 의 폭 %, <code>bz1</code> … = 그 점의 깊이 % (예 <code>bw1 0:20, bz1 20:60</code>). 점은 먼저 「깊이별 폭 변화」 칸에 있어야 한다 (폭 0 에서 시작해도 된다). 맞춘 값은 그 칸에 적힌다. 민감도 표에서는 1 % 당 변화를 보인다. <b>고침</b>: 맞춤 라이브러리 · 대리 모형을 다시 쓸지 정하는 열쇠에 적층의 쌍 수, 균일 층 2 · 3, 엇갈린 배열, 깊이별 폭 변화가 빠져 있었다 — 이것만 바꾸고 같은 변수 · 한계로 다시 맞추면 앞 구조의 라이브러리를 그대로 썼다 (v294 – v306). 「라이브러리 → LM」 방법은 마지막 단계를 지금 구조로 계산하므로 시험한 예에서는 답이 같았고 (시작점만 낡은 것), 대리 모형 방법에 미친 영향은 확인하지 않았다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -8091,6 +8092,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v304</td><td>Grating “Structure” section tidied — the three stacked pictures became a <b>view switch</b>: “3D” (first view), “Bird’s-eye · depth section”, “Plan · section”. “True scale” and the 3D “Style” and “Cut position” sit on one toolbar. The chosen view is remembered in this browser. Without WebGL “3D” is disabled and the bird’s-eye view comes first. Pictures and calculation are unchanged.</td></tr>
 <tr><td>2026-12</td><td>v305</td><td>Grating 3D view refinements — beams are lit cylinders with cones, the axes are a fixed gizmo at the bottom left (no longer inside the scene), metals (ε₁ &lt; 0) get a metallic colour and strong gloss, distant parts fade into the background and the substrate fades out downwards. A bright rim on top edges, slightly darker inner hole walls, and a fainter glow and cut-away outline. Callout dots now take the colour of their material.</td></tr>
 <tr><td>2026-12</td><td>v306</td><td>Grating — <b>width change with depth (bow)</b>. A new field under the sidewall angle and corner radii takes “depth % : width %” pairs separated by commas (e.g. <code>30:8, 100:-10</code> = + 8 % width at 30 % depth, − 10 % at the bottom; the percentage refers to the entered width w or 2r). Points are joined by a smooth curve without overshoot (PCHIP); top and bottom are 0 unless given. It adds to the sidewall angle and rounding and is computed with slices (mean width inside each). In the “Depth – width graph” below it the points can be dragged (double-click to add or remove; the grey staircase is what enters the calculation). All three structure views, 3D included, show it. Not yet available as a fit variable.</td></tr>
+<tr><td>2026-12</td><td>v307</td><td>Grating — the points of the width change with depth as <b>fit variables</b>: <code>bw1</code>, <code>bw2</code> … = width % of the first, second … point (in depth order), <code>bz1</code> … = its depth % (e.g. <code>bw1 0:20, bz1 20:60</code>). The point must already be in the field (it may start at zero width change); fitted values are written back there. The sensitivity table shows the change per 1 %. <b>Fixed</b>: the key that decides whether the fit library or surrogate is reused lacked the number of stack pairs, uniform layers 2 and 3, the staggered arrangement and the width change with depth — changing only one of these and fitting again with the same variables and limits reused the library of the previous structure (v294 – v306). With “Library → LM” the final step is computed for the current structure, so the answer was unchanged in the tested example (only the starting point was stale); the effect on the surrogate method was not checked.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13848,7 +13850,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v306)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v307)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -14149,11 +14151,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v306)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v307)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v306)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v307)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18360,7 +18362,7 @@ function rcParams(){
   p.dcap = p.h > 0 ? rcNum("rcDcap", 0, 0) : 0;                      // v273: 덮개 층 (폭 = 무늬 윗면 폭; 사다리꼴이면 아래에서 고친다)
   if(p.stk && (p.dco > 0 || p.dcap > 0)){ p.dco = 0; p.dcap = 0; p.warn.push(T("적층에는 덮개 층 · 덮는 막을 넣지 않는다 (빼고 계산했다)", "cap and covering film are not applied to a stack (ignored)")); }
   p.swa = rcNum("rcSwa", 90, 20, 160); p.rt = rcNum("rcRt", 0, 0, 1e3); p.rb = rcNum("rcRb", 0, 0, 1e3); p.nsl = Math.round(rcNum("rcNsl", 10, 1, 200)); p.cdref = $b("rcCdRef") ? $b("rcCdRef").value : "mid";
-  p.bow = p.h > 0 && $b("rcProf") ? rcBowParse($b("rcProf").value, p.warn) : null; if(p.bow && p.bow.every(q => q[1] === 0)) p.bow = null;      // v306: 깊이별 폭 변화
+  p.bowPts = p.h > 0 && $b("rcProf") ? rcBowParse($b("rcProf").value, p.warn) : null; p.bow = p.bowPts && p.bowPts.some(q => q[1] !== 0) ? p.bowPts : null;      // v307: 점은 폭이 모두 0 이어도 남긴다 (맞춤 변수의 자리)      // v306: 깊이별 폭 변화
   rcSlices(p);
   p.thDeg = rcNum("rcTh", 0, 0, 89); p.phiDeg = rcNum("rcPhi", 0); p.th = p.thDeg*Math.PI/180; p.phi = p.phiDeg*Math.PI/180; p.ninc = rcNum("rcNinc", 1, 1, 10);          // v270
   let w0 = rcNum("rcW0", 200, 1e-3), w1 = rcNum("rcW1", 6000, 1e-3);
@@ -19317,7 +19319,14 @@ function rcFitParams(text){
   const out = [];
   for(const tok of text.split(/[,;\n]+/).map(s => s.trim()).filter(s => s)){
     const m = /^([A-Za-z]+\d?(?=\s)|[A-Za-z]+)\s*\[?\s*([-+\d.eE]+)\s*:\s*([-+\d.eE]+)\s*\]?$/.exec(tok), name = m ? m[1].toLowerCase() : "";      // v294: d1, d2 (숫자 하나로 끝나는 이름은 뒤에 빈칸)
-    if(!m || !RC_FNAME[name]) return T(`「${tok}」 를 읽지 못했다 — 「이름 아래:위」 로 적는다 (이름: ${Object.keys(RC_FNAME).join(", ")}).`, `Cannot read “${tok}” — write “name lo:hi” (names: ${Object.keys(RC_FNAME).join(", ")}).`);
+    const bm = m ? /^b([wz])([1-9])$/.exec(name) : null;
+    if(bm){ const pts = rcBowPts(), k = +bm[2] - 1, j = bm[1] === "w" ? 1 : 0, lo = +m[2], hi = +m[3];                                    // v307: 깊이별 폭 변화의 k 번째 점 (깊이 순) — bw = 폭 %, bz = 깊이 %
+      if(!pts[k]) return T(`${name}: 「깊이별 폭 변화」 칸에 점이 ${pts.length} 개다 — 먼저 그 칸에 점을 넣는다 (예 30:0; 폭 0 에서 시작해도 된다).`, `${name}: the “width change with depth” field has ${pts.length} point(s) — enter the point there first (e.g. 30:0; it may start at zero width change).`);
+      if(!(isFinite(lo) && isFinite(hi) && hi > lo)) return T(`${name}: 한계는 아래 < 위.`, `${name}: the limits must be lo < hi.`);
+      if(j ? (lo < -95 || hi > 400) : (lo < 0 || hi > 100)) return T(`${name}: 한계는 ${j ? "−95 – 400" : "0 – 100"} % 안.`, `${name}: the limits must lie within ${j ? "−95 – 400" : "0 – 100"} %.`);
+      if(out.some(p => p.name === name)) return T(`${name} 이 두 번 있다.`, `${name} appears twice.`);
+      out.push({name, id:"rcProf", bow:{k, j}, lo, hi, val:Math.min(Math.max(pts[k][j]*100, lo), hi)}); continue; }
+    if(!m || !RC_FNAME[name]) return T(`「${tok}」 를 읽지 못했다 — 「이름 아래:위」 로 적는다 (이름: ${Object.keys(RC_FNAME).join(", ")}, bw1 · bz1 … = 깊이별 폭 변화의 점의 폭 % · 깊이 %).`, `Cannot read “${tok}” — write “name lo:hi” (names: ${Object.keys(RC_FNAME).join(", ")}, bw1 · bz1 … = width % · depth % of the points of the width change with depth).`);
     const lf = RC_LNAME.has(name) ? rcLU() : 1, lo = +m[2]/lf, hi = +m[3]/lf; if(!(isFinite(lo) && isFinite(hi) && hi > lo)) return T(`${name}: 한계는 아래 < 위.`, `${name}: the limits must be lo < hi.`);
     if(out.some(p => p.name === name)) return T(`${name} 이 두 번 있다.`, `${name} appears twice.`);
     if(out.some(p => (p.name === "w" && /^w[xy]$/.test(name)) || (name === "w" && /^w[xy]$/.test(p.name)))) return T("w (wx = wy 로 묶음) 는 wx, wy 와 함께 쓸 수 없다.", "w (ties wx = wy) cannot be used together with wx or wy.");
@@ -19349,10 +19358,13 @@ function rcFitShift(p0, name, d){
 function rcFitP(p0, P, v){
   const p = {...p0, mat:{}, warn:[]}; for(const X in p0.mat) p.mat[X] = {...p0.mat[X]};
   let wx = p0.wx, wy = p0.wy, r = p0.r; const ux = p0.shape === "rect" && p0.wx >= p0.Lx, uy = p0.shape === "rect" && p0.wy >= p0.Ly;
+  let bp = null;
   P.forEach((q, k) => { const x = v[k], n = q.name;
-    if(n === "w"){ wx = x; wy = x; } else if(n === "wx") wx = x; else if(n === "wy") wy = x; else if(n === "r") r = x; else if(n === "h") p.h = x; else if(n === "ds") p.ds = x; else if(n === "du") p.du = x; else if(n === "du2") p.dv = x; else if(n === "du3") p.dw = x;
+    if(q.bow){ if(!bp) bp = (p0.bowPts || []).map(a => a.slice()); if(bp[q.bow.k]) bp[q.bow.k][q.bow.j] = x/100; }
+    else if(n === "w"){ wx = x; wy = x; } else if(n === "wx") wx = x; else if(n === "wy") wy = x; else if(n === "r") r = x; else if(n === "h") p.h = x; else if(n === "ds") p.ds = x; else if(n === "du") p.du = x; else if(n === "du2") p.dv = x; else if(n === "du3") p.dw = x;
     else if(n === "lx") p.Lx = x; else if(n === "ly") p.Ly = x; else if(n === "swa") p.swa = x; else if(n === "dcap") p.dcap = x; else if(n === "rt") p.rt = x; else if(n === "rb") p.rb = x; else if(n === "dco") p.dco = x; else if(n === "d1") p.d1 = x; else if(n === "d2") p.d2 = x; else p.mat[n[1]][n[0]] = x; });
   if(p.stk){ p.h = p.np*(p.d1 + p.d2); p.ds = 0; }                                                     // v294
+  if(bp){ bp.sort((a, b) => a[0] - b[0]); for(let i=1;i<bp.length;i++) if(bp[i][0] - bp[i-1][0] < 1e-4) bp[i][0] = bp[i-1][0] + 1e-4; p.bowPts = bp; p.bow = bp.some(a => a[1] !== 0) ? bp : null; }      // v307
   if(p.shape === "rect"){ p.wx = ux ? p.Lx : Math.min(wx, p.Lx); p.wy = uy ? p.Ly : Math.min(wy, p.Ly); p.geo = {kind:"rect", wx:p.wx, wy:p.wy}; }
   else { p.r = Math.min(r, rcDmax(p)/2); p.geo = {kind:p.shape === "diam" ? "diam" : "circ", r:p.r}; if(p.stag) p.geo.stag = 1; }
   if(!(p.h > 0)) p.ds = 0; p.dtot = p.ds > 0 ? 2*p.h + p.ds : p.h; rcSlices(p); return p;      // v273: 폭·두께·각도가 바뀌면 슬라이스도 다시
@@ -19440,7 +19452,8 @@ async function rcFitRun(){
   if($b("rcFm").value === "lib" && tot > 5000) return rcFitSay(T(`라이브러리가 ${tot} 점이다 (한도 5000) — 변수마다 점 수나 변수를 줄인다.`, `The library has ${tot} points (limit 5000) — reduce the points per parameter or the parameters.`));
   let mk = ""; try { mk = JSON.stringify(p0.model); } catch(e){ mk = String(Math.random()); }
   const pk = rcFitP(p0, P, lo);          // v172: 열쇠는 맞추는 변수에 아래 한계를 넣은 구조로 만든다 — 입력 칸의 지금 값 (시작값, 앞 맞춤의 답) 에 기대지 않는다
-  const key = JSON.stringify([P.map(q => [q.name, q.lo, q.hi]), nd, W, W.PH, conv, pk.Lx, pk.Ly, pk.shape, pk.wx, pk.wy, pk.r, pk.h, pk.ds, pk.du, pk.thDeg, pk.phiDeg, pk.Mx, pk.My, pk.fact, pk.mat, pk.B, pk.swa, pk.nsl, pk.cdref, pk.dcap, pk.ninc, pk.tab, pk.rt, pk.rb, pk.dco]) + mk;      // v274: 사다리꼴 · 덮개 · 입사 매질 · n·k 표도 열쇠에
+  const key = JSON.stringify([P.map(q => [q.name, q.lo, q.hi]), nd, W, W.PH, conv, pk.Lx, pk.Ly, pk.shape, pk.wx, pk.wy, pk.r, pk.h, pk.ds, pk.du, pk.thDeg, pk.phiDeg, pk.Mx, pk.My, pk.fact, pk.mat, pk.B, pk.swa, pk.nsl, pk.cdref, pk.dcap, pk.ninc, pk.tab, pk.rt, pk.rb, pk.dco, pk.np, pk.d1, pk.d2, pk.dv, pk.dw, !!pk.stag, pk.bowPts]) + mk;      // v307: 적층 · 균일 층 2 · 3 · 엇갈린 배열 · 깊이별 폭 변화도 열쇠에 (전에는 빠져 있었다)
+  void 0;      // v274: 사다리꼴 · 덮개 · 입사 매질 · n·k 표도 열쇠에
   const wi = new Map(W.map((w, i) => [w + "|" + W.PH[i], i])), res = a => Float64Array.from(D.pts, q => { const o = 16*wi.get(q.w + "|" + q.ph); return (q.val - q.sg*a[o + q.idx]/(q.un ? Math.hypot(a[o + 1], a[o + 10], a[o + 11]) : 1))*1000; }), t0 = performance.now(), prog = s => { $b("rcProg").textContent = s; };
   if($b("rcFm").value !== "lib" && new Set(W.PH).size > 1) return rcFitSay(T("방위각이 여럿인 자료는 「라이브러리 → LM」 방법으로만 맞춘다.", "Data at several azimuths can only be fitted with the “Library → LM” method."));      // v275
   RC.busy = true; RC.stop = false; rcButtons(); let R = null, err = "";
@@ -19491,7 +19504,8 @@ async function rcFitRun(){
               ordc = {m1:p0.M, m2:M2, dp, dm:Math.sqrt(sd/n)/1000, rr:Math.sqrt(sr/n)/1000, r2:Math.sqrt(sq/n)/1000, big:fr.some(a => isFinite(sig[a]) && Math.abs(dp[a]) > sig[a])}; } } } } }
     R = {D, P, W, PH:W.PH, conv, rob, ub, utot, slc, ordc, vals:best.p, a:best.a, r:best.r, mse:Math.sqrt(best.c/Math.max(n - m, 1)), n, m, sig, corr, atb, it:best.it, ne:neAll || best.ne, stop:best.stop, libN:SU ? 0 : L.G.length, nd, reused, tLib, t:(performance.now() - t0)/1000, sur:SU ? SU.info : null,
          libBest:SU ? null : L.G[cs[0][1]], libMse:SU ? NaN : Math.sqrt(cs[0][0]/Math.max(n - m, 1)), M:p0.M, th:p0.thDeg, phi:[...new Set(W.PH)].join(", "), nw:RC.pool ? RC.pool.length : 0};
-    P.forEach((q, a) => { const v = +(best.p[a]*(RC_LNAME.has(q.name) ? rcLU() : 1)).toPrecision(7); $b(q.id).value = v; if(q.name === "w") $b("rcWy").value = v; });          // 맞춘 값을 입력 칸에 (w 는 두 칸에)
+    P.forEach((q, a) => { const v = +(best.p[a]*(RC_LNAME.has(q.name) ? rcLU() : 1)).toPrecision(7); if(q.bow) return; $b(q.id).value = v; if(q.name === "w") $b("rcWy").value = v; });
+    if(P.some(q => q.bow)){ const pts = rcBowPts(); P.forEach((q, a) => { if(q.bow && pts[q.bow.k]) pts[q.bow.k][q.bow.j] = best.p[a]/100; }); pts.sort((a, b) => a[0] - b[0]); rcBowSet(pts, false); }      // v307          // 맞춘 값을 입력 칸에 (w 는 두 칸에)
   } catch(e){ err = String(e && e.message || e); }
   RC.busy = false; rcButtons(); prog("");
   if(!R) return rcFitSay(err); RC_FIT.res = R; if(typeof autoSave === "function") autoSave(); rcTouch(); rcFitDraw();
@@ -19547,7 +19561,7 @@ function rcFitDraw(){
 }
 // v292: 민감도.  변수마다 지금 값 ± δ/2 에서 Mueller 를 계산한다 (가운데 차분).  δ: 길이 1 nm, 각도 1°, 그 밖 (n, k) 0.01
 const RC_SENS = {res:null};
-function rcSensStep(name){ return RC_LNAME.has(name) ? [0.001, "1 nm"] : name === "swa" ? [1, "1°"] : [0.01, "0.01"]; }
+function rcSensStep(name){ return RC_LNAME.has(name) ? [0.001, "1 nm"] : name === "swa" ? [1, "1°"] : /^b[wz]\d$/.test(name) ? [1, "1 %"] : [0.01, "0.01"]; }
 function rcSensSay(s){ const o = $b("rcSout"); o.style.display = ""; o.innerHTML = `<span class="warn">${mlHtml(s)}</span>`; $b("rcSwrap").style.display = "none"; RC_SENS.res = null; }
 async function rcSensRun(){
   if(RC.busy) return; const P = rcFitParams($b("rcFp").value || ""); if(typeof P === "string") return rcSensSay(P);
@@ -19582,7 +19596,7 @@ function rcSensDraw(){
   const se = P.map((q, a) => sing ? NaN : S.sig*Math.sqrt(Math.max(I[a][a], 0))), se1 = P.map((q, a) => S.sig*rcSensStep(q.name)[0]/Math.sqrt(G[a][a]));
   S.se = se; S.se1 = se1; S.cos = G.map((r, a) => r.map((v, b) => v/Math.sqrt(G[a][a]*G[b][b])));
   const xu = $b("rcXu") ? $b("rcXu").value : "cm", xf = w => xu === "nm" ? `${+(1e7/w).toPrecision(4)} nm` : xu === "ev" ? `${+(w/8065.544).toPrecision(4)} eV` : `${+w.toPrecision(5)} cm⁻¹`;
-  const lf = q => RC_LNAME.has(q.name) ? rcLU() : 1, un = q => RC_LNAME.has(q.name) ? " " + rcLn() : q.name === "swa" ? "°" : "", f3 = v => isFinite(v) ? String(+v.toPrecision(3)) : "—", th = (t, l) => `<th style="text-align:${l ? "left" : "right"}">${t}</th>`, td = (t, l) => `<td style="text-align:${l ? "left" : "right"}">${t}</td>`;
+  const lf = q => RC_LNAME.has(q.name) ? rcLU() : 1, un = q => RC_LNAME.has(q.name) ? " " + rcLn() : q.name === "swa" ? "°" : /^b[wz]\d$/.test(q.name) ? " %" : "", f3 = v => isFinite(v) ? String(+v.toPrecision(3)) : "—", th = (t, l) => `<th style="text-align:${l ? "left" : "right"}">${t}</th>`, td = (t, l) => `<td style="text-align:${l ? "left" : "right"}">${t}</td>`;
   let html = `<b>${T("민감도", "Sensitivity")}</b> <span class="g">— ${T(`입사각 ${S.th}°, 방위각 ${S.phi}°, 차수 M = ${S.M}, ${n} 점; 지금 값에서 가운데 차분 (± δ/2). 규약 e`, `angle of incidence ${S.th}°, azimuth ${S.phi}°, order M = ${S.M}, ${n} points; central difference (± δ/2) at the current values. Convention e`)}<sup>${S.conv < 0 ? "+" : "−"}iωt</sup></span>`
     + `<table id="rcStab" style="width:auto;margin:4px 0 6px"><tr>` + th(T("변수 (지금 값)", "parameter (current value)"), 1) + th("δ") + th("rms δΨ (°)") + th("rms δΔ (°)") + th("rms δm") + th(T("δm 이 가장 큰 곳", "largest δm at")) + th(T(`예상 표준오차 (σ = ${S.sig}): 이 변수만`, `expected standard error (σ = ${S.sig}): this parameter alone`)) + th(T("모두 함께 맞출 때", "all fitted together")) + `</tr>`;
   P.forEach((q, a) => { let im = 0; for(let i = 1; i < n; i++) if(dM[a][i] > dM[a][im]) im = i;
@@ -19711,7 +19725,7 @@ $b("rcPre").onclick = () => rcPreset(RC_PRESET); $b("rcPre2").onclick = () => rc
 // v306: 깊이 – 폭 그래프. 가로 = 폭 (원은 지름), 세로 = 깊이 (위가 윗면). 회색 계단 = 계산에 들어가는 슬라이스, 점선 = 깊이별 변화를 뺀 단면, 굵은 선 = 단면, 둥근 점 = 넣은 점.
 const RCBOW = {drag:-1, moved:false, sc:null, map:null, first:true};
 function rcBowPts(){ return rcBowParse($b("rcProf").value) || []; }
-function rcBowSet(P, fire){ const f = v => String(+(+v).toFixed(1)); $b("rcProf").value = P.map(q => f(q[0]*100) + ":" + f(q[1]*100)).join(", "); if(fire) $b("rcProf").dispatchEvent(new Event("input", {bubbles:true})); }
+function rcBowSet(P, fire){ const f = v => String(+(+v).toFixed(3)); $b("rcProf").value = P.map(q => f(q[0]*100) + ":" + f(q[1]*100)).join(", "); if(fire) $b("rcProf").dispatchEvent(new Event("input", {bubbles:true})); }
 function rcBowDraw(p, keep){
   const sv = $b("rcBowSvg"); if(!sv) return; const W = 300, H = 230, ml = 42, mr = 12, mt = 12, mb = 36, pw = W - ml - mr, ph = H - mt - mb, ink = "currentColor";
   if(RCBOW.first){ RCBOW.first = false; if($b("rcProf").value.trim() && $b("rcBowDet")) $b("rcBowDet").open = true; }
@@ -21294,7 +21308,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v306); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v307); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21816,7 +21830,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v306)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v307)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -22544,7 +22558,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v306); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v307); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
