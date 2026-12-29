@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v303</span>
+  <span class="ver" id="appVer">v304</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -2202,23 +2202,29 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
 </aside>
 
 <main>
-  <details class="geo" open><summary data-en="Structure (current settings)">구조 (현재 설정)</summary><div class="geobox" id="geoR"></div>
-    <label style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--dim);margin:8px 0 2px;cursor:pointer" title="끄면 (기본) 깊이 방향을 그림에 맞게 늘이거나 줄여 그린다 — 종횡비가 큰 구멍도 층이 보인다. 켜면 깊이와 폭을 같은 배율로 그린다."><input type="checkbox" id="rcGeoTrue" style="accent-color:var(--acc)"> <span data-en="True scale (depth : width) in the views below">아래 그림을 실제 비율 (깊이 : 폭) 로</span></label>
-    <div class="geobox" id="geoR2"></div>
-    <div id="rc3dBox" style="margin-top:10px">
-      <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px;color:var(--dim);margin-bottom:5px">
-        <b data-en="3D view">3D 보기</b>
-        <span data-en="drag to rotate · Shift + wheel to zoom · double-click to reset">끌어서 돌리기 · Shift + 휠로 확대 · 두 번 눌러 처음으로</span>
-        <label style="display:flex;gap:6px;align-items:center;margin-left:auto" title="산업 그림: 어두운 배경에 역할별 선명한 색과 광택 (반도체 구조 그림에서 흔한 꼴). 밝은 도면: 위의 조감도 · 단면과 같은 색."><span data-en="Style">꼴</span><select id="rc3dSty" style="font-size:12px;padding:1px 4px"><option value="ind" data-en="industry render">산업 그림</option><option value="app" data-en="light drawing">밝은 도면</option></select></label>
-        <label style="display:flex;gap:6px;align-items:center;cursor:pointer" title="앞쪽을 잘라 내는 면의 위치 (y). 가운데가 무늬 중심을 지나는 면이다."><span data-en="Cut position">자르는 위치</span><input type="range" id="rcCut3" min="0" max="100" value="50" style="width:140px;accent-color:var(--acc)"></label>
+  <details class="geo" open><summary data-en="Structure (current settings)">구조 (현재 설정)</summary><div id="rcVwBar" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:2px 0 8px;font-size:12px;color:var(--dim)">
+      <div class="toggle" id="rcVwTog" style="flex:0 0 auto">
+        <button id="rcVw3" class="on" data-en="3D" title="끌어서 돌리는 3D 보기">3D</button>
+        <button id="rcVw2" data-en="Bird's-eye · depth section" title="고정 시점의 조감도 (회절 차수의 방향 포함) 와 깊이 눈금이 있는 단면">조감도 · 깊이 단면</button>
+        <button id="rcVw1" data-en="Plan · section" title="위에서 본 평면과 치수 · 입사 방향을 적은 단면, 물질 범례">평면 · 단면</button>
       </div>
+      <label id="rcGeoTrueL" style="display:flex;gap:6px;align-items:center;cursor:pointer" title="끄면 (기본) 깊이 방향을 그림에 맞게 늘이거나 줄여 그린다 — 종횡비가 큰 구멍도 층이 보인다. 켜면 깊이와 폭을 같은 배율로 그린다."><input type="checkbox" id="rcGeoTrue" style="accent-color:var(--acc)"> <span data-en="True scale (depth : width)">실제 비율 (깊이 : 폭)</span></label>
+      <span id="rc3dCtl" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-left:auto">
+        <label style="display:flex;gap:6px;align-items:center;margin-left:0" title="산업 그림: 어두운 배경에 역할별 선명한 색과 광택 (반도체 구조 그림에서 흔한 꼴). 밝은 도면: 위의 조감도 · 단면과 같은 색."><span data-en="Style">꼴</span><select id="rc3dSty" style="font-size:12px;padding:1px 4px"><option value="ind" data-en="industry render">산업 그림</option><option value="app" data-en="light drawing">밝은 도면</option></select></label>
+        <label style="display:flex;gap:6px;align-items:center;cursor:pointer" title="앞쪽을 잘라 내는 면의 위치 (y). 가운데가 무늬 중심을 지나는 면이다."><span data-en="Cut position">자르는 위치</span><input type="range" id="rcCut3" min="0" max="100" value="50" style="width:140px;accent-color:var(--acc)"></label>
+      </span>
+    </div>
+    <div id="rcVwP3"><div id="rc3dBox">
       <div id="rc3dWrap" style="position:relative">
         <canvas id="rcGl" role="img" aria-label="3D view of the structure" style="width:100%;height:380px;display:block;border:1px solid #d9dee3;border-radius:8px;background:radial-gradient(ellipse at 50% 38%,#ffffff 0%,#f3f5f8 55%,#e3e7ec 100%);touch-action:pan-y;cursor:grab"></canvas>
         <svg id="rc3dLin" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden" aria-hidden="true"></svg>
         <div id="rc3dLab" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;font-size:12px;color:#444"></div>
       </div>
+      <div id="rc3dHint" style="font-size:11px;color:var(--dim);margin-top:5px" data-en="Drag to rotate · Shift + wheel to zoom · double-click to reset the view">끌어서 돌리기 · Shift + 휠로 확대 · 두 번 눌러 처음 보기로</div>
       <div class="note" id="rc3dNote" style="display:none"></div>
-    </div></details>
+    </div></div>
+    <div id="rcVwP2" style="display:none"><div class="geobox" id="geoR2"></div></div>
+    <div id="rcVwP1" style="display:none"><div class="geobox" id="geoR"></div></div></details>
   <style>#rcFwrap{display:grid; grid-template-columns:repeat(var(--cols,2),1fr); gap:12px} @media (max-width:900px){ #rcFwrap{grid-template-columns:1fr} }</style>
   <style>@media (max-width:900px){ #rcSwrap{grid-template-columns:1fr !important} }
     #pageR aside .sec > h2.fold{cursor:pointer; user-select:none} #pageR aside .sec > h2.fold::after{content:"▾"; float:right; color:var(--dim); font-size:12px}
@@ -6351,6 +6357,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v301</td><td>Grating 「구조」 에 <b>3D 보기</b>: 끌어서 돌리고 (Shift + 휠로 확대, 두 번 눌러 처음으로) 「자르는 위치」 로 앞쪽을 잘라 내는 면을 옮긴다. 계산에 들어가는 층 목록을 그대로 그린다 — 적층 줄무늬, 깊이별 폭, 구멍의 벽과 바닥, 솟은 무늬, 엇갈린 배열, 덮는 막, 기판, 입사 · 0 차 반사 빔. 깊이 방향 배율은 「실제 비율」 선택을 따른다. WebGL 이 없는 브라우저에서는 조감도와 단면만 보인다.</td></tr>
 <tr><td>2026-12</td><td>v302</td><td>Grating 3D 보기의 표현 — 약한 원근, 반구 조명과 반사광, 구멍 · 홈 안쪽이 깊을수록 어두워지는 음영, 무늬 가장자리의 윤곽선, 2 배 초과표본 (매끈한 가장자리), 바닥 그림자, 잘라 낸 부분의 윤곽, 빔의 빛무리와 윗면에 닿는 자리, 좌표축 · 「입사」 · 「0차 반사」 글자. 끌다 놓으면 미끄러지듯 멈춘다. 균일한 방향의 주기 경계에 보이던 옅은 선을 없앰.</td></tr>
 <tr><td>2026-12</td><td>v303</td><td>Grating 3D 보기 — <b>「산업 그림」 꼴</b> (기본): 어두운 배경, 역할별 선명한 색 (적층 1 은 푸른색, 적층 2 는 호박색, 기판은 회청색 …), 광택 (두 광원의 반사광과 가장자리 빛), 빛을 더해 그리는 밝은 빔, 층 이름과 물질을 가리키는 지시선. 「꼴」 에서 「밝은 도면」 (조감도 · 단면과 같은 색) 으로 바꿀 수 있다. 색은 3D 보기에서만 다르다 — 범례와 계산은 그대로.</td></tr>
+<tr><td>2026-12</td><td>v304</td><td>Grating 「구조」 칸 정리 — 그림 셋을 세로로 쌓던 것을 <b>보기 전환</b> 으로: 「3D」 (처음 화면) · 「조감도 · 깊이 단면」 · 「평면 · 단면」. 「실제 비율」, 3D 의 「꼴」 · 「자르는 위치」 는 같은 줄의 도구 줄에. 고른 보기는 이 브라우저에 기억한다. WebGL 이 없으면 「3D」 가 꺼지고 조감도가 처음 화면이 된다. 그림과 계산은 그대로.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -8072,6 +8079,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v301</td><td>Grating “Structure”: a <b>3D view</b> — drag to rotate (Shift + wheel to zoom, double-click to reset) and move the cutting plane with “Cut position”. It draws the very layer list used in the calculation: stack stripes, width against depth, hole walls and floors, raised patterns, staggered arrays, covering films, the substrate and the incident and zeroth-order reflected beams. The depth scale follows the “True scale” switch. Browsers without WebGL show the bird’s-eye view and the section only.</td></tr>
 <tr><td>2026-12</td><td>v302</td><td>Grating 3D view, rendering — mild perspective, hemisphere lighting with a specular highlight, holes and trenches darkening with depth, an outline along pattern edges, 2× supersampling (smooth edges), a ground shadow, the outline of the part cut away, a beam glow and footprint on the top surface, axes and “incident” / “0th order” labels. Releasing a drag lets the view coast to a stop. The faint lines at period boundaries along a uniform direction are gone.</td></tr>
 <tr><td>2026-12</td><td>v303</td><td>Grating 3D view — an <b>“industry render” style</b> (default): dark background, vivid colours by role (stack 1 blue, stack 2 amber, substrate slate …), gloss (specular light from two sources and a rim light), a bright additive beam, and leader lines naming each layer and its material. “Style” switches back to the “light drawing” (same colours as the bird’s-eye view and section). Only the 3D view uses these colours — the legend and the calculation are unchanged.</td></tr>
+<tr><td>2026-12</td><td>v304</td><td>Grating “Structure” section tidied — the three stacked pictures became a <b>view switch</b>: “3D” (first view), “Bird’s-eye · depth section”, “Plan · section”. “True scale” and the 3D “Style” and “Cut position” sit on one toolbar. The chosen view is remembered in this browser. Without WebGL “3D” is disabled and the bird’s-eye view comes first. Pictures and calculation are unchanged.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13829,7 +13837,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v303)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v304)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -14130,11 +14138,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v303)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v304)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v303)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v304)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -19076,7 +19084,8 @@ function rc3dWall(gl, kind, stag, jm){
 }
 function rc3dSet(S){
   const cv = $b("rcGl"), note = $b("rc3dNote"); if(!cv) return;
-  if(!rc3dInit(cv)){ cv.style.display = "none"; if($b("rc3dLab")) $b("rc3dLab").style.display = "none"; if($b("rc3dLin")) $b("rc3dLin").style.display = "none"; if(note){ note.style.display = ""; note.textContent = T("이 브라우저에서는 3D 보기 (WebGL) 를 쓸 수 없다 — 위의 조감도와 단면을 본다.", "The 3D view (WebGL) is not available in this browser — use the bird's-eye view and the section above."); } return; }
+  if(!rc3dInit(cv)){ cv.style.display = "none"; if($b("rc3dLab")) $b("rc3dLab").style.display = "none"; if($b("rc3dLin")) $b("rc3dLin").style.display = "none"; if($b("rc3dHint")) $b("rc3dHint").style.display = "none";
+    if($b("rcVw3") && !$b("rcVw3").dataset.off){ $b("rcVw3").dataset.off = "1"; $b("rcVw3").disabled = true; $b("rcVw3").title = T("이 브라우저에서는 3D 보기 (WebGL) 를 쓸 수 없다", "The 3D view (WebGL) is not available in this browser"); if(typeof RC_VIEW !== "undefined" && RC_VIEW === 3 && typeof rcSetView === "function") rcSetView(2, true); } if(note){ note.style.display = ""; note.textContent = T("이 브라우저에서는 3D 보기 (WebGL) 를 쓸 수 없다 — 위의 조감도와 단면을 본다.", "The 3D view (WebGL) is not available in this browser — use the bird's-eye view and the section above."); } return; }
   S.Yh = Math.min(1.5*S.Ly, 1.8*S.Lx); S.ts = 0.14*3*S.Lx;                                                 // y 반폭, 기판을 그리는 두께 (모형 길이)
   const w = 3*S.Lx; S.zs = S.tru ? 1 : S.D > 1.3*w ? 1.3*w/S.D : S.D < 0.25*w ? 0.25*w/S.D : 1;
   const big = 8*Math.max(w, 2*S.Yh); let ap = 0.5*S.Lx;                                                     // v302: 균일한 방향의 반폭은 블록보다 훨씬 크게 (주기 경계에 선이 생기지 않는다); ap = 빈 곳의 폭 (깊이에 따른 어두움의 눈금)
@@ -19239,6 +19248,15 @@ $b("rcLu").onchange = ()=>{ rcLuApply($b("rcLu").value, true); rcInfo(); rcGeo()
 $b("rcXu").onchange = ()=>{ for(const k of [1,2,3,4,5,7,8,9,10,11,"m0","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","m14","m15",12,13,15,"f1","f2","f3","f4","f5","f6","f7","f8","f9","f10","f11","f12","f13","f14","f15"]){ const s = PLT["cvRC"+k]; if(s){ delete s.x; delete s.fit; } } rcDraw(); if(RC_FIT.res) rcFitDraw(); if(RC_SENS.res) rcSensDraw(); };
 $b("rcFc").addEventListener("change", ()=>{ if(!RC.busy && $b("rcMM").checked) rcDrawMuel(); });
 $b("rcGeoTrue").addEventListener("change", () => { rcGeo(); });      // v297
+// v304: 「구조」 의 보기 전환 (3 = 3D, 2 = 조감도 · 깊이 단면, 1 = 평면 · 단면). 고른 보기는 이 브라우저에 기억한다
+let RC_VIEW = 3;
+function rcSetView(v, keep){ if(v === 3 && RC3D.ok === false) v = 2; RC_VIEW = v;
+  for(const k of [1, 2, 3]){ $b("rcVw" + k).classList.toggle("on", k === v); $b("rcVwP" + k).style.display = k === v ? "" : "none"; }
+  $b("rc3dCtl").style.display = v === 3 ? "flex" : "none"; $b("rcGeoTrueL").style.display = v === 1 ? "none" : "flex";
+  if(!keep){ try { localStorage.setItem("rcView", String(v)); } catch(e){ } }
+  if(v === 3) rc3dDraw(); }
+for(const k of [1, 2, 3]) $b("rcVw" + k).onclick = () => { rcSetView(k); if(typeof autoSave === "function") autoSave(); };      // 저장된 작업 상태에도 고른 보기가 들어간다 (다시 열 때 그 상태가 단추를 되돌린다)
+{ let v0 = 3; try { v0 = +localStorage.getItem("rcView") || 3; } catch(e){ } if(v0 !== 3) rcSetView(v0 === 1 ? 1 : 2, true); }
 $b("rcHex").onclick = () => { const lx = parseFloat($b("rcLx").value); if(!(lx > 0)) return; const e = $b("rcLy"); e.value = +(Math.sqrt(3)*lx).toPrecision(8); e.dispatchEvent(new Event("input", {bubbles:true})); e.dispatchEvent(new Event("change", {bubbles:true})); };      // v296      // 단위가 바뀌면 사용자가 정한 가로 범위는 지운다
 // ───── v156: Ψ·Δ · Mueller 의 맞춤 (라이브러리 → LM).  Formulas 19i
 const RC_FIT = {lib:null, res:null, sur:null};
@@ -21183,7 +21201,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v303); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v304); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21705,7 +21723,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v303)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v304)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -22433,7 +22451,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v303); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v304); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
