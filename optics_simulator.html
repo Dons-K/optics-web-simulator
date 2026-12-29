@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v309</span>
+  <span class="ver" id="appVer">v310</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -6371,6 +6371,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v307</td><td>Grating — 깊이별 폭 변화의 점을 <b>맞춤 변수</b>로: <code>bw1</code>, <code>bw2</code> … = 첫째, 둘째 … 점 (깊이 순) 의 폭 %, <code>bz1</code> … = 그 점의 깊이 % (예 <code>bw1 0:20, bz1 20:60</code>). 점은 먼저 「깊이별 폭 변화」 칸에 있어야 한다 (폭 0 에서 시작해도 된다). 맞춘 값은 그 칸에 적힌다. 민감도 표에서는 1 % 당 변화를 보인다. <b>고침</b>: 맞춤 라이브러리 · 대리 모형을 다시 쓸지 정하는 열쇠에 적층의 쌍 수, 균일 층 2 · 3, 엇갈린 배열, 깊이별 폭 변화가 빠져 있었다 — 이것만 바꾸고 같은 변수 · 한계로 다시 맞추면 앞 구조의 라이브러리를 그대로 썼다 (v294 – v306). 「라이브러리 → LM」 방법은 마지막 단계를 지금 구조로 계산하므로 시험한 예에서는 답이 같았고 (시작점만 낡은 것), 대리 모형 방법에 미친 영향은 확인하지 않았다.</td></tr>
 <tr><td>2026-12</td><td>v308</td><td>Grating — 예시 단추 <b>「3D NAND 채널 홀 (적층)」</b>: 육각 배열의 둥근 구멍 (이웃 사이 0.15 μm, 지름 0.10 μm) 이 n = 1.46 / 2.0 의 30 nm 층 12 쌍을 뚫고 Si 기판에 닿는 구조에 bow (20:6, 100:−12) 를 넣은 것. 보기를 위한 값이다 (특정 소자의 값이 아님). 계산은 1 분 안팎; M = 3 과 4 의 반사율 차가 0.004, 슬라이스 24 와 48 의 차가 0.005 까지이므로 정량 비교 전에는 차수와 슬라이스 수를 올려 확인한다.</td></tr>
 <tr><td>2026-12</td><td>v309</td><td>Grating — <b>엇갈린 (육각) 배열의 계산이 빨라졌다</b>. 단위 칸에 자리가 둘이라 차수 (m, n) 은 m + n 의 홀짝이 같은 것끼리만 엮이고, 입사파 (0, 0) 는 m + n 이 홀수인 차수를 들뜨게 하지 않는다. 그래서 m + n 이 짝수인 차수만으로 계산한다 — 결과는 같고 (차 10⁻¹⁰ 아래) 시간은 몇 분의 일이다. 같은 시간에 차수 M 을 더 올릴 수 있다.</td></tr>
+<tr><td>2026-12</td><td>v310</td><td>Grating — <b>되풀이되는 적층의 계산이 빨라졌다</b>. 같은 층 묶음 (예: 두 물질 한 쌍) 이 이어서 되풀이되면 한 묶음의 S 행렬을 2 배씩 거듭 곱해 만들고, 같은 층의 S 행렬은 한 번만 계산한다. 결과는 같다 (차 10⁻⁹ 아래). 수직 구멍이면 쌍 수가 늘어도 시간이 거의 늘지 않는다. 측벽 각도 · 깊이별 폭 변화가 있으면 슬라이스 하나 안에 든 쌍들만 묶이므로, 슬라이스 수가 쌍 수보다 적을 때 이득이 있다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -8098,6 +8099,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v307</td><td>Grating — the points of the width change with depth as <b>fit variables</b>: <code>bw1</code>, <code>bw2</code> … = width % of the first, second … point (in depth order), <code>bz1</code> … = its depth % (e.g. <code>bw1 0:20, bz1 20:60</code>). The point must already be in the field (it may start at zero width change); fitted values are written back there. The sensitivity table shows the change per 1 %. <b>Fixed</b>: the key that decides whether the fit library or surrogate is reused lacked the number of stack pairs, uniform layers 2 and 3, the staggered arrangement and the width change with depth — changing only one of these and fitting again with the same variables and limits reused the library of the previous structure (v294 – v306). With “Library → LM” the final step is computed for the current structure, so the answer was unchanged in the tested example (only the starting point was stale); the effect on the surrogate method was not checked.</td></tr>
 <tr><td>2026-12</td><td>v308</td><td>Grating — example button <b>“3D NAND channel holes (stack)”</b>: round holes in a hexagonal array (0.15 μm between neighbours, 0.10 μm diameter) through 12 pairs of 30 nm layers with n = 1.46 / 2.0 down to a Si substrate, with a bow (20:6, 100:−12). The values are illustrative, not those of a particular device. The run takes about a minute; reflectances differ by up to 0.004 between M = 3 and 4 and by up to 0.005 between 24 and 48 slices, so raise both before a quantitative comparison.</td></tr>
 <tr><td>2026-12</td><td>v309</td><td>Grating — <b>staggered (hexagonal) arrays compute faster</b>. With two sites per unit cell, orders (m, n) couple only within the same parity of m + n, and the incident (0, 0) wave does not excite the odd ones, so only orders with even m + n are kept — the result is the same (difference below 10⁻¹⁰) at a fraction of the time, and M can be raised for the same cost.</td></tr>
+<tr><td>2026-12</td><td>v310</td><td>Grating — <b>repeating stacks compute faster</b>. When the same group of layers (e.g. one pair of two materials) repeats consecutively, the S-matrix of one group is raised to the power by repeated doubling, and the S-matrix of identical layers is computed once. The result is the same (difference below 10⁻⁹). For vertical holes the time hardly grows with the number of pairs. With a sidewall angle or a width change with depth only the pairs inside one slice are grouped, so there is a gain when there are fewer slices than pairs.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13855,7 +13857,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v309)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v310)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -14156,11 +14158,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v309)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v310)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v309)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v310)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18139,11 +18141,22 @@ function rcStar(SA, SB){                                   // Redheffer 별곱
   return [rcLin(SA[0], 1, rcMul(rcMul(A12D, SB[0]), SA[2]), 1), rcMul(A12D, SB[1]), rcMul(B21F, SA[2]), rcLin(SB[3], 1, rcMul(rcMul(B21F, SA[3]), SB[1]), 1)];
 }
 // 층 쌓기: 입사 매질 — 층들 — 기판의 S 행렬을 만들고, 입사 진폭 (c) → [반사 re, im, 투과 (모드 진폭) re, im] 함수를 돌려준다 (v282: rcwa 에서 떼어 냄)
-function rcStackRT(sz, V0, vac, mrV, mtV, mtW, mods){
+function rcStackRT(sz, V0, vac, mrV, mtV, mtW, mods, noRep){
   const I = rcEye(sz); let S = null;                       // null = 항등 (S11 = S22 = 0, S12 = S21 = I)
   if(!vac){ const X = rcSolve(V0, mrV), Ar = rcLin(I, 1, X, 1), Br = rcLin(I, 1, X, -1), Ari = rcInv(Ar), BA = rcMul(Br, Ari);
     S = [rcLin(rcMul(Ari, Br), -1, I, 0), rcLin(Ari, 2, I, 0), rcLin(Ar, 0.5, rcMul(BA, Br), -0.5), BA]; }
-  for(const m of mods){ const SL = rcSLayer(m.md, m.kd, V0); S = S ? rcStar(S, SL) : SL; }
+  { const ks = mods.map(m => m.mk && !noRep ? m.mk + "|" + m.kd : null), slm = {}, nL = mods.length, add = X => { S = S ? rcStar(S, X) : X; };      // v310
+    const SLof = i => { const k = ks[i]; if(k === null) return rcSLayer(mods[i].md, mods[i].kd, V0); return slm[k] || (slm[k] = rcSLayer(mods[i].md, mods[i].kd, V0)); };
+    let i = 0;
+    while(i < nL){
+      let bp = 0, br = 1;                                    // 여기서 시작하는 묶음 (길이 p ≤ 6) 이 r 번 되풀이되는가 — 가장 많이 덮는 것
+      if(ks[i] !== null) for(let p = 1; p <= 6 && i + 2*p <= nL; p++){ if(ks[i + p - 1] === null) break;
+        let r = 1; for(;;){ if(i + (r + 1)*p > nL) break; let same = true; for(let j = 0; j < p; j++) if(ks[i + r*p + j] !== ks[i + j]){ same = false; break; } if(!same) break; r++; }
+        if(r >= 2 && r*p > br*Math.max(bp, 1)){ bp = p; br = r; } }
+      if(bp){ let blk = null; for(let j = 0; j < bp; j++){ const X = SLof(i + j); blk = blk ? rcStar(blk, X) : X; }
+        let res = null, base = blk, r = br; while(r > 0){ if(r & 1) res = res ? rcStar(res, base) : base; r >>= 1; if(r > 0) base = rcStar(base, base); }
+        add(res); i += bp*br; }
+      else { add(SLof(i)); i++; } } }
   const Xt = rcSolve(V0, mtV), Wt = mtW || I, At = rcLin(Wt, 1, Xt, 1), Bt = rcLin(Wt, 1, Xt, -1), Ati = rcInv(At);
   const B11 = rcMul(Bt, Ati), B21 = rcLin(Ati, 2, I, 0), Den = S ? rcInv(rcLin(I, 1, rcMul(S[3], B11), -1)) : null;
   return (cr, ci) => {
@@ -18203,11 +18216,11 @@ function rcwa(wn, Lx, Ly, layers, epsSub, theta, phi, Mx, My, epsInc, cache){
     if(L.kind === "homog"){ if(L.eps.xx) fast = false; mods.push({L, kd:k0*L.d}); }
     else { const mk = L.mk && !(cache && cache.noMemo) ? L.mk : null, pj = E0 => sel ? {xx:rcParSub(E0.xx, sel, H0.N), yy:rcParSub(E0.yy, sel, H0.N), zz:rcParSub(E0.zz, sel, H0.N), xy:rcParSub(E0.xy, sel, H0.N), yx:rcParSub(E0.yx, sel, H0.N)} : E0, E = mk && memo[mk] ? memo[mk].E : pj(rcLayerEps(L, Lx, Ly, Mx, My, H0, cache)); if(mk && !memo[mk]) memo[mk] = {E}; if(E.xy || E.yx) fast = false; mods.push({L, E, kd:k0*L.d, mk}); }
   }
-  if(!fast){ for(const m of mods) m.md = m.E ? (m.mk ? (memo[m.mk].md || (memo[m.mk].md = rcLayerModes(m.E, Kx, Ky))) : rcLayerModes(m.E, Kx, Ky)) : rcUni(m.L.eps, Kx, Ky); solve = rcStackRT(n, V0, vac, mr.V, mt.V, mt.W, mods); }
+  if(!fast){ for(const m of mods) m.md = m.E ? (m.mk ? (memo[m.mk].md || (memo[m.mk].md = rcLayerModes(m.E, Kx, Ky))) : rcLayerModes(m.E, Kx, Ky)) : rcUni(m.L.eps, Kx, Ky); solve = rcStackRT(n, V0, vac, mr.V, mt.V, mt.W, mods, !!(cache && cache.noRep)); }
   else {
     const f = [0, 1].map(b => { const sub = M => rcBlk(M, N, 1 - b, b);
-      const mb = mods.map(m => { if(m.E) return {md:m.mk ? (memo[m.mk]["f" + b] || (memo[m.mk]["f" + b] = rcModes1(m.E, Kx, b))) : rcModes1(m.E, Kx, b), kd:m.kd}; const u = rcHomog(m.L.eps, Kx, Ky); return {md:{W:null, V:sub(u.V), qr:u.qr.subarray(0, N), qi:u.qi.subarray(0, N)}, kd:m.kd}; });
-      return rcStackRT(N, sub(V0), vac, sub(mr.V), sub(mt.V), null, mb); });
+      const mb = mods.map(m => { if(m.E) return {md:m.mk ? (memo[m.mk]["f" + b] || (memo[m.mk]["f" + b] = rcModes1(m.E, Kx, b))) : rcModes1(m.E, Kx, b), kd:m.kd, mk:m.mk}; const u = rcHomog(m.L.eps, Kx, Ky); return {md:{W:null, V:sub(u.V), qr:u.qr.subarray(0, N), qi:u.qi.subarray(0, N)}, kd:m.kd}; });
+      return rcStackRT(N, sub(V0), vac, sub(mr.V), sub(mt.V), null, mb, !!(cache && cache.noRep)); });
     solve = (cr, ci) => { const out = [new Float64Array(n), new Float64Array(n), new Float64Array(n), new Float64Array(n)];
       for(let b = 0; b < 2; b++){ const xr = cr.subarray(b*N, b*N + N), xi = ci.subarray(b*N, b*N + N); if(!xr.some(v => v !== 0) && !xi.some(v => v !== 0)) continue;
         const q = f[b](xr, xi); for(let t = 0; t < 4; t++) out[t].set(q[t], b*N); }
@@ -21322,7 +21335,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v309); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v310); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21844,7 +21857,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v309)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v310)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -22572,7 +22585,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v309); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v310); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
