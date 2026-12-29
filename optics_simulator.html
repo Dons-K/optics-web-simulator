@@ -352,7 +352,7 @@ document.documentElement.style.setProperty("--z", UIZ);
 <body>
 <div class="titlebar">
   <span class="brand"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 12.5h13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 3 8 12l4.8-9" fill="none" stroke="#5cc8d6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Optics Simulator</span></span>
-  <span class="ver" id="appVer">v310</span>
+  <span class="ver" id="appVer">v311</span>
   <span class="conv" data-en="Convention: e^(−iωt), Gaussian (cgs), frequency in cm⁻¹" title="시간 의존성 e^(−iωt), Gaussian 단위계, 주파수 cm⁻¹">규약: e<sup>−iωt</sup>, Gaussian (cgs), 주파수 cm⁻¹</span>
   <span class="toggle" id="fzCtl">
     <button id="fzDn" data-en="A−" title="글자 작게">가−</button><button id="fzUp" data-en="A+" title="글자 크게">가+</button>
@@ -2025,7 +2025,7 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
       <span style="font-size:11px;color:var(--dim)">μm</span></div>
     <div class="row"><button id="rcPre" class="btn" data-en="Example: fishnet">예: fishnet</button>
       <button id="rcPre2" class="btn" data-en="Example: Si line grating (OCD)" title="Si 기판에 식각한 Si 선: 주기 0.7, 폭 0.32 (가운데 높이), 높이 0.3 μm, 측벽 86°, 바닥 모서리 반지름 30 nm, 슬라이스 30. 입사각 65°, 400–800 nm, M = 15 (짧은 파장 쪽은 차수가 이만큼 있어야 수렴한다). Si 는 633 nm 근처의 상수 n, k 다 — 넓은 대역을 실제 값으로 계산하려면 아래 「n·k 표」 에 표를 넣는다.">예: Si 선 격자 (OCD)</button>
-      <button id="rcPre3" class="btn" data-en="Example: 3D NAND channel holes (stack)" title="3D NAND 꼴의 채널 홀 — 보기를 위한 값이며 특정 소자의 값이 아니다. 육각 (엇갈린) 배열, 이웃 구멍 사이 0.15 μm, 윗면 지름 0.10 μm 의 둥근 구멍이 n = 1.46 / 2.0 (SiO₂ / Si₃N₄ 꼴의 상수) 30 nm 층 12 쌍 (깊이 0.72 μm) 을 뚫고 Si 기판에 닿는다. 깊이별 폭 변화 「20:6, 100:-12」 (깊이 20 % 에서 지름 + 6 % 의 bow, 바닥 − 12 %). 입사각 65°, 400–800 nm 13 점, M = 3. 계산은 파수 하나에 1 초쯤, 모두 10 – 20 초가 걸린다 (쌍 수와 차수에 따라 늘어난다). 이 구조는 차수 수렴이 느리다: M = 3 과 4 의 반사율 차가 0.004 까지, 슬라이스 24 와 48 의 차가 0.005 까지다 (몇 파수에서 잰 값) — 정량 비교 전에 M 과 슬라이스 수를 올려 확인한다. 실제 소자는 층이 훨씬 많고 깊으며, 그런 구멍의 계측에는 중적외선을 쓰는 일이 많다 (분산이 있는 n·k 표가 필요).">예: 3D NAND 채널 홀 (적층)</button></div>
+      <button id="rcPre3" class="btn" data-en="Example: 3D NAND channel holes (stack)" title="3D NAND 꼴의 채널 홀 — 보기를 위한 값이며 특정 소자의 값이 아니다. 육각 (엇갈린) 배열, 이웃 구멍 사이 0.15 μm, 윗면 지름 0.10 μm 의 둥근 구멍이 n = 1.46 / 2.0 (SiO₂ / Si₃N₄ 꼴의 상수) 30 nm 층 12 쌍 (깊이 0.72 μm) 을 뚫고 Si 기판에 닿는다. 깊이별 폭 변화 「20:6, 100:-12」 (깊이 20 % 에서 지름 + 6 % 의 bow, 바닥 − 12 %). 입사각 65°, 400–800 nm 13 점, M = 3. 계산은 파수 하나에 1 초쯤, 모두 10 – 20 초가 걸린다 (쌍 수와 차수에 따라 늘어난다). 인수분해는 「법선 벡터장」 이다: M = 3 과 5 의 반사율 차가 0.002 안 (s 편광, 세 파수에서 잰 값; 계단 Li 규칙은 M = 7 로도 0.003 쯤 어긋났다). 슬라이스 24 와 48 의 차는 0.005 까지이므로 정량 비교 전에 슬라이스 수를 올려 확인한다. 실제 소자는 층이 훨씬 많고 깊으며, 그런 구멍의 계측에는 중적외선을 쓰는 일이 많다 (분산이 있는 n·k 표가 필요).">예: 3D NAND 채널 홀 (적층)</button></div>
     <div class="note" data-en="<span class=&quot;tx&quot;>w = \Lambda</span>: uniform along that axis (1D grating). Spacer &amp;gt; 0: layer <span class=&quot;tx&quot;>h</span> / spacer / layer <span class=&quot;tx&quot;>h</span>, all cut by the same pattern (fishnet when the pattern is a hole). <a class=&quot;fxl&quot; data-fx=&quot;fx-s19h&quot;>Details</a>"><span class="tx">w = \Lambda</span> 이면 그 방향으로 균일한 1D 격자. 사이층 &gt; 0 이면 무늬 층 <span class="tx">h</span> / 사이층 / 무늬 층 <span class="tx">h</span> 를 같은 무늬가 뚫는다 (무늬가 구멍이면 fishnet). <a class="fxl" data-fx="fx-s19h">자세히</a></div>
   </div>
 
@@ -2163,8 +2163,8 @@ TL 100?[1:1000] 4?[1:10] 2?[0.1:10] 1.5?[0.1:5] eV</textarea>
         <button id="rcFli" class="on" data-en="Li's rule">Li 규칙</button>
         <button id="rcFla">Laurent</button>
       </div></div>
-    <div class="row" id="rcLiRow"><label for="rcLiOrd" data-en="Li's rule: order of operation" title="2 차원 무늬에서 역규칙을 어느 방향부터 적용하는가. 두 순서는 같은 값으로 수렴하지만 유한한 차수에서는 조금 다르다 (Formulas 19절).">Li 규칙의 처리 순서</label>
-      <select id="rcLiOrd"><option value="avg" data-en="mean of both (default)">두 순서의 평균 (기본)</option><option value="x" data-en="x first">x 먼저</option><option value="y" data-en="y first (as in Reticolo, meent)">y 먼저 (Reticolo · meent 와 같은 식)</option></select>
+    <div class="row" id="rcLiRow"><label for="rcLiOrd" data-en="Li's rule: order of operation" title="2 차원 무늬에서 역규칙을 어느 방향부터 적용하는가. 두 순서는 같은 값으로 수렴하지만 유한한 차수에서는 조금 다르다 (Formulas 19절). 「법선 벡터장」 은 원 무늬 (등방 물질) 전용: 원을 계단으로 나누지 않고, 벽에 수직인 성분에는 역규칙을, 나란한 성분에는 Laurent 규칙을 매끄러운 법선 벡터장으로 나누어 적용한다. 유전체 구멍 배열 (3D NAND 예시) 에서 계단 Li 규칙보다 낮은 차수에서 멎고, 계단 Li 규칙은 차수를 올려도 0.001 – 0.004 어긋난 값에 멎었다. 금속 원에서는 확인하지 않았다. 원이 아닌 무늬 · 텐서 물질에서는 두 순서의 평균으로 계산한다.">Li 규칙의 처리 순서</label>
+      <select id="rcLiOrd"><option value="avg" data-en="mean of both (default)">두 순서의 평균 (기본)</option><option value="x" data-en="x first">x 먼저</option><option value="y" data-en="y first (as in Reticolo, meent)">y 먼저 (Reticolo · meent 와 같은 식)</option><option value="nv" data-en="normal vector field (circles)">법선 벡터장 (원 무늬)</option></select>
       <span style="font-size:11px;color:var(--dim)" data-en="matters only for 2D patterns; for comparing numbers with another RCWA code at the same order">2 차원 무늬에서만 값이 달라진다 — 다른 RCWA 코드와 같은 차수에서 수치를 견줄 때 쓴다</span></div>
     <div class="row"><label data-en="Show α, β instead of Ψ, Δ" for="rcAB" title="회전 편광자 엘립소미터 (검광자 45°) 의 Fourier 계수. α = −cos 2Ψ, β = sin 2Ψ cos Δ. 이 프로그램의 부호 규약 (수직 입사에서 r_p = −r_s) 기준이라 문헌의 그림과 부호가 다를 수 있다.">Ψ, Δ 대신 α, β 로 표시</label>
       <input type="checkbox" id="rcAB" style="accent-color:var(--acc)">
@@ -6372,6 +6372,7 @@ readout: 공통 적분 구간 <span class="tx">[\omega _{\mathrm{lo}}, \omega _{
 <tr><td>2026-12</td><td>v308</td><td>Grating — 예시 단추 <b>「3D NAND 채널 홀 (적층)」</b>: 육각 배열의 둥근 구멍 (이웃 사이 0.15 μm, 지름 0.10 μm) 이 n = 1.46 / 2.0 의 30 nm 층 12 쌍을 뚫고 Si 기판에 닿는 구조에 bow (20:6, 100:−12) 를 넣은 것. 보기를 위한 값이다 (특정 소자의 값이 아님). 계산은 1 분 안팎; M = 3 과 4 의 반사율 차가 0.004, 슬라이스 24 와 48 의 차가 0.005 까지이므로 정량 비교 전에는 차수와 슬라이스 수를 올려 확인한다.</td></tr>
 <tr><td>2026-12</td><td>v309</td><td>Grating — <b>엇갈린 (육각) 배열의 계산이 빨라졌다</b>. 단위 칸에 자리가 둘이라 차수 (m, n) 은 m + n 의 홀짝이 같은 것끼리만 엮이고, 입사파 (0, 0) 는 m + n 이 홀수인 차수를 들뜨게 하지 않는다. 그래서 m + n 이 짝수인 차수만으로 계산한다 — 결과는 같고 (차 10⁻¹⁰ 아래) 시간은 몇 분의 일이다. 같은 시간에 차수 M 을 더 올릴 수 있다.</td></tr>
 <tr><td>2026-12</td><td>v310</td><td>Grating — <b>되풀이되는 적층의 계산이 빨라졌다</b>. 같은 층 묶음 (예: 두 물질 한 쌍) 이 이어서 되풀이되면 한 묶음의 S 행렬을 2 배씩 거듭 곱해 만들고, 같은 층의 S 행렬은 한 번만 계산한다. 결과는 같다 (차 10⁻⁹ 아래). 수직 구멍이면 쌍 수가 늘어도 시간이 거의 늘지 않는다. 측벽 각도 · 깊이별 폭 변화가 있으면 슬라이스 하나 안에 든 쌍들만 묶이므로, 슬라이스 수가 쌍 수보다 적을 때 이득이 있다.</td></tr>
+<tr><td>2026-12</td><td>v311</td><td>Grating — 원 무늬의 <b>법선 벡터장 인수분해</b> (「Li 규칙의 처리 순서」 의 새 항목). 원을 계단으로 나누지 않고, 벽에 수직인 전기장 성분에는 역규칙을, 나란한 성분에는 Laurent 규칙을 매끄러운 법선 벡터장으로 나누어 적용한다. 3D NAND 예시 (유전체 구멍) 에서: 계단 Li 규칙 (두 순서의 평균) 은 차수를 올리면 멎기는 하나 멎는 값이 0.001 – 0.004 어긋나 있고 (계단 근사의 한계), 법선 벡터장은 M = 3 – 4 에서 그 안으로 들어온다 — 벡터장의 꼴을 바꾼 두 계산이 M 을 올릴수록 서로 가까워지고 Laurent 규칙도 그쪽으로 움직인다. 독립된 정답과 견준 것은 아니다. 금속 원에서는 확인하지 않았다. 기본값은 바꾸지 않았다 (두 순서의 평균); NAND 예시 단추는 법선 벡터장을 쓴다.</td></tr>
 </table>
 </section>
 <!--MAN-KO-END-->
@@ -8100,6 +8101,7 @@ s-sensitivity table (warns if the verdict flips with <span class="tx">s</span>).
 <tr><td>2026-12</td><td>v308</td><td>Grating — example button <b>“3D NAND channel holes (stack)”</b>: round holes in a hexagonal array (0.15 μm between neighbours, 0.10 μm diameter) through 12 pairs of 30 nm layers with n = 1.46 / 2.0 down to a Si substrate, with a bow (20:6, 100:−12). The values are illustrative, not those of a particular device. The run takes about a minute; reflectances differ by up to 0.004 between M = 3 and 4 and by up to 0.005 between 24 and 48 slices, so raise both before a quantitative comparison.</td></tr>
 <tr><td>2026-12</td><td>v309</td><td>Grating — <b>staggered (hexagonal) arrays compute faster</b>. With two sites per unit cell, orders (m, n) couple only within the same parity of m + n, and the incident (0, 0) wave does not excite the odd ones, so only orders with even m + n are kept — the result is the same (difference below 10⁻¹⁰) at a fraction of the time, and M can be raised for the same cost.</td></tr>
 <tr><td>2026-12</td><td>v310</td><td>Grating — <b>repeating stacks compute faster</b>. When the same group of layers (e.g. one pair of two materials) repeats consecutively, the S-matrix of one group is raised to the power by repeated doubling, and the S-matrix of identical layers is computed once. The result is the same (difference below 10⁻⁹). For vertical holes the time hardly grows with the number of pairs. With a sidewall angle or a width change with depth only the pairs inside one slice are grouped, so there is a gain when there are fewer slices than pairs.</td></tr>
+<tr><td>2026-12</td><td>v311</td><td>Grating — <b>normal-vector-field factorization</b> for circles (a new entry under “Li's rule: order of operation”). The circle is not cut into a staircase: the inverse rule is applied to the field component normal to the wall and Laurent's rule to the tangential one, split by a smooth normal vector field. In the 3D NAND example (dielectric holes) the staircase Li rule (mean of both orders) does settle with the orders, but at a value that is off by 0.001 – 0.004 (the limit of the staircase approximation), while the normal vector field is within that already at M = 3 – 4 — two calculations with different field shapes approach each other as M grows and Laurent's rule moves the same way. This is not a comparison with an independent exact result, and metallic circles were not checked. The default is unchanged (mean of both orders); the NAND example button uses the normal vector field.</td></tr>
 </table>
 </section>
 <!--MAN-EN-END-->
@@ -13857,7 +13859,7 @@ function updateD(){
       + T(`(참고) |오차| < 5 % 최대 연속 구간: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "없음"}`,
           `(ref.) longest run with |error| < 5 %: ${isFinite(ver.lo) ? ver.lo.toFixed(0)+"–"+ver.hi.toFixed(0)+" cm⁻¹" : "none"}`);
   }
-  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v310)\n`;
+  KK_META = `# KK settings: low-frequency = ${FTon ? "band-constrained fit (model)" : lowMode}${lowMode === "sdc" && opt.sdc > 0 && !FTon ? " (sigma_DC = " + opt.sdc + ")" : ""}; joined above w_ef: ${kkMetaHi(KKHI_LAST)}; beyond that: R ~ w^-s with s = ${opt.s} up to wG = ${+opt.wG.toPrecision(7)} cm-1, then w^-4 (optics_simulator v311)\n`;
   if(KK_XAUTO){ KK_XAUTO = false; const mx = o.w[o.w.length - 1], xe = $b("kkX1"); if(isFinite(mx) && mx > parseFloat(xe.value) + 1){ xe.value = Math.ceil(mx/500)*500; kkSchedule(); } }
   $b("kkOut").textContent =
     (FTon ? T(`⚑ 띠 제약 피팅 적용: ω ≤ ${FT.wr.toFixed(0)} cm⁻¹ 은 모형 (혼합 폭 ${FT.wb.toFixed(0)}), ω < ω₁ 도 모형 — 저주파 외삽 선택은 무시된다.\n`,
@@ -14158,11 +14160,11 @@ function kkMRun(){
     const base = numD("kkSex"), extra = [];
     for(const sx of [0,1,2]){ const r = kkMCore(sets0, sx); if(r) extra.push({s:sx, r}); }
     const main = kkMCore(sets0, base);
-    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v310)\n`; kkMDraw(); }
+    if(main){ main.sens = extra; KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v311)\n`; kkMDraw(); }
     return;
   }
   const main = kkMCore(sets0, numD("kkSex"));
-  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v310)\n`; kkMDraw(); }
+  if(main){ KKMRES = main; main.meta = `# KK settings: low-frequency = ${main.out.map(q => q.d.T + "K " + q.lowMode).join(", ")}; joined above w_ef: ${kkMetaHi(null)}; beyond that: R ~ w^-s with s = ${numD("kkSex")} up to wG = ${numD("kkWG")} cm-1 (or 1.01 x the end of the joined range, if larger), then w^-4 (optics_simulator v311)\n`; kkMDraw(); }
 }
 function kkMCore(sets, s){
   if(!sets.length){ KKMRES = null; $b("kkMInfo").textContent = KKM.length ? T("켜진 세트 중 T 가 있는 것이 없다.","No enabled set with a temperature.") : ""; $b("kkMRead").textContent = ""; kkMClearPlots(); return null; }
@@ -18178,6 +18180,31 @@ function rcModes1(E, Kx, b){
 function rcTensor(e){ return e.xx ? e : {xx:e, yy:e, zz:e, xy:null, yx:null}; }
 function rcIsZero(z){ return !z || (z.re === 0 && z.im === 0); }
 // 층 하나의 유전율 행렬. L = {geo:{kind:"rect",wx,wy}|{kind:"circ",r}, ea, eb, fact:"li"|"laurent", strips}
+// v311: J₀(x), J₂(x) 를 한 번에 — (1/2π)∫ cos(nτ − x sin τ) dτ 의 사다리꼴 합
+function rcJ02(x){ const RC_JT = rcJ02.T || (rcJ02.T = new Map()), m = Math.max(64, Math.ceil(Math.abs(x)) + 48); let t = RC_JT.get(m); if(!t){ t = {s:new Float64Array(m), c2:new Float64Array(m), s2:new Float64Array(m)}; for(let k=0;k<m;k++){ const a = 2*Math.PI*k/m; t.s[k] = Math.sin(a); t.c2[k] = Math.cos(2*a); t.s2[k] = Math.sin(2*a); } RC_JT.set(m, t); }
+  let j0 = 0, j2 = 0; for(let k=0;k<m;k++){ const u = x*t.s[k], cu = Math.cos(u), su = Math.sin(u); j0 += cu; j2 += t.c2[k]*cu + t.s2[k]*su; } return [j0/m, j2/m]; }
+// 원 무늬의 법선 벡터장 v vᵀ 의 Toeplitz 행렬 {xx, yy, xy} (실수; 무늬 중심이 원점). 파수와 무관 — cache 에 둔다
+function rcNvField(geo, Lx, Ly, H){
+  const N = H.N, R = geo.r, stag = !!geo.stag, A = Lx*Ly, dnn = stag ? Math.min(Lx, Ly, Math.hypot(Lx, Ly)/2) : Math.min(Lx, Ly), R2 = Math.max(dnn/2, R*1.02);
+  const g2 = rho => { const g = rho <= R ? Math.sin(Math.PI*rho/(2*R)) : rho < R2 ? Math.cos(Math.PI*(rho - R)/(2*(R2 - R))) : 0; return g*g*g*g; };
+  const radial = q => { let I0 = 0, I2 = 0; for(const [r0, r1] of [[0, R], [R, R2]]){ const nr = 2*Math.ceil(Math.max(32, 20*q*(r1 - r0))), hh = (r1 - r0)/nr;      // Simpson; q·h ≤ 1/40
+      for(let k=0;k<=nr;k++){ const rho = r0 + k*hh, f = g2(rho)*rho*(k === 0 || k === nr ? 1 : k % 2 ? 4 : 2)*hh/3; if(f === 0) continue; const J = rcJ02(q*rho); I0 += f*J[0]; I2 += f*J[1]; } } return [I0, I2]; };
+  const memo = new Map(), rm = new Map(), xx = rcM(N, N), yy = rcM(N, N), xy = rcM(N, N);
+  for(let i=0;i<N;i++) for(let j=0;j<N;j++){ const p = H.hm[i] - H.hm[j], q = H.hn[i] - H.hn[j], key = p*4096 + q; let v = memo.get(key);
+    if(!v){ const sf = stag ? (((p + q) & 1) ? 0 : 2) : 1;
+      if(!sf) v = [0, 0, 0];
+      else { const gx = 2*Math.PI*p/Lx, gy = 2*Math.PI*q/Ly, qq = Math.hypot(gx, gy), rk = Math.round(qq*1e9); let I = rm.get(rk); if(!I){ I = radial(qq); rm.set(rk, I); }
+        const th = Math.atan2(gy, gx), c2 = qq > 0 ? Math.cos(2*th) : 0, s2 = qq > 0 ? Math.sin(2*th) : 0, k0 = Math.PI/A*sf; v = [k0*(I[0] - c2*I[1]), k0*(I[0] + c2*I[1]), -k0*s2*I[1]]; }
+      memo.set(key, v); }
+    xx.r[i*N+j] = v[0]; yy.r[i*N+j] = v[1]; xy.r[i*N+j] = v[2]; }
+  return {xx, yy, xy};
+}
+function rcNvEps(L, Lx, Ly, Mx, My, H, F, cache){
+  const N = H.N, a = L.ea, b = L.eb, key = "nv|" + JSON.stringify(L.geo) + "|" + Lx + "|" + Ly + "|" + Mx + "|" + My; let V = cache && cache[key]; if(!V){ V = rcNvField(L.geo, Lx, Ly, H); if(cache) cache[key] = V; }
+  const inv = z => { const d = z.re*z.re + z.im*z.im; return {re:z.re/d, im:-z.im/d}; }, eh = rcConv(F, N, a, b), D = rcLin(rcInv(rcConv(F, N, inv(a), inv(b))), 1, eh, -1);
+  const hm = X => rcLin(rcMul(D, X), 0.5, rcMul(X, D), 0.5), xy = hm(V.xy);
+  return {xx:rcLin(eh, 1, hm(V.xx), 1), yy:rcLin(eh, 1, hm(V.yy), 1), zz:eh, xy, yx:xy};
+}
 function rcLayerEps(L, Lx, Ly, Mx, My, H, cache){
   if(L.ec){                                                 // v283: 물질 셋 (심 ea | 막 ec | 사이 eb), y 방향 균일 (My = 0), 등방
     const N = H.N, f1 = Math.min(L.geo.wx/Lx, 1), f2 = Math.min(L.geo.w2/Lx, 1), Z = {re:0, im:0}, iv = z => { const d = z.re*z.re + z.im*z.im; return {re:z.re/d, im:-z.im/d}; }, sb = (x, y) => ({re:x.re - y.re, im:x.im - y.im});
@@ -18185,6 +18212,7 @@ function rcLayerEps(L, Lx, Ly, Mx, My, H, cache){
     return {xx:(L.fact || "li") !== "laurent" ? rcInv(T3(iv(L.ea), iv(L.ec), iv(L.eb))) : e, yy:e, zz:e, xy:null, yx:null}; }
   const key = JSON.stringify(L.geo) + "|" + Lx + "|" + Ly + "|" + Mx + "|" + My;
   let F = cache && cache[key]; if(!F){ F = rcShape(L.geo, Lx, Ly, H); if(cache) cache[key] = F; }
+  if(L.fact === "nv" && L.geo.kind === "circ" && !L.ea.xx && !L.eb.xx) return rcNvEps(L, Lx, Ly, Mx, My, H, F, cache);      // v311: 원 · 등방 물질 — 법선 벡터장 (그 밖의 무늬 · 텐서 물질은 아래의 Li 평균)
   const a = rcTensor(L.ea), b = rcTensor(L.eb), N = H.N, S = L.strips || 48;
   if((L.fact || "li") !== "laurent"){ const E = L.fact === "lix" || L.fact === "liy" ? rcLiOrder(a, b, L.geo, Lx, Ly, Mx, My, L.fact === "lix", S) : rcLiAvg(a, b, L.geo, Lx, Ly, Mx, My, S); E.zz = rcConv(F, N, a.zz, b.zz); return E; }      // v286: 한쪽 순서만
   const E = {zz: rcConv(F, N, a.zz, b.zz), xx: rcConv(F, N, a.xx, b.xx), yy: rcConv(F, N, a.yy, b.yy)};
@@ -18400,7 +18428,7 @@ function rcParams(){
   const uy = p.shape === "rect" && p.wy >= p.Ly, ux = p.shape === "rect" && p.wx >= p.Lx;   // 그 방향으로 균일
   p.M = Math.round(rcNum("rcMh", 4, 0, (ux || uy) ? 60 : 8));
   p.Mx = ux ? 0 : p.M; p.My = uy ? 0 : p.M; p.Nh = (2*p.Mx + 1)*(2*p.My + 1);
-  p.fact = RC_FACT === "li" ? ({x:"lix", y:"liy"}[$b("rcLiOrd") ? $b("rcLiOrd").value : "avg"] || "li") : RC_FACT; p.ws = rcNum("rcWs", 1000, 1e-3);      // v286: li = 두 순서의 평균, lix · liy = 한쪽 순서
+  p.fact = RC_FACT === "li" ? ({x:"lix", y:"liy", nv:"nv"}[$b("rcLiOrd") ? $b("rcLiOrd").value : "avg"] || "li") : RC_FACT; p.ws = rcNum("rcWs", 1000, 1e-3);      // v286: li = 두 순서의 평균, lix · liy = 한쪽 순서
   p.mat = {}; for(const X of ["a","b","c","u","v","w","s","k","o"]) p.mat[X] = {kind:$b("rcM"+X).value, n:rcNum("rcN"+X, 1), k:rcNum("rcK"+X, 0, 0)};
   p.model = tabAModel();
   p.tab = {};                                                                                          // v271
@@ -18591,7 +18619,7 @@ function rcTick(){ return new Promise(r => setTimeout(r, 0)); }
 function rcButtons(){ $b("rcRun").disabled = RC.busy; $b("rcConv").disabled = RC.busy; $b("rcStop").disabled = !RC.busy; }
 // ---------- 작업자 스레드 (D-RC-09): 주파수마다 독립이라 나눠 돌린다. 만들 수 없으면 화면 스레드에서 차례로 ----------
 const RC_CORE = [rcM, rcEye, rcCopy, rcMul, rcLin, rcRowScale, rcColScale, rcMatVec, rcSolve, rcInv, rcSqrt, rcEig, rcHarm, rcSinc, rcJ1, rcShape, rcConv,
-                 rcToep, rcToepG, rcLiOrder, rcLiAvg, rcQsqrt, rcHomog, rcLayerModes, rcUni, rcSLayer, rcStar, rcStackRT, rcBlk, rcModes1, rcTensor, rcIsZero, rcLayerEps, rcParSub, rcwa, rcDo];
+                 rcToep, rcToepG, rcLiOrder, rcLiAvg, rcQsqrt, rcHomog, rcLayerModes, rcUni, rcSLayer, rcStar, rcStackRT, rcBlk, rcModes1, rcTensor, rcIsZero, rcJ02, rcNvField, rcNvEps, rcLayerEps, rcParSub, rcwa, rcDo];
 function rcPool(){
   if(RC.noWorker) return null;
   if(RC.pool) return RC.pool;
@@ -18812,7 +18840,7 @@ function rcDraw(){
   if(RC.stale) html += `<span class="warn">${T("설정이 바뀌었다 — 아래 값과 그림은 이전 설정의 것이다. 「계산」 을 다시 누른다.", "Settings changed — the values and plots below belong to the previous settings. Press “Calculate” again.")}</span><br>`;
   if(r.err) html += `<span class="warn">⚠ ${T("계산 실패", "Calculation failed")}: ${r.err}</span><br>`;
   html += (p.ninc !== 1 ? `n₁ = ${p.ninc}; ` : "") + (p.slices ? `α = ${p.swa}° (${p.slices.length} ${T("층", "slices")})` + (p.r1 > 0 || p.r2 > 0 ? `, ${T("모서리 반지름", "corner radii")} ${rcLv(+p.r1.toPrecision(4))} / ${rcLv(+p.r2.toPrecision(4))} ${rcLn()}` : "") + "; " : "") + (p.dco > 0 && !rcCoatWhy(p) ? `${T("덮는 막", "covering film")} ${rcLv(p.dco)} ${rcLn()} (${rcMatName(p, "o")}); ` : "") + (p.dcap > 0 && p.capGeo ? `${T("덮개", "cap")} ${rcLv(p.dcap)} ${rcLn()} (${rcMatName(p, "k")}); ` : "") + `Λ = ${rcLv(p.Lx)} × ${rcLv(p.Ly)} ${rcLn()}, ${shp}, h = ${rcLv(+p.h.toPrecision(7))} ${rcLn()}` + (p.stk ? T(` (적층 ${p.np} 쌍 × (${rcLv(p.d1)} + ${rcLv(p.d2)}))`, ` (stack of ${p.np} pairs × (${rcLv(p.d1)} + ${rcLv(p.d2)}))`) : "") + (p.ds > 0 ? T(` / 사이층 ${rcLv(p.ds)} ${rcLn()} / ${rcLv(p.h)} ${rcLn()}`, ` / spacer ${rcLv(p.ds)} ${rcLn()} / ${rcLv(p.h)} ${rcLn()}`) : "") + (p.du > 0 ? T(`, 균일 층 ${rcLv(p.du)} ${rcLn()}`, `, uniform layer ${rcLv(p.du)} ${rcLn()}`) : "") + (p.dv > 0 ? T(`, 균일 층 2 ${rcLv(p.dv)} ${rcLn()}`, `, uniform layer 2 ${rcLv(p.dv)} ${rcLn()}`) : "") + (p.dw > 0 ? T(`, 균일 층 3 ${rcLv(p.dw)} ${rcLn()}`, `, uniform layer 3 ${rcLv(p.dw)} ${rcLn()}`) : "")
-    + (p.stag ? T(", 엇갈린 배열", ", staggered array") : "") + `;  θ = ${p.thDeg}°, φ = ${p.phiDeg}°` + (p.B ? `, B = ${p.B} T` : "") + `;  M = ${p.M} (${p.Nh} ${T("차수", "orders")}), ${p.fact !== "laurent" ? T("Li 규칙", "Li's rule") + (p.fact === "lix" ? T(" (x 먼저)", " (x first)") : p.fact === "liy" ? T(" (y 먼저)", " (y first)") : "") : "Laurent"}`
+    + (p.stag ? T(", 엇갈린 배열", ", staggered array") : "") + `;  θ = ${p.thDeg}°, φ = ${p.phiDeg}°` + (p.B ? `, B = ${p.B} T` : "") + `;  M = ${p.M} (${p.Nh} ${T("차수", "orders")}), ${p.fact !== "laurent" ? T("Li 규칙", "Li's rule") + (p.fact === "lix" ? T(" (x 먼저)", " (x first)") : p.fact === "liy" ? T(" (y 먼저)", " (y first)") : p.fact === "nv" ? (p.shape === "circ" ? T(" — 법선 벡터장", " — normal vector field") : T(" (평균; 법선 벡터장은 원 무늬에만)", " (mean; the normal vector field applies to circles only)")) : "") : "Laurent"}`
     + ` <span class="g">— ${r.n} ${T("점", "points")}, ${r.t.toFixed(1)} s` + (r.nw ? T(`, 작업자 ${r.nw} 개`, `, ${r.nw} workers`) : "") + `</span><br>`;
   const oV = rcOnset(p, (p.ninc || 1)**2), s = r.star, warns = [...p.warn];
   if(r.nud && r.nud.length) warns.push(T(`ω = ${r.nud.slice(0, 4).map(v => +v.toPrecision(6)).join(", ")}${r.nud.length > 4 ? " …" : ""} cm⁻¹ 은 회절 차수가 막 열리는 파수와 정확히 겹쳐 행렬이 특이하다 — 그 점은 파수를 상대 크기 10⁻⁷ 만큼 옮겨 계산했다`, `ω = ${r.nud.slice(0, 4).map(v => +v.toPrecision(6)).join(", ")}${r.nud.length > 4 ? " …" : ""} cm⁻¹ coincides exactly with the opening of a diffraction order, where the matrix is singular — those points were computed with the wavenumber shifted by a relative 10⁻⁷`));
@@ -18863,7 +18891,7 @@ function rcDraw(){
   } else if(p.h > 0 && p.ds > 0) html += `<br><span class="g">${T("유효 굴절률은 수직 입사 (θ = 0), 기판 = 진공, 균일 층 없음, B 가 걸리지 않을 때만 환산한다.", "The effective index is retrieved only at normal incidence (θ = 0), with a vacuum substrate, no uniform layer and no field applied.")}</span>`;
   if(p.M < 3 && p.Nh > 1) warns.push(T("M 이 작다 — 수렴 확인으로 M 을 정한다", "M is small — choose it with the convergence check"));
   if(p.shape === "diam" && p.fact !== "laurent") warns.push(T("마름모는 띠 48 개의 계단으로 근사한 Li 규칙이다 — 차수 M 을 올려 가며 값이 멈추는지 볼 것 (체커보드: 21 × 21 차수에서 Li 1997 의 표와 효율로 0.13 %p 안)", "the diamond uses Li's rule on a 48-strip staircase — raise M and check that the values settle (checkerboard: within 0.13 percentage points of the table of Li 1997 at 21 × 21 orders)"));
-  if(p.shape === "circ" && p.fact !== "laurent") warns.push(T("원은 띠 48 개의 계단으로 근사한 Li 규칙이다 — 금속 원은 M 에 대한 수렴이 고르지 않다 (Formulas 19절)", "the circle uses Li's rule on a 48-strip staircase — convergence with M is uneven for metallic circles (Formulas §19)"));
+  if(p.shape === "circ" && p.fact !== "laurent" && p.fact !== "nv") warns.push(T("원은 띠 48 개의 계단으로 근사한 Li 규칙이다 — 금속 원은 M 에 대한 수렴이 고르지 않다 (Formulas 19절). 유전체 원은 「Li 규칙의 처리 순서」 에서 「법선 벡터장」 을 고르면 더 낮은 차수에서 멎는다", "the circle uses Li's rule on a 48-strip staircase — convergence with M is uneven for metallic circles (Formulas §19). For dielectric circles, “normal vector field” under “Li's rule: order of operation” settles at lower orders"));
   if(RC.conv && RC.conv.done && RC.conv.M.length > 1){
     const cv = RC.conv, c = cv[cv.p.fact !== "laurent" ? "li" : "la"], k = c.s.length - 1;
     html += `<br><span class="g">${T("수렴 확인", "Convergence check")} (ω* = ${cv.ws} cm⁻¹, ${cv.p.fact !== "laurent" ? T("Li 규칙", "Li's rule") : "Laurent"}): `
@@ -19295,7 +19323,7 @@ function rcCsv(){
   if(p.dco > 0 && !rcCoatWhy(p)) L.push(`# film covering top, walls and floor: thickness ${p.dco} um (vertical on top and floor, horizontal on the walls), material ${mk("o")}; widths, height and angles refer to the core inside the film`);
   L.push(`# cell ${p.Lx} x ${p.Ly} um; pattern ${p.shape === "rect" ? "rectangle " + p.wx + " x " + p.wy + " um" : (p.shape === "diam" ? "diamond r = " : "circle r = ") + p.r + " um" + (p.stag ? " (staggered: at the cell centre and corners)" : "")}, h = ${p.h} um${p.ds > 0 ? " / spacer " + p.ds + " um (" + mk("c") + ") / " + p.h + " um, the same pattern through the three layers" : ""}; uniform layer ${p.du} um${p.dv > 0 ? " / uniform layer 2 " + p.dv + " um (" + mk("v") + ")" : ""}${p.dw > 0 ? " / uniform layer 3 " + p.dw + " um (" + mk("w") + ")" : ""}; substrate semi-infinite`);
   L.push(`# materials: pattern = ${mk("a")}; between = ${mk("b")}; uniform = ${mk("u")}; substrate = ${mk("s")}  [model = Magneto-Optics tab, sub = Thin-Film MO tab substrate]`);
-  L.push(`# incidence theta = ${p.thDeg} deg, azimuth phi = ${p.phiDeg} deg from x; orders Mx = ${p.Mx}, My = ${p.My} (${p.Nh} harmonics); Fourier factorization: ${p.fact === "li" ? "Li (inverse rule across the walls; mean of the two orders of operation)" : p.fact === "lix" ? "Li (inverse rule across the walls; x processed first)" : p.fact === "liy" ? "Li (inverse rule across the walls; y processed first)" : "Laurent"}`);
+  L.push(`# incidence theta = ${p.thDeg} deg, azimuth phi = ${p.phiDeg} deg from x; orders Mx = ${p.Mx}, My = ${p.My} (${p.Nh} harmonics); Fourier factorization: ${p.fact === "li" ? "Li (inverse rule across the walls; mean of the two orders of operation)" : p.fact === "lix" ? "Li (inverse rule across the walls; x processed first)" : p.fact === "liy" ? "Li (inverse rule across the walls; y processed first)" : p.fact === "nv" ? (p.shape === "circ" ? "normal vector field (inverse rule for the component normal to the circle wall, Laurent for the tangential one)" : "Li (inverse rule across the walls; mean of the two orders of operation)") : "Laurent"}`);
   L.push(`# B = ${p.mo ? p.B : 0} T along z (normal to the sample); applied to the 'model' materials as eps_xx = (eps+ + eps-)/2, eps_xy = i(eps+ - eps-)/2 = -eps_yx, eps_zz`);
   L.push("# R0, T0 = zeroth order; Rsum, Tsum = all propagating orders; T = power entering the substrate (absorbed there if it absorbs); A = 1 - Rsum - Tsum");
   L.push("# Jones amplitudes of the zeroth reflected order: r_ss, r_ps (s incident), r_sp, r_pp (p incident); r_p = -r_s at normal incidence; rho = r_pp/r_ss = tan(Psi) exp(i Delta), Delta as displayed (Formulas 16)");
@@ -19746,7 +19774,7 @@ const RC_PRESET2 = {rcLx:0.7, rcLy:0.7, rcWx:0.32, rcWy:0.7, rcH:0.3, rcSwa:86, 
                     rcB:0, rcTh:65, rcPhi:0, rcNinc:1, rcW0:12500, rcW1:25000, rcN:30, rcMh:15, rcWs:15800, rcProf:""};
 // 예: 3D NAND 꼴의 채널 홀 (v308). 육각 배열 (이웃 구멍 사이 0.15 μm) 의 둥근 구멍이 SiO₂ / Si₃N₄ 꼴 (상수 n = 1.46 / 2.0) 30 nm 층 12 쌍을 뚫고 Si 기판 (n = 3.88 + 0.02i) 에 닿는다. 보기를 위한 값이다.
 const RC_PRESET3 = {rcLx:0.15, rcLy:0.2598076, rcRad:0.05, rcH:0.72, rcSwa:90, rcRt:0, rcRb:0, rcNsl:24, rcCdRef:"top", rcDcap:0, rcDco:0, rcDs:0, rcDu:0, rcMa:"vac", rcMb:"nk", rcNb:1.46, rcKb:0, rcMc:"nk", rcNc:2, rcKc:0, rcMs:"nk", rcNs:3.88, rcKs:0.02,
-                    rcB:0, rcTh:65, rcPhi:0, rcNinc:1, rcW0:12500, rcW1:25000, rcN:13, rcMh:3, rcWs:15800, rcProf:"20:6, 100:-12", _np:12, rcD1:0.03, rcD2:0.03, _stag:true, _shape:"rcShC"};
+                    rcB:0, rcTh:65, rcPhi:0, rcNinc:1, rcW0:12500, rcW1:25000, rcN:13, rcMh:3, rcWs:15800, rcProf:"20:6, 100:-12", rcLiOrd:"nv", _np:12, rcD1:0.03, rcD2:0.03, _stag:true, _shape:"rcShC"};
 function rcPreset(P){ P = P && P.rcLx ? P : RC_PRESET; const u = RC_LUCUR; rcLuApply("um", false); if($b("rcNp")) $b("rcNp").value = 0; if($b("rcStag")) $b("rcStag").checked = false; if($b("rcDu2")){ $b("rcDu2").value = 0; $b("rcDu3").value = 0; } for(const k in P) if($b(k)) $b(k).value = P[k]; if(P._np && $b("rcNp")) $b("rcNp").value = P._np; if(P._stag && $b("rcStag")) $b("rcStag").checked = true; rcLuApply(u, true); rcSetShape(P._shape || "rcShR"); autoSave(); }      // v289: 예시 값은 μm
 $b("rcPre").onclick = () => rcPreset(RC_PRESET); $b("rcPre2").onclick = () => rcPreset(RC_PRESET2); if($b("rcPre3")) $b("rcPre3").onclick = () => rcPreset(RC_PRESET3);
 // v306: 깊이 – 폭 그래프. 가로 = 폭 (원은 지름), 세로 = 깊이 (위가 윗면). 회색 계단 = 계산에 들어가는 슬라이스, 점선 = 깊이별 변화를 뺀 단면, 굵은 선 = 단면, 둥근 점 = 넣은 점.
@@ -21335,7 +21363,7 @@ function updateX(){
   kkMPlot(cvs[3], C4, {x0, x1, hl:[r.wp], title:T("합 규칙의 ω_p(ω_c)  [cm⁻¹]", "Sum-rule ω_p(ω_c)  [cm⁻¹]"), xlab:T("상한 ω_c (cm⁻¹)", "Cutoff ω_c (cm⁻¹)"), ylab:"ω_p (cm⁻¹)"});
 }
 function xdSaveText(){
-  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v310); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
+  if(!XD) return null; const L = [`# Extended Drude (optics_simulator v311); source: ${XD.name.replace(/<[^>]+>/g, "")}`, `# convention exp(-i w t); D = ${SIGC.toFixed(6)}; omega_p = ${+XD.wp.toPrecision(7)} cm-1 (${XD.src === "input" ? "entered" : XD.src === "model" ? "model" : "sum rule up to " + (+XD.wc.toPrecision(6)) + " cm-1"}); eps_H = ${XD.free ? "not used (free-carrier terms only)" : XD.eh}`,
     `# sigma2_f = sigma2 + w (eps_H - 1)/D;  1/tau = (omega_p^2/D) Re(1/sigma_f);  m*/m_b = -(omega_p^2/(D w)) Im(1/sigma_f)`, ...(XD.fq ? [`# fit 1/tau = a + b w^2 over ${XD.fq.w0} - ${XD.fq.w1} cm-1 (${XD.fq.n} points): a = ${+XD.fq.a.toPrecision(7)} cm-1, b = ${+XD.fq.b.toPrecision(7)} cm, rms residual ${+XD.fq.rms.toPrecision(4)} cm-1`] : []), "w[cm-1]\tsigma1[1/(Ohm cm)]\tsigma2_f[1/(Ohm cm)]\t1/tau[cm-1]\tm*/m_b"];
   for(let i=0;i<XD.w.length;i++) L.push([XD.w[i], XD.s1[i], XD.s2f[i], XD.tau[i], XD.mst[i]].map(v => (+v).toPrecision(7)).join("\t"));
   return L.join("\n") + "\n";
@@ -21857,7 +21885,7 @@ function updateM(){
 }
 function emCsv(){
   if(!EM) return; const {p, x, w, y, MM, JJ, B} = EM, L = [], cvn = DCONV > 0 ? "exp(-i w t)" : DCONV < 0 ? "exp(+i w t) (WVASE, CompleteEASE)" : "RefFIT (sign of r_p reversed)";
-  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v310)`);
+  L.push(`# Ellipsometry / Mueller matrix: source = ${p.src === "A" ? "Magneto-Optics model (vacuum | semi-infinite bulk), B = " + B + " T along z" : "Multilayer structure " + (p.src === "LA" ? "A" : "B")}; angle of incidence ${p.thDeg} deg; convention ${cvn} (optics_simulator v311)`);
   if(EM.avg) L.push(`# averaged (unnormalised Mueller matrices): ` + [EM.incoh ? `incoherent substrate back reflection, round trips = ${isFinite(p.nb) ? p.nb : "all"}, weight of front reflection = ${p.f1}` : "", p.nu > 0 && p.src !== "A" ? `thickness non-uniformity ${p.nu} %` : "", p.bw > 0 ? `bandwidth ${p.bw} ${p.u === "cm" ? "cm-1" : p.u}` : "", p.as > 0 ? `angular spread ${p.as} deg` : ""].filter(q => q).join("; ") + `; kernel exp(-(x/a)^2) on ${p.np} equally spaced points over +-2a, a = 0.415 x value (thickness, angle) or 0.5 x value (bandwidth); several items: ${p.avm === "prod" ? "independent (product of the kernels)" : "varied together point by point (thickness +x, wavelength -x or energy +x, angle -x), as CompleteEASE"}; cos(2 Psi) = N, tan(Delta) = S/C from the averaged elements; N, C, S = averaged Mueller elements -m12, m33, m34 (length sqrt(1 - depol)); C_CE, S_CE = sin(2 Psi) cos(Delta), sin(2 Psi) sin(Delta) as displayed by CompleteEASE (length 1 with N)`);
   L.push("# rho = r_pp/r_ss = tan(Psi) exp(i Delta); Jones matrix [[r_pp, r_ps], [r_sp, r_ss]] (rows: outgoing p, s; columns: incoming p, s); Stokes = (Ip+Is, Ip-Is, 2Re(Ep Es*), -2Im(Ep Es*)); M11 unnormalised, m_ij = M_ij/M11");
   if(p.src !== "A") for(const l of $b(p.src === "LA" ? "mlA" : "mlB").value.split(/\r?\n/)) if(l.trim()) L.push(`# | ${l}`);
@@ -22585,7 +22613,7 @@ function efDraw(){
 function efCsv(){
   if(!EF){ const o = $b("efOut"), s = `<span class="warn" id="efCsvNo">${T("내보낼 결과가 없다 — 먼저 「MSE 만」 이나 「맞춤」 으로 계산할 것.", "Nothing to export — compute first with “MSE only” or “Fit”.")}</span>`; if(!$b("efCsvNo")){ $b("efHint").style.display = "none"; o.innerHTML = (o.innerHTML ? o.innerHTML + "\n" : "") + s; } return; }
   const R = EF, u = R.D.unit, L = [];
-  L.push(`# Ellipsometry fit (optics_simulator v310); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
+  L.push(`# Ellipsometry fit (optics_simulator v311); data: ${R.D.kind}; convention ${R.conv < 0 ? "exp(+i w t)" : "exp(-i w t)"}${R.D.unit === "eV" ? "; lambda[nm] = " + +(1e7/R.ev).toPrecision(7) + "/E[eV]" : ""}; MSE = ${isFinite(R.mse) ? +R.mse.toPrecision(6) : "NaN"} (n = ${R.n}, m = ${R.m}); residual = ${R.K === 3 ? "(data - model)/0.001 in N, C, S" : "(data - model)/sigma in Psi, Delta"}`);
   for(const l of efBuild(R.text0, R.P, R.vals, true).split("\n")) if(l.trim()) L.push(`# | ${l}`);
   R.P.forEach((p, j) => L.push(`# ${p.label} = ${efNum(R.vals[j])}` + (R.sig ? ` +- ${+R.sig[j].toPrecision(4)} (standard error)` : "")));
   const xn = u === "cm" ? "w_cm-1" : u === "eV" ? "E_eV" : "lambda_nm", hasE = R.pts.some(p => !p.q), hasI = R.pts.some(p => p.q);
